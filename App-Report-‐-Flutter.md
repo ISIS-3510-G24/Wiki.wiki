@@ -1,7 +1,9 @@
+<div align="center">
+  <h1>Medito</h1>
+  <img src="https://avatars.githubusercontent.com/u/65036206?s=200&v=4" alt="Medito Logo" style="display: block; margin: 0 auto;">
+</div>
 
-
-
-
+---
 
 https://github.com/meditohq/medito-app
 
