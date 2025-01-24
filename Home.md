@@ -56,7 +56,7 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
 <table align="center">
   <tr>
     <td align="center">
-      <img src="URL_DE_LA_FOTO_DE_JUAN_JOSE" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;"><br>
+      <img src="https://github.com/user-attachments/assets/fbcfbe5d-fa43-4ade-806b-b1ef0c10ba3c" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;"><br>
       <b>Juan Jose Diaz</b><br>
       @jjdiazo1
     </td>
@@ -82,7 +82,6 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
     </td>
   </tr>
 </table>
-
 
 
 
