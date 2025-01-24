@@ -61,7 +61,7 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
       @jjdiazo1
     </td>
     <td align="center">
-      <img src="URL_DE_LA_FOTO_DE_GERMAN" alt="Germán Rojas" width="100" height="100" style="border-radius: 50%;"><br>
+      <img src="https://github.com/user-attachments/assets/7e9b1e80-786a-4423-9142-4de527057a52" alt="Germán Rojas" width="100" height="100" style="border-radius: 50%;"><br>
       <b>Germán Rojas</b><br>
       grojasc1
     </td>
