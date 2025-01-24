@@ -52,6 +52,38 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
 
 ---
 
+## Team
+<table align="center">
+  <tr>
+    <td align="center">
+      <img src="URL_DE_LA_FOTO_DE_JUAN_JOSE" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;"><br>
+      <b>Juan Jose Diaz</b><br>
+      @jjdiazo1
+    </td>
+    <td align="center">
+      <img src="URL_DE_LA_FOTO_DE_GERMAN" alt="Germán Rojas" width="100" height="100" style="border-radius: 50%;"><br>
+      <b>Germán Rojas</b><br>
+      grojasc1
+    </td>
+    <td align="center">
+      <img src="URL_DE_LA_FOTO_DE_LAURA" alt="Laura Lara" width="100" height="100" style="border-radius: 50%;"><br>
+      <b>Laura Lara</b><br>
+      @lauralara13021
+    </td>
+    <td align="center">
+      <img src="URL_DE_LA_FOTO_DE_MATEO" alt="Mateo Lopez" width="100" height="100" style="border-radius: 50%;"><br>
+      <b>Mateo Lopez</b><br>
+      @Mateo-Lopez83
+    </td>
+    <td align="center">
+      <img src="URL_DE_LA_FOTO_DE_JUAN_MANUEL" alt="Juan Manuel Ramirez" width="100" height="100" style="border-radius: 50%;"><br>
+      <b>Juan Manuel Ramirez</b><br>
+      @NEXAF7
+    </td>
+  </tr>
+</table>
+
+
 ## 🚀 **Project Overview**
 - **Course**: Mobile 3510  
 - **Objective**: Develop a mobile application following agile methodologies.  
