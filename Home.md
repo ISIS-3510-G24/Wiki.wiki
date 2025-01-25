@@ -60,15 +60,15 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
       <b>Juan Jose Diaz</b><br>
       @jjdiazo1
     </td>
+<td align="center">
+      <img src="https://github.com/user-attachments/assets/9451b5a1-d456-43d5-9058-22fa53fde27b" alt="Laura Lara" width="100" height="100" style="border-radius: 50%;"><br>
+      <b>Laura Lara</b><br>
+      @lauralara13021
+    </td>
     <td align="center">
       <img src="https://github.com/user-attachments/assets/7e9b1e80-786a-4423-9142-4de527057a52" alt="Germán Rojas" width="100" height="100" style="border-radius: 50%;"><br>
       <b>Germán Rojas</b><br>
       grojasc1
-    </td>
-    <td align="center">
-      <img src="https://github.com/user-attachments/assets/9451b5a1-d456-43d5-9058-22fa53fde27b" alt="Laura Lara" width="100" height="100" style="border-radius: 50%;"><br>
-      <b>Laura Lara</b><br>
-      @lauralara13021
     </td>
     <td align="center">
       <img src="https://github.com/user-attachments/assets/7f6fb744-9cf8-4b2a-8dbf-20899a1a5b3b" alt="Mateo Lopez" width="100" height="100" style="border-radius: 50%;"><br>
