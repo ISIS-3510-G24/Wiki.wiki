@@ -38,20 +38,6 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
 
 ---
 
-## 📑 **Table of Contents**
-1. [[Sprint Documentation](https://chatgpt.com/c/Sprint-Documentation)](./Sprint-Documentation)
-   - Objectives, user stories, and retrospectives for each sprint.
-2. [[App Reports](https://chatgpt.com/c/App-Reports)](./App-Reports)
-   - Technical and functional details of the app, testing results, and updates.
-3. [[Technical Documentation](https://chatgpt.com/c/Technical-Documentation)](./Technical-Documentation)
-   - Architecture diagrams, setup instructions, and technical notes.
-4. [[Team Collaboration](https://chatgpt.com/c/Team-Collaboration)](./Team-Collaboration)
-   - Roles, responsibilities, and team schedules.
-5. [[Resources](https://chatgpt.com/c/Resources)](./Resources)
-   - External references, course material, and additional tools.
-
----
-
 ## Team
 <table align="center">
   <tr>
@@ -83,6 +69,19 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
   </tr>
 </table>
 
+---
+
+## 📑 **Table of Contents**
+1. [[Sprint Documentation](https://chatgpt.com/c/Sprint-Documentation)](./Sprint-Documentation)
+   - Objectives, user stories, and retrospectives for each sprint.
+2. [[App Reports](https://chatgpt.com/c/App-Reports)](./App-Reports)
+   - Technical and functional details of the app, testing results, and updates.
+3. [[Technical Documentation](https://chatgpt.com/c/Technical-Documentation)](./Technical-Documentation)
+   - Architecture diagrams, setup instructions, and technical notes.
+4. [[Team Collaboration](https://chatgpt.com/c/Team-Collaboration)](./Team-Collaboration)
+   - Roles, responsibilities, and team schedules.
+5. [[Resources](https://chatgpt.com/c/Resources)](./Resources)
+   - External references, course material, and additional tools.
 
 ## 🚀 **Project Overview**
 - **Course**: Mobile 3510  
