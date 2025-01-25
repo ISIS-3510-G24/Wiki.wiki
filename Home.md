@@ -66,7 +66,7 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
       grojasc1
     </td>
     <td align="center">
-      <img src="URL_DE_LA_FOTO_DE_LAURA" alt="Laura Lara" width="100" height="100" style="border-radius: 50%;"><br>
+      <img src="https://github.com/user-attachments/assets/9451b5a1-d456-43d5-9058-22fa53fde27b" alt="Laura Lara" width="100" height="100" style="border-radius: 50%;"><br>
       <b>Laura Lara</b><br>
       @lauralara13021
     </td>
@@ -82,7 +82,6 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
     </td>
   </tr>
 </table>
-
 
 
 ## 🚀 **Project Overview**
