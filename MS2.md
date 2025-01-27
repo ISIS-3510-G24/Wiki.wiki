@@ -208,21 +208,11 @@
 <!-- Agrega aquí el contenido que quieras -->
 </details>
 
-
 ## 5. Journey Maps
-- Crea al menos 2 mapas de jornada basados en las entrevistas.  
-- **Incluye:** Imágenes, fotos y bocetos que reflejen los datos recopilados.
 
 ## 6. Brainstorming
-- Describe el proceso de brainstorming (C2) y las soluciones derivadas.  
-- **Detalle:** El procedimiento debe basarse en las situaciones, mapas de jornada y entrevistas.
 
 ## 7. Solution Prototype
-- **Entrega:**  
-  - Un video del prototipo (blueprint) basado en el brainstorming.  
-  - Evidencia de la contribución de todos los miembros del equipo.  
-- **Artículos de referencia sobre prototipos:**
-  - [The Anatomy of Prototypes](https://doi.org/10.1145/1375761.1375762)
-  - [Low vs. High Fidelity Prototyping](https://www.protopie.io/blog/low-fidelity-vs-high-fidelity-prototyping)
+
 
 
