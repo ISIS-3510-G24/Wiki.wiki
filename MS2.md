@@ -1,12 +1,13 @@
 ## 1. Problems List
 ### Selected Problems
 
-| Problem Number | Problem Name              | Description                      |
-|----------------|---------------------------|----------------------------------|
-| 1              | **Encuentros App**        | Una app para conectar personas con intereses similares en eventos de la universidad y manejar su horario. |
-| 2              | **Clothes in Bogotá**     | Una plataforma para mejorar el problema de la contaminación ocasionada por la industria textil  |
-| 3              | **University Marketplace**| Un espacio virtual para la compra, venta o intercambio de artículos dentro de la comunidad universitaria. |
-| 4              | **Los Andes Parking App** | Una solución digital para optimizar el uso de los parqueaderos en la Universidad de los Andes. |
+| Problem Number | Problem Name              | Description                                                                  |
+|----------------|---------------------------|------------------------------------------------------------------------------|
+| 1              | **Encuentros App**        | An app to connect people with similar interests in university events and manage their schedules. |
+| 2              | **Clothes in Bogotá**     | A platform to address the pollution problem caused by the textile industry.  |
+| 3              | **University Marketplace**| A virtual space for buying, selling, or exchanging items within the university community. |
+| 4              | **Los Andes Parking App** | A digital solution to optimize the use of parking lots at Universidad de los Andes. |
+
 
 
 ## 2. Interview Structure
