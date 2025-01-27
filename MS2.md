@@ -21,23 +21,23 @@
   - Al menos 3 entrevistas para grupos de 3 personas.
 - **Nota:** Cada miembro del equipo debe realizar al menos una entrevista y debe evidenciarse.
 
-## 3. Resumen de las Entrevistas (2 puntos)
+## 3. Interviews Summary
 - **Entrega:**  
   - Un audio resumen (máximo 5 minutos) con los segmentos más relevantes de cada entrevista.  
   - Archivo de audio o transcripción completa de cada entrevista vinculada en el Wiki.
 
-## 4. Situaciones Identificadas (2 puntos)
+## 4. Identified Situations
 - Identifica 4 situaciones completas por entrevista usando la metodología "Qué", "Cómo" y "Por qué" descrita en O1.
 
-## 5. Mapas de Jornada (2 puntos)
+## 5. Journey Maps
 - Crea al menos 2 mapas de jornada basados en las entrevistas.  
 - **Incluye:** Imágenes, fotos y bocetos que reflejen los datos recopilados.
 
-## 6. Proceso de Lluvia de Ideas (1 punto)
+## 6. Brainstorming
 - Describe el proceso de brainstorming (C2) y las soluciones derivadas.  
 - **Detalle:** El procedimiento debe basarse en las situaciones, mapas de jornada y entrevistas.
 
-## 7. Prototipo de la Solución (1 punto)
+## 7. Solution Prototype
 - **Entrega:**  
   - Un video del prototipo (blueprint) basado en el brainstorming.  
   - Evidencia de la contribución de todos los miembros del equipo.  
