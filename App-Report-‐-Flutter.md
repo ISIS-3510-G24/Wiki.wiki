@@ -4,26 +4,3 @@
 </div>
 
 https://github.com/meditohq/medito-app
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
