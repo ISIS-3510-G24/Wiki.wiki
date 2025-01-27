@@ -43,10 +43,4 @@
   - [The Anatomy of Prototypes](https://doi.org/10.1145/1375761.1375762)
   - [Low vs. High Fidelity Prototyping](https://www.protopie.io/blog/low-fidelity-vs-high-fidelity-prototyping)
 
----
-
-## Consideraciones Finales
-- Sigue las instrucciones y entrega exclusivamente en formato markdown en GitHub.  
-- No se aceptarán entregas en PDF, Word o Google Docs.  
-- Si tienes dudas, consulta con los profesores o TAs durante sus horarios de atención.
 
