@@ -11,7 +11,7 @@
 | 4              | **Los Andes Parking App** | Una solución digital para optimizar el uso de los parqueaderos en la Universidad de los Andes. |
 
 
-## 2. Estructura de las Entrevistas (2 puntos)
+## 2. Interview Structure
 - Describe la estructura usada para cada entrevista. Incluye:
   - Preguntas realizadas.
   - Propósito de cada pregunta (e.g., conocer al entrevistado, obtener más detalles del problema).
