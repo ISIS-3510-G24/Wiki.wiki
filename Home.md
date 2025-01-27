@@ -2,7 +2,7 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
 
 <h1 align="center">
   <img src="https://i.giphy.com/media/KzJkzjggfGN5Py6nkT/200.webp" width="150"><br>
-  Mobile Development 3510 Wiki
+  Mobile Development Wiki
 </h1>
 
 
