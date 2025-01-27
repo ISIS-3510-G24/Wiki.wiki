@@ -81,16 +81,14 @@
 
 
 ## 2. Interview Structure
+## Team Assignments
 
 <details>
 <summary><b>Juan José Díaz (@jjdiazo1)</b></summary>
 <p align="center">
   <img src="https://github.com/user-attachments/assets/fbcfbe5d-fa43-4ade-806b-b1ef0c10ba3c" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;">
 </p>
-<ul>
-  <li><b>Assigned Problems:</b></li>
-  <li>Clothes in Bogotá</li>
-</ul>
+<!-- Agrega aquí el contenido que quieras -->
 </details>
 
 <details>
@@ -98,11 +96,7 @@
 <p align="center">
   <img src="https://github.com/user-attachments/assets/ce18a1d5-a153-4eb9-ad3f-bce7eff3e4cd" alt="Germán Rojas" width="100" height="100" style="border-radius: 50%;">
 </p>
-<ul>
-  <li><b>Assigned Problems:</b></li>
-  <li>University Marketplace</li>
-  <li>Los Andes Parking App</li>
-</ul>
+<!-- Agrega aquí el contenido que quieras -->
 </details>
 
 <details>
@@ -110,10 +104,7 @@
 <p align="center">
   <img src="https://github.com/user-attachments/assets/7f6fb744-9cf8-4b2a-8dbf-20899a1a5b3b" alt="Mateo Lopez" width="100" height="100" style="border-radius: 50%;">
 </p>
-<ul>
-  <li><b>Assigned Problems:</b></li>
-  <li>University Marketplace</li>
-</ul>
+<!-- Agrega aquí el contenido que quieras -->
 </details>
 
 <details>
@@ -121,10 +112,7 @@
 <p align="center">
   <img src="https://github.com/user-attachments/assets/07dcfa3b-bc4c-469c-ba18-f5e1dead190b" alt="Juan Manuel Ramirez" width="100" height="100" style="border-radius: 50%;">
 </p>
-<ul>
-  <li><b>Assigned Problems:</b></li>
-  <li>Encuentros App</li>
-</ul>
+<!-- Agrega aquí el contenido que quieras -->
 </details>
 
 <details>
@@ -132,20 +120,97 @@
 <p align="center">
   <img src="https://github.com/user-attachments/assets/9451b5a1-d456-43d5-9058-22fa53fde27b" alt="Valentina Lara" width="100" height="100" style="border-radius: 50%;">
 </p>
-<ul>
-  <li><b>Assigned Problems:</b></li>
-  <li>Clothes in Bogotá</li>
-</ul>
+<!-- Agrega aquí el contenido que quieras -->
 </details>
 
 
 ## 3. Interviews Summary
-- **Entrega:**  
-  - Un audio resumen (máximo 5 minutos) con los segmentos más relevantes de cada entrevista.  
-  - Archivo de audio o transcripción completa de cada entrevista vinculada en el Wiki.
+## Team Assignments
+
+<details>
+<summary><b>Juan José Díaz (@jjdiazo1)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fbcfbe5d-fa43-4ade-806b-b1ef0c10ba3c" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;">
+</p>
+<!-- Agrega aquí el contenido que quieras -->
+</details>
+
+<details>
+<summary><b>Germán Rojas (@grojasc1)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ce18a1d5-a153-4eb9-ad3f-bce7eff3e4cd" alt="Germán Rojas" width="100" height="100" style="border-radius: 50%;">
+</p>
+<!-- Agrega aquí el contenido que quieras -->
+</details>
+
+<details>
+<summary><b>Mateo López (@Mateo-Lopez83)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7f6fb744-9cf8-4b2a-8dbf-20899a1a5b3b" alt="Mateo Lopez" width="100" height="100" style="border-radius: 50%;">
+</p>
+<!-- Agrega aquí el contenido que quieras -->
+</details>
+
+<details>
+<summary><b>Juan Manuel Ramírez (@NEXAF7)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/07dcfa3b-bc4c-469c-ba18-f5e1dead190b" alt="Juan Manuel Ramirez" width="100" height="100" style="border-radius: 50%;">
+</p>
+<!-- Agrega aquí el contenido que quieras -->
+</details>
+
+<details>
+<summary><b>Valentina Lara (@lauralara13021)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9451b5a1-d456-43d5-9058-22fa53fde27b" alt="Valentina Lara" width="100" height="100" style="border-radius: 50%;">
+</p>
+<!-- Agrega aquí el contenido que quieras -->
+</details>
+
 
 ## 4. Identified Situations
-- Identifica 4 situaciones completas por entrevista usando la metodología "Qué", "Cómo" y "Por qué" descrita en O1.
+## Team Assignments
+
+<details>
+<summary><b>Juan José Díaz (@jjdiazo1)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fbcfbe5d-fa43-4ade-806b-b1ef0c10ba3c" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;">
+</p>
+<!-- Agrega aquí el contenido que quieras -->
+</details>
+
+<details>
+<summary><b>Germán Rojas (@grojasc1)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ce18a1d5-a153-4eb9-ad3f-bce7eff3e4cd" alt="Germán Rojas" width="100" height="100" style="border-radius: 50%;">
+</p>
+<!-- Agrega aquí el contenido que quieras -->
+</details>
+
+<details>
+<summary><b>Mateo López (@Mateo-Lopez83)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7f6fb744-9cf8-4b2a-8dbf-20899a1a5b3b" alt="Mateo Lopez" width="100" height="100" style="border-radius: 50%;">
+</p>
+<!-- Agrega aquí el contenido que quieras -->
+</details>
+
+<details>
+<summary><b>Juan Manuel Ramírez (@NEXAF7)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/07dcfa3b-bc4c-469c-ba18-f5e1dead190b" alt="Juan Manuel Ramirez" width="100" height="100" style="border-radius: 50%;">
+</p>
+<!-- Agrega aquí el contenido que quieras -->
+</details>
+
+<details>
+<summary><b>Valentina Lara (@lauralara13021)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9451b5a1-d456-43d5-9058-22fa53fde27b" alt="Valentina Lara" width="100" height="100" style="border-radius: 50%;">
+</p>
+<!-- Agrega aquí el contenido que quieras -->
+</details>
+
 
 ## 5. Journey Maps
 - Crea al menos 2 mapas de jornada basados en las entrevistas.  
