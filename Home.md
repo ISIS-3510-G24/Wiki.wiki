@@ -22,7 +22,7 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
   </a>
 </p>
 
-<h3 align="center">Languages and Tools:</h3>
+<h1 align="center">Languages and Tools:</h1>
 <p align="center">
   <a href="https://firebase.google.com/" target="_blank" rel="noreferrer">
     <img src="https://www.vectorlogo.zone/logos/firebase/firebase-icon.svg" alt="firebase" width="80" height="80"/>
