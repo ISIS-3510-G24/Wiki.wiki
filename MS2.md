@@ -81,14 +81,64 @@
 
 
 ## 2. Interview Structure
-- Describe la estructura usada para cada entrevista. Incluye:
-  - Preguntas realizadas.
-  - Propósito de cada pregunta (e.g., conocer al entrevistado, obtener más detalles del problema).
-- **Requisitos:**
-  - Al menos 6 entrevistas para grupos de 6 personas.
-  - Al menos 4 entrevistas para grupos de 4 personas.
-  - Al menos 3 entrevistas para grupos de 3 personas.
-- **Nota:** Cada miembro del equipo debe realizar al menos una entrevista y debe evidenciarse.
+
+<details>
+<summary><b>Juan José Díaz (@jjdiazo1)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fbcfbe5d-fa43-4ade-806b-b1ef0c10ba3c" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;">
+</p>
+<ul>
+  <li><b>Assigned Problems:</b></li>
+  <li>Clothes in Bogotá</li>
+</ul>
+</details>
+
+<details>
+<summary><b>Germán Rojas (@grojasc1)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/ce18a1d5-a153-4eb9-ad3f-bce7eff3e4cd" alt="Germán Rojas" width="100" height="100" style="border-radius: 50%;">
+</p>
+<ul>
+  <li><b>Assigned Problems:</b></li>
+  <li>Encuentros App</li>
+  <li>University Marketplace</li>
+  <li>Los Andes Parking App</li>
+</ul>
+</details>
+
+<details>
+<summary><b>Mateo López (@Mateo-Lopez83)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/7f6fb744-9cf8-4b2a-8dbf-20899a1a5b3b" alt="Mateo Lopez" width="100" height="100" style="border-radius: 50%;">
+</p>
+<ul>
+  <li><b>Assigned Problems:</b></li>
+  <li>University Marketplace</li>
+</ul>
+</details>
+
+<details>
+<summary><b>Juan Manuel Ramírez (@NEXAF7)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/07dcfa3b-bc4c-469c-ba18-f5e1dead190b" alt="Juan Manuel Ramirez" width="100" height="100" style="border-radius: 50%;">
+</p>
+<ul>
+  <li><b>Assigned Problems:</b></li>
+  <li>Encuentros App</li>
+</ul>
+</details>
+
+<details>
+<summary><b>Valentina Lara (@lauralara13021)</b></summary>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9451b5a1-d456-43d5-9058-22fa53fde27b" alt="Valentina Lara" width="100" height="100" style="border-radius: 50%;">
+</p>
+<ul>
+  <li><b>Assigned Problems:</b></li>
+  <li>Clothes in Bogotá</li>
+</ul>
+</details>
+
 
 ## 3. Interviews Summary
 - **Entrega:**  
