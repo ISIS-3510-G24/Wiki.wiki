@@ -1,5 +1,3 @@
-# MS2 - Design Thinking Process Practice
-
 ## 1. Problems List
 ### Selected Problems
 
