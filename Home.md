@@ -38,7 +38,7 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
 
 ---
 
-## Team
+# Team
 <table align="center">
   <tr>
     <td align="center">
