@@ -1,7 +1,7 @@
 # MS2 - Design Thinking Process Practice
 
-### 1. Lista de Problemas (0 puntos)
-## Selected Problems
+## 1. Lista de Problemas (0 puntos)
+### Selected Problems
 
 | Problem Number | Problem Name              | Description                      |
 |----------------|---------------------------|----------------------------------|
@@ -11,7 +11,7 @@
 | 4              | **Los Andes Parking App** | Una solución digital para optimizar el uso de los parqueaderos en la Universidad de los Andes. |
 
 
-### 2. Estructura de las Entrevistas (2 puntos)
+## 2. Estructura de las Entrevistas (2 puntos)
 - Describe la estructura usada para cada entrevista. Incluye:
   - Preguntas realizadas.
   - Propósito de cada pregunta (e.g., conocer al entrevistado, obtener más detalles del problema).
@@ -21,23 +21,23 @@
   - Al menos 3 entrevistas para grupos de 3 personas.
 - **Nota:** Cada miembro del equipo debe realizar al menos una entrevista y debe evidenciarse.
 
-### 3. Resumen de las Entrevistas (2 puntos)
+## 3. Resumen de las Entrevistas (2 puntos)
 - **Entrega:**  
   - Un audio resumen (máximo 5 minutos) con los segmentos más relevantes de cada entrevista.  
   - Archivo de audio o transcripción completa de cada entrevista vinculada en el Wiki.
 
-### 4. Situaciones Identificadas (2 puntos)
+## 4. Situaciones Identificadas (2 puntos)
 - Identifica 4 situaciones completas por entrevista usando la metodología "Qué", "Cómo" y "Por qué" descrita en O1.
 
-### 5. Mapas de Jornada (2 puntos)
+## 5. Mapas de Jornada (2 puntos)
 - Crea al menos 2 mapas de jornada basados en las entrevistas.  
 - **Incluye:** Imágenes, fotos y bocetos que reflejen los datos recopilados.
 
-### 6. Proceso de Lluvia de Ideas (1 punto)
+## 6. Proceso de Lluvia de Ideas (1 punto)
 - Describe el proceso de brainstorming (C2) y las soluciones derivadas.  
 - **Detalle:** El procedimiento debe basarse en las situaciones, mapas de jornada y entrevistas.
 
-### 7. Prototipo de la Solución (1 punto)
+## 7. Prototipo de la Solución (1 punto)
 - **Entrega:**  
   - Un video del prototipo (blueprint) basado en el brainstorming.  
   - Evidencia de la contribución de todos los miembros del equipo.  
