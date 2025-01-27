@@ -36,7 +36,6 @@
     </td>
     <td align="left">
       <ul>
-        <li><b>Encuentros App</b></li>
         <li><b>University Marketplace</b></li>
         <li><b>Los Andes Parking App</b></li>
       </ul>
