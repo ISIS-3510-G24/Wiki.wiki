@@ -81,7 +81,6 @@
 
 
 ## 2. Interview Structure
-## Team Assignments
 
 <details>
 <summary><b>Juan José Díaz (@jjdiazo1)</b></summary>
@@ -125,7 +124,6 @@
 
 
 ## 3. Interviews Summary
-## Team Assignments
 
 <details>
 <summary><b>Juan José Díaz (@jjdiazo1)</b></summary>
@@ -169,7 +167,6 @@
 
 
 ## 4. Identified Situations
-## Team Assignments
 
 <details>
 <summary><b>Juan José Díaz (@jjdiazo1)</b></summary>
