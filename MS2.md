@@ -1,5 +1,5 @@
 ## Selected Problems
-* ENCUENTROS App
+* Encuentros App
 * Clothes in Bogota
 * University marketplace
 * Los Andes Parking App
