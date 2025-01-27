@@ -1,6 +1,6 @@
 # MS2 - Design Thinking Process Practice
 
-## 1. Lista de Problemas (0 puntos)
+## 1. Problems List
 ### Selected Problems
 
 | Problem Number | Problem Name              | Description                      |
