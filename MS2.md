@@ -100,7 +100,6 @@
 </p>
 <ul>
   <li><b>Assigned Problems:</b></li>
-  <li>Encuentros App</li>
   <li>University Marketplace</li>
   <li>Los Andes Parking App</li>
 </ul>
