@@ -1,9 +1,9 @@
 Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repository contains our team's work for the course, including app documentation, sprint deliverables, and more.
 
-<h1 align="center">
+<h2 align="center">
   <img src="https://i.giphy.com/media/KzJkzjggfGN5Py6nkT/200.webp" width="150"><br>
   Mobile Development Wiki
-</h1>
+</h2>
 
 
 <p align="center">
@@ -22,7 +22,7 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
   </a>
 </p>
 
-<h1 align="center">Languages and Tools:</h1>
+<h2 align="center">Languages and Tools:</h2>
 <p align="center">
   <a href="https://firebase.google.com/" target="_blank" rel="noreferrer">
     <img src="https://www.vectorlogo.zone/logos/firebase/firebase-icon.svg" alt="firebase" width="80" height="80"/>
@@ -38,7 +38,7 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
 
 ---
 
-# Team
+## Team
 <table align="center">
   <tr>
     <td align="center">
