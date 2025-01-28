@@ -112,6 +112,22 @@
   <img src="https://github.com/user-attachments/assets/07dcfa3b-bc4c-469c-ba18-f5e1dead190b" alt="Juan Manuel Ramirez" width="100" height="100" style="border-radius: 50%;">
 </p>
 <!-- Agrega aquí el contenido que quieras -->
+
+Hello, my name is Juan Manuel and I'm going to interview another student of this career to analyse the meetings with friends during events done by this university on these last years.
+
+Questions list (Beta version)
+
+| Number | Question                                                                             |
+|----------------|---------------------------------------------------------------------------------------------------------|
+| 1              | Have you been interested in attending more events organized by the university with friends? Has it been easy or difficult to coordinate these types of encounters? |
+| 2              | Have you used technological tools to plan meetings with friends at university events? Have they worked?  |
+| 3              | If you did not attend an event, what could have been the reasons that prevented you from meeting up with friends? |
+| 4              | Has it ever been possible to coordinate a meeting with friends at events organized by the university? |
+| 5              | How often have you attended these events with friends?  |
+| 6              | Have you had ever any favorite event? |
+| 7              | What could generate more motivation to attend more events organized by the university with friends? |
+
+
 </details>
 
 <details>
