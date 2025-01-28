@@ -104,6 +104,20 @@
   <img src="https://github.com/user-attachments/assets/7f6fb744-9cf8-4b2a-8dbf-20899a1a5b3b" alt="Mateo Lopez" width="100" height="100" style="border-radius: 50%;">
 </p>
 <!-- Agrega aquí el contenido que quieras -->
+
+My interview will focus on expenses related to acquiring the materials used for proyects, especially those on the artistic field, and how a digital student-hosted marketplace could resolve the issues stemming from these material needs.
+
+Questions list 
+
+| Number | Question                                                                             |
+|----------------|---------------------------------------------------------------------------------------------------------|
+| 1              | Have you ever done manual / physical projects? If so, where did you acquire the materials? Were they expensive? |
+| 2              | Did you use up all of the materials you bought? If not, what did you do with the remains?  |
+| 3              | Do you know if any other students here at Los Andes have also needed the same materials? |
+| 4              | If another student asked to buy from you the excess materials you did not get to use, what would you say? |
+| 5              | How do you feel about the materials asked for in class syllabi? |
+| 5              | What would be the best way from your perspective to acquire materials for your projects? |
+| 7              | What would be the best way from your perspective to get rid off (or give better use to) materials you did not use? |
 </details>
 
 <details>
