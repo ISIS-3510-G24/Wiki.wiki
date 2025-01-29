@@ -129,7 +129,7 @@ Questions list
 
 Hello, my name is Juan Manuel and I'm going to interview another student of this career to analyse the meetings with friends during events done by this university on these last years.
 
-Questions list Introduction (Beta version)
+Questions list Introduction
 
 | Number | Question                                                                             |
 |----------------|---------------------------------------------------------------------------------------------------------|
@@ -143,15 +143,16 @@ Questions list Interview (Beta version)
 
 | Number | Question                                                                             |
 |----------------|---------------------------------------------------------------------------------------------------------|
-| 1              | Have you been interested in attending more events organized by the university with friends?  |
-| 2              | Has it been easy or difficult to coordinate these types of encounters? And why? |
-| 3              | Have you used technological tools to plan meetings with friends at university events? Have they worked?  |
-| 4              | If you did not attend an event, what could have been the reasons that made you not meeting up with friends? |
-| 5              | Has it ever been possible to coordinate a meeting with friends at events organized by the university? |
-| 6              | How often have you attended these events with friends?  |
-| 7              | Have you ever had any favorite event? |
-| 8              | What could generate more motivation to attend more events organized by the university with friends? |
-| 9              | Which would be the best way from your viewpoint to coordinate a meeting with friends at events organized by the university? |
+| 1              | Which events of this university have you ever been with friends in case you've been in them?  |
+| 2              | Have you been interested in attending more events organized by the university with friends?  |
+| 3              | Has it been easy or difficult to coordinate these types of encounters? And why? |
+| 4              | Have you used technological tools to plan meetings with friends at university events? Have they worked?  |
+| 5              | If you did not attend an event, what could have been the reasons that made you not meeting up with friends? |
+| 6              | Has it ever been possible to coordinate a meeting with friends at events organized by the university? |
+| 7              | How often have you attended these events with friends?  |
+| 8              | Have you ever had any favorite event? |
+| 9              | What could generate more motivation to attend more events organized by the university with friends? |
+| 10              | Which would be the best way from your viewpoint to coordinate a meeting with friends at events organized by the university? |
 
 
 Ok, thank you for your time for this interview, this will be submitted to the course of construction on mobile applications.
