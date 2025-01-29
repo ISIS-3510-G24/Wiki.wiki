@@ -129,7 +129,17 @@ Questions list
 
 Hello, my name is Juan Manuel and I'm going to interview another student of this career to analyse the meetings with friends during events done by this university on these last years.
 
-Questions list (Beta version)
+Questions list Introduction (Beta version)
+
+| Number | Question                                                                             |
+|----------------|---------------------------------------------------------------------------------------------------------|
+| 1              | What is your name? |
+| 2              | What are you studying? |
+| 3              | Do you accept this interview is being recorded?  |
+
+
+
+Questions list Interview (Beta version)
 
 | Number | Question                                                                             |
 |----------------|---------------------------------------------------------------------------------------------------------|
@@ -142,6 +152,8 @@ Questions list (Beta version)
 | 7              | What could generate more motivation to attend more events organized by the university with friends? |
 | 8              | Which would be the best way from your viewpoint to coordinate a meeting with friends at events organized by the university? |
 
+
+Ok, thank you for your time for this interview, this will be submitted to the course of construction on mobile applications.
 
 </details>
 
