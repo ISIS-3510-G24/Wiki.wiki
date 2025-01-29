@@ -88,13 +88,13 @@
   <img src="https://github.com/user-attachments/assets/fbcfbe5d-fa43-4ade-806b-b1ef0c10ba3c" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;">
 </p>
 
-## Introduction
+**Introduction**
 Hi, my name is Juan José, I love your outfit (targeted to good dressing people), can I possibly do you an interview?
 
-### Getting to know each other
+**Getting to know each other**
 So, we'll start by presenting each other, I'd like to know what are you studying, your age and where do you live.
 
-## Interview
+**Interview**
 Great, so the reason why I'm interviewing you is because I figured out you're into fashion, right? 
 
 Nice, I love fashion too, I'd love to dress like you, where do you normally buy your clothes?
