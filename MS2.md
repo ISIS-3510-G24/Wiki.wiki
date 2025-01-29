@@ -87,7 +87,45 @@
 <p align="center">
   <img src="https://github.com/user-attachments/assets/fbcfbe5d-fa43-4ade-806b-b1ef0c10ba3c" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;">
 </p>
-<!-- Agrega aquí el contenido que quieras -->
+
+## Introduction
+Hi, my name is Juan José, I love your outfit (targeted to good dressing people), can I possibly do you an interview?
+
+### Getting to know each other
+So, we'll start by presenting each other, I'd like to know what are you studying, your age and where do you live.
+
+## Interview
+Great, so the reason why I'm interviewing you is because I figured out you're into fashion, right? 
+
+Nice, I love fashion too, I'd love to dress like you, where do you normally buy your clothes?
+
+Oh really? And for an outfit this good, how much does it take you to look up for it? Or do you normally just buy on the go?
+
+| If they struggle to                                                                                                                             | If they don't |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| How do you normally search for clothes that you like?                                                                                           | Follow up     |
+| How many time monthly you think you waste into looking for a piece of clothing you already know that you like but haven't find where to buy it? |               |
+| So if I told you I had a magical eye to find whatever you like fast and easy, how often do you think you would ask me for help?                 |               |
+
+I'd like to go back to where you buy your clothes... How often do you order clothes online? 
+
+How has been your experience?
+
+Have they took a lot of time to get to you? 
+
+Ok, how many Colombian brands do you know of?
+
+| If they say yes                                                           | If they say no                                                                                  |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Have you bought clothes on those shops?                                   | Do you know what fast fashion is?                                                               |
+| How was it?                                                               | Are you aware of how contamining fast fashion is?<br>                                           |
+| Are you still buying these clothes?                                       | Do you think Colombian fashion is inferior? Or good but too expensive?                          |
+| Why do you prefer them?                                                   | Do you think you can get clothes as nice looking but from Colombian local brands and designers? |
+| **Is it hard to find those brands?**                                      | **Why do you think you haven't heard of these brands or haven't find anything good there?**     |
+| Do you usually buy them via web? Their physical shop? Or their instagram? | Do you usually buy your own clothes via web? Physical shop? Or instagram?                       |
+
+Confrontational: Would you like to have somewhere you can find all of your favorite clothes in one place?
+
 </details>
 
 <details>
@@ -218,44 +256,7 @@ Ok, thank you for your time for this interview, this will be submitted to the co
 <p align="center">
   <img src="https://github.com/user-attachments/assets/fbcfbe5d-fa43-4ade-806b-b1ef0c10ba3c" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;">
 </p>
-
-## Introduction
-Hi, my name is Juan José, I love your outfit (targeted to good dressing people), can I possibly do you an interview?
-
-### Getting to know each other
-So, we'll start by presenting each other, I'd like to know what are you studying, your age and where do you live.
-
-## Interview
-Great, so the reason why I'm interviewing you is because I figured out you're into fashion, right? 
-
-Nice, I love fashion too, I'd love to dress like you, where do you normally buy your clothes?
-
-Oh really? And for an outfit this good, how much does it take you to look up for it? Or do you normally just buy on the go?
-
-| If they struggle to                                                                                                                             | If they don't |
-| ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| How do you normally search for clothes that you like?                                                                                           | Follow up     |
-| How many time monthly you think you waste into looking for a piece of clothing you already know that you like but haven't find where to buy it? |               |
-| So if I told you I had a magical eye to find whatever you like fast and easy, how often do you think you would ask me for help?                 |               |
-
-I'd like to go back to where you buy your clothes... How often do you order clothes online? 
-
-How has been your experience?
-
-Have they took a lot of time to get to you? 
-
-Ok, how many Colombian brands do you know of?
-
-| If they say yes                                                           | If they say no                                                                                  |
-| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| Have you bought clothes on those shops?                                   | Do you know what fast fashion is?                                                               |
-| How was it?                                                               | Are you aware of how contamining fast fashion is?<br>                                           |
-| Are you still buying these clothes?                                       | Do you think Colombian fashion is inferior? Or good but too expensive?                          |
-| Why do you prefer them?                                                   | Do you think you can get clothes as nice looking but from Colombian local brands and designers? |
-| **Is it hard to find those brands?**                                      | **Why do you think you haven't heard of these brands or haven't find anything good there?**     |
-| Do you usually buy them via web? Their physical shop? Or their instagram? | Do you usually buy your own clothes via web? Physical shop? Or instagram?                       |
-
-Confrontational: Would you like to have somewhere you can find all of your favorite clothes in one place?
+<!—- AKA —->
 </details>
 
 <details>
