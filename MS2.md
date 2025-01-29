@@ -140,6 +140,7 @@ Questions list (Beta version)
 | 5              | How often have you attended these events with friends?  |
 | 6              | Have you ever had any favorite event? |
 | 7              | What could generate more motivation to attend more events organized by the university with friends? |
+| 8              | Which would be the best way from your viewpoint to coordinate a meeting with friends at events organized by the university? |
 
 
 </details>
