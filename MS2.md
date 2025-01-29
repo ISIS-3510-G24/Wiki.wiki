@@ -139,7 +139,7 @@ Questions list Introduction
 
 
 
-Questions list Interview (Beta version)
+Questions list Interview (Gamma version)
 
 | Number | Question                                                                             |
 |----------------|---------------------------------------------------------------------------------------------------------|
