@@ -268,7 +268,13 @@ Thank you!
 </p>
 <!-- Agrega aquí el contenido que quieras -->
 
+#### Summary
 https://github.com/user-attachments/assets/75d8a275-458d-4ef3-ae32-7a0da1b2e7ee
+
+#### Full
+
+https://github.com/user-attachments/assets/d8306423-2e04-4398-842e-17c4bab94766
+
 
 
 </details>
