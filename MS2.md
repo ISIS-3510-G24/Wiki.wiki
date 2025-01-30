@@ -220,7 +220,7 @@ Ok, thank you for your time for this interview, this will be submitted to the co
 <!-- Agrega aquí el contenido que quieras -->
 Hello, my name is Valentina, and I'm researching clothing reuse practices, especially donating to charitable organizations. We want to better understand people's barriers and motivations for donating clothes and, at the same time, explore alternatives such as clothing exchanges.
 
-## Questions list Introduction
+#### Questions list Introduction
 
 | Number | Question |
 | --- | --- |
@@ -229,7 +229,7 @@ Hello, my name is Valentina, and I'm researching clothing reuse practices, espec
 | 3 | What do you study? |
 | 4 | Do you accept this interview is being recorded? |
 
-## Questions list Interview
+#### Questions list Interview
 
 | Number | Question |
 | --- | --- |
