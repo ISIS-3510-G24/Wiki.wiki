@@ -87,53 +87,60 @@
 <p align="center">
   <img src="https://github.com/user-attachments/assets/fbcfbe5d-fa43-4ade-806b-b1ef0c10ba3c" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;">
 </p>
+Hi, my name is Juan José, I love your outfit (targeted to well-dressed people). Can I possibly do you an interview?  
+*(After having asked for permission to record.)*  
 
-Hi, my name is Juan José, I love your outfit (targeted to good dressing people), can I possibly do you an interview?  
-
----
-
-So, we'll start by presenting each other. I'd like to know:  
-
-- What are you studying?  
-- Your age?  
-- Where do you live?  
+Let's start by introducing ourselves. I'd like to know what you're studying.  
 
 ---
 
-**Great! So the reason why I'm interviewing you is because I figured out you're into fashion, right?**  
+**Great, the reason I'm interviewing you is because I figured out you're into fashion, right?**  
 
-Nice! I love fashion too. I'd love to dress like you. Where do you normally buy your clothes?  
+Nice! I love fashion too, I'd love to dress like you. Where do you usually buy your clothes?  
 
-Oh really? And for an outfit this good, how much does it take you to look up for it? Or do you normally just buy on the go?  
-
-| If they struggle | If they don't |
-| --- | --- |
-| How do you normally search for clothes that you like? | Follow up |
-| How much time monthly do you think you waste looking for a piece of clothing you already know you like but haven’t found where to buy it? | |
-| So if I told you I had a magical eye to find whatever you like fast and easy, how often do you think you would ask me for help? | |
-
----
-
-I'd like to go back to where you buy your clothes…  
-
-- How often do you order clothes online?  
+**If they mention Colombian brands:**  
+- Have you bought clothes from those stores?  
 - How has your experience been?  
-- Have they taken a lot of time to get to you?  
+- Do you still shop from those stores?  
+- Why do you prefer them?  
+- *Has it been hard for you to find those brands?*  
+- Do you usually buy from their website, a physical store, or Instagram?  
 
-Ok, how many Colombian brands do you know of?  
-
-| If they say yes | If they say no |
-| --- | --- |
-| Have you bought clothes from those shops? | Do you know what fast fashion is? |
-| How was it? | Are you aware of how contaminating fast fashion is? |
-| Are you still buying these clothes? | Do you think Colombian fashion is inferior? Or good but too expensive? |
-| Why do you prefer them? | Do you think you can get clothes as nice-looking but from Colombian local brands and designers? |
-| **Is it hard to find those brands?** | **Why do you think you haven't heard of these brands or haven’t found anything good there?** |
-| Do you usually buy them via web? Their physical shop? Or their Instagram? | Do you usually buy your own clothes via web? Physical shop? Or Instagram? |
+**If they don't know Colombian brands or buy from fast fashion:**  
+- Do you know what fast fashion is?  
+- Are you aware of how polluting fast fashion is?  
+- How many Colombian brands do you know?  
+- Do you think Colombian fashion is inferior? Or do you think it's good but too expensive?  
+- Do you think you could find equally good-looking clothes from Colombian brands and designers?  
+- *Why do you think you haven't heard of these brands or haven't found anything good there?*  
+- Do you usually buy your clothes online, in a physical store, or through Instagram?  
 
 ---
 
-Confrontational end: So would you like to have somewhere you can find all of your favorite clothes in one place?
+**How difficult is it for you to find clothes you like?**  
+
+If they struggle to respond:  
+- How do you usually search for clothes you like?  
+- How much time per month do you think you waste searching for a piece of clothing you already like but haven't found where to buy?  
+- If I told you I had a *magic eye* to find whatever you like fast and easily, how often would you ask me for help?  
+
+---
+
+**Now that we've talked about finding clothes, what do you do when you don't want to wear them anymore?**  
+
+If they know what to do:  
+- Ask how easy it is for them to resell or donate clothes.  
+
+If they don’t know what to do:  
+- Have you heard of alternatives like charity shops, second-hand selling platforms like GoTrendier, or clothing swap fairs?  
+
+---
+
+**Final confrontation:**  
+- Would you like to have a place where you could find all your favorite clothes from Colombian brands in one place?  
+- Would you prefer a place that makes it easier to deal with clothes you don't know what to do with?  
+- Or do you like a GoTrendier-style platform but focused on clothing exchanges?  
+
 
 </details>
 
