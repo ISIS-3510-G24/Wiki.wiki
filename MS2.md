@@ -87,6 +87,7 @@
 <p align="center">
   <img src="https://github.com/user-attachments/assets/fbcfbe5d-fa43-4ade-806b-b1ef0c10ba3c" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;">
 </p>
+
 Hi, my name is Juan José, I love your outfit (targeted to well-dressed people). Can I possibly do you an interview?  
 *(After having asked for permission to record.)*  
 
@@ -99,48 +100,47 @@ Let's start by introducing ourselves. I'd like to know what you're studying.
 Nice! I love fashion too, I'd love to dress like you. Where do you usually buy your clothes?  
 
 **If they mention Colombian brands:**  
-- Have you bought clothes from those stores?  
-- How has your experience been?  
-- Do you still shop from those stores?  
-- Why do you prefer them?  
-- *Has it been hard for you to find those brands?*  
-- Do you usually buy from their website, a physical store, or Instagram?  
+- Have you bought clothes from those stores? *To seek further into their experience and understand their perception of local fashion.*  
+- How has your experience been? *To assess their level of satisfaction with Colombian brands.*  
+- Do you still shop from those stores? *To understand if they remain loyal to these brands or if they switched to others.*  
+- Why do you prefer them? *To identify what aspects make these brands attractive, such as quality, price, or exclusivity.*  
+- *Has it been hard for you to find those brands?* *To gauge if visibility and accessibility are issues for Colombian brands.*  
+- Do you usually buy from their website, a physical store, or Instagram? *To understand which sales channels are preferred by customers.*  
 
 **If they don't know Colombian brands or buy from fast fashion:**  
-- Do you know what fast fashion is?  
-- Are you aware of how polluting fast fashion is?  
-- How many Colombian brands do you know?  
-- Do you think Colombian fashion is inferior? Or do you think it's good but too expensive?  
-- Do you think you could find equally good-looking clothes from Colombian brands and designers?  
-- *Why do you think you haven't heard of these brands or haven't found anything good there?*  
-- Do you usually buy your clothes online, in a physical store, or through Instagram?  
+- Do you know what fast fashion is? *To check if they are aware of the industry they mostly consume from.*  
+- Are you aware of how polluting fast fashion is? *To evaluate their level of environmental awareness regarding the fashion industry.*  
+- How many Colombian brands do you know? *To measure how well-known local brands are in the fashion scene.*  
+- Do you think Colombian fashion is inferior? Or do you think it's good but too expensive? *To understand their perception of local fashion in terms of quality and pricing.*  
+- Do you think you could find equally good-looking clothes from Colombian brands and designers? *To challenge the idea that only international brands offer stylish clothing.*  
+- *Why do you think you haven't heard of these brands or haven't found anything good there?* *To explore possible gaps in marketing, exposure, or consumer preferences.*  
+- Do you usually buy your clothes online, in a physical store, or through Instagram? *To analyze shopping behavior and purchasing habits.*  
 
 ---
 
 **How difficult is it for you to find clothes you like?**  
 
 If they struggle to respond:  
-- How do you usually search for clothes you like?  
-- How much time per month do you think you waste searching for a piece of clothing you already like but haven't found where to buy?  
-- If I told you I had a *magic eye* to find whatever you like fast and easily, how often would you ask me for help?  
+- How do you usually search for clothes you like? *To identify their shopping process and the effort they put into finding what they like.*  
+- How much time per month do you think you waste searching for a piece of clothing you already like but haven't found where to buy? *To quantify the inconvenience of searching for specific clothing items.*  
+- If I told you I had a *magic eye* to find whatever you like fast and easily, how often would you ask me for help? *To measure the potential demand for a solution that simplifies fashion shopping.*  
 
 ---
 
 **Now that we've talked about finding clothes, what do you do when you don't want to wear them anymore?**  
 
 If they know what to do:  
-- Ask how easy it is for them to resell or donate clothes.  
+- Ask how easy it is for them to resell or donate clothes. *To understand if sustainable alternatives are accessible and convenient.*  
 
 If they don’t know what to do:  
-- Have you heard of alternatives like charity shops, second-hand selling platforms like GoTrendier, or clothing swap fairs?  
+- Have you heard of alternatives like charity shops, second-hand selling platforms like GoTrendier, or clothing swap fairs? *To introduce them to sustainable and ethical fashion disposal options.*  
 
 ---
 
 **Final confrontation:**  
-- Would you like to have a place where you could find all your favorite clothes from Colombian brands in one place?  
-- Would you prefer a place that makes it easier to deal with clothes you don't know what to do with?  
-- Or do you like a GoTrendier-style platform but focused on clothing exchanges?  
-
+- Would you like to have a place where you could find all your favorite clothes from Colombian brands in one place? *To evaluate the interest in a centralized marketplace for local fashion.*  
+- Would you prefer a place that makes it easier to deal with clothes you don't know what to do with? *To assess the need for a service that helps with clothing disposal or repurposing.*  
+- Or do you like a GoTrendier-style platform but focused on clothing exchanges? *To explore whether swapping is a preferred alternative over buying new clothes.*  
 
 </details>
 
