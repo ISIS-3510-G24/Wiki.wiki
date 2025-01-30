@@ -43,7 +43,13 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
   <a href="https://github.com/ISIS-3510-G24/Wiki/wiki/MS2" target="_blank" rel="noreferrer">
     <img src="https://img.shields.io/badge/Entrega%20MS2-green" alt="Entrega MS2" />
   </a>
-  <a href="https://github.com/ISIS-3510-G24/Wiki/wiki/App-Report-%E2%80%90-Kotlin" target="_blank" rel="noreferrer">
+ 
+</p>
+
+<h2 align="center">App Report:</h2>
+<p align="center">
+
+ <a href="https://github.com/ISIS-3510-G24/Wiki/wiki/App-Report-%E2%80%90-Kotlin" target="_blank" rel="noreferrer">
     <img src="https://img.shields.io/badge/App%20Report-Kotlin-orange" alt="App Report - Kotlin" />
   </a>
   <a href="https://github.com/ISIS-3510-G24/Wiki/wiki/App-Report-%E2%80%90-Flutter" target="_blank" rel="noreferrer">
