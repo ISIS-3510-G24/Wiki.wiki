@@ -149,7 +149,73 @@ If they don’t know what to do:
 <p align="center">
   <img src="https://github.com/user-attachments/assets/ce18a1d5-a153-4eb9-ad3f-bce7eff3e4cd" alt="Germán Rojas" width="100" height="100" style="border-radius: 50%;">
 </p>
-<!-- Agrega aquí el contenido que quieras -->
+
+# Interview: Parking Issues Near the University
+
+## Description
+This interview aims to understand the challenges students and university staff face when searching for parking near campus. It will explore their experiences, difficulties, and potential solutions.
+
+## Interview Structure
+1. **Introduction**: Presentation, recording permission, and demographic information collection.
+2. **Development**:
+   - General context and experiences
+   - Specific problems
+   - Current solutions and frustrations
+   - Problem validation and potential solutions
+3. **Conclusion**: Gratitude and contact option.
+
+## Interview Questions
+
+| Section | Question |
+|---------|---------|
+| **Introduction** | What is your role at the university? (Student, professor, administrative staff, other) |
+| | How often do you drive a car/motorcycle to the university? |
+| **General Context and Experiences** | How would you describe your experience when searching for parking near the university? |
+| | What do you usually do when you cannot find an available parking spot? |
+| **Specific Problems** | On average, how long does it take you to find parking? |
+| | Have you ever been late to class or a meeting because you couldn't find parking? |
+| | Have you had any negative experiences (fines, insecurity, theft, etc.) when parking outside the university? |
+| **Current Solutions and Frustrations** | Have you tried any alternatives such as parking apps, renting private parking spaces, or making arrangements with classmates? |
+| | What would you like to see improved in the current parking system? |
+| **Problem Validation and Confrontation** | If there were an app that helped you reserve a parking space near the university, would you use it? Why or why not? |
+| | What features should a solution have for you to use it? |
+| **Conclusion** | Would you like us to contact you to update you on the project’s progress? |
+
+---
+
+# Interview: University Marketplace
+
+## Description
+This interview aims to explore the feasibility of a marketplace within the university, where students can easily and securely buy and sell products and services. It will analyze their experiences, needs, and expectations.
+
+## Interview Structure
+1. **Introduction**: Presentation, recording permission, and demographic information collection.
+2. **Development**:
+   - Current buying and selling habits
+   - Specific problems
+   - Alternatives and opportunities
+   - Problem validation and potential solutions
+3. **Conclusion**: Gratitude and contact option.
+
+## Interview Questions
+
+| Section | Question |
+|---------|---------|
+| **Introduction** | What is your major and what semester are you in? |
+| | Do you usually buy/sell things within the university? |
+| **Current Buying and Selling Habits** | Have you bought or sold anything within the university in the past few months? What was it? |
+| | How do you usually find products or services within the university? (WhatsApp groups, Facebook, friends, etc.) |
+| **Specific Problems** | What difficulties have you encountered when buying or selling within the university? |
+| | Have you ever wanted to buy or sell something but couldn't find an adequate platform? |
+| | How do you currently ensure trust and security when purchasing from another student? |
+| **Alternatives and Opportunities** | How do you think the buying and selling experience within the university could be improved? |
+| | If there were a specific app for this, what features would you like it to have? |
+| **Problem Validation and Confrontation** | If there were a secure and organized marketplace within the university, would you use it? Why or why not? |
+| | What types of products or services do you think would be the most popular? |
+| **Conclusion** | Would you like us to contact you to update you on the project's progress? |
+
+---
+
 </details>
 
 <details>
