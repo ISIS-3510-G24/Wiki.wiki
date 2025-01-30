@@ -363,7 +363,13 @@ https://github.com/user-attachments/assets/cc59e100-8dd0-4245-87d9-cd8197081dd2
 
 ## Parking
 
+### Full
 [View full transcription](parking_transcription)
+
+### Summary
+
+https://github.com/user-attachments/assets/8e23ef4a-21e4-4ca0-9f6d-71e9c3655f97
+
 
 </details>
 
