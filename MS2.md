@@ -364,7 +364,6 @@ https://github.com/user-attachments/assets/cc59e100-8dd0-4245-87d9-cd8197081dd2
 ## Parking
 
 ### Full
-# Interview: Parking Issues Near the University
 
 ## Interviewer:
 Hello, thank you for taking the time to participate in this interview. My name is [Your Name], and I am conducting research for a university project on parking issues near the campus. Your insights will be very valuable. Before we begin, may I record this conversation for reference?
@@ -446,7 +445,6 @@ Sure, that would be great.
 
 ## Interviewer:
 Awesome! Thanks again, and have a great day.
-
 
 ### Summary
 
