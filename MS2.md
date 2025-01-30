@@ -309,6 +309,10 @@ https://github.com/user-attachments/assets/d8306423-2e04-4398-842e-17c4bab94766
   <img src="https://github.com/user-attachments/assets/9451b5a1-d456-43d5-9058-22fa53fde27b" alt="Valentina Lara" width="100" height="100" style="border-radius: 50%;">
 </p>
 <!-- Agrega aquí el contenido que quieras -->
+
+###Full
+https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
+
 </details>
 
 
