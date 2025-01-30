@@ -556,7 +556,7 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
   <img src="https://github.com/user-attachments/assets/ce18a1d5-a153-4eb9-ad3f-bce7eff3e4cd" alt="Germán Rojas" width="100" height="100" style="border-radius: 50%;">
 </p>
 <!-- Agrega aquí el contenido que quieras -->
-
+### Parking
 #### **Situation 1**
 | **Situation** | **What?** | **How?** | **Why?** | **Who?** |
 |--------------|----------|---------|---------|---------|
@@ -609,6 +609,48 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 6. There is strong interest in a parking reservation app to solve availability problems.  
 7. Improving parking security and pricing would enhance user experience.  
 8. A structured, digital solution could reduce inefficiencies and uncertainty. 
+
+### Marketplace
+
+#### **Situation 1**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Security concerns when buying and selling | Users worry about safety when making transactions with unknown individuals. | They express concerns about scams, unreliable sellers, or unsafe meet-up locations. | There is no formal verification process, making transactions risky. | Students looking for a secure and trustworthy marketplace. |
+
+---
+
+#### **Situation 2**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Difficulty finding specific products | Users struggle to find exactly what they are looking for. | They mention that listings are often unorganized or lack proper descriptions. | The marketplace does not have effective search and filtering options. | Buyers who want a streamlined shopping experience. |
+
+---
+
+#### **Situation 3**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Need for better filtering options | Users want to refine their searches based on their needs. | They express frustration when browsing unrelated or irrelevant products. | A lack of categorization and filters makes it harder to find the right items. | Buyers who want a faster and more efficient way to shop. |
+
+---
+
+#### **Situation 4**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Issues with payment and delivery | Users find it difficult to coordinate payments and deliveries. | They mention that cash transactions and in-person meetups can be inconvenient. | There is no integrated system for secure payments and reliable delivery. | Buyers and sellers looking for a hassle-free transaction process. |
+
+---
+
+**Key Takeaways from the Interview**
+
+1. Security concerns are a major issue, as users fear scams and unsafe transactions.  
+2. Finding specific products is challenging due to poor organization and searchability.  
+3. Users want better filtering options to quickly find what they are looking for.  
+4. Payment and delivery coordination is inconvenient without an integrated system.  
+5. A secure marketplace with verification, filters, and easy payment options would enhance user experience.  
+6. Implementing structured search and category systems would make the marketplace more efficient.  
+7. An escrow-style payment system could help improve trust and transaction safety.  
+8. A delivery or pick-up coordination feature would simplify the process for both buyers and sellers. 
+
 </details>
 
 <details>
