@@ -575,7 +575,7 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 </p>
 <!-- Agrega aquí el contenido que quieras -->
 
-### Parking
+#### Parking
 
 ##### **Situation 1**
 | **Situation** | **What?** | **How?** | **Why?** | **Who?** |
@@ -630,7 +630,7 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 7. Improving parking security and pricing would enhance user experience.  
 8. A structured, digital solution could reduce inefficiencies and uncertainty. 
 
-### Marketplace
+#### Marketplace
 
 ##### **Situation 1**
 | **Situation** | **What?** | **How?** | **Why?** | **Who?** |
