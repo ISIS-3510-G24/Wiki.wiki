@@ -319,65 +319,37 @@ https://github.com/user-attachments/assets/d8306423-2e04-4398-842e-17c4bab94766
 <p align="center">
   <img src="https://github.com/user-attachments/assets/fbcfbe5d-fa43-4ade-806b-b1ef0c10ba3c" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;">
 </p>
-## **Situations Analysis Based on Interview Insights**
 
-### **Situation 1**
+#### **Situation 1**
 | **Situation** | **What?** | **How?** | **Why?** | **Who?** |
 |--------------|----------|---------|---------|---------|
-| Lack of awareness about Colombian brands | The users cannot name any Colombian fashion brands when asked. | They hesitate, struggle to recall, and ultimately admit they don't know any. | Colombian fashion brands lack strong branding and marketing, leading to low public recognition. | Young adults interested in fashion but unfamiliar with local designers and brands. |
+| Lack of awareness about Colombian brands | The users cannot name any Colombian fashion brands when asked. Users also assume Colombian fashion is expensive or not well-branded. | They hesitate, struggle to recall, and ultimately admit they don't know any. And they immediately dismiss the idea of buying local, mentioning price concerns and lack of appeal. | Colombian fashion brands lack strong branding and marketing, leading to low public recognition. And many Colombian brands are perceived as high-end without clear budget-friendly options, leading to an affordability misconception. | Young fashion-conscious individuals who prioritize affordability and well-known brands. |
 
 ---
 
-### **Situation 2**
-| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
-|--------------|----------|---------|---------|---------|
-| Prejudice against Colombian brands | Users assume Colombian fashion is expensive or not well-branded. | They immediately dismiss the idea of buying local, mentioning price concerns and lack of appeal. | Many Colombian brands are perceived as high-end without clear budget-friendly options, leading to an affordability misconception. | Young fashion-conscious individuals who prioritize affordability and well-known brands. |
-
----
-
-### **Situation 3**
+#### **Situation 2**
 | **Situation** | **What?** | **How?** | **Why?** | **Who?** |
 |--------------|----------|---------|---------|---------|
 | Preference for international brands over local ones | People avoid Colombian brands because they prefer globally recognized labels. | They explicitly say they don’t buy Colombian fashion because they care about visible logos and brand prestige. | There is a strong culture of "brand loyalty" toward foreign labels, making local brands seem less desirable. | Trend-focused individuals who value international brand status. |
 
 ---
 
-### **Situation 4**
+#### **Situation 3**
 | **Situation** | **What?** | **How?** | **Why?** | **Who?** |
 |--------------|----------|---------|---------|---------|
 | Dealing with unused clothing | Users find it relatively easy to manage clothes they no longer use. | They mention common options like donations, resale, or repurposing. | Awareness of sustainable disposal methods is growing, making it less of a challenge for most people. | Environmentally aware individuals who already practice some form of fashion sustainability. |
 
 ---
 
-### **Situation 5**
+#### **Situation 4**
 | **Situation** | **What?** | **How?** | **Why?** | **Who?** |
 |--------------|----------|---------|---------|---------|
 | Difficulty in recalling Colombian brands | Users do not find it difficult to shop for clothes but cannot easily recall where to buy Colombian brands. | They mention finding clothes online or in stores is easy, yet struggle to name local designers. | Colombian brands lack strong market presence, making them forgettable despite availability. | Regular shoppers who prioritize convenience but have little exposure to local fashion. |
 
 ---
 
-### **Situation 6**
-| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
-|--------------|----------|---------|---------|---------|
-| Awareness of fast fashion’s impact | Users acknowledge that fast fashion is harmful. | They show concern and admit they are aware of its environmental and ethical issues. | Fast fashion criticism is widely shared on social media, increasing general awareness. | Young individuals who follow sustainability trends but may still shop fast fashion. |
+**Key Takeaways from the Interview**
 
----
-
-### **Situation 7**
-| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
-|--------------|----------|---------|---------|---------|
-| Interest in circular fashion alternatives | Users express interest in better access to sustainable fashion. | They mention difficulties in finding convenient second-hand or upcycling options. | Circular fashion is growing, but platforms and services remain scattered and hard to access. | Conscious consumers who want more accessible eco-friendly shopping options. |
-
----
-
-### **Situation 8**
-| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
-|--------------|----------|---------|---------|---------|
-| Demand for a centralized Colombian fashion marketplace | Users would buy Colombian brands if they had a single place to browse and purchase them. | They express willingness to support local fashion but hesitate due to price concerns. | A unified, well-curated marketplace for Colombian fashion does not yet exist, making purchases inconvenient. | Potential local fashion buyers looking for affordability and accessibility. |
-
----
-
-### **Key Takeaways from the Interview**
 1. Lack of awareness about Colombian brands is a major issue.  
 2. People assume local fashion is expensive or lacks proper branding.  
 3. Many prefer well-known international brands due to their status.  
