@@ -293,6 +293,20 @@ https://github.com/user-attachments/assets/d8306423-2e04-4398-842e-17c4bab94766
   <img src="https://github.com/user-attachments/assets/7f6fb744-9cf8-4b2a-8dbf-20899a1a5b3b" alt="Mateo Lopez" width="100" height="100" style="border-radius: 50%;">
 </p>
 <!-- Agrega aquí el contenido que quieras -->
+
+
+#### Summary
+
+
+https://github.com/user-attachments/assets/6d281043-869b-4da4-81cf-69fdb3bddb8c
+
+
+#### Full
+
+
+https://github.com/user-attachments/assets/5464e174-3e68-47dc-ab97-36bf5a169a99
+
+
 </details>
 
 <details>
