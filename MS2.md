@@ -211,6 +211,44 @@ Ok, thank you for your time for this interview, this will be submitted to the co
   <img src="https://github.com/user-attachments/assets/9451b5a1-d456-43d5-9058-22fa53fde27b" alt="Valentina Lara" width="100" height="100" style="border-radius: 50%;">
 </p>
 <!-- Agrega aquí el contenido que quieras -->
+Hello, my name is Valentina, and I'm researching clothing reuse practices, especially donating to charitable organizations. We want to better understand people's barriers and motivations for donating clothes and, at the same time, explore alternatives such as clothing exchanges.
+
+## Questions list Introduction
+
+| Number | Question |
+| --- | --- |
+| 1 | What is your name? |
+| 2 | How old are you? |
+| 3 | What do you study? |
+| 4 | Do you accept this interview is being recorded? |
+
+## Questions list Interview
+
+| Number | Question |
+| --- | --- |
+| 1  | Do you consider clothing to play an important role in your life? |
+| 2  | Do you think you have your own style, or do you follow fashion trends? |
+| 3  | How often do you buy clothes? |
+| 4  | What motivates you to buy new clothes? |
+| 5  | What are the brands where you usually shop? |
+| 6  | What is your opinion on the fashion industry and the pollution it generates? |
+| 7  | Have you ever donated clothes? Why or why not? |
+| 8  | What are the main reasons why you get rid of clothes? (Size, out of fashion, style change, freeing up space, helping others) |
+| 9  | Why do you usually stop liking a piece of clothing? |
+| 10 | If you have donated clothes, can you describe the process? |
+| 11 | What difficulties have you faced when trying to donate clothes? |
+| 12 | Do you know any alternatives to clothing donation besides what you have done? Which ones? |
+| 13 | Do you know any charitable organizations where you can donate clothes? Which ones? |
+| 14 | If yes, how did you find out about them? (Friends, social media, posters, etc.) |
+| 15 | What information do you think is necessary to know about charitable organizations where you can donate clothes? |
+| 16 | What would discourage you from donating clothes to a charitable organization? (Lack of time, distance, lack of knowledge, etc.) |
+| 17 | If you had complete information on where you could donate clothes (such as charity organizations), would you consider donating there? |
+| 18 | What would make it easier for you to donate clothes to charitable organizations? |
+| 19 | What impact do you think donating clothes has on society or the environment? |
+| 20 | Would you find it useful to have a space where donation information is available? Why? |
+
+Thank you!
+
 </details>
 
 
