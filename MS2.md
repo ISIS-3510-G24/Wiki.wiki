@@ -710,7 +710,7 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 #### **Situation 3**
 | **Situation** | **What?** | **How?** | **Why?** | **Who?** |
 |--------------|----------|---------|---------|---------|
-| Students in events without friends. | Some students have the desire of going to most events, but the risk of being alone is persisent. | They express the times they have been alone in events feels unnatural. | Lack of detailed knowledge about the daily schedule of each friend. | Students who do not want to be lonely in events. |
+| Students in events without available friends. | Some students have the desire of going to most events, but the risk of being alone is persisent. | They express the times they have been alone in events feels unnatural. | Lack of detailed knowledge about the daily schedule of each friend. | Students who do not want to be lonely in events. |
 
 ---
 
