@@ -690,6 +690,8 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 </p>
 <!-- Agrega aquí el contenido que quieras -->
 
+#### Meetings in university events with friends
+
 #### **Situation 1**
 | **Situation** | **What?** | **How?** | **Why?** | **Who?** |
 |--------------|----------|---------|---------|---------|
