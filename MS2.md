@@ -476,6 +476,59 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
   <img src="https://github.com/user-attachments/assets/ce18a1d5-a153-4eb9-ad3f-bce7eff3e4cd" alt="Germán Rojas" width="100" height="100" style="border-radius: 50%;">
 </p>
 <!-- Agrega aquí el contenido que quieras -->
+
+#### **Situation 1**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Difficulty finding parking in the morning | Users struggle to find available parking spots, especially during peak morning hours. | They mention needing to arrive earlier or spend extra time searching for parking. | High demand during morning rush hours creates congestion, making parking spaces scarce. | Students and staff who commute by car in the early hours. |
+
+---
+
+#### **Situation 2**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Dependence on alternative parking solutions | Users often rely on friends, nearby apartments, or external lots when university parking is full. | They call friends for parking spots or search for nearby lots frequently. | The university’s parking capacity is insufficient for demand, forcing people to find alternative solutions. | Students who drive regularly but do not have a guaranteed parking space. |
+
+---
+
+#### **Situation 3**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Delays due to lack of parking | Some users have been late to important events because they couldn’t find parking. | They mention missing or arriving late to classes and even project presentations. | Parking scarcity adds unpredictability to commuting, affecting punctuality. | Students and professionals who have strict schedules and need reliable parking. |
+
+---
+
+#### **Situation 4**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Security concerns when parking on the street | Users avoid street parking due to fear of theft or vandalism. | They express concerns about car theft, broken windows, and scratches. | Lack of security in open street parking increases risk perception. | Car owners who prioritize vehicle safety. |
+
+---
+
+#### **Situation 5**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| High parking fees | Some parking lots take advantage of demand and charge high rates. | Users mention that pricing is inconsistent and sometimes excessive. | Limited parking availability allows private lots to increase their rates. | Students and staff who frequently use paid parking near campus. |
+
+---
+
+#### **Situation 6**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Interest in a parking reservation app | Users would be willing to use an app that ensures a reserved parking spot. | They express interest in an app that provides certainty and avoids unnecessary searches. | Knowing a spot is reserved would reduce stress and improve time management. | Students and staff who want a guaranteed parking solution. |
+
+---
+
+**Key Takeaways from the Interview**
+
+1. Parking is especially difficult in the morning, leading to time loss and frustration.  
+2. Many rely on alternative solutions, such as using friends’ parking spaces.  
+3. The lack of parking availability has directly caused delays for students.  
+4. Security concerns prevent people from using street parking.  
+5. High parking fees are a significant issue, particularly in private lots.  
+6. There is strong interest in a parking reservation app to solve availability problems.  
+7. Improving parking security and pricing would enhance user experience.  
+8. A structured, digital solution could reduce inefficiencies and uncertainty. 
 </details>
 
 <details>
@@ -485,6 +538,8 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 </p>
 <!-- Agrega aquí el contenido que quieras -->
 </details>
+
+
 
 <details>
 <summary><h3>Juan Manuel Ramírez </h3></summary>
