@@ -267,6 +267,10 @@ Thank you!
   <img src="https://github.com/user-attachments/assets/fbcfbe5d-fa43-4ade-806b-b1ef0c10ba3c" alt="Juan Jose Diaz" width="100" height="100" style="border-radius: 50%;">
 </p>
 <!-- Agrega aquí el contenido que quieras -->
+
+https://github.com/user-attachments/assets/75d8a275-458d-4ef3-ae32-7a0da1b2e7ee
+
+
 </details>
 
 <details>
