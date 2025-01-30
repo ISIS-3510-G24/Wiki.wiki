@@ -35,10 +35,25 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
   </a>
 </p>
 
+<h2 align="center">Deliverables:</h2>
+<p align="center">
+  <a href="https://github.com/ISIS-3510-G24/Wiki/wiki/MS1" target="_blank" rel="noreferrer">
+    <img src="https://img.shields.io/badge/Entrega%20MS1-blue" alt="Entrega MS1" />
+  </a>
+  <a href="https://github.com/ISIS-3510-G24/Wiki/wiki/MS2" target="_blank" rel="noreferrer">
+    <img src="https://img.shields.io/badge/Entrega%20MS2-green" alt="Entrega MS2" />
+  </a>
+  <a href="https://github.com/ISIS-3510-G24/Wiki/wiki/App-Report-%E2%80%90-Kotlin" target="_blank" rel="noreferrer">
+    <img src="https://img.shields.io/badge/App%20Report-Kotlin-orange" alt="App Report - Kotlin" />
+  </a>
+  <a href="https://github.com/ISIS-3510-G24/Wiki/wiki/App-Report-%E2%80%90-Flutter" target="_blank" rel="noreferrer">
+    <img src="https://img.shields.io/badge/App%20Report-Flutter-purple" alt="App Report - Flutter" />
+  </a>
+</p>
 
 ---
 
-## Team
+<h2 align="center">Team:</h2>
 <table align="center">
   <tr>
     <td align="center">
