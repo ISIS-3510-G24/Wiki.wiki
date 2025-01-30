@@ -689,6 +689,41 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
   <img src="https://github.com/user-attachments/assets/07dcfa3b-bc4c-469c-ba18-f5e1dead190b" alt="Juan Manuel Ramirez" width="100" height="100" style="border-radius: 50%;">
 </p>
 <!-- Agrega aquí el contenido que quieras -->
+
+#### **Situation 1**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Interest in a speciallised platform to make meetings with friends in events made by the university. | The users do not have acces to a platform to schedule meetings with friends inside university events. | They tried to make plans with google calendar, but it didn't worked. | The mail of the university is not enough to notify about new events the university will plan. | Students who want to make meetings inside the university events with friends.  |
+
+---
+
+#### **Situation 2**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Dependence of using chats like WhatsApp without the warranty of friends answering. | Users have to communicate on chats to plan meetings and not always all the friends are active on chat. | They send messages to their friends to announce about new plans. | Not every student sees the email with frequence outside the academic stuff | Students who are interested in attending to university events.  |
+
+
+---
+
+#### **Situation 3**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Students in events without friends. | Some students have the desire of going to most events, but the risk of being alone is persisent. | They express the times they have been alone in events feels unnatural. | Lack of detailed knowledge about the daily schedule of each friend. | Students who do not want to be lonely in events. |
+
+---
+
+
+**Key Takeaways from the Interview**
+
+
+1. Lack of having enough communications in terms of knowing the schedules of their friends.
+2. People assume not many people go to those events.
+3. Many students are busy with academic stuff.  
+4. Concerns of being lonely in events. 
+5. Improving communication platforms would make more probabilites in students meeting together
+6. The differences between schedules may increase the risk of not attending to an event
+
+
 </details>
 
 <details>
