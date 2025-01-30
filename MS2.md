@@ -186,7 +186,7 @@ Questions list Introduction
 
 
 
-Questions list Interview (Gamma version)
+Questions list Interview
 
 | Number | Question                                                                             |
 |----------------|---------------------------------------------------------------------------------------------------------|
@@ -199,7 +199,6 @@ Questions list Interview (Gamma version)
 | 7              | How often have you attended these events with friends?  |
 | 8              | Have you ever had any favorite event? |
 | 9              | What could generate more motivation to attend more events organized by the university with friends? |
-| 10              | Which would be the best way from your viewpoint to coordinate a meeting with friends at events organized by the university? |
 
 
 Ok, thank you for your time for this interview, this will be submitted to the course of construction on mobile applications.
