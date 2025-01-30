@@ -481,6 +481,24 @@ https://github.com/user-attachments/assets/5464e174-3e68-47dc-ab97-36bf5a169a99
   <img src="https://github.com/user-attachments/assets/07dcfa3b-bc4c-469c-ba18-f5e1dead190b" alt="Juan Manuel Ramirez" width="100" height="100" style="border-radius: 50%;">
 </p>
 <!-- Agrega aquí el contenido que quieras -->
+
+#### Summary
+
+
+https://github.com/user-attachments/assets/57f17667-d15d-42e1-82de-fe9cb3b0af7a
+
+
+
+
+#### Full
+
+
+
+https://github.com/user-attachments/assets/5fd7d4a0-2e12-491c-9440-1102c850d79a
+
+
+
+
 </details>
 
 <details>
