@@ -150,12 +150,12 @@ If they don’t know what to do:
   <img src="https://github.com/user-attachments/assets/ce18a1d5-a153-4eb9-ad3f-bce7eff3e4cd" alt="Germán Rojas" width="100" height="100" style="border-radius: 50%;">
 </p>
 
-# Interview: Parking Issues Near the University
+*Interview: Parking Issues Near the University*
 
-## Description
+*Description*
 This interview aims to understand the challenges students and university staff face when searching for parking near campus. It will explore their experiences, difficulties, and potential solutions.
 
-## Interview Structure
+*Interview Structure*
 1. **Introduction**: Presentation, recording permission, and demographic information collection.
 2. **Development**:
    - General context and experiences
@@ -164,7 +164,7 @@ This interview aims to understand the challenges students and university staff f
    - Problem validation and potential solutions
 3. **Conclusion**: Gratitude and contact option.
 
-## Interview Questions
+*Interview Questions*
 
 | Section | Question |
 |---------|---------|
@@ -183,12 +183,12 @@ This interview aims to understand the challenges students and university staff f
 
 ---
 
-# Interview: University Marketplace
+*Interview: University Marketplace*
 
-## Description
+**Description**
 This interview aims to explore the feasibility of a marketplace within the university, where students can easily and securely buy and sell products and services. It will analyze their experiences, needs, and expectations.
 
-## Interview Structure
+*Interview Structure*
 1. **Introduction**: Presentation, recording permission, and demographic information collection.
 2. **Development**:
    - Current buying and selling habits
@@ -197,7 +197,7 @@ This interview aims to explore the feasibility of a marketplace within the unive
    - Problem validation and potential solutions
 3. **Conclusion**: Gratitude and contact option.
 
-## Interview Questions
+*Interview Questions*
 
 | Section | Question |
 |---------|---------|
