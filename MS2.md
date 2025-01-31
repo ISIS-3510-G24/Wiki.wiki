@@ -750,7 +750,14 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 #### **Situation 3**
 | **Situation** | **What?** | **How?** | **Why?** | **Who?** |
 |--------------|----------|---------|---------|---------|
-| Students in events without available friends. | Some students have the desire of going to most events, but the risk of being alone is persisent. | They express the times they have been alone in events feels unnatural. | Lack of detailed knowledge about the daily schedule of each friend. | Students who do not want to be lonely in events. |
+| Students in events without available friends. | Some students . | They express the times they have been alone in events feels unnatural. | Lack of detailed knowledge about the daily schedule of each friend. | Students who do not want to be lonely in events. |
+
+---
+
+#### **Situation 4**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Difficulty in knowing events which match the interests of each group of students. | Some students feel they miss out on events because they don’t know which they want. | They depend on the mail watching every single email. | The university does not provide filters in terms of recommendations based on the interests of each student. | Students who want to go to every every event they like. |
 
 ---
 
@@ -762,8 +769,10 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 2. People assume not many people go to those events.
 3. Many students are busy with academic stuff.  
 4. Concerns of being lonely in events. 
-5. Improving communication platforms would make more probabilites in students meeting together
-6. The differences between schedules may increase the risk of not attending to an event
+5. Improving communication platforms would make more probabilites in students meeting together.
+6. The differences between schedules may increase the risk of not attending to an event.
+7. The filters in topics to know which may be the potential students going there.
+8. The lack of a centralized platform to see which friends are interested in attending specific events makes coordination difficult.
 
 
 </details>
