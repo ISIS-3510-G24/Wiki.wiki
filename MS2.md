@@ -704,11 +704,13 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 **Key Takeaways from the Interview**
 
 1. Many students constantly worry about the amount of money they have to spend to acquire the materials needed for their classes.
-2. There are not many events nor places in-campus that try to motivate a circular economy on reusable materials for other students. 
-3. Many students prefer purchasing brand new products instead of the hassle of looking for second-hand ones, even if they're of the same quality.
-4. Many students get rid of their used projects in ways that can annoy other students and aren't eco-friendly.
-5. There is a general interest on being able to donate to other students the materials they can reuse, but there are no easy means of doing that.
-6. Creating means for students to communicate and agree on sharing the materials would be very beneficial for both students and the environment.
+2. Some materials are exceptionally hard to acquire, or are only distributed in limited stores, which can make the whole process of getting the materials harder and more expensive for the student.
+3. There are not many events nor places in-campus that try to motivate a circular economy on reusable materials for other students. 
+4. Many students prefer purchasing brand new products instead of the hassle of looking for second-hand ones, even if they're of the same quality.
+5. Many students get rid of their used projects in ways that can annoy other students and aren't eco-friendly.
+6. There is a general interest on being able to donate to other students the materials they can reuse, but there are no easy means of doing that.
+7. Creating means for students to communicate and agree on sharing the materials would be very beneficial for both students and the environment.
+
 
 </details>
 
