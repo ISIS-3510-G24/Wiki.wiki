@@ -700,6 +700,13 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 
 ---
 
+#### **Situation 4**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Some materials are very hard to get | In many cases, teachers expect students to buy a very specific version of the material, that can be very expensive or only available in few stores. | By being only available or made by a small handful of distributors. | This happens because not every store deals in every single variation of every material.| Teachers from the classes in these artistic majors. |
+
+---
+
 
 **Key Takeaways from the Interview**
 
