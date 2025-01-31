@@ -806,14 +806,14 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 
 **Key Takeaways from the Interview**
 
-1.Many people are unaware of charitable organizations where they can donate clothes.
-2.Donors prefer giving clothes to acquaintances rather than organizations due to emotional attachment and a sense of personal impact.
-3.A significant barrier to donating is the effort required to travel to a donation center.
-4.People often store unwanted clothes until they find someone they know who needs them.
-5.A home pickup service for donations would encourage more people to donate.
-6.Even if people knew where to donate, the inconvenience of going there discourages them.
-7.Awareness campaigns and accessible information could help bridge the gap between donors and organizations.
-8.Streamlining the donation process with convenient options could increase participation.
+1. Many people are unaware of charitable organizations where they can donate clothes.
+2. Donors prefer giving clothes to acquaintances rather than organizations due to emotional attachment and a sense of personal impact.
+3. A significant barrier to donating is the effort required to travel to a donation center.
+4. People often store unwanted clothes until they find someone they know who needs them.
+5. A home pickup service for donations would encourage more people to donate.
+6. Even if people knew where to donate, the inconvenience of going there discourages them.
+7. Awareness campaigns and accessible information could help bridge the gap between donors and organizations.
+8. Streamlining the donation process with convenient options could increase participation.
 
 </details>
 
