@@ -678,7 +678,38 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 <p align="center">
   <img src="https://github.com/user-attachments/assets/7f6fb744-9cf8-4b2a-8dbf-20899a1a5b3b" alt="Mateo Lopez" width="100" height="100" style="border-radius: 50%;">
 </p>
-<!-- Agrega aquí el contenido que quieras -->
+
+#### **Situation 1**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Disinterest in safely and ecologicaly disposing of used materials | Students are not that likely to go out of their way to dispose their used or unused materials correctly . | On many cases, those materials are simply left on tables or over lockers, with no intent of retrieving them. | Most students don't want the hassle of having to carry around the products they don't need anymore until they can get rid of them. | Mainly students from majors that require building numerous physical  projects, like Arts, Design and Architecture.|
+
+---
+
+#### **Situation 2**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Lack of spaces that inspire recycling| There are little to no spaces or events where students can donate their used materials. | There has been no need to create one. | Lack of general interest in using second-hand products. | Art-driven students in UniAndes. |
+
+---
+
+#### **Situation 3**
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
+|--------------|----------|---------|---------|---------|
+| Purchase of materials create monumental expenses | There are many students who are severely limited by their budget, especially when trying to purchase first-hand products. | Brand new products are more expensive. | Stores tend to overcharge for products, especially when demand is high, which it is, since there are  a large number of materials that every student enrolled in a course needs to purchase.| Students who don't have a large budget for in-course expenses. |
+
+---
+
+
+**Key Takeaways from the Interview**
+
+1. Many students constantly worry about the amount of money they have to spend to acquire the materials needed for their classes.
+2. There are not many events nor places in-campus that try to motivate a circular economy on reusable materials for other students. 
+3. Many students prefer purchasing brand new products instead of the hassle of looking for second-hand ones, even if they're of the same quality.
+4. Many students get rid of their used projects in ways that can annoy other students and aren't eco-friendly.
+5. There is a general interest on being able to donate to other students the materials they can reuse, but there are no easy means of doing that.
+6. Creating means for students to communicate and agree on sharing the materials would be very beneficial for both students and the environment.
+
 </details>
 
 
