@@ -777,34 +777,32 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 
 #### Clothes in Bogota (Reuse)
 
-##### **Situation 1**
-| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
-|--------------|----------|---------|---------|---------|
-| Lack of knowledge about charitable organizations for clothing donation | The person does not know about charitable organizations where they can donate clothes. | When they have clothes they no longer wear, they don’t take them to any foundation because they don’t know where to go. | They do not have easy access to information about these places and have never looked into them because they have always had other ways to get rid of their clothes. | People who have clothes in good condition to donate but have never actively searched for charitable organizations. |
+##### **Situation 1**  
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |  
+|--------------|----------|---------|---------|---------|  
+| Lack of knowledge about charitable organizations for clothing donation | Students do not know about charitable organizations where they can donate clothes. | When they have clothes they no longer wear, they don’t take them to any foundation because they don’t know where to go. | They do not have easy access to information about these places and have never looked into them because they have always had other ways to get rid of their clothes. | Students who have clothes in good condition to donate but have never actively searched for charitable organizations. |  
 
 ---
 
-##### **Situation 2**
-| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
-|--------------|----------|---------|---------|---------|
-|  Lack of motivation to travel to a donation drop-off point | The person is not willing to go out of their way to donate clothes. |Although they would like to donate, they don’t feel motivated to step out of their routine, especially if donation points are far away or require a complicated process. | Convenience and lack of time make them prefer waiting to find someone to give their clothes to rather than making the effort to take them to an organization. | People with busy schedules or those who do not see clothing donation as a priority in their daily lives.
- |
+##### **Situation 2**  
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |  
+|--------------|----------|---------|---------|---------|  
+| Lack of motivation to travel to a donation drop-off point | Students are not willing to go out of their way to donate clothes. | Although they would like to donate, they don’t feel motivated to step out of their routine, especially if donation points are far away or require a complicated process. | Convenience and lack of time make them prefer waiting to find someone to give their clothes to rather than making the effort to take them to an organization. | Students with busy schedules or those who do not see clothing donation as a priority in their daily lives. |  
 
 ---
 
-##### **Situation 3**
-| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
-|--------------|----------|---------|---------|---------|
-| Preference for donating to acquaintances rather than organizations | The person prefers to give their clothes to people they know rather than donating to a charitable organization.| Before considering donating to an NGO, they first look for family, friends, or acquaintances who might need the clothes. If they don’t find someone immediately, they store the clothes until they do. | They feel emotionally attached to their clothes and prefer to give them to someone they know because it brings them satisfaction to see their items being used by someone familiar. |People who have a sentimental attachment to their clothing and prefer to help their close circle rather than strangers.|
+##### **Situation 3**  
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |  
+|--------------|----------|---------|---------|---------|  
+| Preference for donating to acquaintances rather than organizations | Students prefer to give their clothes to people they know rather than donating to a charitable organization. | Before considering donating to an NGO, they first look for family, friends, or acquaintances who might need the clothes. If they don’t find someone immediately, they store the clothes until they do. | They feel emotionally attached to their clothes and prefer to give them to someone they know because it brings them satisfaction to see their items being used by someone familiar. | Students who have a sentimental attachment to their clothing and prefer to help their close circle rather than strangers. |  
 
 ---
 
-##### **Situation 4**
-| **Situation** | **What?** | **How?** | **Why?** | **Who?** |
-|--------------|----------|---------|---------|---------|
-| Need for a home pickup system for clothing donation. | The person believes they would donate more easily if there were a home pickup service for clothing donations. | If an organization collected the clothes directly from their home, they would find it more convenient to donate rather than searching for someone to give them to. | They do not want to travel to a donation center, but they are willing to donate if the process is simple and effortless. |People who have clothes to donate but prioritize convenience and ease of the process.|
+##### **Situation 4**  
+| **Situation** | **What?** | **How?** | **Why?** | **Who?** |  
+|--------------|----------|---------|---------|---------|  
+| Need for a home pickup system for clothing donation. | Students believe they would donate more easily if there were a home pickup service for clothing donations. | If an organization collected the clothes directly from their home, they would find it more convenient to donate rather than searching for someone to give them to. | They do not want to travel to a donation center, but they are willing to donate if the process is simple and effortless. | Students who have clothes to donate but prioritize convenience and ease of the process. |  
 
----
 
 **Key Takeaways from the Interview**
 
