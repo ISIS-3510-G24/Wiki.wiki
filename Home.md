@@ -38,11 +38,15 @@ Welcome to the **Mobile Development ISIS 3510** wiki repository! 🎉 This repos
 <h2 align="center">Deliverables:</h2>
 <p align="center">
   <a href="https://github.com/ISIS-3510-G24/Wiki/wiki/MS1" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Entrega%20MS1-blue" alt="Entrega MS1" />
+    <img src="https://img.shields.io/badge/Entrega%20MS1-cyan" alt="Entrega MS1" />
   </a>
   <a href="https://github.com/ISIS-3510-G24/Wiki/wiki/MS2" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Entrega%20MS2-green" alt="Entrega MS2" />
+    <img src="https://img.shields.io/badge/Entrega%20MS2-blue" alt="Entrega MS2" />
   </a>
+<a href="https://github.com/ISIS-3510-G24/Wiki/wiki/MS3" target="_blank" rel="noreferrer">
+    <img src="https://img.shields.io/badge/Entrega%20MS3-green" alt="Entrega MS3" />
+  </a>
+
  
 </p>
 
