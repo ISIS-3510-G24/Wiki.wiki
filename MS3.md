@@ -29,11 +29,11 @@ Ideas were grouped into four main categories based on feasibility and impact:
 
 ## Decision Process
 
-We applied Post-it Voting, allowing each member to vote for their preferred ideas. The most voted ideas were:
+We applied Post-it Voting, allowing each member to vote **only 3 times** for their preferred ideas. The most voted ideas were:
 1. Smart search filters based on student interests (3 votes).
-2. AI-based recommendation system (2 votes).
+2. Express delivery for urgent school supplies (3 votes).
 3. Buyer and seller rating system (2 votes).
-4. Express delivery for urgent school supplies (3 votes).
+4. AI-based recommendation system (2 votes).
 
 After evaluation, the team selected the **...** because:
 - It solves a common student problem.
