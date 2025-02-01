@@ -27,8 +27,6 @@ Ideas were grouped into four main categories based on feasibility and impact:
 
 ## 2. Decision Process
 
-## Decision Process
-
 We applied Post-it Voting, allowing each member to vote **only 3 times** for their preferred ideas. The most voted ideas were:
 1. Smart search filters based on student interests (3 votes).
 2. Express delivery for urgent school supplies (3 votes).
