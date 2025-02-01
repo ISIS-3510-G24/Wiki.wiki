@@ -10,8 +10,12 @@ Our team followed a structured divergence and convergence process to identify th
 2. Encouraging open thinking  
    We applied the "Yes, and..." approach to foster creativity and avoid restricting ideas.
 
-Screenshots of our brainstorming board with categorized ideas:  
-![Ideas_2025-02-01_21-50-00](https://github.com/user-attachments/assets/2ff6f1eb-07ad-4296-8fb5-cdbe8d7d982e)
+<details>
+  <summary>Screenshots of our brainstorming board with categorized ideas</summary>
+
+  ![Brainstorming Board](https://github.com/user-attachments/assets/2ff6f1eb-07ad-4296-8fb5-cdbe8d7d982e)
+
+</details>
 
 ### Convergence Phase
 Ideas were grouped into four main categories based on feasibility and impact:
@@ -37,7 +41,11 @@ After evaluation, the team selected the **...** because:
 - AI-driven recommendations can enhance the experience.
 - It integrates well with academic platforms.
 
-Screenshots of the voting process:  
+Screenshots of the winning ideas from the voting process:  
+| Idea | Description | Relevance for Unnimarket | Image |
+|------|------------|-------------------------|--------|
+| **Turbo Delivery for Urgent Exam Supplies** | A fast delivery service for essential school supplies, like calculators, needed immediately before an exam. | This feature ensures that students never miss essential tools during critical moments, improving reliability and reducing academic stress. | ![Turbo Delivery](https://github.com/user-attachments/assets/1cecd93e-9963-4a0b-84e7-a05d0d12a060) |
+| **Smart Search Filters Based on Student Interests** | A filtering system that tailors search results based on each student's academic focus and past interactions. | Personalized search improves user experience, helping students quickly find the most relevant supplies, reducing time wasted on irrelevant items. | ![Smart Filters](https://github.com/user-attachments/assets/d9a916d5-f5aa-4ea4-a464-f0c35eb7f2de) |
 
 
 ## 3. Empathy Maps
