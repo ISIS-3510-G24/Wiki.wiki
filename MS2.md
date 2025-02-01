@@ -828,9 +828,13 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 
 ## 5. Journey Maps
 
-### Marketplace Journey Map
+### Marketplace Journey Map 1
 
 ![marketplace Journey Map](https://github.com/user-attachments/assets/dd4f307a-0ac3-466d-a7db-aa33388cf0fa)
+
+### Marketplace Journey Map 2
+
+![Customer Journey Mapping Whiteboard (1)](https://github.com/user-attachments/assets/9fe18dad-6136-46dd-846c-ea15841924cd)
 
 ## 6. Brainstorming
 
