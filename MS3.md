@@ -45,3 +45,5 @@ After evaluation, we selected both winning ideas from the voting process:
 ## 4. Personas
 
 ## 5. Solution Description
+
+<img align="center" alt="GIF" src="https://raw.githubusercontent.com/JoeyBling/JoeyBling/master/pic/pusheencode.gif" />
