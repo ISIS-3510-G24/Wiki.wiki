@@ -35,13 +35,7 @@ We applied Post-it Voting, allowing each member to vote **only 3 times** for the
 3. Buyer and seller rating system (2 votes).
 4. AI-based recommendation system (2 votes).
 
-After evaluation, the team selected the **...** because:
-- It solves a common student problem.
-- It is technically feasible within the sprint timeframe.
-- AI-driven recommendations can enhance the experience.
-- It integrates well with academic platforms.
-
-Winning ideas from the voting process:  
+After evaluation, we selected both winning ideas from the voting process:  
 | Idea | Description | Relevance for Unnimarket | Image |
 |------|------------|-------------------------|--------|
 | **Turbo Delivery for Urgent Exam Supplies** | A fast delivery service for essential school supplies, like calculators, needed immediately before an exam. | This feature ensures that students never miss essential tools during critical moments, improving reliability and reducing academic stress. | ![Turbo Delivery](https://github.com/user-attachments/assets/1cecd93e-9963-4a0b-84e7-a05d0d12a060) |
