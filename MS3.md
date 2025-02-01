@@ -41,7 +41,7 @@ After evaluation, the team selected the **...** because:
 - AI-driven recommendations can enhance the experience.
 - It integrates well with academic platforms.
 
-Screenshots of the winning ideas from the voting process:  
+Winning ideas from the voting process:  
 | Idea | Description | Relevance for Unnimarket | Image |
 |------|------------|-------------------------|--------|
 | **Turbo Delivery for Urgent Exam Supplies** | A fast delivery service for essential school supplies, like calculators, needed immediately before an exam. | This feature ensures that students never miss essential tools during critical moments, improving reliability and reducing academic stress. | ![Turbo Delivery](https://github.com/user-attachments/assets/1cecd93e-9963-4a0b-84e7-a05d0d12a060) |
