@@ -838,11 +838,11 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 
 ## 6. Brainstorming
 
-Marketplace:
+### Marketplace:
 
 ![Image](https://github.com/user-attachments/assets/a6abe73a-1fb1-402b-9324-1035a4d43e8a)
 
-Clothes in Bogota (Reuse):
+### Clothes in Bogota (Reuse):
 
 ![Image](https://github.com/user-attachments/assets/9fb90ff8-e73f-4bd1-a097-01f0034cf346)
 
