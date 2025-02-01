@@ -849,4 +849,6 @@ https://github.com/user-attachments/assets/93f2d559-a959-4be2-b514-c24ceb3e53f1
 ## 7. Solution Prototype
 Link: https://www.figma.com/proto/rYDbJjFMD5K9652N6yszKS/Mockup-UniMarket?node-id=0-1&t=cXFMQSPRl9t43Mtw-1
 
+Video Link: https://youtu.be/XMlX1tZ73Kk
+
 
