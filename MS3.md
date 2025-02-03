@@ -11,7 +11,7 @@ Our team followed a structured divergence and convergence process to identify th
    We applied the "Yes, and..." approach to foster creativity and avoid restricting ideas.
 
 <details>
-  <summary><h3>Screenshots of our brainstorming board with categorized ideas of solutions to the problems</h3></summary>
+  <summary><p>Screenshots of our brainstorming board with categorized ideas of solutions to the problems</p></summary>
 
   ![Brainstorming Board](https://github.com/user-attachments/assets/2ff6f1eb-07ad-4296-8fb5-cdbe8d7d982e)
 </details>
