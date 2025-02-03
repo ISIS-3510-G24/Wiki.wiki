@@ -20,6 +20,14 @@ Our team followed a structured divergence and convergence process to identify th
 3. Smart Features
    We started another brainstorming session thinking about smart features. These smart features are the solutions to some of the other brainstorm ideas.
 
+<details>
+  <summary><h4>Screenshots of our smart features brainstorming </h4></summary>
+
+![Smart Features_2025-02-03_18-04-04](https://github.com/user-attachments/assets/2af2f157-a144-4107-954c-ababf150bb63)
+</details>
+
+
+
 ### Convergence Phase
 Ideas were grouped into four main categories based on feasibility and impact:
 - The rational choice: Ideas that are practical and achievable.
