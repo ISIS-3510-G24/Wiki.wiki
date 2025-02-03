@@ -14,9 +14,11 @@ Our team followed a structured divergence and convergence process to identify th
   <summary><h3>Screenshots of our brainstorming board with categorized ideas of solutions to the problems</h3></summary>
 
   ![Brainstorming Board](https://github.com/user-attachments/assets/2ff6f1eb-07ad-4296-8fb5-cdbe8d7d982e)
-
 </details>
 
+
+3. Smart Features
+   We started another brainstorming session thinking about smart features. These smart features are the solutions to some of the other brainstorm ideas.
 
 ### Convergence Phase
 Ideas were grouped into four main categories based on feasibility and impact:
