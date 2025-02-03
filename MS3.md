@@ -6,9 +6,17 @@ Our team followed a structured divergence and convergence process to identify th
 
 ## Divergence Phase
 1. Unfiltered ideation  
-   A variety of ideas were generated to improve student experiences in buying, selling, and exchanging products.
+   A variety of ideas were generated to improve student experiences in buying, selling, and exchanging products. We also brainstormed for the other problem of clothes in Bogota, but we ended up focusing on the university marketplace.
+
+<details>
+  <summary><h4>Screenshots of our brainstorming before organizing it</h4></summary>
+
+![Ideas_2025-02-03_18-06-52](https://github.com/user-attachments/assets/4237d1af-0851-4f81-b007-a19a536fd048)
+
+</details>
+
 2. Encouraging open thinking  
-   We applied the "Yes, and..." approach to foster creativity and avoid restricting ideas.
+   We applied the "Yes, and..." approach to foster creativity and avoid restricting ideas. The we organized it in categories
 
 <details>
   <summary><h4>Screenshots of our brainstorming board with categorized ideas of solutions to the problems</h4></summary>
