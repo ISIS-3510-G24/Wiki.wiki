@@ -16,12 +16,7 @@ Our team followed a structured divergence and convergence process to identify th
   ![Brainstorming Board](https://github.com/user-attachments/assets/2ff6f1eb-07ad-4296-8fb5-cdbe8d7d982e)
 
 </details>
-<details>
-  <summary><h3>Screenshot of our brainstorming board with ideas for Smart Features</h3></summary>
 
-  *por añadir
-
-</details>
 
 ### Convergence Phase
 Ideas were grouped into four main categories based on feasibility and impact:
@@ -45,6 +40,12 @@ After evaluation, we selected both winning ideas from the voting process:
 | **Turbo Delivery for Urgent Exam Supplies** | A fast delivery service for essential school supplies, like calculators, needed immediately before an exam. | This feature ensures that students never miss essential tools during critical moments, improving reliability and reducing academic stress. | ![Turbo Delivery](https://github.com/user-attachments/assets/1cecd93e-9963-4a0b-84e7-a05d0d12a060) |
 | **Smart Search Filters Based on Student Interests** | A filtering system that tailors search results based on each student's academic focus and past interactions. | Personalized search improves user experience, helping students quickly find the most relevant supplies, reducing time wasted on irrelevant items. | ![Smart Filters](https://github.com/user-attachments/assets/d9a916d5-f5aa-4ea4-a464-f0c35eb7f2de) |
 
+<details>
+  <summary><h3>Screenshot of our brainstorming board with ideas for Smart Features</h3></summary>
+
+  *por añadir
+
+</details>
 
 ## 3. Empathy Maps
 
