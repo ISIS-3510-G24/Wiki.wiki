@@ -1,5 +1,3 @@
-
-
 ## 1. Brainstorming Process
 
 Our team followed a structured **divergence and convergence** process to identify the best problem to tackle for this sprint. We applied the **"Yes, and..."** approach to foster creativity and avoid restricting ideas.
@@ -50,6 +48,34 @@ Our team followed a structured **divergence and convergence** process to identif
             <li><b>Buyer and seller rating system</b> (2 votes).</li>
             <li><b>AI-based recommendation system</b> (2 votes).</li>
           </ul>
+        </ul>
+      </td>
+    </tr>
+  </table>
+</div>
+
+2. **Convergence: Organizing and voting**  
+   Then, we **organized everything into categories**.
+
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%">
+        <p align="center"><b>Categorized Brainstorming Board</b></p>
+        <img src="https://github.com/user-attachments/assets/2ff6f1eb-07ad-4296-8fb5-cdbe8d7d982e" width="100%">
+      </td>
+      <td width="50%" valign="top">
+        <p><b>Key Organization Insights</b></p>
+        <ul>
+          <li>Ideas were grouped into four categories based on feasibility and impact:</li>
+          <ul>
+            <li><b>The rational choice</b>: Ideas that are practical and achievable.</li>
+            <li><b>The most likely to delight</b>: Ideas that would engage users the most.</li>
+            <li><b>The darling</b>: The team’s favorite ideas.</li>
+            <li><b>The long shot</b>: High-risk, high-reward ideas.</li>
+          </ul>
+          <li>Post-it Voting was conducted, allowing each member to vote only 3 times.</li>
+          <li>The most voted ideas were selected for further development.</li>
         </ul>
       </td>
     </tr>
