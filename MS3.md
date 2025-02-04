@@ -2,38 +2,75 @@
 
 ## 1. Brainstorming Process
 
-Our team followed a structured divergence and convergence process to identify the best problem to tackle for this sprint.
+Our team followed a structured **divergence and convergence** process to identify the best problem to tackle for this sprint.
 
-## Divergence Phase
-1. Unfiltered ideation  
-   A variety of ideas were generated to improve student experiences in buying, selling, and exchanging products. We also brainstormed for the other problem of clothes in Bogota, but we ended up focusing on the university marketplace.
+### Divergence Phase
+1. **Unfiltered Ideation**  
+   A variety of ideas were generated to improve student experiences in **buying, selling, and exchanging products**. We also brainstormed for the other problem of **clothing in Bogotá**, but we ended up focusing on the university marketplace.
 
-<details>
-  <summary><h4>Screenshots of our brainstorming before organizing it</h4></summary>
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%">
+        <p align="center"><b>Brainstorming before organizing it</b></p>
+        <img src="https://github.com/user-attachments/assets/4237d1af-0851-4f81-b007-a19a536fd048" width="100%">
+      </td>
+      <td width="50%" valign="top">
+        <p><b>Key Insights</b></p>
+        <ul>
+          <li>We explored multiple problem areas, including fashion and university marketplaces.</li>
+          <li>Ideas were free-flowing and unrestricted in the initial phase.</li>
+          <li>We focused on capturing a broad range of potential solutions.</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+</div>
 
-![Ideas_2025-02-03_18-06-52](https://github.com/user-attachments/assets/4237d1af-0851-4f81-b007-a19a536fd048)
+2. **Encouraging Open Thinking**  
+   We applied the **"Yes, and..."** approach to foster creativity and avoid restricting ideas. Then, we **organized everything into categories**.
 
-</details>
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%">
+        <p align="center"><b>Categorized Brainstorming Board</b></p>
+        <img src="https://github.com/user-attachments/assets/2ff6f1eb-07ad-4296-8fb5-cdbe8d7d982e" width="100%">
+      </td>
+      <td width="50%" valign="top">
+        <p><b>Key Organization Insights</b></p>
+        <ul>
+          <li>Ideas were grouped into categories based on feasibility and impact.</li>
+          <li>The most viable and high-impact solutions were prioritized.</li>
+          <li>This step helped us define structured paths for further analysis.</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+</div>
 
-2. Encouraging open thinking  
-   We applied the "Yes, and..." approach to foster creativity and avoid restricting ideas. The we organized it in categories
+3. **Smart Features**  
+   We started another brainstorming session focusing on **smart features**. These features were designed as **direct solutions** to some of the broader ideas.
 
-<details>
-  <summary><h4>Screenshots of our brainstorming board with categorized ideas of solutions to the problems</h4></summary>
-
-  ![Brainstorming Board](https://github.com/user-attachments/assets/2ff6f1eb-07ad-4296-8fb5-cdbe8d7d982e)
-</details>
-
-
-3. Smart Features
-   We started another brainstorming session thinking about smart features. These smart features are the solutions to some of the other brainstorm ideas.
-
-<details>
-  <summary><h4>Screenshots of our smart features brainstorming </h4></summary>
-
-![Smart Features_2025-02-03_18-04-04](https://github.com/user-attachments/assets/2af2f157-a144-4107-954c-ababf150bb63)
-</details>
-
+<div align="center">
+  <table>
+    <tr>
+      <td width="50%">
+        <p align="center"><b>Smart Features Brainstorming</b></p>
+        <img src="https://github.com/user-attachments/assets/2af2f157-a144-4107-954c-ababf150bb63" width="100%">
+      </td>
+      <td width="50%" valign="top">
+        <p><b>Key Smart Features</b></p>
+        <ul>
+          <li>AI-powered search recommendations.</li>
+          <li>Real-time item availability updates.</li>
+          <li>Automated price suggestions based on demand.</li>
+          <li>Instant chat & negotiation features.</li>
+        </ul>
+      </td>
+    </tr>
+  </table>
+</div>
 
 
 ### Convergence Phase
