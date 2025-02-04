@@ -93,6 +93,9 @@ Our team followed a structured **divergence and convergence** process to identif
 # 3. Empathy Maps
 ![Empathy maps_2025-02-04_03-07-12](https://github.com/user-attachments/assets/ebc73037-5000-4817-a1b0-bcd2f75ade60)
 
+![Empathy map Andres](https://github.com/user-attachments/assets/a28a633e-9946-4acc-b34e-59c1eaa75372)
+
+
 
 # 4. Personas
 
