@@ -77,10 +77,24 @@ Our team followed a structured **divergence and convergence** process to identif
           <li>Post-it Voting was conducted, allowing each member to vote only 3 times.</li>
           <li>The most voted ideas were selected for further development.</li>
         </ul>
+        <p><b>Final Selected Ideas</b></p>
+        <ul>
+          <li>
+            <b>Turbo Delivery for Urgent Exam Supplies</b>:  
+            A fast delivery service for essential school supplies, like calculators, needed immediately before an exam.  
+            <img src="https://github.com/user-attachments/assets/1cecd93e-9963-4a0b-84e7-a05d0d12a060" width="200">
+          </li>
+          <li>
+            <b>Smart Search Filters Based on Student Interests</b>:  
+            A filtering system that tailors search results based on each student's academic focus and past interactions.  
+            <img src="https://github.com/user-attachments/assets/d9a916d5-f5aa-4ea4-a464-f0c35eb7f2de" width="200">
+          </li>
+        </ul>
       </td>
     </tr>
   </table>
 </div>
+
 
 
 ## 3. Smart Features
