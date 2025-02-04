@@ -1,8 +1,8 @@
-## 1. Brainstorming Process
+# 1. Brainstorming Process
 
 Our team followed a structured **divergence and convergence** process to identify the best problem to tackle for this sprint. We applied the **"Yes, and..."** approach to foster creativity and avoid restricting ideas.
 
-1. **Diveregence: Unfiltered Ideation**  
+## 1. Diveregence: Unfiltered Ideation
    A variety of ideas were generated to improve student experiences in **buying, selling, and exchanging products**. We also brainstormed for the other problem of **clothing in Bogotá**, but we ended up focusing on the university marketplace.
 
 <div align="center">
@@ -54,7 +54,7 @@ Our team followed a structured **divergence and convergence** process to identif
   </table>
 </div>
 
-2. **Convergence: Organizing and voting**  
+## 2. Convergence: Organizing and voting
    Then, we **organized everything into categories**.
 
 <div align="center">
@@ -83,7 +83,7 @@ Our team followed a structured **divergence and convergence** process to identif
 </div>
 
 
-3. **Smart Features**  
+## 3. Smart Features
    We started another brainstorming session focusing on **smart features**. These features were designed as **direct solutions** to some of the broader ideas.
 
 <div align="center">
@@ -106,10 +106,10 @@ Our team followed a structured **divergence and convergence** process to identif
   </table>
 </div>
 
-## 3. Empathy Maps
+# 3. Empathy Maps
 
-## 4. Personas
+# 4. Personas
 
-## 5. Solution Description
+# 5. Solution Description
 
 <img align="center" alt="GIF" src="https://raw.githubusercontent.com/JoeyBling/JoeyBling/master/pic/pusheencode.gif" />
