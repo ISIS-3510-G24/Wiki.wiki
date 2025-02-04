@@ -25,10 +25,6 @@ Our team followed a structured **divergence and convergence** process to identif
     </tr>
   </table>
 </div>
-
-2. **Convergence: Organizing and voting**  
-    Then, we **organized everything into categories**.
-
 <div align="center">
   <table>
     <tr>
@@ -39,14 +35,27 @@ Our team followed a structured **divergence and convergence** process to identif
       <td width="50%" valign="top">
         <p><b>Key Organization Insights</b></p>
         <ul>
-          <li>Ideas were grouped into categories based on feasibility and impact.</li>
-          <li>The most viable and high-impact solutions were prioritized.</li>
-          <li>This step helped us define structured paths for further analysis.</li>
+          <li>Ideas were grouped into four main categories based on feasibility and impact:</li>
+          <ul>
+            <li><b>The rational choice</b>: Ideas that are practical and achievable.</li>
+            <li><b>The most likely to delight</b>: Ideas that would engage users the most.</li>
+            <li><b>The darling</b>: The team’s favorite ideas.</li>
+            <li><b>The long shot</b>: High-risk, high-reward ideas.</li>
+          </ul>
+          <li>We applied <b>Post-it Voting</b>, allowing each member to vote <b>only 3 times</b> for their preferred ideas.</li>
+          <li>The most voted ideas were selected for further development:</li>
+          <ul>
+            <li><b>Smart search filters based on student interests</b> (3 votes).</li>
+            <li><b>Express delivery for urgent school supplies</b> (3 votes).</li>
+            <li><b>Buyer and seller rating system</b> (2 votes).</li>
+            <li><b>AI-based recommendation system</b> (2 votes).</li>
+          </ul>
         </ul>
       </td>
     </tr>
   </table>
 </div>
+
 
 3. **Smart Features**  
    We started another brainstorming session focusing on **smart features**. These features were designed as **direct solutions** to some of the broader ideas.
