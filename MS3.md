@@ -99,6 +99,10 @@ Our team followed a structured **divergence and convergence** process to identif
 
 # 4. Personas
 
+## Class Work
+![image](https://github.com/user-attachments/assets/cfbcb0fe-0b0a-4bc0-aeb9-d7d9d3676abf)
+
+
 # 5. Solution Description
 
 <img align="center" alt="GIF" src="https://raw.githubusercontent.com/JoeyBling/JoeyBling/master/pic/pusheencode.gif" />
