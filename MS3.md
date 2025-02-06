@@ -122,7 +122,12 @@ UniMarket isn’t just an app. It’s a **community-driven platform** crafted to
 
 UniMarket is a dynamic marketplace designed specifically for university students to **buy, sell, and trade** academic supplies effortlessly. Our platform bridges the gap between supply and demand within educational communities, offering a secure, efficient, and organized space for transactions.
 
-![iPhone 16](https://github.com/user-attachments/assets/b5a4f421-5899-45ae-a64f-855c7c9d3b7e)
+![Home](https://github.com/user-attachments/assets/b5a4f421-5899-45ae-a64f-855c7c9d3b7e)
+
+
+![Buying and seleling](https://github.com/user-attachments/assets/79f9478b-8205-4028-b7aa-aab630d1c550)
+![home](https://github.com/user-attachments/assets/e1593ef1-ccc5-4063-8483-1ed65873a6a8)
+![shopping bag](https://github.com/user-attachments/assets/b2e2115c-1f17-4600-b091-51ddfcf81fe9)
 
 
 ---
@@ -158,12 +163,5 @@ A dedicated space where users can:
 - **Advanced Search:** Filter items by course, price range, condition, and seller ratings.
 - **In-app Chat:** Direct messaging with buyers/sellers for faster negotiations.
 - **Trade & Exchange Options:** Not just buying/selling—swap items with others.
-
----
-
-## **Mockups**
-
-> *(Insert UI Mockups here)*  
-> *(Add images showcasing the homepage, product listings, chat interface, and dashboard)*
 
 
