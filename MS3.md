@@ -93,7 +93,6 @@ Our team followed a structured **divergence and convergence** process to identif
 # 3. Empathy Maps
 
 Understanding our users is key to creating a platform that truly meets their needs. Here are the empathy maps that help us define our users behaviors.
-
 <table>
     <tr>
         <td align="center">
@@ -104,8 +103,14 @@ Understanding our users is key to creating a platform that truly meets their nee
             <img src="https://github.com/user-attachments/assets/a28a633e-9946-4acc-b34e-59c1eaa75372" width="90%"><br>
             <b>Nombre: ____________</b>
         </td>
+    </tr>
+    <tr>
         <td align="center">
             <img src="https://github.com/user-attachments/assets/20afe16a-c97d-4ce0-82c6-5309f52247d6" width="90%"><br>
+            <b>Nombre: ____________</b>
+        </td>
+        <td align="center">
+            <img src="https://via.placeholder.com/300x400" width="90%"><br>
             <b>Nombre: ____________</b>
         </td>
     </tr>
@@ -118,14 +123,8 @@ Understanding our users is key to creating a platform that truly meets their nee
             <img src="https://via.placeholder.com/300x400" width="90%"><br>
             <b>Nombre: ____________</b>
         </td>
-        <td align="center">
-            <img src="https://via.placeholder.com/300x400" width="90%"><br>
-            <b>Nombre: ____________</b>
-        </td>
     </tr>
 </table>
-
-> *Fill in the names for each user profile to personalize their empathy map.*
 
 
 # 4. Personas
