@@ -122,6 +122,9 @@ UniMarket isn’t just an app. It’s a **community-driven platform** crafted to
 
 UniMarket is a dynamic marketplace designed specifically for university students to **buy, sell, and trade** academic supplies effortlessly. Our platform bridges the gap between supply and demand within educational communities, offering a secure, efficient, and organized space for transactions.
 
+![iPhone 16](https://github.com/user-attachments/assets/b5a4f421-5899-45ae-a64f-855c7c9d3b7e)
+
+
 ---
 
 UniMarket consolidates all buying, selling, and trading activities into a **single, intuitive platform**. Here’s how it solves the key issues:
