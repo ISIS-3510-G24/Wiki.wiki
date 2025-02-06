@@ -123,22 +123,18 @@ UniMarket is a dynamic marketplace designed specifically for university students
 
 ---
 
-## 🏠 Home Screen
+## Welcome to UniMarket!
 
-Discover an intuitive homepage that keeps everything organized for quick navigation.
+Discover the most intuitive marketplace app, made by students for students.
 
 <p align="center">
     <img src="https://github.com/user-attachments/assets/b5a4f421-5899-45ae-a64f-855c7c9d3b7e" width="60%">
 </p>
 
-Key Features:
-- Quick access to recent listings
-- Personalized recommendations
-- Easy navigation with clean UI
 
 ---
 
-## 📦 Buying and Selling Made Easy
+## Buying and Selling Made Easy
 
 Manage your listings effortlessly. Post items, track offers, and negotiate—all in one place.
 
@@ -162,7 +158,7 @@ Features:
 
 ---
 
-## 💬 Seamless Chat Experience
+## Seamless Chat Experience
 
 Communicate directly with buyers and sellers to negotiate, ask questions, and close deals quickly.
 
@@ -202,7 +198,7 @@ Highlights:
 
 ---
 
-## 🔍 Advanced Search & Smart Filters
+## Advanced Search & Smart Filters
 
 Find exactly what you need with our powerful search and filtering system. Whether you're looking for textbooks, gadgets, or supplies for a specific course, UniMarket makes it effortless.
 
@@ -226,7 +222,7 @@ Find exactly what you need with our powerful search and filtering system. Whethe
 
 ---
 
-## 🌐 Multi-Platform Accessibility
+## Multi-Platform Accessibility
 
 UniMarket is designed to work seamlessly across all your devices. Whether you're on your phone, tablet, or laptop, you'll have full access to our marketplace anytime, anywhere.
 
