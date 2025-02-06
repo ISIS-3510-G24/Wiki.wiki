@@ -95,7 +95,7 @@ Our team followed a structured **divergence and convergence** process to identif
 
 ![Empathy map Andres](https://github.com/user-attachments/assets/a28a633e-9946-4acc-b34e-59c1eaa75372)
 
-
+![Empathy map](https://github.com/user-attachments/assets/b18955f6-e6f3-4a40-85a9-c289b752bf29)
 
 # 4. Personas
 
