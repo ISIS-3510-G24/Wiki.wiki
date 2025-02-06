@@ -92,6 +92,8 @@ Our team followed a structured **divergence and convergence** process to identif
 
 # 3. Empathy Maps
 
+![Empathy maps_2025-02-06_21-31-32](https://github.com/user-attachments/assets/c2e4d8ab-4643-4092-a8fb-212caf43f4a8)
+
 Understanding our users is key to creating a platform that truly meets their needs. Here are the empathy maps that help us define our users behaviors.
 <table>
     <tr>
@@ -100,7 +102,7 @@ Understanding our users is key to creating a platform that truly meets their nee
             <b>Nombre: ____________</b>
         </td>
         <td align="center">
-            <img src="https://github.com/user-attachments/assets/a28a633e-9946-4acc-b34e-59c1eaa75372" width="90%"><br>
+            <img src="https://github.com/user-attachments/assets/ce6477c8-d86d-4e6d-aa1b-a2b81a3e07d0" width="100%"><br>
             <b>Nombre: ____________</b>
         </td>
     </tr>
