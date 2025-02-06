@@ -105,64 +105,50 @@ Our team followed a structured **divergence and convergence** process to identif
 
 # 5. Solution Description
 
+<h2 align="center">
+        <img src="https://github.com/user-attachments/assets/64c37307-1b52-48dd-b15b-e1c680765e00" width="30%"><br>
+  UniMarket
+</h2>
+
 <div align="center">
-        <img src="https://github.com/user-attachments/assets/64c37307-1b52-48dd-b15b-e1c680765e00" width="30%">
+Revolutionizing Campus Commerce
 
  </div>
 
-# ⭐ **UniMarket**
-`Revolutionizing Campus Commerce`
 
 UniMarket isn’t just an app. It’s a **community-driven platform** crafted to simplify campus life, foster peer-to-peer trust, and make academic commerce smarter.
 
 > **“UniMarket connects students, simplifies transactions, and builds trust—one deal at a time.”**
 
-<img align="center" alt="GIF" src="https://raw.githubusercontent.com/JoeyBling/JoeyBling/master/pic/pusheencode.gif" />
-
 UniMarket is a dynamic marketplace designed specifically for university students to **buy, sell, and trade** academic supplies effortlessly. Our platform bridges the gap between supply and demand within educational communities, offering a secure, efficient, and organized space for transactions.
 
 ---
 
-## 🚀 **The Problem**
-
-Managing the buying and selling of academic materials in university environments often leads to:
-
-- **Scattered communication** across multiple WhatsApp groups.
-- **High risks of fraud** and unreliable transactions.
-- **Difficulty tracking** listings across different platforms.
-- **Lack of transparency** in product quality, prices, and user credibility.
-
-Students waste time navigating chaotic chats, juggling multiple contacts, and facing unreliable deals.
-
----
-
-## 💡 **The Solution: UniMarket**
-
 UniMarket consolidates all buying, selling, and trading activities into a **single, intuitive platform**. Here’s how it solves the key issues:
 
-### ✅ **Centralized Marketplace**
+### **Centralized Marketplace**
 A dedicated space where users can:
 - Post listings with detailed descriptions, images, and pricing.
 - Search for items using advanced filters (by class, major, or category).
 - Avoid the chaos of multiple fragmented chat groups.
 
-### 🔐 **Secure Transactions**
+### **Secure Transactions**
 - Integrated **user verification** system tied to university credentials.
 - **Rating & review** mechanism to build seller and buyer credibility.
 - **Escrow-like system** for secure payments, reducing the risk of fraud.
 
-### 📊 **Smart Tracking & Notifications**
+### **Smart Tracking & Notifications**
 - Keep track of active listings, sales, and purchases with ease.
 - **Real-time notifications** for price drops, new listings, or interested buyers.
 - Dashboard to monitor performance, history, and transaction summaries.
 
-### 🤝 **Built-in Conflict Resolution**
+### **Built-in Conflict Resolution**
 - A dedicated system for managing disputes, ensuring fair resolutions.
 - Transparent history of communication between buyers and sellers.
 
 ---
 
-## 📱 **Key Features**
+## **Key Features**
 
 - **Multi-group Posting:** Seamlessly post listings across multiple groups within UniMarket.
 - **Dynamic Feed:** Discover trending items based on demand and popularity.
@@ -172,39 +158,9 @@ A dedicated space where users can:
 
 ---
 
-## 📷 **Mockups**
+## **Mockups**
 
 > *(Insert UI Mockups here)*  
 > *(Add images showcasing the homepage, product listings, chat interface, and dashboard)*
 
----
-
-## ⚡ **Tech Stack**
-
-- **Frontend:** React Native for cross-platform mobile compatibility.
-- **Backend:** Node.js with Express for efficient API management.
-- **Database:** MongoDB for flexible, scalable data storage.
-- **Authentication:** OAuth integration with university accounts.
-
----
-
-## 🚀 **Contribute to UniMarket**
-
-We’re building the future of campus commerce—**join us!**
-
-```bash
-# Clone the repo
-git clone https://github.com/UniMarket/UniMarket-App.git
-
-# Install dependencies
-cd UniMarket-App
-npm install
-
-# Run the development server
-npm start
-```
-
-Contributions, issues, and feature requests are welcome! Feel free to check out the [[issues page](https://github.com/UniMarket/UniMarket-App/issues)](https://github.com/UniMarket/UniMarket-App/issues).
-
----
 
