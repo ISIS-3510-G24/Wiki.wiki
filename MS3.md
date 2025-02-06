@@ -185,13 +185,15 @@ Key Features:
 - **Secure environment** to ensure safe transactions  
 
 
-## 🛍️ Shopping Bag Overview
+## Orders Overview
 
-Track your purchases and sales with a simple, clean shopping bag interface.
+Track your purchases and sales with a simple, clean order tracking interface. After you complete an order, rate it. Search by ratings and see what people think!
+
 
 <p align="center">
-    <img src="https://github.com/user-attachments/assets/b2e2115c-1f17-4600-b091-51ddfcf81fe9" width="60%">
+    <img src="https://github.com/user-attachments/assets/57305a97-4141-43ab-bdcc-5af66458b80a" width="60%">
 </p>
+
 
 Highlights:
 - See pending orders and completed transactions
@@ -200,10 +202,9 @@ Highlights:
 
 ---
 
-## 🚀 Final Thoughts
+## Final Thoughts
 
 UniMarket isn’t just about buying and selling—it's about building a connected academic community. 
 
 Stay organized. Stay secure. **UniMarket is your go-to marketplace on campus.**
 
----
