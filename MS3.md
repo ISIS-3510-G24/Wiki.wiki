@@ -162,6 +162,29 @@ Features:
 
 ---
 
+## 💬 Seamless Chat Experience
+
+Communicate directly with buyers and sellers to negotiate, ask questions, and close deals quickly.
+
+<table>
+    <tr>
+        <td align="center">
+            <img src="https://github.com/user-attachments/assets/eedb986b-5759-4875-9fd7-6c2c1de922a7" width="90%"><br>
+            <b>Buyer-Seller Chat Interface</b>
+        </td>
+        <td align="center">
+            <img src="https://github.com/user-attachments/assets/2e4056a4-7e15-44ad-b2d0-daaadfb42fd9" width="90%"><br>
+            <b>Conversation Overview</b>
+        </td>
+    </tr>
+</table>
+
+Key Features:
+- **Real-time messaging** for instant communication  
+- **Organized conversations** to keep track of multiple deals  
+- **Secure environment** to ensure safe transactions  
+
+
 ## 🛍️ Shopping Bag Overview
 
 Track your purchases and sales with a simple, clean shopping bag interface.
