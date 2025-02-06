@@ -202,6 +202,44 @@ Highlights:
 
 ---
 
+## 🔍 Advanced Search & Smart Filters
+
+Find exactly what you need with our powerful search and filtering system. Whether you're looking for textbooks, gadgets, or supplies for a specific course, UniMarket makes it effortless.
+
+<table>
+    <tr>
+        <td align="center">
+            <img src="https://github.com/user-attachments/assets/e8dc7d79-4153-407b-9d53-e4b23056a034" width="90%"><br>
+            <b>Smart Search Interface</b>
+        </td>
+        <td align="center">
+            <img src="https://github.com/user-attachments/assets/4453b068-3254-4ce1-90fe-ecfee064e52a" width="90%"><br>
+            <b>Advanced Filters by Category</b>
+        </td>
+    </tr>
+</table>
+
+### Key Features:
+- **Course-Specific Filters:** Find items based on your classes and academic needs.  
+- **Dynamic Categories:** Browse by price, condition, seller ratings, and more.  
+- **Real-Time Results:** Instantly see updates as you adjust your filters.  
+
+---
+
+## 🌐 Multi-Platform Accessibility
+
+UniMarket is designed to work seamlessly across all your devices. Whether you're on your phone, tablet, or laptop, you'll have full access to our marketplace anytime, anywhere.
+
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/83a85985-3959-472f-9358-7c07a28c4898" width="60%">
+</p>
+
+### Why It Matters:
+- **Cross-Device Sync:** Start a transaction on your phone, finish it on your laptop.  
+- **Responsive Design:** Optimized for both mobile and desktop experiences.  
+- **Consistent User Interface:** Enjoy the same intuitive layout across all platforms.  
+
+
 ## Final Thoughts
 
 UniMarket isn’t just about buying and selling—it's about building a connected academic community. 
