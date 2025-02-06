@@ -104,17 +104,16 @@ Our team followed a structured **divergence and convergence** process to identif
 
 
 # 5. Solution Description
-
 <h2 align="center">
-        <img src="https://github.com/user-attachments/assets/64c37307-1b52-48dd-b15b-e1c680765e00" width="30%"><br>
-  UniMarket
+    <img src="https://github.com/user-attachments/assets/64c37307-1b52-48dd-b15b-e1c680765e00" width="30%"><br>
+    UniMarket
 </h2>
 
 <div align="center">
-Revolutionizing Campus Commerce
+    Revolutionizing Campus Commerce
+</div>
 
- </div>
-
+---
 
 UniMarket isn’t just an app. It’s a **community-driven platform** crafted to simplify campus life, foster peer-to-peer trust, and make academic commerce smarter.
 
@@ -122,46 +121,66 @@ UniMarket isn’t just an app. It’s a **community-driven platform** crafted to
 
 UniMarket is a dynamic marketplace designed specifically for university students to **buy, sell, and trade** academic supplies effortlessly. Our platform bridges the gap between supply and demand within educational communities, offering a secure, efficient, and organized space for transactions.
 
-![Home](https://github.com/user-attachments/assets/b5a4f421-5899-45ae-a64f-855c7c9d3b7e)
+---
 
+## 🏠 Home Screen
 
-![Buying and seleling](https://github.com/user-attachments/assets/79f9478b-8205-4028-b7aa-aab630d1c550)
-![home](https://github.com/user-attachments/assets/e1593ef1-ccc5-4063-8483-1ed65873a6a8)
-![shopping bag](https://github.com/user-attachments/assets/b2e2115c-1f17-4600-b091-51ddfcf81fe9)
+Discover an intuitive homepage that keeps everything organized for quick navigation.
 
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/b5a4f421-5899-45ae-a64f-855c7c9d3b7e" width="60%">
+</p>
+
+Key Features:
+- Quick access to recent listings
+- Personalized recommendations
+- Easy navigation with clean UI
 
 ---
 
-UniMarket consolidates all buying, selling, and trading activities into a **single, intuitive platform**. Here’s how it solves the key issues:
+## 📦 Buying and Selling Made Easy
 
-### **Centralized Marketplace**
-A dedicated space where users can:
-- Post listings with detailed descriptions, images, and pricing.
-- Search for items using advanced filters (by class, major, or category).
-- Avoid the chaos of multiple fragmented chat groups.
+Manage your listings effortlessly. Post items, track offers, and negotiate—all in one place.
 
-### **Secure Transactions**
-- Integrated **user verification** system tied to university credentials.
-- **Rating & review** mechanism to build seller and buyer credibility.
-- **Escrow-like system** for secure payments, reducing the risk of fraud.
+<table>
+    <tr>
+        <td align="center">
+            <img src="https://github.com/user-attachments/assets/79f9478b-8205-4028-b7aa-aab630d1c550" width="90%"><br>
+            <b>Buying & Selling Dashboard</b>
+        </td>
+        <td align="center">
+            <img src="https://github.com/user-attachments/assets/e1593ef1-ccc5-4063-8483-1ed65873a6a8" width="90%"><br>
+            <b>Product Listings</b>
+        </td>
+    </tr>
+</table>
 
-### **Smart Tracking & Notifications**
-- Keep track of active listings, sales, and purchases with ease.
-- **Real-time notifications** for price drops, new listings, or interested buyers.
-- Dashboard to monitor performance, history, and transaction summaries.
-
-### **Built-in Conflict Resolution**
-- A dedicated system for managing disputes, ensuring fair resolutions.
-- Transparent history of communication between buyers and sellers.
+Features:
+- Create and manage listings easily
+- Direct communication with buyers and sellers
+- Secure transaction tracking
 
 ---
 
-## **Key Features**
+## 🛍️ Shopping Bag Overview
 
-- **Multi-group Posting:** Seamlessly post listings across multiple groups within UniMarket.
-- **Dynamic Feed:** Discover trending items based on demand and popularity.
-- **Advanced Search:** Filter items by course, price range, condition, and seller ratings.
-- **In-app Chat:** Direct messaging with buyers/sellers for faster negotiations.
-- **Trade & Exchange Options:** Not just buying/selling—swap items with others.
+Track your purchases and sales with a simple, clean shopping bag interface.
 
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/b2e2115c-1f17-4600-b091-51ddfcf81fe9" width="60%">
+</p>
 
+Highlights:
+- See pending orders and completed transactions
+- Quick reordering options
+- Payment status tracking
+
+---
+
+## 🚀 Final Thoughts
+
+UniMarket isn’t just about buying and selling—it's about building a connected academic community. 
+
+Stay organized. Stay secure. **UniMarket is your go-to marketplace on campus.**
+
+---
