@@ -149,7 +149,7 @@ Manage your listings effortlessly. Post items, track offers, and negotiate—all
             <b>Buying & Selling Dashboard</b>
         </td>
         <td align="center">
-            <img src="https://github.com/user-attachments/assets/2f1bd4b1-f233-4ea4-afa6-88389a56891b" width="90%"><br>
+            <img src="https://github.com/user-attachments/assets/0113fe89-2c78-4b24-9757-a3f22d198559" width="90%"><br>
             <b>Product in Detail</b>
         </td>
     </tr>
