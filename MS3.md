@@ -169,11 +169,11 @@ Communicate directly with buyers and sellers to negotiate, ask questions, and cl
 <table>
     <tr>
         <td align="center">
-            <img src="https://github.com/user-attachments/assets/eedb986b-5759-4875-9fd7-6c2c1de922a7" width="90%"><br>
+            <img src="https://github.com/user-attachments/assets/2e4056a4-7e15-44ad-b2d0-daaadfb42fd9" width="80%"><br>
             <b>Buyer-Seller Chat Interface</b>
         </td>
         <td align="center">
-            <img src="https://github.com/user-attachments/assets/2e4056a4-7e15-44ad-b2d0-daaadfb42fd9" width="90%"><br>
+            <img src="https://github.com/user-attachments/assets/eedb986b-5759-4875-9fd7-6c2c1de922a7" width="90%"><br>
             <b>Conversation Overview</b>
         </td>
     </tr>
