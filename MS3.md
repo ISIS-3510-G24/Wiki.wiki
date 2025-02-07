@@ -99,7 +99,10 @@ Understanding our users is key to creating a platform that truly meets their nee
     <img src="https://github.com/user-attachments/assets/c2e4d8ab-4643-4092-a8fb-212caf43f4a8" width="500px"><br><br>
     <img src="https://github.com/user-attachments/assets/20afe16a-c97d-4ce0-82c6-5309f52247d6" width="500px"><br><br>
     <img src="https://github.com/user-attachments/assets/6a9e4ae0-895e-4e53-8721-f14ccccaa9cc" width="500px"><br><br>
-    <img src="https://via.placeholder.com/300x400" width="90%"><br>
+    <img src="https://github.com/user-attachments/assets/f69aa330-2f7b-4259-a9ab-1465c3e5c259" width="500px"><br><br>
+    <img src="https://github.com/user-attachments/assets/eab39ede-21f5-4aa2-a519-4ffba86f3554" width="500px"><br><br>
+
+
 </div>
 
 
