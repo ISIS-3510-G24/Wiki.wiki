@@ -109,6 +109,9 @@ Understanding our users is key to creating a platform that truly meets their nee
 ## Class Work
 ![image](https://github.com/user-attachments/assets/cfbcb0fe-0b0a-4bc0-aeb9-d7d9d3676abf)
 
+![persona drawio](https://github.com/user-attachments/assets/2358299b-be72-48b9-b004-dee93ed24885)
+
+
 
 # 5. Solution Description
 <h2 align="center">
