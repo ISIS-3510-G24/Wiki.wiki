@@ -15,19 +15,14 @@
   </a>
 </div>
 
-
-
-    
   <img src="https://www.calmsage.com/wp-content/uploads/2022/11/Meditation-App-1024x512.jpg" style="width: 70px;">
 </div>
 
-
-
-# Medito App 🌱
+# Medito App 
 
 **Medito** is a free-forever meditation app, built by and for people with a non-profit philosophy. Its mission is to make meditation accessible to everyone, with no ads, no sign-ups, and no hidden costs.
 
-## ✨ Key Features
+## Key Features
 
 - **100% Free Forever:** No ads, no subscriptions, and no hidden fees. Medito is designed to be accessible without any financial barriers.
 - **Structured Meditation Courses:** Includes comprehensive beginner courses and a 30-day challenge to deepen your meditation practice.
