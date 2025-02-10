@@ -18,7 +18,7 @@
   <img src="https://www.calmsage.com/wp-content/uploads/2022/11/Meditation-App-1024x512.jpg" style="width: 70px;">
 </div>
 
-# Medito App 
+# 1. Chosen App
 
 **Medito** is a free-forever meditation app, built by and for people with a non-profit philosophy. Its mission is to make meditation accessible to everyone, with no ads, no sign-ups, and no hidden costs.
 
@@ -43,3 +43,32 @@
 GitHub Sponsors.
 
 <img width="619" alt="Screenshot 2025-02-10 at 1 15 30 PM" src="https://github.com/user-attachments/assets/88177b1b-a348-4710-b014-67343fb589c4" />
+
+## Popularity
+The app has gained popularity due to its simplicity, high-quality content, and completely free nature, with a growing community of users worldwide of over 1 million.
+
+![IMG_9687_new](https://github.com/user-attachments/assets/9979815b-f74a-46bc-b1e0-6dd378f954a3)
+
+## Advantages
+
+- **Free & Open Access:** No sign-in required, no ads, no subscriptions.
+- **User-Friendly Interface:** Simple navigation with tabs to track meditation streaks.
+- **Diverse Practices:** Guided meditations, sleep stories, breathing exercises, nature sounds, and mindfulness music.
+- **Mental Health Support:** Emergency sessions tailored for managing stress, anxiety, fear, or grief.
+- **Sleep Enhancements:** Includes a comprehensive sleep section with relaxing content.
+- **Inclusive Content:** Special sections for teens, young adults, and beginners.
+
+## Disadvantages
+
+- **Confusing Menus:** Some users report the menu structure can be overwhelming at first.
+- **Limited Emotional Tracking:** Lacks features to monitor emotional progress over time.
+- **Inconsistent Session Lengths:** Some users wish for longer, more consistent recordings.
+
+## Interesting Aspects
+
+- **Community-Driven:** Developed and maintained by volunteers from around the world through the Medito Foundation.
+- **Non-Profit Philosophy:** Focused solely on improving mental health, without commercial interests.
+- **Data Privacy:** No user tracking, ensuring a secure and private meditation experience.
+- **Global Reach:** Translated into multiple languages, making mindfulness accessible worldwide.
+
+
