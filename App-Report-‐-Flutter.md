@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Medito</h1>
-  <img src="https://avatars.githubusercontent.com/u/65036206?s=200&v=4" alt="Medito Logo" style="display: block; margin: 0 auto;">
+<img src="https://www.calmsage.com/wp-content/uploads/2022/11/Meditation-App-1024x512.jpg" width: 70px>
 </div>
 
 https://github.com/meditohq/medito-app
