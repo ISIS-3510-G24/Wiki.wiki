@@ -47,7 +47,8 @@ GitHub Sponsors.
 ## Popularity
 The app has gained popularity due to its simplicity, high-quality content, and completely free nature, with a growing community of users worldwide of over 1 million.
 
-![IMG_9687_new](https://github.com/user-attachments/assets/9979815b-f74a-46bc-b1e0-6dd378f954a3)
+<img width="1248" alt="Screenshot 2025-02-10 at 1 23 12 PM_new" src="https://github.com/user-attachments/assets/3e8eba7e-036d-4ad2-a7ff-5b012e3c7054" />
+
 
 ## Advantages
 
