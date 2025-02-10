@@ -72,4 +72,11 @@ The app has gained popularity due to its simplicity, high-quality content, and c
 - **Data Privacy:** No user tracking, ensuring a secure and private meditation experience.
 - **Global Reach:** Translated into multiple languages, making mindfulness accessible worldwide.
 
+# 2. App Repository
+
+# 3. Business Questions
+
+## Type 1 & 2
+
+## Type 4 or 5
 
