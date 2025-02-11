@@ -79,8 +79,12 @@ The app has gained popularity due to its simplicity, high-quality content, and c
 ## Type 2
 ### Question 1: How many consecutive days has the user used Medito to meditate?
  - Possible data source: Usage data by the user, as every time they meditate using the app, the app can have new data about the latest meditation session.
--  How it is displayed on the mobile app: On the main menu, there is a fire icon resembling a streak. When clicked, it shows different user stats (even with the user not having to log into an account), including the current meditation streak the user has.
-![Imagen de WhatsApp 2025-02-11 a las 17 24 30_1557108b](https://github.com/user-attachments/assets/5285e193-9152-4d28-97c2-f26fc01ceb5d)
+-  How it is displayed on the mobile app: On the main menu, there is a fire icon resembling a streak. When clicked, it shows different user stats (even with the user not having to log into an account), including the current meditation streak the user has. <br>
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/5285e193-9152-4d28-97c2-f26fc01ceb5d" width="300">
+</div>
+
+
 
 - Question 2 
 >  - how it is displayed on the mobile app
