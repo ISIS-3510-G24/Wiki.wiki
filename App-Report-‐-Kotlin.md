@@ -19,23 +19,43 @@
 
 # 1. Chosen App
 
+**DuckDuckGo** is a search engine and browser which is mainy focused on privacy with the objective of prioritize user anonymity by blocking trackers, enforcing encryption, and never storing personal data of its users. Providing a secure and non-intrusive browsing experience without compromising functionality.
+
+## Key Features
+
+- 
+- 
+- 
+
+## ⚙️ Technical Highlights
+
+- 
+- 
+- 
+
+## Popularity
+
+DuckDuckGo has grown significantly due to increasing privacy concerns among internet users, with over 50 million downloads on PlayStore worldwide.
 
 
+<img alt="DuckDuckGo-PlayStore" src="https://github.com/user-attachments/assets/24970d3b-108b-4e06-8f3e-9dc02d15ddec" />
+
+## Advantages
+
+- 
+- 
+- 
+
+## Disadvantages
+
+- 
+- 
+- 
 
 
+## Interesting Aspects
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+- 
+- 
+- 
 
