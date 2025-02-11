@@ -86,8 +86,11 @@ The app has gained popularity due to its simplicity, high-quality content, and c
 
 
 
-- Question 2 
->  - how it is displayed on the mobile app
-
+### Question 2: What meditation courses has the user already listened and completed?
+ - Possible data source: Usage data by the user. When they finish listening to a meditation course, or when they slide the course's option from right to left, that specific course gets updated to an already completed status.
+-  How it is displayed on the mobile app: On any meditation pack, courses that have already been marked as complete have a gray check mark on the right side of that course's button. <br>
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/9f0610a1-aec8-402f-a9b3-6642164f9997" width="300">
+</div>
 ## Type 4 or 5
 > -  how it benefits the business/app 
