@@ -76,7 +76,11 @@ The app has gained popularity due to its simplicity, high-quality content, and c
 
 # 3. Business Questions
 
-## Type 1 & 2
+## Type 2
+- Question 1 
+ > - how it is displayed on the mobile app
+- Question 2 
+>  - how it is displayed on the mobile app
 
 ## Type 4 or 5
-
+> -  how it benefits the business/app 
