@@ -92,5 +92,10 @@ The app has gained popularity due to its simplicity, high-quality content, and c
 <div align="center">
   <img src="https://github.com/user-attachments/assets/9f0610a1-aec8-402f-a9b3-6642164f9997" width="300">
 </div>
+
+
 ## Type 4 or 5
-> -  how it benefits the business/app 
+### Question 1: At what hour do the most users connect to the app and use its services?
+- Possible data source: Usage data by the user. When the user opens the app and opens any meditation course, Medito collects "the date, time, and duration of your sessions, the App version, what you tapped on, the content you accessed, what you listened to, and the route you took to navigate through the App."<sup>1</sup> With this information, data analysts can find out peak usage hours.
+<br> <sup>1</sup> [Medito Privacy Policy](https://meditofoundation.org/privacy)
+- How it benefits the user: These metrics allow the Medito Team to predict and scale their cloud services during peak usage hours and scale them down when user usage is low, saving on Cloud services costs.
