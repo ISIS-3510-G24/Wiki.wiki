@@ -48,12 +48,12 @@ DuckDuckGo has grown significantly due to increasing privacy concerns among inte
 
 ## Disadvantages
 
-- Less tools: Lacks all the tools offered by big browers like Google Chrome
-- Limited results locally: Doesn’t offer the same level of detail in the searchs done by each user.
+- Less Tools: Lacks all the tools offered by big browers like Google Chrome.
+- Limited Results: Doesn’t offer the same level of detail in the searchs done by each user in comparison with other options.
 
 ## Interesting Aspects
 
 - Transparency: Open about data policies and offers clear with user-friendly privacy settings.
-- Philosophy focused on privacy: Devotion on online anonymity and data protection.
+- Philosophy Focused on Privacy: Devotion on online anonymity and data protection.
 - Growing in Popularity: More users decide to try it as a privacy-first search alternative.
 
