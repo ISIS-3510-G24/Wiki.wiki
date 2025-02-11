@@ -4,7 +4,7 @@
     <img src="https://img.shields.io/badge/Home-gray" alt="Home" />
   </a>
 <a href="https://github.com/orgs/ISIS-3510-G24/projects/1" target="_blank" rel="noreferrer">
-    <img src="https://img.shields.io/badge/Projects-gray" alt="Projects" />
+    <img src="https://img.shields.io/badge/Tasks-gray" alt="Projects" />
   </a>
 <a href="https://github.com/orgs/ISIS-3510-G24/projects/1/insights" target="_blank" rel="noreferrer">
     <img src="https://img.shields.io/badge/Insights-gray" alt="Insights" />
