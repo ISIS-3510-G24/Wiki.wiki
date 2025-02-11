@@ -19,19 +19,19 @@
 
 # 1. Chosen App
 
-**DuckDuckGo** is a search engine and browser which is mainy focused on privacy with the objective of prioritize user anonymity by blocking trackers, enforcing encryption, and never storing personal data of its users. Providing a secure and non-intrusive browsing experience without compromising functionality.
+**DuckDuckGo** is a search engine and browser which is mainy focused on privacy with the objective of prioritize user anonymity by blocking trackers, enforcing encryption and never storing personal data of its users. Providing a secure and non-intrusive browsing experience without compromising functionality.
 
 ## Key Features
 
-- 
-- 
-- 
+- Privacy First: There are no tracking, no personal data collection and also no targeted ads based on browsing history or interactions of each user.
+- Encrypted Search: Uses encrypted connections as much as possible to prioritize security.
+- Burn Button: Instantly clears all browsing data with one tap.
 
 ## ⚙️ Technical Highlights
 
-- 
-- 
-- 
+- Open Source: The code is available on GitHub for everyone and allowing transparency with community contributions.
+- Multi-Platform: This browser and extension in terms of mobiles is available in both Android and iOs and in terms of Computers is is available in Windows, MacOs and Linux.
+- Private Search API: Provides anonymous search results without the risk of being tracked among the users.
 
 ## Popularity
 
@@ -42,20 +42,18 @@ DuckDuckGo has grown significantly due to increasing privacy concerns among inte
 
 ## Advantages
 
-- 
-- 
-- 
+- Complete Privacy: No data collection, no tracking, no user profiling and no collecting private information.
+- Security Features: Includes tracker blocking, HTTPS enforcement and email protection.
+- Multi-Platform Support: Available as a search engine, a browser and an extension.
 
 ## Disadvantages
 
-- 
-- 
-- 
-
+- Less tools: Lacks all the tools offered by big browers like Google Chrome
+- Limited results locally: Doesn’t offer the same level of detail in the searchs done by each user.
 
 ## Interesting Aspects
 
-- 
-- 
-- 
+- Transparency: Open about data policies and offers clear with user-friendly privacy settings.
+- Philosophy focused on privacy: Devotion on online anonymity and data protection.
+- Growing in Popularity: More users decide to try it as a privacy-first search alternative.
 
