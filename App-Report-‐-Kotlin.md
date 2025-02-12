@@ -57,3 +57,9 @@ DuckDuckGo has grown significantly due to increasing privacy concerns among inte
 - Philosophy Focused on Privacy: Devotion on online anonymity and data protection.
 - Growing in Popularity: More users decide to try it as a privacy-first search alternative.
 
+# 2. App Repository
+
+# 3. Business Questions
+
+## Type 2
+### Question 1: ?
