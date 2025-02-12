@@ -110,24 +110,35 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1o_I
 ### Q1:
 What is the average response time for search queries and how does it fluctuate during peak usage hours?
 
-## Context:
+### Context:
 This question aims to assess the performance of UniMarket's search functionality, a critical feature for students looking for academic materials quickly. By analyzing the average response time and identifying fluctuations during high-traffic periods, the development team can detect performance bottlenecks. This insight will help prioritize optimizations to ensure a smooth and efficient search experience, even when user activity peaks, thus enhancing overall app usability and user satisfaction.
 
-2. **Type 2 Questions:**  
-   - (Question 1)  
-   - (Question 2)  
-   - (Question 3)  
-   - (Question 4)  
-3. **Type 3 Questions:**  
-   - (Question 1)  
-   - (Question 2)  
-   - (Question 3)  
-4. **Type 4 Question:** *(Insert here)*  
-5. **Type 5 Question:** *(Insert here)*  
+## Type 2 Questions:
 
-*(Provide a brief rationale if necessary for each question)*
+### Q1:
+### Context:
 
----
+
+## Type 3 Questions:
+
+### Q1:
+### Context:
+
+## Type 4 Questions:
+
+### Q1:
+### Context:
+
+## Type 5 Question:
+
+### Q1:
+How do seasonal changes in academic schedules impact user activity, and what features should be prioritized during these periods?
+
+### Context:
+This question addresses Type 2 (Direct User Experience Improvement) and Type 3 (Features Analysis). It aims to identify patterns in user activity based on the academic calendar to determine which features are most valuable during specific periods (e.g. registration period, final exams season, midterms week, short 1 week vacations). This helps prioritize development and marketing efforts aligned with user needs (This could also be interpreted as a Type 4 question).
+
+
+--- 
 
 # 6. VD Map
 
