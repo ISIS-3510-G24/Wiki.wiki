@@ -62,7 +62,7 @@ The most intuitive marketplace app, **made by students for students**.
 The main way in which we tackle the problem is by presenting a unified place where we can buy, sell, offer and ask for our needed school supplies and many other items.
 
 ### Main Features
-<img src="https://github.com/user-attachments/assets/79f9478b-8205-4028-b7aa-aab630d1c550" width="80%"><br>
+<img src="https://github.com/user-attachments/assets/79f9478b-8205-4028-b7aa-aab630d1c550" width="90%"><br>
 
 Our main focuses are the **Ask & Offer** feature (At the left), where we can **ask** if anyone has some product and if more people need it they can vote it to go up (kind off like Reddit), then those are opportunities for the sellers, that can then **offer** those products or even make bulk deals via chat with the interested people. We also have the explore feature which is similar to a social media feed, where you can see the latest items posted by people (At the right).
 
