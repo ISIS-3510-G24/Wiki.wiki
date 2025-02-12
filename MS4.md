@@ -2,7 +2,7 @@
 
 ## Problem Description
 
-In university communities, academic materials are often underutilized and wasted. Students purchase textbooks, calculators, lab equipment, and other resources for specific courses, but once the semester ends, these materials are often forgotten, stored away, or even discarded. This leads to **unnecessary waste** and **financial strain** on students who continuously need to buy new supplies.
+In university communities, academic materials are often **underutilized** and **wasted**. Students purchase textbooks, calculators, lab equipment, and other resources for specific courses, but once the semester ends, these materials are often forgotten, stored away, or even discarded. This leads to **unnecessary waste** and **financial strain** on students who continuously need to buy new supplies.
 
 Additionally, finding specific course-related materials is a challenge. Students rely on disorganized channels like social media groups or messaging apps, where listings are hard to track, unverified, and lack a secure transaction process. These platforms are not designed to meet the unique needs of academic environments, resulting in:
 
