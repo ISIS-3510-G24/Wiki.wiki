@@ -115,23 +115,38 @@ This question aims to assess the performance of UniMarket's search functionality
 
 ## Type 2 Questions:
 
-### Q1:
+### Q2:
 ### Context:
 
+### Q3:
+### Context:
+
+### Q4:
+### Context:
+
+### Q5:
+### Context:
 
 ## Type 3 Questions:
 
-### Q1:
+### Q6:
 ### Context:
+
+### Q7:
+### Context:
+
+### Q8:
+### Context:
+
 
 ## Type 4 Questions:
 
-### Q1:
+### Q9:
 ### Context:
 
 ## Type 5 Question:
 
-### Q1:
+### Q10:
 How do seasonal changes in academic schedules impact user activity, and what features should be prioritized during these periods?
 
 ### Context:
