@@ -8,7 +8,8 @@
       <td width="25%" valign="top" align="center">
         <img src="https://i.pinimg.com/originals/47/af/82/47af824852bb6fb9f31e13d3e76a86be.gif" width="120"><br><br>
         <img src="https://i.gifer.com/ZgRn.gif" width="120"><br><br>
-        <img src="https://img.pikbest.com/png-images/20191028/push-shopping-cart-to-woman-gif_2515298.png!bw700" width="120">
+        <img src="https://img.pikbest.com/png-images/20191028/push-shopping-cart-to-woman-gif_2515298.png!bw700" width="120"><br><br>
+        <img src="https://media1.giphy.com/media/QtmE3dSdMTfQOLXRjk/giphy.gif?cid=6c09b9526a4ylb1hnc59ubvetrqkld1m1iocx6bk2uyvz7ju&ep=v1_internal_gif_by_id&rid=giphy.gif&ct=s" width="120">
       </td>
       <td width="75%" valign="top">
         <p>
