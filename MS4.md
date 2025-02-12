@@ -116,40 +116,40 @@ This question aims to assess the performance of UniMarket's search functionality
 ## Type 2 Questions:
 
 ### Q2:
-### Context:
+#### Context:
 
 ### Q3:
-### Context:
+#### Context:
 
 ### Q4:
-### Context:
+#### Context:
 
 ### Q5:
-### Context:
+#### Context:
 
 ## Type 3 Questions:
 
 ### Q6:
-### Context:
+#### Context:
 
 ### Q7:
-### Context:
+#### Context:
 
 ### Q8:
-### Context:
+#### Context:
 
 
 ## Type 4 Questions:
 
 ### Q9:
-### Context:
+#### Context:
 
 ## Type 5 Question:
 
 ### Q10:
 How do seasonal changes in academic schedules impact user activity, and what features should be prioritized during these periods?
 
-### Context:
+#### Context:
 This question addresses Type 2 (Direct User Experience Improvement) and Type 3 (Features Analysis). It aims to identify patterns in user activity based on the academic calendar to determine which features are most valuable during specific periods (e.g. registration period, final exams season, midterms week, short 1 week vacations). This helps prioritize development and marketing efforts aligned with user needs (This could also be interpreted as a Type 4 question).
 
 
