@@ -1,11 +1,12 @@
-## Type 1
+# Business Questions
+## Type 1 Questions
 ### Q2
 What is the average crash rate per 1,000 sessions, and does it vary by device type or OS version?
 
 **Context:**
 This question focuses on identifying the app’s stability across different devices and operating systems. By analyzing crash rates relative to user sessions, the development team can detect patterns tied to specific devices or OS versions, helping prioritize bug fixes for the most affected users.
 
-## Type 5
+## Type 5 Questions
 ### Q12
 Which types of products are most frequently exchanged or traded, and how can this data be used to attract sponsorships from relevant brands?
 
