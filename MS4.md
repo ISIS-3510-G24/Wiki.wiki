@@ -37,11 +37,8 @@
 
 # 4. Context Canvas
 
-### **Context Canvas**
-*(Insert the Context Canvas image here)*
+![Context canvas drawio](https://github.com/user-attachments/assets/67b04a1d-b2b6-4c57-8325-f354f57d15e0)
 
-**Context Canvas Explanation:**
-*(Provide details on each section of the canvas as learned in class)*
 
 ---
 
