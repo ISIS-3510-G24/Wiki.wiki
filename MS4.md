@@ -2,14 +2,35 @@
 
 ## Problem Description
 
-In university communities, academic materials are often **underutilized** and **wasted**. Students purchase textbooks, calculators, lab equipment, and other resources for specific courses, but once the semester ends, these materials are often forgotten, stored away, or even discarded. This leads to **unnecessary waste** and **financial strain** on students who continuously need to buy new supplies. Additionally, finding specific course-related materials is a challenge. Students rely on disorganized channels like social media groups or messaging apps, where listings are hard to track, unverified, and lack a secure transaction process. These platforms are not designed to meet the unique needs of academic environments, resulting in:
+<div align="center">
+  <table>
+    <tr>
+      <td width="25%" valign="top" align="center">
+        <img src="https://i.pinimg.com/originals/47/af/82/47af824852bb6fb9f31e13d3e76a86be.gif" width="120"><br><br>
+        <img src="https://i.pinimg.com/originals/47/af/82/47af824852bb6fb9f31e13d3e76a86be.gif" width="120"><br><br>
+        <img src="https://i.pinimg.com/originals/47/af/82/47af824852bb6fb9f31e13d3e76a86be.gif" width="120">
+      </td>
+      <td width="75%" valign="top">
+        <p>
+          In university communities, academic materials are often <b>underutilized</b> and <b>wasted</b>. Students purchase textbooks, calculators, lab equipment, and other resources for specific courses, but once the semester ends, these materials are often forgotten, stored away, or even discarded. This leads to <b>unnecessary waste</b> and <b>financial strain</b> on students who continuously need to buy new supplies.
+        </p>
+        <p>
+          Additionally, finding specific course-related materials is a challenge. Students rely on disorganized channels like social media groups or messaging apps, where listings are hard to track, unverified, and lack a secure transaction process. These platforms are not designed to meet the unique needs of academic environments, resulting in:
+        </p>
+        <ul>
+          <li><b>Lack of trust</b> in peer-to-peer transactions.</li>
+          <li><b>High costs</b> for new materials when affordable second-hand options are hard to find.</li>
+          <li><b>Inefficient search processes</b>, making it difficult to locate resources tailored to specific courses.</li>
+          <li><b>Risk of scams or unreliable sellers</b> in informal buying and selling spaces.</li>
+        </ul>
+        <p>
+          This fragmented and unreliable system affects both students' financial well-being and the sustainability of academic resources within the university community.
+        </p>
+      </td>
+    </tr>
+  </table>
+</div>
 
-- **Lack of trust** in peer-to-peer transactions.  
-- **High costs** for new materials when affordable second-hand options are hard to find.  
-- **Inefficient search processes**, making it difficult to locate resources tailored to specific courses.  
-- **Risk of scams or unreliable sellers** in informal buying and selling spaces.
-
-This fragmented and unreliable system affects both students' financial well-being and the sustainability of academic resources within the university community.
 
 ---
 
