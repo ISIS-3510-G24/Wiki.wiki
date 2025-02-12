@@ -65,7 +65,7 @@ The most intuitive marketplace app, made by students for students.
 
 # 4. Context Canvas
 
-To open in a new tab, click the [full link](https://drive.google.com/file/d/1o_ID-6FYZHZP6L9jWo6JErZUbYdMVjO4/view?usp=sharing)
+To open in a new tab, click the [full link](https://drive.google.com/file/d/1o_ID-6FYZHZP6L9jWo6JErZUbYdMVjO4/view?usp=sharing) and then press "Open in draw.io".
 
 ![Context canvas drawio](https://github.com/user-attachments/assets/67b04a1d-b2b6-4c57-8325-f354f57d15e0)
 
