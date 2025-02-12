@@ -74,7 +74,7 @@ The most intuitive marketplace app, made by students for students.
 
 ---
 
-# 3. Problems-Alternative-Solutions (PAS) Diagram
+# 3. Problems-Alternative-Solutions (PAS) Artifact
 
 | **#** | **Problem**                                              | **Alternative Solutions**                                        |
 |:-----:|----------------------------------------------------------|------------------------------------------------------------------|
