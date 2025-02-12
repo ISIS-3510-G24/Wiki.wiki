@@ -105,9 +105,14 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1o_I
 
 # 5. Business Questions
 
-### **Business Questions:**
+## Type 1 Question:
 
-1. **Type 1 Question:** *(Insert here)*  
+### Q1:
+What is the average response time for search queries and how does it fluctuate during peak usage hours?
+
+## Context:
+This question aims to assess the performance of UniMarket's search functionality, a critical feature for students looking for academic materials quickly. By analyzing the average response time and identifying fluctuations during high-traffic periods, the development team can detect performance bottlenecks. This insight will help prioritize optimizations to ensure a smooth and efficient search experience, even when user activity peaks, thus enhancing overall app usability and user satisfaction.
+
 2. **Type 2 Questions:**  
    - (Question 1)  
    - (Question 2)  
