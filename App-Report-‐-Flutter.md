@@ -94,7 +94,7 @@ The app has gained popularity due to its simplicity, high-quality content, and c
 </div>
 
 
-## Type 4 or 5
+## Type 4
 ### Question 1: At what hour do the most users connect to the app and use its services?
 - Possible data source: Usage data by the user. When the user opens the app and opens any meditation course, Medito collects "the date, time, and duration of your sessions, the App version, what you tapped on, the content you accessed, what you listened to, and the route you took to navigate through the App."<sup>1</sup> With this information, data analysts can find out peak usage hours.
 <br> <sup>1</sup> [Medito Privacy Policy](https://meditofoundation.org/privacy)
