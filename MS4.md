@@ -1,14 +1,34 @@
 # 1. Problem and Proposed Solution Description
 
-### **Problem Description:**
+## **Problem Description:**
 *(Write a brief description of the selected problem here)*
 
 ---
 
-### **Proposed Solution:**
-*(Describe your solution to the problem here)*
+## **Proposed Solution:**
+<h3 align="center">
+    <img src="https://github.com/user-attachments/assets/64c37307-1b52-48dd-b15b-e1c680765e00" width="30%"><br>
+    UniMarket
+</h3>
+
+<div align="center">
+    Revolutionizing Campus Commerce
+</div>
 
 ---
+
+UniMarket isn’t just an app. It’s a **community-driven platform** crafted to simplify campus life, foster peer-to-peer trust, and make academic commerce smarter.
+
+> **“UniMarket connects students, simplifies transactions, and builds trust—one deal at a time.”**
+
+UniMarket is a dynamic marketplace designed specifically for university students to **buy, sell, and trade** academic supplies effortlessly. Our platform bridges the gap between supply and demand within educational communities, offering a secure, efficient, and organized space for transactions.
+
+The most intuitive marketplace app, made by students for students.
+
+<p align="center">
+    <img src="https://github.com/user-attachments/assets/b5a4f421-5899-45ae-a64f-855c7c9d3b7e" width="60%">
+</p>
+
 
 # 2. Analytics Persona
 
