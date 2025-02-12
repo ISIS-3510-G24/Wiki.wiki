@@ -56,7 +56,7 @@ UniMarket is a dynamic marketplace designed specifically for university students
 The most intuitive marketplace app, **made by students for students**.
 
 <p align="center">
-    <img src="https://github.com/user-attachments/assets/b5a4f421-5899-45ae-a64f-855c7c9d3b7e" width="60%">
+    <img src="https://github.com/user-attachments/assets/b5a4f421-5899-45ae-a64f-855c7c9d3b7e" width="90%">
 </p>
 
 The main way in which we tackle the problem is by presenting a unified place where we can buy, sell, offer and ask for our needed school supplies and many other items.
