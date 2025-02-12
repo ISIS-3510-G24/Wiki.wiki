@@ -97,6 +97,8 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1o_I
 
 ### **Visualization Design (VD) Map**
 
+To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCcqYgy_MpOtrZz9rRRCCmiyKKdSNjJD/view?usp=sharing) and then press "Open in draw.io".
+
 *(Insert the VD Map here)*
 
 - **Data Sources:** (Mention if they are from the designed solution or publicly available)
