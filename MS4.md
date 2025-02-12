@@ -79,16 +79,16 @@ The most intuitive marketplace app, made by students for students.
 | **#** | **Problem**                                              | **Alternative Solutions**                                        |
 |:-----:|----------------------------------------------------------|------------------------------------------------------------------|
 | 1     | High cost of academic materials                          | Buying second-hand books from peers or bookstores               |
-| 2     | Difficulty finding course-specific resources            | Searching through multiple unorganized social media groups      |
-| 3     | Lack of trust in peer-to-peer transactions              | Meeting in person before purchasing to verify items             |
+| 2     | Difficulty finding course-specific resources            | Searching through multiple unorganized social media groups even the ones that have nothing to do with selling, like the DISC Group     |
+| 3     | Lack of trust in peer-to-peer transactions              | Meeting in person before purchasing to verify items (which can be dangerous)             |
 | 4     | Scattered listings across different platforms            | Using spreadsheets to track materials from various groups       |
 | 5     | No centralized marketplace for university needs          | Creating student-run Telegram or WhatsApp groups                |
-| 6     | Risk of scams or unreliable sellers                      | Relying on personal referrals for trusted sellers               |
+| 6     | Risk of scams or unreliable sellers                      | Relying on personal referrals for trusted sellers from friends              |
 | 7     | Inability to compare prices easily                       | Manually checking prices on multiple platforms                  |
 | 8     | Difficulty tracking personal transactions               | Keeping paper receipts or screenshots of purchase agreements    |
-| 9     | Limited access to second-hand materials                 | Visiting physical campus bulletin boards for listings           |
-| 10    | Lack of verification for student status                 | Requesting student ID photos for verification in transactions   |
-| 11    | No secure payment system                                | Using cash payments or informal mobile transfers                |
+| 9     | Limited access to second-hand materials                 | Visiting physical campus bulletin boards for listings (like the ones in the 5th floor of the W building          |
+| 10    | Lack of verification for student status                 | Requesting student ID photos for verification in transactions or trusting the word  |
+| 11    | No secure payment system                                | Using cash payments or informal mobile transfers like Nequi               |
 | 12    | Limited awareness of available academic resources       | Word-of-mouth recommendations among classmates                  |
 
 
