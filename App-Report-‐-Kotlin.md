@@ -38,7 +38,7 @@
 DuckDuckGo has grown significantly due to increasing privacy concerns among internet users, with over 50 million downloads on PlayStore worldwide.
 
 
-<img alt="DuckDuckGo-PlayStore" src="https://github.com/user-attachments/assets/24970d3b-108b-4e06-8f3e-9dc02d15ddec" />
+<img width="1248" alt="DuckDuckGo-PlayStore" src="https://github.com/user-attachments/assets/24970d3b-108b-4e06-8f3e-9dc02d15ddec" />
 
 ## Advantages
 
