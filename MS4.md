@@ -1,7 +1,17 @@
 # 1. Problem and Proposed Solution Description
 
-## **Problem Description:**
-*(Write a brief description of the selected problem here)*
+## Problem Description
+
+In university communities, **academic materials are often underutilized and wasted**. Students purchase textbooks, calculators, lab equipment, and other resources for specific courses, but once the semester ends, these materials are often forgotten, stored away, or even discarded. This leads to **unnecessary waste** and **financial strain** on students who continuously need to buy new supplies.
+
+Additionally, **finding specific course-related materials is a challenge**. Students rely on disorganized channels like social media groups or messaging apps, where listings are hard to track, unverified, and lack a secure transaction process. These platforms are not designed to meet the unique needs of academic environments, resulting in:
+
+- **Lack of trust** in peer-to-peer transactions.  
+- **High costs** for new materials when affordable second-hand options are hard to find.  
+- **Inefficient search processes**, making it difficult to locate resources tailored to specific courses.  
+- **Risk of scams or unreliable sellers** in informal buying and selling spaces.
+
+This fragmented and unreliable system affects both students' **financial well-being** and the **sustainability** of academic resources within the university community.
 
 ---
 
