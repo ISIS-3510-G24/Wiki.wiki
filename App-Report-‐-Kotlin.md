@@ -111,13 +111,13 @@ The DuckDuckGo Android app repository provides insights into its development and
 
 # Type 3: New or Deprecated/Updated Features
 
-## - **Question**: What new privacy features are users requesting, and how can the app evolve to meet these demands?
+- ## **Question**: What new privacy features are users requesting, and how can the app evolve to meet these demands?
 - Possible data source: Feedbacks through surveys, reviews, and social media discussions, providing insights into desired privacy enhancements.
 - How it benefits the user: Identifying and implementing new privacy features that users request, the app can better protect user data and solve the most possible privacy concerns. This not only enforces user trust but also ensures the app remains innovative and updated with the most recent privacy standards with the objective of directly improving the experience of each user.
 
 
 # Type 4: Benefits from Data
 
-## - **Question**: How can anonymized user interaction data inform the optimization of app performance and user satisfaction?
+- ## **Question**: How can anonymized user interaction data inform the optimization of app performance and user satisfaction?
 - Possible data source:Anonym user metrics like navigation paths, interactions with features and load times which are related with privacy policies.
 - How it benefits the user: This data makes optimizations with the intention of resulting in faster load times and smoother app performance improving the satisfaction and efficiency.
