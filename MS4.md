@@ -71,7 +71,10 @@ Our main focuses are the **Ask & Offer** feature (At the left), where we can **a
 
 # 2. Analytics Persona
 
-![analyticsPersona drawio](https://github.com/user-attachments/assets/44a07908-d018-40cb-b206-0fad5ff9dfeb)
+To open in a new tab, click the [full link](https://drive.google.com/file/d/1RzOBkGuZ3C4XtweGfwoaSQcvwIxK46Em/view?usp=drive_link) and then press "Open in Draw.io".
+
+![analyticsPersona drawio](https://github.com/user-attachments/assets/060a0df5-9ec7-48be-bbfc-45c91c3a4df5)
+
 
 
 ---
