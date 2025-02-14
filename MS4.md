@@ -155,7 +155,7 @@ What are the average ratings of the product sellers?
 ## Type 4 Question:
 
 ### Q9
-What are the products with the highest amounts of engagement in regards to their position in the marketplace feed?
+What are the products with the lowest amounts of engagement in regards to their position in the marketplace feed?
 
 **Context:** This question is a Type 4 (Benefits from data) because the information gathered for this question can be used to find products that don't have good engagement. With this information, it is possible to offer these sellers an option to pay a certain fee to bump up their products in the feed's priority, creating a new revenue opportunity for the business.
 
