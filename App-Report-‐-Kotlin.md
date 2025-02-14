@@ -84,7 +84,10 @@ The DuckDuckGo Android app repository provides insights into its development and
 
 - **Components**: The repository is organized into various modules, including app, common, and feature-specific directories.
 - **Forks**: 937 forks, demonstrating community interest and collaboration.
-- **Branches**: Multiple branches for feature development and maintenance.
+- **Branches**: Multiple branches for feature development and maintenance. 232 active.
+
+![image](https://github.com/user-attachments/assets/5c730b7b-9228-4c7e-86cf-5acfcddd9594)
+
 - **Dependency Management**: Utilizes Gradle for efficient build and dependency management.
 - **Pull Requests**: 30 open pull requests, indicating active contributions and reviews.
 
