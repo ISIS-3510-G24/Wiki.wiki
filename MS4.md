@@ -71,16 +71,8 @@ Our main focuses are the **Ask & Offer** feature (At the left), where we can **a
 
 # 2. Analytics Persona
 
-### **Persona Name:**
-*(Insert the name here)*
+![analyticsPersona drawio](https://github.com/user-attachments/assets/44a07908-d018-40cb-b206-0fad5ff9dfeb)
 
-- **Demographics:** (Age, profession, background, etc.)
-- **Goals:** (What this persona wants to achieve)
-- **Challenges:** (Pain points related to the problem)
-- **Data Needs:** (What data this persona requires for analytics)
-- **Behaviors:** (How they interact with the system)
-
-*(Add a simple illustration or photo if needed)*
 
 ---
 
