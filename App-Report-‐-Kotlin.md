@@ -93,18 +93,29 @@ The DuckDuckGo Android app repository provides insights into its development and
 
 # 3. Business Questions
 
-## Type 1: App’s Telemetry
+### Type 1: App’s Telemetry
 
-- **Question**: How do users interact with the 'Burn Button' feature, and what percentage utilize it regularly?
+- ## **Question**: How do users interact with the 'Burn Button' feature, and what percentage utilize it regularly?
+- Possible data source: Registers every tap on the Burn Button along with session duration of each user, the navigation path and the moments when the button is used.
+- How it benefits the user: With the Burn Button each user can ensure the privacy features is efficient. Improving the user control over personal data resulting in a smoother and safer app experience.
 
-## Type 2: Direct User Experience Improvement
+# Type 2: Direct User Experience Improvement
 
-- **Question**: Which app features are most frequently used, and how can underutilized features be enhanced to improve user engagement?
+- ## **Question**: Which app features are most frequently used, and how can underutilized features be enhanced to improve user engagement?
+- Possible data source: User interaction data like feature click rates, time spent in each feature and navigation patterns collected from the analytics and statistics of the app.
+- How it is displayed on the mobile app: The option menu within the app that shows some highlighting features, offering more options to enhance user engagement and make the users feel more secure.
 
-## Type 3: New or Deprecated/Updated Features
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/90fd63ef-ef26-4a75-9b68-d58d7cd1fe7b" width="300">
+</div>
 
-- **Question**: What new privacy features are users requesting, and how can the app evolve to meet these demands?
+# Type 3: New or Deprecated/Updated Features
 
-## Type 4: Benefits from Data
+## - **Question**: What new privacy features are users requesting, and how can the app evolve to meet these demands?
 
-- **Question**: How can anonymized user interaction data inform the optimization of app performance and user satisfaction?
+
+
+
+# Type 4: Benefits from Data
+
+## - **Question**: How can anonymized user interaction data inform the optimization of app performance and user satisfaction?
