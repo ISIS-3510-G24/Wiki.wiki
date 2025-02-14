@@ -126,7 +126,10 @@ This question aims to assess the performance of UniMarket's search functionality
 ## Type 2 Questions:
 
 ### Q2
-**Context:**
+What are the average ratings of the product sellers?
+
+**Context:** This is a Type 2 question (Direct user experience improvement) since the information gathered regarding seller ratings can be shown to the customers as they browse the marketplace. The clients will in turn make more informed decisions regarding seller quality when looking for products and their purchasing experience will be improved.
+
 
 ### Q3
 **Context:**
@@ -149,10 +152,13 @@ This question aims to assess the performance of UniMarket's search functionality
 **Context:**
 
 
-## Type 4 Questions:
+## Type 4 Question:
 
 ### Q9
-**Context:**
+What are the products with the highest amounts of engagement in regards to their position in the marketplace feed?
+
+**Context:** This question is a Type 4 (Benefits from data) because the information gathered for this question can be used to find products that don't have good engagement. With this information, it is possible to offer these sellers an option to pay a certain fee to bump up their products in the feed's priority, creating a new revenue opportunity for the business.
+
 
 ## Type 5 Question:
 
