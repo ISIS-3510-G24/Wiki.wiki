@@ -132,7 +132,8 @@ What are the average ratings of the product sellers?
 
 
 ### Q3
-**Context:**
+How long does it take on average for a seller to successfully sell an item?
+**Context:** This is a Type 2 question (Direct user experience improvement) because understanding the average time it takes to sell an item can help identify potential pain points in the selling process. If items take too long to sell, improvements can be made to increase visibility, enhance search filters, or suggest optimal pricing strategies. By reducing the time it takes for sellers to find buyers, the marketplace will become more efficient and user-friendly.
 
 ### Q4
 **Context:**
@@ -143,7 +144,8 @@ What are the average ratings of the product sellers?
 ## Type 3 Questions:
 
 ### Q6
-**Context:**
+Which communication methods do users prefer when interacting with buyers or sellers, and how does this impact engagement on the platform?
+**Context:** This is a Type 3 question (New or deprecated/updated features) because it helps analyze how users currently communicate within the marketplace and whether the existing methods are effective. By identifying whether users prefer external messaging apps (e.g., WhatsApp, Facebook Messenger) or in-app contact features, the platform can determine if enhancements are needed. Understanding user preferences in communication will allow the marketplace to introduce updates or remove underused features, ultimately improving transaction completion rates and user engagement.
 
 ### Q7
 **Context:**
