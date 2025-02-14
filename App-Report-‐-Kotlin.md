@@ -26,12 +26,20 @@
 - Privacy First: There are no tracking, no personal data collection and also no targeted ads based on browsing history or interactions of each user.
 - Encrypted Search: Uses encrypted connections as much as possible to prioritize security.
 - Burn Button: Instantly clears all browsing data with one tap.
+- Duck Player: Allows users to watch YouTube videos more privately without targeted ads and prevents viewing activity from influencing video recommendations.
+- Burn Button: Instantly clears all browsing data with one tap.
 
 ## ⚙️ Technical Highlights
 
 - Open Source: The code is available on GitHub for everyone and allowing transparency with community contributions.
 - Multi-Platform: This browser and extension in terms of mobiles is available in both Android and iOs and in terms of Computers is is available in Windows, MacOs and Linux.
 - Private Search API: Provides anonymous search results without the risk of being tracked among the users.
+- Developed with Kotlin: The Android app is primarily developed using Kotlin, ensuring modern and efficient code practices.
+
+## Revenue Model
+
+DuckDuckGo generates revenue through non-tracking advertising and affiliate partnerships. Ads are based on the keywords of the search query, not on user profiles.
+
 
 ## Popularity
 
@@ -45,21 +53,50 @@ DuckDuckGo has grown significantly due to increasing privacy concerns among inte
 - Complete Privacy: No data collection, no tracking, no user profiling and no collecting private information.
 - Security Features: Includes tracker blocking, HTTPS enforcement and email protection.
 - Multi-Platform Support: Available as a search engine, a browser and an extension.
+- User-Friendly Interface: Simple and intuitive design for ease of use.
 
 ## Disadvantages
 
-- Less Tools: Lacks all the tools offered by big browers like Google Chrome.
-- Limited Results: Doesn’t offer the same level of detail in the searchs done by each user in comparison with other options.
+- Limited Ecosystem Integration: May not integrate seamlessly with other services that rely on data sharing.
+- Occasional Compatibility Issues: Some websites may not function optimally due to strict privacy protections.
 
 ## Interesting Aspects
 
 - Transparency: Open about data policies and offers clear with user-friendly privacy settings.
 - Philosophy Focused on Privacy: Devotion on online anonymity and data protection.
 - Growing in Popularity: More users decide to try it as a privacy-first search alternative.
+- Community Engagement: Encourages community contributions and feedback through its open-source platform.
 
 # 2. App Repository
+The DuckDuckGo Android app repository provides insights into its development and community engagement.
+
+- **Number of Collaborators**: The project has contributions from 92 developers.
+- **Tags**: android, translations, duckduckgo, hacktoberfest, duckduckgo-android.
+- **Open Issues**: 47 open issues, indicating active development and ongoing improvements.
+- **Closed Issues**: A significant number of issues have been addressed, reflecting responsive maintenance.
+- **Programming Languages**: Primarily Kotlin (98.9%), with minor usage of HTML (0.4%), Java (0.3%), and others.
+- **Commits**: 5,257 commits, showcasing a robust development history.
+- **Lines of Code**: A substantial codebase, indicative of a comprehensive application.
+- **Components**: The repository is organized into various modules, including app, common, and feature-specific directories.
+- **Forks**: 937 forks, demonstrating community interest and collaboration.
+- **Branches**: Multiple branches for feature development and maintenance.
+- **Dependency Management**: Utilizes Gradle for efficient build and dependency management.
+- **Pull Requests**: 33 open pull requests, indicating active contributions and reviews.
 
 # 3. Business Questions
 
-## Type 2
-### Question 1: ?
+## Type 1: App’s Telemetry
+
+- **Question**: How do users interact with the 'Burn Button' feature, and what percentage utilize it regularly?
+
+## Type 2: Direct User Experience Improvement
+
+- **Question**: Which app features are most frequently used, and how can underutilized features be enhanced to improve user engagement?
+
+## Type 3: New or Deprecated/Updated Features
+
+- **Question**: What new privacy features are users requesting, and how can the app evolve to meet these demands?
+
+## Type 4: Benefits from Data
+
+- **Question**: How can anonymized user interaction data inform the optimization of app performance and user satisfaction?
