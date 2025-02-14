@@ -12,3 +12,7 @@ Which types of products are most frequently exchanged or traded, and how can thi
 
 **Context:**
 This question identifies popular product categories (Type 3), our search feature results (Type 3) and other features like _Ask & Offer_ to understand trends in student buying behavior. By analyzing transaction data, the business can pinpoint which items are in high demand. For example, if a large number of backpacks are being bought and sold, UniMarket could approach a brand like _Totto_ for a sponsorship deal. In return, _Totto_ could list 10 of their products directly on the marketplace, gaining visibility among the student audience while providing UniMarket with an additional revenue stream.
+
+# Business Model
+
+# Video
