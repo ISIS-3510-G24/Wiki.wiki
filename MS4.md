@@ -134,7 +134,9 @@ How many days have passed since the interested person sent a message to the sell
 **Context:** For example, if five days have passed, it would be a good time to remind the seller that they have unanswered messages. This question falls under Type 2  because its purpose is to improve the experience related to the interaction between buyers and sellers. For the buyer, this improves their experience by increasing the chances of receiving a quick response, avoiding long waiting times. For the seller, it acts as a useful reminder in case they forgot to reply, which could ultimately lead to a successful sale.
 
 ### Q5
-**Context:**
+Which are the times when users browse or purchase products with most frecuency?
+
+**Context:** This is a Type 2 question because identifying which are the peak activity hours allows the platform to optimize user experience by making notifications and promotions to the users. If the highest concentration of users browsing and purchasing is during the evenings, sending reminders or targeted promotions by notifications could improve the user experience.
 
 ## Type 3 Questions:
 
@@ -150,7 +152,9 @@ Which product categories have fewer active listings and lower sales in the last 
 If certain categories show low activity and sales, the company can assess whether it would be beneficial to remove them or adjust the platform to improve their visibility. For example, the algorithm displaying categories could be modified to highlight products with less exposure, encouraging more sales.
 
 ### Q8
-**Context:**
+What percentage of users interact with product-based recommendations and how does this impact their purchasing intentions?
+
+**Context:** This is a Type 3 question because analyzes with detail whether the recommendation system is effective or needs updates. If users click on recommended products with certain frequency and make purchases, the algorithm could be specialized according to the filters of each user. If recommendations are generally ignored it may indicate a need for improvements in terms of how recommendations are shown in the application.
 
 
 ## Type 4 Question:
