@@ -129,7 +129,9 @@ How long does it take on average for a seller to successfully sell an item?
 **Context:** This is a Type 2 question (Direct user experience improvement) because understanding the average time it takes to sell an item can help identify potential pain points in the selling process. If items take too long to sell, improvements can be made to increase visibility, enhance search filters, or suggest optimal pricing strategies. By reducing the time it takes for sellers to find buyers, the marketplace will become more efficient and user-friendly.
 
 ### Q4
-**Context:**
+How many days have passed since the interested person sent a message to the seller and has not received a response?
+
+**Context:** For example, if five days have passed, it would be a good time to remind the seller that they have unanswered messages. This question falls under Type 2  because its purpose is to improve the experience related to the interaction between buyers and sellers. For the buyer, this improves their experience by increasing the chances of receiving a quick response, avoiding long waiting times. For the seller, it acts as a useful reminder in case they forgot to reply, which could ultimately lead to a successful sale.
 
 ### Q5
 **Context:**
@@ -142,7 +144,10 @@ Which communication methods do users prefer when interacting with buyers or sell
 **Context:** This is a Type 3 question (New or deprecated/updated features) because it helps analyze how users currently communicate within the marketplace and whether the existing methods are effective. By identifying whether users prefer external messaging apps (e.g., WhatsApp, Facebook Messenger) or in-app contact features, the platform can determine if enhancements are needed. Understanding user preferences in communication will allow the marketplace to introduce updates or remove underused features, ultimately improving transaction completion rates and user engagement.
 
 ### Q7
-**Context:**
+Which product categories have fewer active listings and lower sales in the last month?
+
+**Context:** This is a Type 3 question because it provides key insights for making strategic business decisions.
+If certain categories show low activity and sales, the company can assess whether it would be beneficial to remove them or adjust the platform to improve their visibility. For example, the algorithm displaying categories could be modified to highlight products with less exposure, encouraging more sales.
 
 ### Q8
 **Context:**
