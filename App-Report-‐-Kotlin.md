@@ -75,9 +75,13 @@ The DuckDuckGo Android app repository provides insights into its development and
 - **Open Issues**: 46 open issues, indicating active development and ongoing improvements.
 - **Closed Issues**: 469.
 - **Programming Languages**: Primarily Kotlin (98.9%), with minor usage of HTML (0.4%), Java (0.3%), and others.
+
 ![image](https://github.com/user-attachments/assets/829e7da8-22bb-41a0-94af-7b8419a5f584)
+
 - **Commits**: 5,266 commits, showcasing a robust development history.
+
 ![image](https://github.com/user-attachments/assets/387198af-dee8-4fc8-ae64-926cf649df86)
+
 - **Components**: The repository is organized into various modules, including app, common, and feature-specific directories.
 - **Forks**: 937 forks, demonstrating community interest and collaboration.
 - **Branches**: Multiple branches for feature development and maintenance.
