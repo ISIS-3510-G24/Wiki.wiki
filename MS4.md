@@ -154,7 +154,7 @@ If certain categories show low activity and sales, the company can assess whethe
 ### Q8
 What percentage of users interact with product-based recommendations and how does this impact their purchasing intentions?
 
-**Context:** This is a Type 3 question because analyzes with detail whether the recommendation system is effective or needs updates. If users click on recommended products with certain frequency and make purchases, the algorithm could be specialized according to the filters of each user. If recommendations are generally ignored it may indicate a need for improvements in terms of how these are shown in the application.
+**Context:** This is a Type 3 question because analyzes with detail whether the recommendation system is effective or needs updates. If users click on recommended products with certain frequency and make purchases, the algorithm could be specialized according to the filters of each user. However, if recommendations are generally ignored it may indicate a need for improvements in terms of how these are shown in the application.
 
 
 ## Type 4 Question:
