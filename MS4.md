@@ -134,7 +134,7 @@ How many days have passed since the interested person sent a message to the sell
 **Context:** For example, if five days have passed, it would be a good time to remind the seller that they have unanswered messages. This question falls under Type 2  because its purpose is to improve the experience related to the interaction between buyers and sellers. For the buyer, this improves their experience by increasing the chances of receiving a quick response, avoiding long waiting times. For the seller, it acts as a useful reminder in case they forgot to reply, which could ultimately lead to a successful sale.
 
 ### Q5
-Which are the times when users browse or purchase products with most frecuency?
+Which are the times when users browse or purchase products with most frequency?
 
 **Context:** This is a Type 2 question because identifying which are the peak activity hours allows the platform to optimize user experience by making notifications and promotions to the users. If the highest concentration of users browsing and purchasing is during the evenings, sending reminders or targeted promotions by notifications could improve the user experience.
 
