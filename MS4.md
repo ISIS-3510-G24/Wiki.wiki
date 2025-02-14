@@ -136,7 +136,7 @@ How many days have passed since the interested person sent a message to the sell
 ### Q5
 Which are the times when users browse or purchase products with most frequency?
 
-**Context:** This is a Type 2 question because identifying which are the peak activity hours allows the platform to optimize user experience by making notifications and promotions to the users. If the highest concentration of users browsing and purchasing is during the evenings, the function of sending reminders or targeted promotions by notifications could improve the user experience.
+**Context:** This is a Type 2 question because identifying which are the peak activity hours allows the platform to optimize the user experience by making notifications and promotions to the users. If the highest concentration of users browsing and purchasing is during the evenings, the function of sending reminders or targeted promotions by notifications could improve the experience of each user.
 
 ## Type 3 Questions:
 
