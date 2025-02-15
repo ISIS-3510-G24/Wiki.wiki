@@ -256,7 +256,7 @@ The `main.dart` file is fundamental to the application, handling initialization 
 - **Network status monitoring** through `internetConnectionProvider`, displaying alerts when the connection is lost.  
 - **Lifecycle management** in `ParentWidget`, using `didChangeAppLifecycleState()` to perform tasks like updating statistics or clearing notifications when the app returns to the foreground.  
 
-Overall, `main.dart` serves as the **entry point** of the application, ensuring all services and configurations are properly established for a smooth user experience.  
+Overall, 'main.dart' serves as the **entry point** of the application, ensuring all services and configurations are properly established for a smooth user experience.  
 
 # 3. Business Questions
 
