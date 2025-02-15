@@ -122,99 +122,99 @@ The 'main' branch (which has not been updated for 3 years) contains 9039 lines o
 
 ## Code Structure  
 
-**Dart Code (`lib/`)**  
+### Dart Code (lib/)  
 
-The main Dart code resides in the `lib/` folder, which contains the core files of the application.  
+The main Dart code resides in the lib/ folder, which contains the core files of the application.  
 
-### **1.1 `lib/constants/`**  
+#### 1.1 lib/constants/  
 This directory holds constant values used throughout the app, such as colors and predefined texts.  
 
-- `color_constants.dart`: Defines the colors used in the user interface.  
-- `string_constants.dart`: Stores constant texts to avoid redundant code.  
+- 'color_constants.dart': Defines the colors used in the user interface.  
+- 'string_constants.dart': Stores constant texts to avoid redundant code.  
 
-**1.2 `lib/controllers/`**  
+#### 1.2 lib/controllers/  
 Contains the application's logic, including state management and change notifications.  
 
-- `path_notifier.dart`: Handles route changes within the app.  
+- 'path_notifier.dart': Handles route changes within the app.  
 
-**1.3 `lib/mappers/`**  
+#### 1.3 lib/mappers/  
 Defines how data is transformed between different formats.  
 
-- `path_mapper.dart`: Possibly converts paths or addresses into more manageable objects.  
+- 'path_mapper.dart': Possibly converts paths or addresses into more manageable objects.  
 
-**1.4 `lib/models/`**  
+#### 1.4 lib/models/  
 Holds the data structures used in the application.  
 
-**1.5 `lib/providers/`**  
+#### 1.5 lib/providers/  
 Manages global states and user preferences. Key files include:  
 
-- `duration_preference_provider.dart`: Stores session duration preferences.  
-- `stats_provider.dart`: Handles meditation statistics.  
+- 'duration_preference_provider.dart': Stores session duration preferences.  
+- 'stats_provider.dart': Handles meditation statistics.  
 
-**1.6 `lib/repositories/`**  
+#### 1.6 lib/repositories/  
 Responsible for accessing external data, authentication, and other services.  
 
-- `auth/`: Manages user authentication.  
-- `pack/`: Stores data about meditation packs.  
-- `track/`: Handles audio tracks for meditation sessions.  
+- 'auth/': Manages user authentication.  
+- 'pack/': Stores data about meditation packs.  
+- 'track/': Handles audio tracks for meditation sessions.  
 
-**1.7 `lib/routes/`**  
+#### 1.7 lib/routes/  
 Defines navigation between screens.  
 
-- `routes.dart`: Contains the application's route definitions.  
+- 'routes.dart': Contains the application's route definitions.  
 
-**1.8 `lib/services/`**  
+#### 1.8 lib/services/  
 Manages background processes and business logic.  
 
-- `stats_service.dart`: Handles usage statistics.  
-- `task_update_service.dart`: Manages update-related tasks within the app.  
+- 'stats_service.dart': Handles usage statistics.  
+- 'task_update_service.dart': Manages update-related tasks within the app.  
 
-**1.9 `lib/utils/`**  
+#### 1.9 lib/utils/  
 Contains utility functions and extensions.  
 
-- `validation_utils.dart`: Provides data validation functions.  
-- `stats_manager.dart`: Manages statistical calculations.  
+- 'validation_utils.dart': Provides data validation functions.  
+- 'stats_manager.dart': Manages statistical calculations.  
 
-**1.10 `lib/views/`**  
+#### 1.10 lib/views/  
 Contains the user interface (UI), organized into sections:  
 
-- `home/`: Main screen.  
-- `player/`: Audio player screen.  
-- `settings/`: Settings screen.  
-- `widgets/`: Reusable UI components like buttons and lists.  
-- `main.dart`: The main entry point for the Flutter application.  
+- 'home/': Main screen.  
+- 'player/': Audio player screen.  
+- 'settings/': Settings screen.  
+- 'widgets/': Reusable UI components like buttons and lists.  
+- 'main.dart': The main entry point for the Flutter application.  
 
 ---
 
-**Kotlin Code (`android/`)**  
+### Kotlin Code (android/)  
 
-The `android/` folder contains Android configurations and Kotlin classes (7.5%), including:  
+The android/ folder contains Android configurations and Kotlin classes (7.5%), including:  
 
-- `MainActivity.kt`: The main entry point for Android.  
-- `AudioPlayerService.kt`: Manages background audio playback.  
-
----
-
-**Swift and Objective-C Code (`ios/`)**  
-
-The `ios/` folder contains iOS configurations with Swift and Objective-C files, including:  
-
-- `AppDelegate.swift`: Handles initial iOS setup.  
-- `Runner.entitlements`: Manages app permissions for iOS.  
+- 'MainActivity.kt': The main entry point for Android.  
+- 'AudioPlayerService.kt': Manages background audio playback.  
 
 ---
 
-## **Important Folders**  
+### Swift and Objective-C Code (ios/)  
 
-- `.github/` and `.run/` → Configuration for GitHub workflows.  
-- `android/` → Android-specific code and configurations.  
-- `ios/` → iOS-specific code and configurations.  
-- `assets/` → Stores images, fonts, and other graphic resources.  
-- `test/` → Contains automated tests written in Dart.  
+The ios/ folder contains iOS configurations with Swift and Objective-C files, including:  
 
-## **Branches** 
+- 'AppDelegate.swift': Handles initial iOS setup.  
+- 'Runner.entitlements': Manages app permissions for iOS.  
 
-**Most Recent Branches**  
+---
+
+## Important Folders  
+
+- '.github/' and '.run/' → Configuration for GitHub workflows.  
+- 'android/' → Android-specific code and configurations.  
+- 'ios/' → iOS-specific code and configurations.  
+- 'assets/' → Stores images, fonts, and other graphic resources.  
+- 'test/' → Contains automated tests written in Dart.  
+
+## Branches  
+
+### Most Recent Branches  
 
 - **develop**: Last updated 3 days ago (main development branch).  
 - **widget**: Last updated 3 months ago.  
@@ -222,41 +222,41 @@ The `ios/` folder contains iOS configurations with Swift and Objective-C files, 
 - **lines**: Last updated 4 months ago.  
 - **feature/update-ios**: Last updated 11 months ago.  
 
-**Main Branch (`master`)**  
+### Main Branch (master)  
 - Last updated 3 years ago, with **1234 commits**.  
 
-In the active branches filter, the **widget** and **revenue** branches appear:
+In the active branches filter, the **widget** and **revenue** branches appear:  
 
 <img width="1128" alt="Image" src="https://github.com/user-attachments/assets/f3c98a59-257d-4d8a-824c-003f4c625b3e" />
 
-**About the `widget` Branch**  
+### About the widget Branch  
 
-The `widget` branch is one of the most active in the repository and focuses on the implementation and improvement of widgets in iOS. Developers have been working on new functionalities for the app's widgets, enhancing the interface and adding key data such as audio progression. Some notable changes include:  
+The widget branch is one of the most active in the repository and focuses on the implementation and improvement of widgets in iOS. Developers have been working on new functionalities for the app's widgets, enhancing the interface and adding key data such as audio progression. Some notable changes include:  
 
 - **Added support for widgets in iOS.**  
 - **UI improvements**, including colors, fonts, and element layout.  
-- **Incorporation of `audioCompleted` data**, which may be related to tracking meditation session completion.  
-- **Creation of a "Small Widget"**, possibly a compact widget displaying summarized information.  
-- **Frequent synchronization with the `develop` branch**, indicating the integration of recent changes from the main development version.  
+- **Incorporation of 'audioCompleted' data**, which may be related to tracking meditation session completion.  
+- **Creation of a 'Small Widget'**, possibly a compact widget displaying summarized information.  
+- **Frequent synchronization with the develop branch**, indicating the integration of recent changes from the main development version.  
 - **Optimized background updates for the widget.**  
 
-**About the `revenue` Branch**  
+### About the revenue Branch  
 
 This branch includes modifications to the app’s code and structure, with the most significant changes being:  
 
 - **Integration of new monetization strategies or improvements in the revenue model.**  
 - **Compatibility with widgets**, as this branch has also received commits related to widget implementation.  
 
-**Key Functionalities**  
+### Key Functionalities  
 
-The `main.dart` file is fundamental to the application, handling initialization and configuration of essential services. It ensures proper setup for a seamless user experience by managing:  
+The 'main.dart' file is fundamental to the application, handling initialization and configuration of essential services. It ensures proper setup for a seamless user experience by managing:  
 
-- **Audio service initialization** via `initializeAudioService()`, adapting it for different platforms.  
-- **Deep link handling** with `_initDeepLinks()`, enabling navigation to specific screens based on external links.  
+- **Audio service initialization** via 'initializeAudioService()', adapting it for different platforms.  
+- **Deep link handling** with '_initDeepLinks()', enabling navigation to specific screens based on external links.  
 - **Network status monitoring** through `internetConnectionProvider`, displaying alerts when the connection is lost.  
 - **Lifecycle management** in `ParentWidget`, using `didChangeAppLifecycleState()` to perform tasks like updating statistics or clearing notifications when the app returns to the foreground.  
 
-Overall, 'main.dart' serves as the **entry point** of the application, ensuring all services and configurations are properly established for a smooth user experience.  
+Overall, `main.dart` serves as the **entry point** of the application, ensuring all services and configurations are properly established for a smooth user experience.   
 
 # 3. Business Questions
 
