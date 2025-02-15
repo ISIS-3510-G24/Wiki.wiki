@@ -189,6 +189,8 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 
 ![Image](https://github.com/user-attachments/assets/810c9e75-8924-460e-9aad-d55aef944139)
 
+![Image](https://github.com/user-attachments/assets/219afa75-cfbb-4c39-844b-04c840beb91f)
+
 - **Data Sources:** (Mention if they are from the designed solution or publicly available)
 - **Mapping to Business Questions:** (Ensure all 10 questions are reflected)
 
