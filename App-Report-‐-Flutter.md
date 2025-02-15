@@ -74,6 +74,8 @@ The app has gained popularity due to its simplicity, high-quality content, and c
 
 # 2. App Repository
 
+## General information
+
 **Name:** Medito  
 
 **LINK:** [https://github.com/meditohq/medito-app](https://github.com/meditohq/medito-app)  
