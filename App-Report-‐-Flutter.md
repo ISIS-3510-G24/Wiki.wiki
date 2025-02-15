@@ -74,6 +74,20 @@ The app has gained popularity due to its simplicity, high-quality content, and c
 
 # 2. App Repository
 
+**Name:** Medito  
+
+**LINK:** [https://github.com/meditohq/medito-app](https://github.com/meditohq/medito-app)  
+
+**Description:** Free meditation app developed with Flutter. Available on Android and iOS.  
+
+**Commits:** 2394  
+
+<img width="358" alt="Image" src="https://github.com/user-attachments/assets/f236869e-dad0-4318-be97-02970062ba5b" />
+
+
+**Details:**  
+Medito is an application primarily developed in Dart with Flutter, integrating support for both Android and iOS. Active development takes place in the `develop` branch, while the `master` branch has not been updated for three years. The project follows a well-organized modular structure, with separate repositories, services, and controllers. It has an active community and consistent contributors.
+
 # 3. Business Questions
 
 ## Type 2
