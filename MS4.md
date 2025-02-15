@@ -121,9 +121,9 @@ This question aims to assess the performance of UniMarket's search functionality
 ## Type 2 Questions:
 
 ### Q2
-What are the average ratings of the product sellers?
+How many negative ratings has a seller received consecutively?
 
-**Context:** This is a Type 2 question (Direct user experience improvement) since the information gathered regarding seller ratings can be shown to the customers as they browse the marketplace. The clients will in turn make more informed decisions regarding seller quality when looking for products and their purchasing experience will be improved.
+**Context:** This is a Type 2 question (Direct user experience improvement) since the information gathered regarding seller ratings can be used to improve the customer's purchasing experience. If the customer is looking at a product and that product's seller has obtained multiple negative ratings in a row, a warning is shown to the client, so that they can make an informed decision regarding whether or not it's viable to purchase from that specific seller.
 
 
 ### Q3
