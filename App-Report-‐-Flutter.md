@@ -90,7 +90,7 @@ Medito is an application primarily developed in Dart with Flutter, integrating s
 
 <img width="358" alt="Image" src="https://github.com/user-attachments/assets/f236869e-dad0-4318-be97-02970062ba5b" />
 
-**Graph of commits made weekly from 16 nov 2019 to 8 feb 2025
+**Graph of commits made weekly from 16 nov 2019 to 8 feb 2025**
 
 <img width="478" alt="Image" src="https://github.com/user-attachments/assets/3510dd2a-3e54-480f-b33c-ac1c4947f123" />
 
