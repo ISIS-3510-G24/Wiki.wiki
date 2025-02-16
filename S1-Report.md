@@ -231,6 +231,55 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 
 # 8. Functional Scenarios
 
+## **Functional Scenario 1: Maria's Course Material Resale**
+**Persona:** Maria, 21 years old, an economics student who wants to sell her old course materials.  
+
+**Scenario:** Maria wants to sell her used textbooks and class notes to help fund her next semester’s materials.  
+
+### **Steps:**  
+1. Maria logs into UniMarket and navigates to the "Sell" section.  
+2. She uploads photos, writes a description, and tags the items under "Economics 101" for better visibility.  
+3. She sets a price and selects a delivery method (meet-up or on-campus drop-off).  
+4. Once the listing is live, Maria shares it in relevant student WhatsApp groups for better reach.  
+5. She tracks buyer interest and negotiates prices through the in-app chat.  
+**Goal:** Maria successfully sells her course materials, making money while helping other students save.  
+
+---
+
+## **Functional Scenario 2: Daniel Finds a Budget-Friendly Laptop for His Classes**  
+**Persona:** Daniel, 23 years old, an engineering student looking for an affordable used laptop.  
+
+**Scenario:** Daniel needs a second-hand laptop for his coding classes but wants to find a good deal from a reliable seller.  
+
+### **Steps:**  
+1. He logs into UniMarket and searches for "MacBook Air" using price and seller rating filters.  
+2. He browses listings, checks seller reviews, and shortlists potential options.  
+3. He messages two sellers to ask about battery life and any included accessories.  
+4. After negotiating, he secures a laptop at a great price and selects "Meet-up at Library" for pick-up.  
+5. He pays securely through UniMarket, ensuring a safe transaction.  
+**Goal:** Daniel successfully finds a budget-friendly laptop without the risks of buying from unverified sources.  
+
+
 # 9. Quality Scenarios
+
+# 📌 Quality Attribute Scenarios for UniMarket  
+
+## **Quality Scenario 1: Handling Poor Internet Connectivity During Checkout**  
+| **Scenario name** | Payment interrupted due to poor internet connection |
+|-------------------|-----------------------------------------------------|
+| **Quality attributes** | Eventual connectivity, resilience |
+| **App status and context** | A student is purchasing a textbook and has reached the final checkout step when their internet connection weakens. |
+| **Changes in the context** | The WiFi disconnects, leaving the student unsure if the payment was completed. |
+| **System reaction** | The app detects the connection loss and saves the payment attempt locally. It retries processing the payment automatically when the connection is restored and notifies the user of the status to prevent duplicate charges. |
+
+---
+
+## **Quality Scenario 2: App Performance with Large Image Listings**  
+| **Scenario name** | Performance issues when loading many product images |
+|-------------------|---------------------------------------------------|
+| **Quality attributes** | Performance, responsiveness |
+| **App status and context** | A student is browsing listings with high-resolution images, scrolling quickly through multiple categories. |
+| **Changes in the context** | The app starts consuming too much memory, causing lag or potential crashes on low-end devices. |
+| **System reaction** | UniMarket optimizes resource usage by dynamically loading lower-resolution thumbnails first. It only fetches full-resolution images when the user clicks on a listing, improving performance and preventing app crashes. |
 
 # 10. Video
