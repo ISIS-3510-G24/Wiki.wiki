@@ -77,20 +77,120 @@ UniMarket is **more than just a marketplace**—it is a **community-driven solut
 
 With **UniMarket, students gain access to a smarter, safer, and more efficient way to manage their academic resources** while fostering a **sustainable, student-powered economy**. 🚀
 
-# Business Questions
-## Type 1 Questions
+# 2. Problems-Alternative-Solutions (PAS) Artifact
+
+| **#** | **Problem**                                              | **Alternative Solutions**                                        |
+|:-----:|----------------------------------------------------------|------------------------------------------------------------------|
+| 1     | High cost of academic materials                          | Buying second-hand books from peers or bookstores               |
+| 2     | Difficulty finding course-specific resources            | Searching through multiple unorganized social media groups even the ones that have nothing to do with selling, like the DISC Group     |
+| 3     | Lack of trust in peer-to-peer transactions              | Meeting in person before purchasing to verify items (which can be dangerous)             |
+| 4     | Scattered listings across different platforms            | Using spreadsheets to track materials from various groups       |
+| 5     | No centralized marketplace for university needs          | Creating student-run Telegram or WhatsApp groups                |
+| 6     | Risk of scams or unreliable sellers                      | Relying on personal referrals for trusted sellers from friends              |
+| 7     | Inability to compare prices easily                       | Manually checking prices on multiple platforms                  |
+| 8     | Difficulty tracking personal transactions               | Keeping paper receipts or screenshots of purchase agreements    |
+| 9     | Limited access to second-hand materials                 | Visiting physical campus bulletin boards for listings (like the ones in the 5th floor of the W building          |
+| 10    | Lack of verification for student status                 | Requesting student ID photos for verification in transactions or trusting the word  |
+| 11    | No secure payment system                                | Using cash payments or informal mobile transfers like Nequi               |
+| 12    | Limited awareness of available academic resources       | Word-of-mouth recommendations among classmates                  |
+
+# 3. Context Canvas
+
+To open in a new tab, click the [full link](https://drive.google.com/file/d/1o_ID-6FYZHZP6L9jWo6JErZUbYdMVjO4/view?usp=sharing) and then press "Open in draw.io".
+
+![Image](https://github.com/user-attachments/assets/380d2608-a461-469e-b219-f177336c3060)
+
+# 4. Personas
+
+## Analytics Persona
+
+To open in a new tab, click the [full link](https://drive.google.com/file/d/1RzOBkGuZ3C4XtweGfwoaSQcvwIxK46Em/view?usp=drive_link) and then press "Open in Draw.io".
+
+![analyticsPersona drawio](https://github.com/user-attachments/assets/060a0df5-9ec7-48be-bbfc-45c91c3a4df5)
+
+
+# 6. Business Questions
+
+## Type 1 Questions:
+
+### Q1
+What is the average response time for search queries and how does it fluctuate during peak usage hours?
+
+**Context:**
+This question aims to assess the performance of UniMarket's search functionality, a critical feature for students looking for academic materials quickly. By analyzing the average response time and identifying fluctuations during high-traffic periods, the development team can detect performance bottlenecks. This insight will help prioritize optimizations to ensure a smooth and efficient search experience, even when user activity peaks, thus enhancing overall app usability and user satisfaction.
+
 ### Q2
 What is the average crash rate per 1,000 sessions, and does it vary by device type or OS version?
 
 **Context:**
 This question focuses on identifying the app’s stability across different devices and operating systems. By analyzing crash rates relative to user sessions, the development team can detect patterns tied to specific devices or OS versions, helping prioritize bug fixes for the most affected users.
 
-## Type 5 Questions
+
+## Type 2 Questions:
+
+### Q3
+How many negative ratings has a seller received consecutively?
+
+**Context:** This is a Type 2 question (Direct user experience improvement) since the information gathered regarding seller ratings can be used to improve the customer's purchasing experience. If the customer is looking at a product and that product's seller has obtained multiple negative ratings in a row, a warning is shown to the client, so that they can make an informed decision regarding whether or not it's viable to purchase from that specific seller.
+
+
+### Q4
+How long does it take on average for a seller to successfully sell an item?
+
+**Context:** This is a Type 2 question (Direct user experience improvement) because understanding the average time it takes to sell an item can help identify potential pain points in the selling process. If items take too long to sell, improvements can be made to increase visibility, enhance search filters, or suggest optimal pricing strategies. By reducing the time it takes for sellers to find buyers, the marketplace will become more efficient and user-friendly.
+
+### Q5
+How many days have passed since the interested person sent a message to the seller and has not received a response?
+
+**Context:** For example, if five days have passed, it would be a good time to remind the seller that they have unanswered messages. This question falls under Type 2  because its purpose is to improve the experience related to the interaction between buyers and sellers. For the buyer, this improves their experience by increasing the chances of receiving a quick response, avoiding long waiting times. For the seller, it acts as a useful reminder in case they forgot to reply, which could ultimately lead to a successful sale.
+
+### Q6
+Which are the times when users browse or purchase products with most frequency?
+
+**Context:** This is a Type 2 question because identifying which are the peak activity hours allows the platform to optimize the user experience by making notifications and promotions to the users. If the highest concentration of users browsing and purchasing is during the evenings, the function of sending reminders or targeted promotions by notifications could improve the experience of each user.
+
+## Type 3 Questions:
+
+### Q7
+Which communication methods do users prefer when interacting with buyers or sellers, and how does this impact engagement on the platform?
+
+**Context:** This is a Type 3 question (New or deprecated/updated features) because it helps analyze how users currently communicate within the marketplace and whether the existing methods are effective. By identifying whether users prefer external messaging apps (e.g., WhatsApp, Facebook Messenger) or in-app contact features, the platform can determine if enhancements are needed. Understanding user preferences in communication will allow the marketplace to introduce updates or remove underused features, ultimately improving transaction completion rates and user engagement.
+
+### Q8
+Which product categories have fewer active listings and lower sales in the last month?
+
+**Context:** This is a Type 3 question because it provides key insights for making strategic business decisions.
+If certain categories show low activity and sales, the company can assess whether it would be beneficial to remove them or adjust the platform to improve their visibility. For example, the algorithm displaying categories could be modified to highlight products with less exposure, encouraging more sales.
+
+### Q9
+What percentage of users interact with product-based recommendations and how does this impact their purchasing intentions?
+
+**Context:** This is a Type 3 question because analyzes with detail whether the recommendation system is effective or needs updates. If users click on recommended products with certain frequency and make purchases, the algorithm could be specialized according to the filters of each user. However, if recommendations are generally ignored it may indicate a need for improvements in terms of how these are shown in the application.
+
+
+## Type 4 Question:
+
+### Q10
+What are the products with the lowest amounts of engagement in regards to their position in the marketplace feed?
+
+**Context:** This question is a Type 4 (Benefits from data) because the information gathered for this question can be used to find products that don't have good engagement. With this information, it is possible to offer these sellers an option to pay a certain fee to bump up their products in the feed's priority, creating a new revenue opportunity for the business.
+
+
+## Type 5 Questions:
+
+### Q11
+How do seasonal changes in academic schedules impact user activity, and what features should be prioritized during these periods?
+
+**Context:**
+This question addresses Type 2 (Direct User Experience Improvement) and Type 3 (Features Analysis). It aims to identify patterns in user activity based on the academic calendar to determine which features are most valuable during specific periods (e.g. registration period, final exams season, midterms week, short 1 week vacations). This helps prioritize development and marketing efforts aligned with user needs (This could also be interpreted as a Type 4 question).
+
 ### Q12
 Which types of products are most frequently exchanged or traded, and how can this data be used to attract sponsorships from relevant brands?
 
 **Context:**
 This question identifies popular product categories (Type 3), our search feature results (Type 3) and other features like _Ask & Offer_ to understand trends in student buying behavior. By analyzing transaction data, the business can pinpoint which items are in high demand. For example, if a large number of backpacks are being bought and sold, UniMarket could approach a brand like _Totto_ for a sponsorship deal. In return, _Totto_ could list 10 of their products directly on the marketplace, gaining visibility among the student audience while providing UniMarket with an additional revenue stream.
+
+
 
 # Business Model
 
