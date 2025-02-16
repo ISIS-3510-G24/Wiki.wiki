@@ -262,8 +262,6 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 
 # 9. Quality Scenarios
 
-# 📌 Quality Attribute Scenarios for UniMarket  
-
 ## **Quality Scenario 1: Handling Poor Internet Connectivity During Checkout**  
 | **Scenario name** | Payment interrupted due to poor internet connection |
 |-------------------|-----------------------------------------------------|
