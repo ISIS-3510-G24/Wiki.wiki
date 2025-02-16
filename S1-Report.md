@@ -47,9 +47,17 @@ The main way in which we tackle the problem is by presenting a unified place whe
 
 Our main focuses are the **Ask & Offer** feature (At the left), where we can **ask** if anyone has some product and if more people need it they can vote it to go up (kind off like Reddit), then those are opportunities for the sellers, that can then **offer** those products or even make bulk deals via chat with the interested people. We also have the explore feature which is similar to a social media feed, where you can see the latest items posted by people (At the right).
 
+## Business Model 
+`Sustainable & Scalable Growth` 
+
+UniMarket operates on a **multi-stream revenue model** (more on that later) designed to keep the platform **affordable for students while ensuring long-term sustainability**. By leveraging **transaction-based fees, brand sponsorships, and premium services**, the marketplace generates revenue without compromising its mission of providing **cost-effective academic resources**.  
+
+With **strategic partnerships and user-driven monetization**, UniMarket balances **profitability with accessibility**, creating a **self-sustaining ecosystem** that benefits both students and businesses. 
+
+
 ## Revenue Model
 
-To sustain operations and ensure continuous improvements, UniMarket employs a **multi-stream revenue model**:
+As we've previously stated, to sustain operations and ensure continuous improvements, UniMarket employs a **multi-stream revenue model**:
 
 1. **Transaction Fees**: A **small commission on sales** to cover operational costs and enhance platform features.  
 2. **Sponsored Listings**: Sellers and brands can **pay to promote** their listings, gaining visibility among students.  
@@ -225,6 +233,4 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 
 # 9. Quality Scenarios
 
-# 10. Business Model
-
-# 11. Video
+# 10. Video
