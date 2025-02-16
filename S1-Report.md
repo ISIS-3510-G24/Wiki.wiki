@@ -102,11 +102,33 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1o_I
 
 # 4. Personas
 
+## Prospective Personas (2 for Group of 5)
+![image](https://github.com/user-attachments/assets/cfbcb0fe-0b0a-4bc0-aeb9-d7d9d3676abf)
+
+![persona drawio](https://github.com/user-attachments/assets/2358299b-be72-48b9-b004-dee93ed24885)
+
+
 ## Analytics Persona
 
 To open in a new tab, click the [full link](https://drive.google.com/file/d/1RzOBkGuZ3C4XtweGfwoaSQcvwIxK46Em/view?usp=drive_link) and then press "Open in Draw.io".
 
 ![analyticsPersona drawio](https://github.com/user-attachments/assets/060a0df5-9ec7-48be-bbfc-45c91c3a4df5)
+
+# 5. Empathy Maps
+
+Understanding our users is key to creating a platform that truly meets their needs. Here are the empathy maps that help us define our users behaviors.
+
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/ebc73037-5000-4817-a1b0-bcd2f75ade60" width="500px"><br><br>
+    <img src="https://github.com/user-attachments/assets/c2e4d8ab-4643-4092-a8fb-212caf43f4a8" width="500px"><br><br>
+    <img src="https://github.com/user-attachments/assets/20afe16a-c97d-4ce0-82c6-5309f52247d6" width="500px"><br><br>
+    <img src="https://github.com/user-attachments/assets/6a9e4ae0-895e-4e53-8721-f14ccccaa9cc" width="500px"><br><br>
+    <img src="https://github.com/user-attachments/assets/f69aa330-2f7b-4259-a9ab-1465c3e5c259" width="500px"><br><br>
+    <img src="https://github.com/user-attachments/assets/eab39ede-21f5-4aa2-a519-4ffba86f3554" width="500px"><br><br>
+
+
+</div>
+
 
 
 # 6. Business Questions
@@ -190,8 +212,19 @@ Which types of products are most frequently exchanged or traded, and how can thi
 **Context:**
 This question identifies popular product categories (Type 3), our search feature results (Type 3) and other features like _Ask & Offer_ to understand trends in student buying behavior. By analyzing transaction data, the business can pinpoint which items are in high demand. For example, if a large number of backpacks are being bought and sold, UniMarket could approach a brand like _Totto_ for a sponsorship deal. In return, _Totto_ could list 10 of their products directly on the marketplace, gaining visibility among the student audience while providing UniMarket with an additional revenue stream.
 
+# 7. VD Map
+
+### **Visualization Design (VD) Map**
+
+To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCcqYgy_MpOtrZz9rRRCCmiyKKdSNjJD/view?usp=sharing) and then press "Open in draw.io".
 
 
-# Business Model
+![Image](https://github.com/user-attachments/assets/7909e2db-3c56-4c14-8555-c3415ecc88f6)
 
-# Video
+# 8. Functional Scenarios
+
+# 9. Quality Scenarios
+
+# 10. Business Model
+
+# 11. Video
