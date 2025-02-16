@@ -1,36 +1,14 @@
 # 1. Problem and Proposed Solution Description
 
 ## Problem Description
+University students frequently struggle with **high costs and limited availability of academic materials**. Many essential resources, such as textbooks, calculators, and lab equipment, are purchased for specific courses but are quickly **forgotten or discarded** after use. Meanwhile, new students find it **difficult and expensive** to obtain these same materials.  
 
-<div align="center">
-  <table>
-    <tr>
-      <td width="25%" valign="top" align="center">
-        <img src="https://i.pinimg.com/originals/47/af/82/47af824852bb6fb9f31e13d3e76a86be.gif" width="120"><br><br>
-        <img src="https://i.gifer.com/ZgRn.gif" width="120"><br><br>
-        <img src="https://img.pikbest.com/png-images/20191028/push-shopping-cart-to-woman-gif_2515298.png!bw700" width="120"><br><br>
-        <img src="https://media1.giphy.com/media/QtmE3dSdMTfQOLXRjk/giphy.gif?cid=6c09b9526a4ylb1hnc59ubvetrqkld1m1iocx6bk2uyvz7ju&ep=v1_internal_gif_by_id&rid=giphy.gif&ct=s" width="120">
-      </td>
-      <td width="75%" valign="top">
-        <p>
-          In university communities, academic materials are often <b>underutilized</b> and <b>wasted</b>. Students purchase textbooks, calculators, lab equipment, and other resources for specific courses, but once the semester ends, these materials are often forgotten, stored away, or even discarded. This leads to <b>unnecessary waste</b> and <b>financial strain</b> on students who continuously need to buy new supplies.
-        </p>
-        <p>
-          Additionally, finding specific course-related materials is a challenge. Students rely on disorganized channels like social media groups or messaging apps, where listings are hard to track, unverified, and lack a secure transaction process. These platforms are not designed to meet the unique needs of academic environments, resulting in:
-        </p>
-        <ul>
-          <li><b>Lack of trust</b> in peer-to-peer transactions.</li>
-          <li><b>High costs</b> for new materials when affordable second-hand options are hard to find.</li>
-          <li><b>Inefficient search processes</b>, making it difficult to locate resources tailored to specific courses.</li>
-          <li><b>Risk of scams or unreliable sellers</b> in informal buying and selling spaces.</li>
-        </ul>
-        <p>
-          This fragmented and unreliable system affects both students' financial well-being and the sustainability of academic resources within the university community.
-        </p>
-      </td>
-    </tr>
-  </table>
-</div>
+Existing alternatives, such as **social media groups**, are **disorganized, unverified, and unreliable**. Users face:
+- **Scams** and untrustworthy transactions.  
+- **Lack of structured filtering** by course, major, or department.  
+- **Inconvenient logistics** for securing and exchanging items.  
+
+This inefficient system results in **waste, financial strain, and frustration** among students who need a smarter, **community-driven** alternative.
 
 
 ---
@@ -80,6 +58,10 @@ To sustain operations and ensure continuous improvements, UniMarket employs a **
 5. **Premium Subscription** (Optional): Power users (frequent sellers/buyers) can **unlock advanced features** such as priority listings, analytics on sales, and enhanced search filters.  
 
 These revenue streams ensure a **sustainable** and **scalable** business model while maintaining an affordable platform for students.
+
+<p align="center">
+<img src="https://github.com/user-attachments/assets/d94799bf-b5ed-46b0-a2bc-f435ef0d0e33" width="60%"><br>
+</p>
 
 ---
 
