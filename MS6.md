@@ -4,6 +4,19 @@
 
 Our solution stands out due to its **Find & Offer** feature, which redefines how students buy and sell academic materials. Unlike existing platforms where users passively browse listings, **Find & Offer** allows students to **proactively request specific items** they need. This creates a **dynamic two-way marketplace**, where sellers can directly respond to demand instead of waiting for buyers to find their listings.
 
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/294e5d11-832a-4b7d-aa3a-719de16a830e" width="300">
+      </td>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/d56fafc7-7e81-4bcc-aa15-2d30d1bda914" width="300">
+      </td>
+    </tr>
+  </table>
+</div>
+
 ### Key Differentiators:
 - **Find & Offer Mechanism:** Buyers post what they are looking for, and sellers can respond with relevant offers, increasing the chances of successful transactions.
 - **Optimized for Academic Needs:** Unlike generic marketplaces, our platform is tailored for university students, ensuring relevant listings and better user experiences.
