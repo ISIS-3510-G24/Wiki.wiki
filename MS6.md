@@ -125,6 +125,8 @@ By keeping the UI clean and structured while allowing **organic variation in ima
 
 #### Navigation Type
 
+<img width="714" alt="Screenshot 2025-02-19 at 3 37 42 PM" src="https://github.com/user-attachments/assets/b6f2f601-2cc9-472c-a4e6-319a67990e08" />
+
 The app uses a **bottom navigation bar** with five key sections:
 
 1. **Orders:** Tracks purchase and sales history.  
@@ -136,11 +138,16 @@ The app uses a **bottom navigation bar** with five key sections:
 This structure provides **quick access** to the most important features.
 
 #### User Interaction Flow**
+
+<img width="734" alt="Screenshot 2025-02-19 at 3 38 49 PM" src="https://github.com/user-attachments/assets/58985efc-2592-4c9b-ad25-bdf9a894a67b" />
+
 - Users can seamlessly transition between sections using the bottom navigation bar.  
 - Key interactions, such as **searching for products, sending requests, chatting with sellers, and making purchases**, are designed to require minimal steps.  
 - The user flow prioritizes efficiency, ensuring a **frictionless buying and selling experience**.  
 
 #### Accessibility Considerations**
+<img width="312" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/5bbe9449-a809-4290-ab14-aaa184693cbf" />
+
 - **Structured grid layout** enhances readability and organization.  
 - **High contrast design** ensures visibility across different lighting conditions.  
 - **Filled icons** improve recognition and usability, especially for quick interactions.  
