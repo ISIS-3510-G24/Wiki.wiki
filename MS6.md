@@ -88,18 +88,61 @@ Unlike icons, which are standardized, product images are uploaded by students, m
 By keeping the UI clean and structured while allowing **organic variation in images**, UnniMarket balances **user-generated content with design harmony**, making it both **functional and visually appealing**.
 
 
-## 2.4 UI Prototype
-- **Link to Prototype:** Provide a link to the interactive UI prototype
-- **Screens Overview:** Briefly describe key screens included in the prototype
-- **User Flow:** Explain the logic behind how users navigate through the app
+## UI Prototype
 
-## 2.5 Navigational Patterns
-- **Navigation Type:** Describe whether the app uses a bottom navigation bar, hamburger menu, tabbed navigation, or another pattern
-- **User Interaction Flow:** Explain how users transition between screens and access key features
-- **Accessibility Considerations:** Mention any design choices that improve usability for all users, including those with disabilities
+### Link
+[Link to the interactive UI prototype](https://www.figma.com/proto/rYDbJjFMD5K9652N6yszKS/Mockup-UniMarket?node-id=0-1&t=Xhw7yV66zmxKgTbN-1)
+
+### User Flow and Screens Overview
+
+<img width="815" alt="Screenshot 2025-02-19 at 3 28 25 PM" src="https://github.com/user-attachments/assets/7a35db29-07fc-4bb7-ab24-42f7bfa1154d" />
+
+#### **1.1 Onboarding and Authentication**
+- Users start with an **onboarding** process that highlights the app’s main features.
+- They proceed to the **login screen**, where they authenticate using their credentials.
+
+#### **1.2 Home Screen and Exploration**
+- After logging in, users land on the **home screen**, which displays relevant product recommendations.
+- The **"Perfect for you"** section suggests items based on user preferences.
+- Recently viewed products are listed for quick access.
+
+#### **1.3 Search and Product Discovery**
+- Users can navigate to the **search screen** via the navigation bar or the search icon to look for specific items.
+- The **Find & Offer** feature allows users to post product requests, enabling a more dynamic marketplace.
+
+#### **1.4 Interaction with Sellers and Buyers**
+- Once users find an item of interest, they can access the **product details page**.
+- They can initiate a **chat** with the seller to ask questions or negotiate the price.
+- The **orders section** helps users track their purchases.
+
+#### **1.5 Settings and Feedback**
+- Users can navigate to the **settings section** to modify preferences.
+- They can also submit **feedback**, contributing to the platform's improvement.
 
 ---
 
-# Additional Notes
-- If needed, attach screenshots or links to design references
-- Ensure that all UI/UX decisions align with the app’s value proposition and user needs
+### Navigation and Accessibility
+
+#### Navigation Type
+
+The app uses a **bottom navigation bar** with five key sections:
+
+1. **Orders:** Tracks purchase and sales history.  
+2. **Find & Offer:** Allows users to post product requests.  
+3. **Explore:** Home screen for browsing products and personalized recommendations.  
+4. **Chat:** Direct messaging between buyers and sellers.  
+5. **Profile:** User settings and account details.  
+
+This structure provides **quick access** to the most important features.
+
+#### User Interaction Flow**
+- Users can seamlessly transition between sections using the bottom navigation bar.  
+- Key interactions, such as **searching for products, sending requests, chatting with sellers, and making purchases**, are designed to require minimal steps.  
+- The user flow prioritizes efficiency, ensuring a **frictionless buying and selling experience**.  
+
+#### Accessibility Considerations**
+- **Structured grid layout** enhances readability and organization.  
+- **High contrast design** ensures visibility across different lighting conditions.  
+- **Filled icons** improve recognition and usability, especially for quick interactions.  
+- **Clear spacing and visual hierarchy** prevent clutter and improve user experience.  
+- **Screen reader compatibility** (alt text) ensures the app is accessible to users with disabilities.  
