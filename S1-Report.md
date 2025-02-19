@@ -276,7 +276,7 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 
 ---
 
-## **Functional Scenario 5: Purchase notifications**
+## **Functional Scenario 4: Purchase notifications**
 **Persona:** Lucho, a 21 year old Mechanical Engineering major that is trying to ease his academic expenses by selling unused electrical components.
 
 **Scenario:** Lucho has been using UniMarket on-and-off, and has offered several electronic components for sale in the marketplace. He is now receiving a notification on his phone regarding someone who just purchased an ODrive motor controller that was listed for sale
@@ -309,5 +309,26 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 | **App status and context** | A student is browsing listings with high-resolution images, scrolling quickly through multiple categories. |
 | **Changes in the context** | The app starts consuming too much memory, causing lag or potential crashes on low-end devices. |
 | **System reaction** | UniMarket optimizes resource usage by dynamically loading lower-resolution thumbnails first. It only fetches full-resolution images when the user clicks on a listing, improving performance and preventing app crashes. |
+
+---
+
+## **Quality Scenario 3: Night Theme**  
+| **Scenario name** | Reduced enironmental light when accessing the app at nightime |
+|-------------------|---------------------------------------------------|
+| **Quality attributes** | User experience |
+| **App status and context** | A student is browsing the app, and the system clock just updated to 6:00PM |
+| **Changes in the context** | The environment around the user is quickly getting less and less envionmental lightning, making the white background straining for the eyes |
+| **System reaction** | The app automatically changes from light to dark theme as soon as it is nighttime, reducing eye fatigue on the user and allowing them to have an easier time using the app. |
+
+---
+
+## **Quality Scenario 4: Timeout error at the moment of doing a request to the backend**  
+| **Scenario name** | Timeout fallback to avoid having a request loading for an unlimited amount of time |
+|-------------------|---------------------------------------------------|
+| **Quality attributes** | Usability, responsiveness |
+| **App status and context** | A user is browsing the app, and they click on a product listed for sale to check it out. There is an error while loading and sending the request, but on the User Interface, a loading card appeared and is not fading away until the request gets a response. Since the response is never arriving, this loading card could keep going for an indefinite amount of time. |
+| **Changes in the context** | Some time passes (in seconds). |
+| **System reaction** | The app automatically keeps a timer since the press of the button by the user. If the timer goes over a specific threshold, the request will get nulled and the app will display a Timeout error as fallback, but returning control to the user to try clicking on the button again or checking something else on the app. |
+
 
 # 10. Video
