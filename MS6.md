@@ -40,7 +40,10 @@ This palette ensures a **modern, functional, and visually harmonious experience*
 
 
 ## Fonts (Text)
-<img width="312" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/e090e5ee-1707-4a74-8bc6-419e50ef1b6b" />
+
+<p align="center"> 
+<img width="500" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/e090e5ee-1707-4a74-8bc6-419e50ef1b6b" />
+</p>
 
 We selected **Inter** as our primary typeface for its **high readability, modern aesthetic, and flexibility**.
 
@@ -55,7 +58,9 @@ We selected **Inter** as our primary typeface for its **high readability, modern
 
 ### Icons
 
-<img width="312" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/346f198b-a665-4cfa-80a6-ae2bba6141d5" />
+<p align="center">
+<img width="500" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/346f198b-a665-4cfa-80a6-ae2bba6141d5" />
+</p>
 
 We chose **filled icons** over outlined icons because they provide **better visibility, clarity, and a stronger visual impact**.
 
@@ -79,8 +84,9 @@ For UnniMarket, we chose to use **real-world images** instead of illustrations o
 
 ### Consistency in Visual Presentation
 
-
-<img width="312" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/b73de913-cd8b-43b9-9f55-fd660bc21d50" />
+<p align="center">
+<img width="500" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/b73de913-cd8b-43b9-9f55-fd660bc21d50" />
+ </p>
 
 Unlike icons, which are standardized, product images are uploaded by students, meaning **visual consistency will naturally vary**. However, we ensure harmony through **structured presentation elements**:  
 
@@ -98,7 +104,9 @@ By keeping the UI clean and structured while allowing **organic variation in ima
 
 ### User Flow and Screens Overview
 
-<img width="700" alt="Screenshot 2025-02-19 at 3 28 25 PM" src="https://github.com/user-attachments/assets/7a35db29-07fc-4bb7-ab24-42f7bfa1154d" />
+<p align="center">
+<img width="500" alt="Screenshot 2025-02-19 at 3 28 25 PM" src="https://github.com/user-attachments/assets/7a35db29-07fc-4bb7-ab24-42f7bfa1154d" />
+ </p>
 
 #### **1.1 Onboarding and Authentication**
 - Users start with an **onboarding** process that highlights the app’s main features.
@@ -128,7 +136,9 @@ By keeping the UI clean and structured while allowing **organic variation in ima
 
 #### Navigation Type
 
+<p align="center">
 <img width="500" alt="Screenshot 2025-02-19 at 3 37 42 PM" src="https://github.com/user-attachments/assets/b6f2f601-2cc9-472c-a4e6-319a67990e08" />
+ </p>
 
 The app uses a **bottom navigation bar** with five key sections:
 
@@ -142,14 +152,19 @@ This structure provides **quick access** to the most important features.
 
 #### User Interaction Flow**
 
+<p align="center">
 <img width="734" alt="Screenshot 2025-02-19 at 3 38 49 PM" src="https://github.com/user-attachments/assets/58985efc-2592-4c9b-ad25-bdf9a894a67b" />
+ </p>
 
 - Users can seamlessly transition between sections using the bottom navigation bar.  
 - Key interactions, such as **searching for products, sending requests, chatting with sellers, and making purchases**, are designed to require minimal steps.  
 - The user flow prioritizes efficiency, ensuring a **frictionless buying and selling experience**.  
 
 #### Accessibility Considerations**
-<img width="312" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/5bbe9449-a809-4290-ab14-aaa184693cbf" />
+
+<p align="center">
+  <img width="500" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/5bbe9449-a809-4290-ab14-aaa184693cbf" />
+</p>
 
 - **Structured grid layout** enhances readability and organization.  
 - **High contrast design** ensures visibility across different lighting conditions.  
