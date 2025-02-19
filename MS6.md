@@ -2,15 +2,15 @@
 
 ## What Makes Our Solution Unique?
 
-Our solution stands out due to its **Ask & Offer** feature, which redefines how students buy and sell academic materials. Unlike existing platforms where users passively browse listings, **Ask & Offer** allows students to **proactively request specific items** they need. This creates a **dynamic two-way marketplace**, where sellers can directly respond to demand instead of waiting for buyers to find their listings.
+Our solution stands out due to its **Find & Offer** feature, which redefines how students buy and sell academic materials. Unlike existing platforms where users passively browse listings, **Find & Offer** allows students to **proactively request specific items** they need. This creates a **dynamic two-way marketplace**, where sellers can directly respond to demand instead of waiting for buyers to find their listings.
 
 ### Key Differentiators:
-- **Ask & Offer Mechanism:** Buyers post what they are looking for, and sellers can respond with relevant offers, increasing the chances of successful transactions.
+- **Find & Offer Mechanism:** Buyers post what they are looking for, and sellers can respond with relevant offers, increasing the chances of successful transactions.
 - **Optimized for Academic Needs:** Unlike generic marketplaces, our platform is tailored for university students, ensuring relevant listings and better user experiences.
 - **Smart Matching System:** Uses AI-based recommendations to connect students with sellers based on course requirements, previous interactions, and preferences.
 - **Enhanced Trust & Security:** Built-in verification for university accounts and a reputation system for buyers and sellers to ensure reliability.
 
-Traditional second-hand marketplaces rely on **static listings**, forcing buyers to spend excessive time searching. Our **Ask & Offer** model **flips the process**, making it easier for students to find exactly what they need, when they need it, while **empowering sellers** to quickly connect with real buyers.
+Traditional second-hand marketplaces rely on **static listings**, forcing buyers to spend excessive time searching. Our **Find & Offer** model **flips the process**, making it easier for students to find exactly what they need, when they need it, while **empowering sellers** to quickly connect with real buyers.
 
 
 ---
