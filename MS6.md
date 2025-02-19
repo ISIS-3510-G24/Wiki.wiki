@@ -40,7 +40,7 @@ This palette ensures a **modern, functional, and visually harmonious experience*
 
 
 ## Fonts (Text)
-![Text](https://github.com/user-attachments/assets/f1f042ff-1737-4c06-a640-9c05b4c7f88d)
+![Text (1)](https://github.com/user-attachments/assets/e090e5ee-1707-4a74-8bc6-419e50ef1b6b)
 
 We selected **Inter** as our primary typeface for its **high readability, modern aesthetic, and flexibility**.
 
@@ -52,9 +52,41 @@ We selected **Inter** as our primary typeface for its **high readability, modern
 
 
 ## Icons and Images
-- **Icon Style:** Describe the type of icons used (flat, outlined, filled, minimalist, etc.)
-- **Image Style:** Explain the type of imagery used (illustrations, real-world images, vector graphics, etc.)
-- **Consistency:** Describe how icons and images maintain a unified visual identity
+
+### Icons
+![Icon (1)](https://github.com/user-attachments/assets/346f198b-a665-4cfa-80a6-ae2bba6141d5)
+We chose **filled icons** over outlined icons because they provide **better visibility, clarity, and a stronger visual impact**.
+
+### Why Filled Icons?
+- **Easier to Recognize:** Filled icons are **more distinguishable** at small sizes, which is important for mobile interfaces.
+- **Higher Contrast:** They stand out more against backgrounds, making navigation **intuitive and accessible**.
+- **Modern & Friendly Look:** The solid, rounded shapes give a **welcoming and polished** aesthetic that aligns with our branding.
+
+This combination of **blue tones, the Inter typeface, and filled icons** creates a **cohesive, student-friendly, and visually intuitive experience** for UniMarket.
+
+### Image Style
+
+![Frame 110](https://github.com/user-attachments/assets/83fba324-a202-4c1f-a531-a9e5bcb20356)
+
+For UnniMarket, we chose to use **real-world images** instead of illustrations or vector graphics. Since our app is a **marketplace for university students**, showcasing actual photos of products is essential for **trust and decision-making**.  
+
+#### Why Real-World Images?
+- **Enhances Credibility:** Users can see real photos of the items they are buying, reducing uncertainty.  
+- **Adds Visual Interest:** Since the overall design is clean and minimalist, **real images bring life to the app** without overcomplicating the UI.  
+- **Reflects True Product Condition:** Unlike illustrations, real photos provide an accurate depiction of second-hand materials.  
+
+### Consistency in Visual Presentation
+
+![Image (1)](https://github.com/user-attachments/assets/b73de913-cd8b-43b9-9f55-fd660bc21d50)
+
+Unlike icons, which are standardized, product images are uploaded by students, meaning **visual consistency will naturally vary**. However, we ensure harmony through **structured presentation elements**:  
+
+1. **Rounded Corners:** All images have **soft, rounded borders** to maintain a smooth and modern aesthetic.  
+2. **High Contrast with White Background:** This guarantees that all images, regardless of their colors, remain easy to distinguish and visually appealing.  
+3. **Structured Layout:** Product images follow a **grid-based arrangement**, maintaining a neat and organized browsing experience.  
+
+By keeping the UI clean and structured while allowing **organic variation in images**, UnniMarket balances **user-generated content with design harmony**, making it both **functional and visually appealing**.
+
 
 ## 2.4 UI Prototype
 - **Link to Prototype:** Provide a link to the interactive UI prototype
