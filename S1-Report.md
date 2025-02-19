@@ -259,6 +259,22 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 5. He pays securely through UniMarket, ensuring a safe transaction.  
 **Goal:** Daniel successfully finds a budget-friendly laptop without the risks of buying from unverified sources.  
 
+---
+
+## **Functional Scenario 3: Manuela's Course Material Repurposing**
+**Persona:** Manuela, 20 years old, an Arquitecture major with an Arts option who wants to purchase unused materials from past students in her major.  
+
+**Scenario:** Manuela just enrolled into an Architecture course that asked her to buy a very expensive notepad of stone paper, which is only sold as a 40 page notepad. As she knows the students who enroll in that class every semester are asked to buy that notepad, she decides to check in UniMarket if someone is offering the notepad at a cheaper price.
+
+### **Steps:**  
+1. Manuela logs into UniMarket and navigates to the "Explore" section.  
+2. She types on the search bar "stone paper", and filters the class to be only offers for ARQT-2111
+3. The app shows that another student, Lina, is offering the same notepad, from which she used 10 pages and left the other 30 in perfect shape, at a reduced price of only 40% the market price.
+4. Manuela adds the item to cart, pays for it, and messages Lina to meet up on campus for the notepad.
+5. Lina responds, they arrange a rendezvous point the next day, and Manuela gets her notepad in the same condition as presented on the marketplace.
+**Goal:** Manuela successfully purchases her course materials, saving money while helping the environment by not purchasing a brand new notepad.  
+
+---
 
 # 9. Quality Scenarios
 
