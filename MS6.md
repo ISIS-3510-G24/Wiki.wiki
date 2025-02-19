@@ -68,7 +68,7 @@ This combination of **blue tones, the Inter typeface, and filled icons** creates
 
 ### Image Style
 
-<img width="400" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/83fba324-a202-4c1f-a531-a9e5bcb20356" />
+![Frame 110 (1)](https://github.com/user-attachments/assets/e7464613-8673-48b6-a2cc-1e0a07c4c893)
 
 For UnniMarket, we chose to use **real-world images** instead of illustrations or vector graphics. Since our app is a **marketplace for university students**, showcasing actual photos of products is essential for **trust and decision-making**.  
 
