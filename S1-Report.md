@@ -276,6 +276,20 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 
 ---
 
+## **Functional Scenario 5: Purchase notifications**
+**Persona:** Lucho, a 21 year old Mechanical Engineering major that is trying to ease his academic expenses by selling unused electrical components.
+
+**Scenario:** Lucho has been using UniMarket on-and-off, and has offered several electronic components for sale in the marketplace. He is now receiving a notification on his phone regarding someone who just purchased an ODrive motor controller that was listed for sale
+
+### **Steps:**  
+1. Another user (not Lucho) logs into UniMarket, finds the motor controller listing, and purchases it.
+2. The app takes down the listing, as it was indicated that only 1 controller was up for sale, and now that it has been sold, the listing can be deleted. 
+3. Lucho goes to the 'Notifications' tab on his UniMarket App, and finds the notification regarding the purchase of the controller.
+4. Lucho clicks on the notificaition and it redirects him to the chat with the customer, where they can agree on the meeting point to hand over the controller.
+5. Lucho marks the product as delivered on his end.
+
+---
+
 # 9. Quality Scenarios
 
 ## **Quality Scenario 1: Handling Poor Internet Connectivity During Checkout**  
