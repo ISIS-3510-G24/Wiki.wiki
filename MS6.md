@@ -40,7 +40,7 @@ This palette ensures a **modern, functional, and visually harmonious experience*
 
 
 ## Fonts (Text)
-![Text (1)](https://github.com/user-attachments/assets/e090e5ee-1707-4a74-8bc6-419e50ef1b6b)
+<img width="312" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/e090e5ee-1707-4a74-8bc6-419e50ef1b6b" />
 
 We selected **Inter** as our primary typeface for its **high readability, modern aesthetic, and flexibility**.
 
@@ -54,7 +54,9 @@ We selected **Inter** as our primary typeface for its **high readability, modern
 ## Icons and Images
 
 ### Icons
-![Icon (1)](https://github.com/user-attachments/assets/346f198b-a665-4cfa-80a6-ae2bba6141d5)
+
+<img width="312" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/346f198b-a665-4cfa-80a6-ae2bba6141d5" />
+
 We chose **filled icons** over outlined icons because they provide **better visibility, clarity, and a stronger visual impact**.
 
 ### Why Filled Icons?
