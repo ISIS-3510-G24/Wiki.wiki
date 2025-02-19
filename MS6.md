@@ -66,7 +66,7 @@ This combination of **blue tones, the Inter typeface, and filled icons** creates
 
 ### Image Style
 
-![Frame 110](https://github.com/user-attachments/assets/83fba324-a202-4c1f-a531-a9e5bcb20356)
+<img width="400" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/83fba324-a202-4c1f-a531-a9e5bcb20356" />
 
 For UnniMarket, we chose to use **real-world images** instead of illustrations or vector graphics. Since our app is a **marketplace for university students**, showcasing actual photos of products is essential for **trust and decision-making**.  
 
@@ -95,7 +95,7 @@ By keeping the UI clean and structured while allowing **organic variation in ima
 
 ### User Flow and Screens Overview
 
-<img width="815" alt="Screenshot 2025-02-19 at 3 28 25 PM" src="https://github.com/user-attachments/assets/7a35db29-07fc-4bb7-ab24-42f7bfa1154d" />
+<img width="700" alt="Screenshot 2025-02-19 at 3 28 25 PM" src="https://github.com/user-attachments/assets/7a35db29-07fc-4bb7-ab24-42f7bfa1154d" />
 
 #### **1.1 Onboarding and Authentication**
 - Users start with an **onboarding** process that highlights the app’s main features.
@@ -125,7 +125,7 @@ By keeping the UI clean and structured while allowing **organic variation in ima
 
 #### Navigation Type
 
-<img width="714" alt="Screenshot 2025-02-19 at 3 37 42 PM" src="https://github.com/user-attachments/assets/b6f2f601-2cc9-472c-a4e6-319a67990e08" />
+<img width="500" alt="Screenshot 2025-02-19 at 3 37 42 PM" src="https://github.com/user-attachments/assets/b6f2f601-2cc9-472c-a4e6-319a67990e08" />
 
 The app uses a **bottom navigation bar** with five key sections:
 
