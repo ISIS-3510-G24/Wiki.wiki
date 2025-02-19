@@ -133,3 +133,12 @@ By analyzing their **features, business models, and design choices**, we gain in
 
 
 # 2. Prototype and mockups
+
+Design:
+https://www.figma.com/design/rYDbJjFMD5K9652N6yszKS/Mockup-UniMarket?node-id=0-1&t=Xhw7yV66zmxKgTbN-1
+
+<img width="500" alt="Screenshot 2025-02-19 at 2 56 17 PM" src="https://github.com/user-attachments/assets/46c4a69d-1c09-4ffe-9726-1073e0bde10e" />
+
+Prototype: https://www.figma.com/proto/rYDbJjFMD5K9652N6yszKS/Mockup-UniMarket?node-id=0-1&t=Xhw7yV66zmxKgTbN-1
+
+
