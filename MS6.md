@@ -79,7 +79,8 @@ For UnniMarket, we chose to use **real-world images** instead of illustrations o
 
 ### Consistency in Visual Presentation
 
-![Image (1)](https://github.com/user-attachments/assets/b73de913-cd8b-43b9-9f55-fd660bc21d50)
+
+<img width="312" alt="Screenshot 2025-02-19 at 3 40 56 PM" src="https://github.com/user-attachments/assets/b73de913-cd8b-43b9-9f55-fd660bc21d50" />
 
 Unlike icons, which are standardized, product images are uploaded by students, meaning **visual consistency will naturally vary**. However, we ensure harmony through **structured presentation elements**:  
 
