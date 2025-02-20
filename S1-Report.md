@@ -290,6 +290,36 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 
 ---
 
+## **Functional Scenario 5: Notifications for discounts on products inside the wishlist**
+**Persona:** Sofia, 22 years old, a student from psychology is looking for a specific book with the hope of getting it with an affordable price.  
+
+**Scenario:** Sofia adds the book she needs inside her UniMarket wishlist and wants to be notified when a discount occurs.  
+
+### **Steps:**  
+1. Sofia searches in the app if the book is available in the platform.  
+2. Sofia adds the book inside her wish list.  
+3. She activates the option of notificating her if a discount occurs  
+4. Sofia receives the notification on her cellphone and opens UniMarket as soon as posible.  
+5. She buys the book and meets up with the seller who offered the deal.  
+**Goal:** Sofia successfully buys the book with a discount.  
+
+---
+
+## **Functional Scenario 6: Find & Offer Feature**
+**Persona:** Alejandro, 20 years old, a math student who needs a specific scientific calculator for his classes, because his previus calculador broke.  
+
+**Scenario:** Alejandro uses the "Find & Offer" feature on UniMarket to locate a second-hand Texas calculator at a competitive price.
+
+### **Steps:**  
+1. Alejandro logs into UniMarket and navigates to the "Find & Offer" section. 
+2. He searches for a Texas scientific calculator into the search bar.
+3. The menu shows all the available options. 
+4. He clicks the "Offer button" to submit an offer and initiates a negotiation in the app chat with the interested seller.  
+5. After the negociations, Alejandro completes the purchase.  
+**Goal:** Alejandro successfully finds and purchases the second-hand scientific calculator he needed as soon as possible.  
+
+---
+
 # 9. Quality Scenarios
 
 ## **Quality Scenario 1: Handling Poor Internet Connectivity During Checkout**  
