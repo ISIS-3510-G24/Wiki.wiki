@@ -360,5 +360,25 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 | **Changes in the context** | Some time passes (in seconds). |
 | **System reaction** | The app automatically keeps a timer since the press of the button by the user. If the timer goes over a specific threshold, the request will get nulled and the app will display a Timeout error as fallback, but returning control to the user to try clicking on the button again or checking something else on the app. |
 
+---
+
+## **Quality Scenario 5: Battery Optimization**  
+| **Scenario name** | Battery Optimization for extended use and/or in case the mobile device has low battery |
+|-------------------|---------------------------------------------------|
+| **Quality attributes** | Efficiency, Performance |
+| **App status and context** | A student who uses UniMarket for extended periods with the intentions of browsing the app features, exploring chats and searching for products while the app runs continuously in the background. The prolonged use leads to battery drains on mobile devices.|
+| **Changes in the context** | The steep decline in the battery may result in forcing the student to close the app for a while and causing possible frustrations.  |
+| **System reaction** | The app activates battery optimization features which reduce non-critical background tasks and adjust data collection intervals with the intention of conserving as much as possible the battery life without affecting the main functions of the device. |
+
+---
+
+## **Quality Scenario 6: Data Privacy in Analytics Data Collection**  
+| **Scenario name** | Ensuring user data privacy when collecting analytics |
+|-------------------|---------------------------------------------------|
+| **Quality attributes** | Privacy, Security |
+| **App status and context** | A student is navigating in UniMarket to browse multiple products, making search filters and interacting with the features while the app continuously collects detailed interaction data. However, there is a risk that sensitive or personal information might be potentially compromising if it is not properly handled. |
+| **Changes in the context** | With stricter data privacy regulations and increased user concerns, all collected analytics data must be anonymized. |
+| **System reaction** | The system encrypts data before storing it to make it anonymous and ensuring compliance and protecting user privacy while still providing useful analytics. |
+
 
 # 10. Video
