@@ -200,23 +200,26 @@ What percentage of users interact with product-based recommendations and how doe
 ### Q10
 What is the average amount of messages in an in-chat conversation between a seller and a customer after the customer has purchased the product?
 **Context:** This is a Type 3 question because it provides key insights on the usefulness of the built-in chat messenger. Since a chat messenger is not so easy to develop and maintain, it is important to check if it is actually providing a benefit to the users, or if it is a superfluous addition that will bring problems to the backend maintenance.
+
 ## Type 4 Question:
 
-### Q10
+### Q11
 What are the products with the lowest amounts of engagement in regards to their position in the marketplace feed?
 
 **Context:** This question is a Type 4 (Benefits from data) because the information gathered for this question can be used to find products that don't have good engagement. With this information, it is possible to offer these sellers an option to pay a certain fee to bump up their products in the feed's priority, creating a new revenue opportunity for the business.
 
+### Q12:
+# TODO
 
 ## Type 5 Questions:
 
-### Q11
+### Q13
 How do seasonal changes in academic schedules impact user activity, and what features should be prioritized during these periods?
 
 **Context:**
 This question addresses Type 2 (Direct User Experience Improvement) and Type 3 (Features Analysis). It aims to identify patterns in user activity based on the academic calendar to determine which features are most valuable during specific periods (e.g. registration period, final exams season, midterms week, short 1 week vacations). This helps prioritize development and marketing efforts aligned with user needs (This could also be interpreted as a Type 4 question).
 
-### Q12
+### Q14
 Which types of products are most frequently exchanged or traded, and how can this data be used to attract sponsorships from relevant brands?
 
 **Context:**
