@@ -198,8 +198,8 @@ What percentage of users interact with product-based recommendations and how doe
 **Context:** This is a Type 3 question because analyzes with detail whether the recommendation system is effective or needs updates. If users click on recommended products with certain frequency and make purchases, the algorithm could be specialized according to the filters of each user. However, if recommendations are generally ignored it may indicate a need for improvements in terms of how these are shown in the application.
 
 ### Q10
-What is the average amount of messages in an in-chat conversation between a seller and a customer after the customer has purchased the product?
-**Context:** This is a Type 3 question because it provides key insights on the usefulness of the built-in chat messenger. Since a chat messenger is not so easy to develop and maintain, it is important to check if it is actually providing a benefit to the users, or if it is a superfluous addition that will bring problems to the backend maintenance.
+What percentage of products that were liked/wishlisted were actually purchased by the same customer?
+**Context:** This is a Type 3 question because it provides key insights on the usefulness of the built-in 'like' button and 'liked' tab on the customer side. These features help users to save any products they find interesting for the future, but it is important to check whether the features actually promote these clients to purchase the products they saved beforehand.
 
 ## Type 4 Question:
 
