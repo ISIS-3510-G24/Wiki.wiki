@@ -367,7 +367,7 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 
 **Goal:** Camila successfully purchases five micropipettes at a reduced price thanks to a bulk purchase discount.  
 
-## **Functional Scenario 9: Selling a Graphic Calculator After Graduation**  
+## **Functional Scenario 10: Selling a Graphic Calculator After Graduation**  
 **Persona:** Valeria, 22 years old, an engineering graduate who no longer needs her scientific calculator.  
 
 **Scenario:** Valeria recently graduated and wants to sell her **Texas Instruments TI-89** calculator to a current student who needs it for their courses.  
