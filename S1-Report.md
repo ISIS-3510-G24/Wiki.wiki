@@ -209,7 +209,13 @@ What are the products with the lowest amounts of engagement in regards to their 
 **Context:** This question is a Type 4 (Benefits from data) because the information gathered for this question can be used to find products that don't have good engagement. With this information, it is possible to offer these sellers an option to pay a certain fee to bump up their products in the feed's priority, creating a new revenue opportunity for the business.
 
 ### Q12:
-# TODO
+Which product categories experience the highest drop-off rates before purchase?
+
+**Context:**
+This is a Type 4 question (Benefits from data) because the information gathered about drop-off rates in different product categories can help the business identify which categories struggle with conversion.
+
+With this data, UniMarket can offer sellers in those categories the option to pay for targeted promotions, such as special discounts or featured placements on the platform, creating a new revenue stream. Additionally, it can help improve the user experience by optimizing the interface or checkout process to reduce friction in those categories.
+
 
 ## Type 5 Questions:
 
