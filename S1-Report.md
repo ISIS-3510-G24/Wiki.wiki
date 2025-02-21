@@ -323,6 +323,35 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 5. After the negociations, Alejandro completes the purchase.  
 **Goal:** Alejandro successfully finds and purchases the second-hand scientific calculator he needed as soon as possible.  
 
+## **Functional Scenario 7: Andres Sells His Old Smartphone**
+**Persona:** Andres, 22 years old, a computer science student who wants to sell his old smartphone to afford an upgrade.  
+
+**Scenario:**  Andres recently bought a new phone and wants to sell his previous device on UniMarket to get some extra cash.
+
+### **Steps:**  
+1. Andres logs into UniMarket and navigates to the "Sell" section.
+2. He uploads photos, writes a description, and selects the category "Electronics - Smartphones."
+3. He sets a price based on similar listings and enables the "Negotiable Price" option.
+4. Once listed, the app automatically suggests sharing the post on university-related groups for better reach.
+5. A buyer contacts Andres via in-app messaging, they negotiate the price, and agree on a meeting spot.
+6. They meet, complete the transaction, and the buyer marks the item as received.
+
+**Goal:** Andres successfully sells his old smartphone, earning money while providing another student with an affordable device.
+
+## **Functional Scenario 8: Camila Uses the Platform's Filtering System to Find a Backpack**
+**Persona:** Camila, 20 years old, a biology student looking for a durable and affordable backpack for her daily classes.
+
+**Scenario:**  Camila needs a spacious, waterproof backpack for her books and laptop, but she doesn’t want to buy a new one at full price.
+
+### **Steps:**  
+1. Camila logs into UniMarket and navigates to the "Explore" section.
+2. She types "backpack" in the search bar and applies filters for "Condition: Used - Good" and "Price: Under $30."
+3. The app displays a selection of second-hand backpacks listed by other students.
+4. She sorts the results by "Best Seller Rating" and finds one with great reviews.
+5. She contacts the seller, arranges a meetup, and confirms the purchase.
+
+**Goal:** Camila successfully finds and buys a quality second-hand backpack at an affordable price using UniMarket's filtering tools.
+
 ---
 
 # 9. Quality Scenarios
@@ -384,6 +413,27 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 | **App status and context** | A student is navigating in UniMarket to browse multiple products, making search filters and interacting with the features while the app continuously collects detailed interaction data. However, there is a risk that sensitive or personal information might be potentially compromising if it is not properly handled. |
 | **Changes in the context** | With stricter data privacy regulations and increased user concerns, all collected analytics data must be anonymized. |
 | **System reaction** | The system encrypts data before storing it to make it anonymous and ensuring compliance and protecting user privacy while still providing useful analytics. |
+
+---
+
+## **Quality Scenario 7: Handling High Traffic During Peak Hours**  
+| **Scenario name** | Performance management during high user traffic |
+|-------------------|-------------------------------------------------|
+| **Quality attributes** | Scalability, responsiveness |
+| **App status and context** | Many students are accessing UniMarket simultaneously during peak hours (e.g., start of semester or discount periods), causing increased server load. |
+| **Changes in the context** | As user requests surge, some pages take longer to load, and certain transactions may fail due to server overload. |
+| **System reaction** | The system automatically scales backend resources to accommodate higher traffic, prioritizes essential actions (e.g., checkout, messaging), and queues non-urgent background tasks to maintain a smooth user experience. |
+
+---
+
+## **Quality Scenario 8: Secure Payment Processing**  
+| **Scenario name** | Preventing fraudulent transactions during checkout |
+|-------------------|---------------------------------------------------|
+| **Quality attributes** | Security, reliability |
+| **App status and context** | A student is purchasing a product through UniMarket’s integrated payment system. The system needs to ensure that all transactions are legitimate and secure. |
+| **Changes in the context** | A suspicious payment attempt is detected (e.g., repeated failed transactions or mismatched user details). |
+| **System reaction** | The system flags the transaction for review, temporarily holds the payment, and requests additional user verification (e.g., two-factor authentication) before proceeding. The user is notified of the security measure to ensure transparency. |
+
 
 
 # 10. Video
