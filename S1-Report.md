@@ -352,6 +352,38 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 
 **Goal:** Camila successfully finds and buys a quality second-hand backpack at an affordable price using UniMarket's filtering tools.
 
+## **Functional Scenario 9: Discount for Bulk Purchases**  
+**Persona:** Camila, 24 years old, a biology student who needs to buy multiple micropipettes for her lab course.  
+
+**Scenario:** Camila needs five micropipettes for her course but wants to save money by purchasing them in bulk at a better price.  
+
+### **Steps:**  
+1. Camila logs into UniMarket and types **"micropipettes"** in the search bar.  
+2. She browses the results and filters them to find options with discounts for bulk purchases.  
+3. She finds a seller offering a special discount if she buys five units.  
+4. Camila checks the seller’s ratings and contacts them via the in-app chat to confirm the details.  
+5. She completes the purchase through the platform and selects "On-campus delivery" as the delivery method.  
+6. She meets the seller at the biology faculty to pick up the micropipettes.  
+
+**Goal:** Camila successfully purchases five micropipettes at a reduced price thanks to a bulk purchase discount.  
+
+## **Functional Scenario 9: Selling a Graphic Calculator After Graduation**  
+**Persona:** Valeria, 22 years old, an engineering graduate who no longer needs her scientific calculator.  
+
+**Scenario:** Valeria recently graduated and wants to sell her **Texas Instruments TI-89** calculator to a current student who needs it for their courses.  
+
+### **Steps:**  
+1. Valeria logs into UniMarket and navigates to the **"Sell"** section.  
+2. She uploads photos, writes a description, and categorizes the item under "Engineering - Calculators."
+3. She sets a competitive price based on similar listings and enables the "Negotiable Price" option.  
+4. A potential buyer, Diego, finds the listing by searching for "TI-89 calculator" and contacts Valeria through the in-app chat.  
+5. They negotiate a final price and agree to meet at the university library for the transaction.  
+6. Diego pays securely through the app, and Valeria hands over the calculator.  
+7. Diego marks the item as received, and the transaction is completed.  
+
+**Goal:** Valeria successfully sells her calculator, earning money while helping another student get an essential tool at a lower price.  
+
+
 ---
 
 # 9. Quality Scenarios
