@@ -495,3 +495,7 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 
 
 # 10. Video
+
+<img width="1666" alt="Screenshot 2025-02-21 at 4 11 09 PM" src="https://github.com/user-attachments/assets/8441fb0f-d474-4a3c-8cbd-3dc1223cce04" />
+
+Link: https://drive.google.com/file/d/1H_hsJZXnX8BOkCIoIcGVLExDMcJobwNd/view?usp=sharing
