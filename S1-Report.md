@@ -466,6 +466,26 @@ To open in a new tab, click the [full link](https://drive.google.com/file/d/1JCc
 | **Changes in the context** | A suspicious payment attempt is detected (e.g., repeated failed transactions or mismatched user details). |
 | **System reaction** | The system flags the transaction for review, temporarily holds the payment, and requests additional user verification (e.g., two-factor authentication) before proceeding. The user is notified of the security measure to ensure transparency. |
 
+---
+
+## **Quality Scenario 9: Offline Mode for Viewing Saved Listings**
+| **Scenario name** | Accessing saved product listings without an internet connection |
+|------------------|----------------------------------------------------------------|
+| **Quality attributes** | Usability, availability |
+| **App status and context** | A student frequently checks UniMarket for second-hand textbooks and has saved multiple listings. While commuting or in areas with poor connectivity, they want to access these saved listings. |
+| **Changes in the context** | The student enters a low-signal area or loses internet access, preventing them from browsing online listings. |
+| **System reaction** | UniMarket provides an offline mode that allows users to view previously saved product listings, including images and descriptions. Once the connection is restored, updates are synced to reflect real-time availability. |
+
+---
+
+## **Quality Scenario 10: Preventing Spam and Fake Listings**
+| **Scenario name** | Detecting and removing spam or fraudulent listings |
+|------------------|------------------------------------------------------|
+| **Quality attributes** | Security, trustworthiness |
+| **App status and context** | Some users attempt to post fake or misleading product listings, which could deceive buyers and lower the platform’s credibility. |
+| **Changes in the context** | A listing is flagged as suspicious due to unusual pricing, duplicate content, or multiple reports from users. |
+| **System reaction** | The system automatically detects potential spam or fraudulent listings using AI-based content moderation and user reports. Suspicious listings are temporarily hidden and reviewed before being approved or removed. |
+
 
 
 # 10. Video
