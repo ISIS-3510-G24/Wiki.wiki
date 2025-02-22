@@ -319,7 +319,6 @@ Overall, 'main.dart' serves as the **entry point** of the application, ensuring 
 
 ![Background Sound](https://github.com/user-attachments/assets/11ed9d2f-9744-42a3-b53d-452de0a8f820)
 
-
 ### UI/UX Improvements
 
 ## 6. Quality Attributes
