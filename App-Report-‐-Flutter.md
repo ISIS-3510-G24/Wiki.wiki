@@ -80,7 +80,7 @@ The app has gained popularity due to its simplicity, high-quality content, and c
 
 **Name:** Medito  
 
-**LINK:** [https://github.com/meditohq/medito-app](https://github.com/meditohq/medito-app)  
+**Link:** [https://github.com/meditohq/medito-app](https://github.com/meditohq/medito-app)  
 
 **Description:** Free meditation app developed with Flutter. Available on Android and iOS.  
 
@@ -289,4 +289,5 @@ Overall, 'main.dart' serves as the **entry point** of the application, ensuring 
 - How it benefits the user: These metrics allow the Medito Team to predict and scale their cloud services during peak usage hours and scale them down when user usage is low, saving on Cloud services costs.
 
 # Part 2 (Second App Report)
+
 
