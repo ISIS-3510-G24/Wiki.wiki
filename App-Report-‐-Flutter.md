@@ -290,4 +290,46 @@ Overall, 'main.dart' serves as the **entry point** of the application, ensuring 
 
 # Part 2 (Second App Report)
 
+## 4. Architecture
+### Design Patterns Identified
+#### Pattern 1: [Nombre del patrón]
+#### Pattern 2: [Nombre del patrón]
+#### Pattern 3: [Nombre del patrón]
+### Missing Design Patterns and Recommendations
+
+## 5. UI/UX
+### General UI/UX Overview
+### View Analysis
+#### View 1: Main
+
+![Main](https://github.com/user-attachments/assets/b2046c9f-1ca2-4d58-a988-8fdcde40aa80)
+
+
+#### View 2: Search
+
+![Search](https://github.com/user-attachments/assets/376764f9-26ca-421b-9909-e5ccf9de6c95)
+
+
+
+#### View 3: Meditation
+
+![Meditation preview](https://github.com/user-attachments/assets/b35a18d8-3f65-4012-81d2-fc2b08771d41)
+
+![Meditation Playing](https://github.com/user-attachments/assets/1e830671-c8fa-4aad-8dc6-3775aec366ed)
+
+![Background Sound](https://github.com/user-attachments/assets/11ed9d2f-9744-42a3-b53d-452de0a8f820)
+
+
+### UI/UX Improvements
+
+## 6. Quality Attributes
+### Quality Attribute 1: [Nombre del atributo]
+### Quality Attribute 2: [Nombre del atributo]
+### Quality Attribute 3: [Nombre del atributo]
+
+## 7. Libraries
+### List of Libraries and Dependencies
+### Purpose of Each Library
+
+## Repository Link
 
