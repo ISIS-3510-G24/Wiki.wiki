@@ -87,20 +87,20 @@ With **UniMarket, students gain access to a smarter, safer, and more efficient w
 
 # 2. Problems-Alternative-Solutions (PAS) Artifact
 
-| **#** | **Problem**                                              | **Alternative Solutions**                                        |
-|:-----:|----------------------------------------------------------|------------------------------------------------------------------|
-| 1     | High cost of academic materials                          | Buying second-hand books from peers or bookstores               |
-| 2     | Difficulty finding course-specific resources            | Searching through multiple unorganized social media groups even the ones that have nothing to do with selling, like the DISC Group     |
-| 3     | Lack of trust in peer-to-peer transactions              | Meeting in person before purchasing to verify items (which can be dangerous)             |
-| 4     | Scattered listings across different platforms            | Using spreadsheets to track materials from various groups       |
-| 5     | No centralized marketplace for university needs          | Creating student-run Telegram or WhatsApp groups                |
-| 6     | Risk of scams or unreliable sellers                      | Relying on personal referrals for trusted sellers from friends              |
-| 7     | Inability to compare prices easily                       | Manually checking prices on multiple platforms                  |
-| 8     | Difficulty tracking personal transactions               | Keeping paper receipts or screenshots of purchase agreements    |
-| 9     | Limited access to second-hand materials                 | Visiting physical campus bulletin boards for listings (like the ones in the 5th floor of the W building          |
-| 10    | Lack of verification for student status                 | Requesting student ID photos for verification in transactions or trusting the word  |
-| 11    | No secure payment system                                | Using cash payments or informal mobile transfers like Nequi               |
-| 12    | Limited awareness of available academic resources       | Word-of-mouth recommendations among classmates                  |
+| **#** | **Problems**                                              | **Alternatives**                                        | **Solutions**                                           |
+|:-----:|----------------------------------------------------------|------------------------------------------------------------------|------------------------------------------------------------------|
+| 1     | High cost of academic materials                          | Buying second-hand books from peers or bookstores               | A centralized platform for buying and selling used academic materials at fair prices. |
+| 2     | Difficulty finding course-specific resources            | Searching through multiple unorganized social media groups, even the ones that have nothing to do with selling, like the DISC Group | UniMarket allows students to filter items by course, subject, and category, making searches efficient. |
+| 3     | Lack of trust in peer-to-peer transactions              | Meeting in person before purchasing to verify items (which can be dangerous) | Integrated seller ratings, transaction history, and student verification to ensure safe exchanges. |
+| 4     | Scattered listings across different platforms            | Using spreadsheets to track materials from various groups       | A single, structured marketplace where all listings are organized and easily accessible. |
+| 5     | No centralized marketplace for university needs          | Creating student-run Telegram or WhatsApp groups                | A dedicated marketplace designed for university students with specialized filters and search functions. |
+| 6     | Risk of scams or unreliable sellers                      | Relying on personal referrals for trusted sellers from friends  | Verified university accounts and buyer/seller reputation scores to ensure trust and reliability. |
+| 7     | Inability to compare prices easily                       | Manually checking prices on multiple platforms                  | Price comparison tools within the app to help students find the best deals in one place. |
+| 8     | Difficulty tracking personal transactions               | Keeping paper receipts or screenshots of purchase agreements    | A built-in transaction history feature where users can track past purchases and sales. |
+| 9     | Limited access to second-hand materials                 | Visiting physical campus bulletin boards for listings (like the ones in the 5th floor of the W building) | A mobile platform with real-time availability of second-hand academic materials. |
+| 10    | Lack of verification for student status                 | Requesting student ID photos for verification in transactions or trusting the word  | Authentication through university email to ensure only students access the marketplace. |
+| 11    | No secure payment system                                | Using cash payments or informal mobile transfers like Nequi     | Secure in-app payments with escrow protection to prevent fraud. |
+| 12    | Limited awareness of available academic resources       | Word-of-mouth recommendations among classmates                  | AI-powered recommendations for students based on their enrolled courses and past purchases. |
 
 # 3. Context Canvas
 
