@@ -436,7 +436,7 @@ Overall, 'main.dart' serves as the **entry point** of the application, ensuring 
 
 ### Final Thoughts
 
-Medito has **solid UI/UX fundamentals**, but **some design choices could be more intuitive**. It’s a **great meditation app**, but a few tweaks could make it **feel less like a maze and more like a seamless experience**. At the very least, let’s make sure the **search function doesn’t feel like an existential crisis**.
+Medito has solid UI/UX fundamentals, but some design choices could be more intuitive. It’s a great meditation app, but a few tweaks could make it feel less like a maze and more like a seamless experience. At the very least, let’s make sure the search function doesn’t feel like an existential crisis once they fix it (if they would ever).
 
 ## 6. Quality Attributes
 ### Quality Attribute 1: [Nombre del atributo]
