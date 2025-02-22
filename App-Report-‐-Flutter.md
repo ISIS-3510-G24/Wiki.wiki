@@ -18,6 +18,8 @@
   <img src="https://www.calmsage.com/wp-content/uploads/2022/11/Meditation-App-1024x512.jpg" style="width: 70px;">
 </div>
 
+# Part 1 (First App Report)
+
 ## 1. Chosen App
 
 **Medito** is a free-forever meditation app, built by and for people with a non-profit philosophy. Its mission is to make meditation accessible to everyone, with no ads, no sign-ups, and no hidden costs.
@@ -285,3 +287,6 @@ Overall, 'main.dart' serves as the **entry point** of the application, ensuring 
 - Possible data source: Usage data by the user. When the user opens the app and opens any meditation course, Medito collects "the date, time, and duration of your sessions, the App version, what you tapped on, the content you accessed, what you listened to, and the route you took to navigate through the App."<sup>1</sup> With this information, data analysts can find out peak usage hours.
 <br> <sup>1</sup> [Medito Privacy Policy](https://meditofoundation.org/privacy)
 - How it benefits the user: These metrics allow the Medito Team to predict and scale their cloud services during peak usage hours and scale them down when user usage is low, saving on Cloud services costs.
+
+# Part 2 (Second App Report)
+
