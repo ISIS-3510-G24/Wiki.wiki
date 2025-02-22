@@ -298,26 +298,98 @@ Overall, 'main.dart' serves as the **entry point** of the application, ensuring 
 ### Missing Design Patterns and Recommendations
 
 ## 5. UI/UX
-### General UI/UX Overview
-### View Analysis
-#### View 1: Main
 
-![Main](https://github.com/user-attachments/assets/b2046c9f-1ca2-4d58-a988-8fdcde40aa80)
+### View 1: Main
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/b2046c9f-1ca2-4d58-a988-8fdcde40aa80" width="500">
+      </td>
+      <td align="left">
+        <b>General Layout:</b> The main screen follows a minimalist and clean design, using a <b>dark theme</b> that reduces eye strain. The greeting "Good morning" gives a personal touch.<br><br>
+        <b>Navigation & Accessibility:</b> Features large, evenly spaced buttons for different sections (Daily, Timer, Challenges, Favorites, Downloads, etc.), ensuring easy navigation. The <b>floating bottom navigation bar</b> allows quick access to the home screen, search, and settings.<br><br>
+        <b>Typography & Color Scheme:</b> Uses a <b>bold serif font</b> for headings and a <b>modern sans-serif font</b> for descriptions, improving readability. The <b>contrast between the dark background and the white text</b> makes content legible.<br><br>
+        <b>User Engagement:</b> Highlights featured content with visually appealing artwork, making it more engaging and inviting to explore.
+      </td>
+    </tr>
+  </table>
+</div>
 
+---
 
-#### View 2: Search
+### View 2: Search
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/376764f9-26ca-421b-9909-e5ccf9de6c95" width="300">
+      </td>
+      <td align="left">
+        <b>Search Bar:</b> Placed at the top with a <b>clear magnifying glass icon</b>, making it intuitive for users to find specific meditation sessions.<br><br>
+        <b>Grid-Based Layout:</b> The meditation categories are displayed as <b>colorful, visually distinct cards</b>, which make navigation smooth and aesthetically pleasing.<br><br>
+        <b>Consistency in Design:</b> The <b>dark theme and bold typography</b> are maintained, ensuring a seamless visual experience across different views.<br><br>
+        <b>Contrast & Accessibility:</b> Uses high-contrast color backgrounds for categories (blue, pink) with large, readable text, making it easy to differentiate between meditation topics.
+      </td>
+    </tr>
+  </table>
+</div>
 
-![Search](https://github.com/user-attachments/assets/376764f9-26ca-421b-9909-e5ccf9de6c95)
+---
 
+### View 3: Meditation
 
+#### Meditation Preview
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/b35a18d8-3f65-4012-81d2-fc2b08771d41" width="300">
+      </td>
+      <td align="left">
+        <b>Header Image:</b> The large, high-quality <b>artistic illustration</b> sets a calming mood, reinforcing the meditation experience.<br><br>
+        <b>Session Information:</b> The title and description are clearly displayed, with important text bolded to highlight guidance for the user.<br><br>
+        <b>Customization Options:</b> Dropdown menus allow users to select <b>voice preferences</b> and <b>session duration</b>, ensuring flexibility.<br><br>
+        <b>Minimalist CTA (Call to Action):</b> A large <b>"Play" button</b> stands out, keeping the UI simple and intuitive.
+      </td>
+    </tr>
+  </table>
+</div>
 
-#### View 3: Meditation
+#### Meditation Playing
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/1e830671-c8fa-4aad-8dc6-3775aec366ed" width="300">
+      </td>
+      <td align="left">
+        <b>Full-Screen Experience:</b> When playing a meditation, the UI becomes more immersive by blurring the background.<br><br>
+        <b>Intuitive Controls:</b> Features a <b>pause button</b>, <b>skip forward/backward buttons</b>, and a <b>progress bar</b> for easy session control.<br><br>
+        <b>Audio Enhancements:</b> The option to adjust background sounds is visible, enhancing personalization.<br><br>
+        <b>Simplicity & Focus:</b> The interface removes distractions, making meditation sessions smooth and uninterrupted.
+      </td>
+    </tr>
+  </table>
+</div>
 
-![Meditation preview](https://github.com/user-attachments/assets/b35a18d8-3f65-4012-81d2-fc2b08771d41)
+#### Background Sound Settings
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/11ed9d2f-9744-42a3-b53d-452de0a8f820" width="300">
+      </td>
+      <td align="left">
+        <b>Customization Options:</b> Users can adjust the <b>background sound volume</b> and select different ambient sounds like rain, chimes, or a fireplace.<br><br>
+        <b>Minimalist Layout:</b> The interface remains simple with <b>clear radio buttons</b> for each option, making selection easy.<br><br>
+        <b>Consistent Design Language:</b> Uses the same <b>dark theme and typography</b>, ensuring visual coherence with the rest of the app.<br><br>
+        <b>Accessibility Considerations:</b> The contrast between text and background is maintained, making options easy to read and select.
+      </td>
+    </tr>
+  </table>
+</div>
 
-![Meditation Playing](https://github.com/user-attachments/assets/1e830671-c8fa-4aad-8dc6-3775aec366ed)
-
-![Background Sound](https://github.com/user-attachments/assets/11ed9d2f-9744-42a3-b53d-452de0a8f820)
 
 ### UI/UX Improvements
 
