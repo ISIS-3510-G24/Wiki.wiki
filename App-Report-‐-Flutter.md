@@ -393,6 +393,48 @@ Overall, 'main.dart' serves as the **entry point** of the application, ensuring 
 
 ### UI/UX Improvements
 
+### What We Liked
+
+- **Minimalist & Clean Design:** The dark theme with vibrant illustrations makes the app visually appealing and easy on the eyes, perfect for meditation.
+- **Navigation Simplicity:** The **bottom navigation bar** ensures quick access to core features without overcomplicating things.
+- **Customizable Experience:** Options like **session duration**, **background sounds**, and **voice selection** add a personal touch.
+- **High-Quality Illustrations:** The unique artwork makes the UI feel welcoming and artistic rather than robotic.
+- **No Distractions:** The **full-screen meditation mode** removes unnecessary UI clutter, focusing entirely on the session.
+
+---
+
+### What Could Be Improved
+
+- **Better Menu Organization:** 
+The **home screen** has so many buttons it looks like an RPG skill tree. Maybe **grouping related features** would help with clarity.
+
+- **Inconsistent CTA Size:** 
+The "Start Now" button on the home screen is **big and obvious**, but in the meditation preview, the play button is **so minimalist that it's almost shy**.
+
+- **Font Size Hierarchy Issues:** 
+Some titles are **too bold** while descriptions are **almost invisible**, making it **hard to scan content quickly**.
+
+- **Customization Needs More Visibility:** 
+Background sounds are a **cool feature**, but they're **buried deep in the settings** instead of being easily accessible when a session is playing.
+
+- **The Search Bar is a Mirage**  
+  You see it, you click on it, and suddenly… it's almost useless. Where are the search filters? Why does it feel like I'm searching in a black hole instead of an actual database?  
+
+- **Meditation Player UI**  
+  The meditation player fades into the background like it's trying to be so zen it disappears. It’s sleek, yes, but also so empty it looks like my social life during finals week, or during mobile development's sprint report week, oops.   
+
+- **Background Sounds – More Like Background Confusion**  
+  It's too much clicks to get to pick one and it's not automatically turned on. In other meditation apps, like Mindvalley, the background sound choice is integrated in the same play menu, you don't need to open another one...
+
+- **That Home Screen? Feature Overload **  
+  Medito, I love you, but do I really need **10 different feature buttons** on the home page? It’s like a meditation buffet where I have no idea where to start. How about some better grouping or collapsible sections? It's scary.
+
+---
+
+### Final Thoughts
+
+Medito has **solid UI/UX fundamentals**, but **some design choices could be more intuitive**. It’s a **great meditation app**, but a few tweaks could make it **feel less like a maze and more like a seamless experience**. At the very least, let’s make sure the **search function doesn’t feel like an existential crisis**.
+
 ## 6. Quality Attributes
 ### Quality Attribute 1: [Nombre del atributo]
 ### Quality Attribute 2: [Nombre del atributo]
