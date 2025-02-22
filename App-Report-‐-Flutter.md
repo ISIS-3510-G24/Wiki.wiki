@@ -405,18 +405,21 @@ Overall, 'main.dart' serves as the **entry point** of the application, ensuring 
 
 ### What Could Be Improved
 
-- **Better Menu Organization:** 
+
+  
+
+- **Better Menu Organization**  
   The **home screen** has so many buttons it looks like an RPG skill tree. Maybe **grouping related features** would help with clarity.
 
-- **Inconsistent CTA Size:** 
-  The "Start Now" button on the home screen is **big and obvious**, but in the meditation preview, the play button is **so minimalist that it's almost shy**.
+- **Inconsistent CTA Size**  
+  The "Start Now" button on the home screen is big and obvious, but in the meditation preview, the play button is so minimalist that it's almost shy.
 
-- **Font Size Hierarchy Issues:** 
-  Some titles are **too bold** while descriptions are **almost invisible**, making it **hard to scan content quickly**.
+- **Font Size Hierarchy Issues**  
+  Some titles are too bold while descriptions are almost invisible, making it hard to scan content quickly.
 
-- **Customization Needs More Visibility:** 
-  Background sounds are a **cool feature**, but they're **buried deep in the settings** instead of being easily accessible when a session is playing.
-
+- **Customization Needs More Visibility**  
+  Background sounds are a cool feature, but they're buried deep in the settings instead of being easily accessible when a session is playing. (More on that later)
+  
 - **The Search Bar is a Mirage**  
   You see it, you click on it, and suddenly… it's almost useless. Where are the search filters? Why does it feel like I'm searching in a black hole instead of an actual database?  
 
@@ -427,7 +430,7 @@ Overall, 'main.dart' serves as the **entry point** of the application, ensuring 
   It's too much clicks to get to pick one and it's not automatically turned on. In other meditation apps, like Mindvalley, the background sound choice is integrated in the same play menu, you don't need to open another one...
 
 - **That Home Screen? Feature Overload**  
-  Medito, I love you, but do I really need **10 different feature buttons** on the home page? It’s like a meditation buffet where I have no idea where to start. How about some better grouping or collapsible sections? It's scary.
+  Medito, I love you, but do I really need 10 different feature buttons on the home page? It’s like a meditation buffet where I have no idea where to start. How about some better grouping or collapsible sections? It's scary.
 
 ---
 
