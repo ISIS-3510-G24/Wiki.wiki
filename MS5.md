@@ -111,7 +111,7 @@ This analysis examines key aspects of **GoTrendier** and **Wallapop**, two mobil
 
 ---
 
-## 📡 Sensor Usage  
+## Sensor Usage  
 ### **GoTrendier**
 - **Feature: Camera Integration for Listings**  
   - Allows users to take **instant photos** of their clothing directly within the app.  
