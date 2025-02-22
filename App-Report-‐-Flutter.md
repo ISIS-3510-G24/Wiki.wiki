@@ -76,53 +76,111 @@ The app has gained popularity due to its simplicity, high-quality content, and c
 
 ## 2. App Repository
 
-### General information
+### General Information
 
-**Name:** Medito  
+<div align="left">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/f236869e-dad0-4318-be97-02970062ba5b" width="300">
+      </td>
+      <td align="left">
+        <b>Name:</b> Medito <br>
+        <b>Link:</b> <a href="https://github.com/meditohq/medito-app">GitHub Repository</a> <br>
+        <b>Description:</b> Free meditation app developed with Flutter. Available on Android and iOS.
+      </td>
+    </tr>
+  </table>
+</div>
 
-**Link:** [https://github.com/meditohq/medito-app](https://github.com/meditohq/medito-app)  
+---
 
-**Description:** Free meditation app developed with Flutter. Available on Android and iOS.  
+### Development and Contributions
 
+<div align="left">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/3510dd2a-3e54-480f-b33c-ac1c4947f123" width="300">
+      </td>
+      <td align="left">
+        <b>Details:</b>  
+        Medito is an application primarily developed in Dart with Flutter, integrating support for both Android and iOS. Active development takes place in the <code>develop</code> branch, while the <code>master</code> branch has not been updated for three years. The project follows a well-organized modular structure, with separate repositories, services, and controllers. It has an active community and consistent contributors.
+      </td>
+    </tr>
+  </table>
+</div>
 
-**Details:**  
-Medito is an application primarily developed in Dart with Flutter, integrating support for both Android and iOS. Active development takes place in the `develop` branch, while the `master` branch has not been updated for three years. The project follows a well-organized modular structure, with separate repositories, services, and controllers. It has an active community and consistent contributors.
+---
 
-**Commits:** 2394  
+### Forks and Branches
 
-<img width="358" alt="Image" src="https://github.com/user-attachments/assets/f236869e-dad0-4318-be97-02970062ba5b" />
+<div align="left">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/acbf6c82-4c60-45f8-8a83-5f7e9fb61dfd" width="300">
+      </td>
+      <td align="left">
+        <b>Forks:</b> 113  
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/0a1707b4-75d1-4d7d-a781-dde28512933b" width="300">
+      </td>
+      <td align="left">
+        <b>Branches:</b> 10  
+      </td>
+    </tr>
+  </table>
+</div>
 
-**Graph of commits made weekly from 16 nov 2019 to 8 feb 2025**
+---
 
-<img width="478" alt="Image" src="https://github.com/user-attachments/assets/3510dd2a-3e54-480f-b33c-ac1c4947f123" />
+### Languages Used
 
-**Forks:** 113
+<div align="left">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/3f263986-bdcd-46d1-bda6-12134017caf7" width="300">
+      </td>
+      <td align="left">
+        <b>Languages used:</b>  
+        - Dart: 90.1%  
+        - Kotlin: 7.5%  
+        - Ruby: 1.6%  
+        - Other: 0.8%  
+      </td>
+    </tr>
+  </table>
+</div>
 
-<img width="378" alt="Image" src="https://github.com/user-attachments/assets/acbf6c82-4c60-45f8-8a83-5f7e9fb61dfd" />
+---
 
-**Branches:** 10
+### Lines of Code Analysis
 
-<img width="361" alt="Image" src="https://github.com/user-attachments/assets/0a1707b4-75d1-4d7d-a781-dde28512933b" />
-
-**Languages used:**
-
-- Dart: 90.1% 
-
-- Kotlin: 7.5% 
-
-- Ruby: 1.6% 
-
-- Other: 0.8% 
-
-<img width="402" alt="Image" src="https://github.com/user-attachments/assets/3f263986-bdcd-46d1-bda6-12134017caf7" />
-
-**Lines of code:** The `develop` branch is the default branch of the repository, currently containing around 17088 lines of code (this data was obtained by using an online tool called 'Count LOC') : 
-
-<img width="425" alt="Image" src="https://github.com/user-attachments/assets/89e835ff-047c-4877-94c6-92a10d0e3754" />
-
-The 'main' branch (which has not been updated for 3 years) contains 9039 lines of code:
-
-<img width="456" alt="Image" src="https://github.com/user-attachments/assets/795a3a75-0ea9-43a2-be53-eaa668aa5310" />
+<div align="left">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/89e835ff-047c-4877-94c6-92a10d0e3754" width="300">
+      </td>
+      <td align="left">
+        <b>Lines of code:</b> The <code>develop</code> branch is the default branch of the repository, currently containing around 17088 lines of code (this data was obtained by using an online tool called 'Count LOC').
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/795a3a75-0ea9-43a2-be53-eaa668aa5310" width="300">
+      </td>
+      <td align="left">
+        The <code>main</code> branch (which has not been updated for 3 years) contains 9039 lines of code.
+      </td>
+    </tr>
+  </table>
+</div>
 
 ### Code Structure  
 
