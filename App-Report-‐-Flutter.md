@@ -18,11 +18,11 @@
   <img src="https://www.calmsage.com/wp-content/uploads/2022/11/Meditation-App-1024x512.jpg" style="width: 70px;">
 </div>
 
-# 1. Chosen App
+## 1. Chosen App
 
 **Medito** is a free-forever meditation app, built by and for people with a non-profit philosophy. Its mission is to make meditation accessible to everyone, with no ads, no sign-ups, and no hidden costs.
 
-## Key Features
+### Key Features
 
 - **100% Free Forever:** No ads, no subscriptions, and no hidden fees. Medito is designed to be accessible without any financial barriers.
 - **Structured Meditation Courses:** Includes comprehensive beginner courses and a 30-day challenge to deepen your meditation practice.
@@ -31,7 +31,7 @@
 - **Sleep Meditation Section:** Features relaxing sounds, sleep stories, and guided meditations to improve sleep quality.
 - **Diverse Meditation Library:** Offers breathing exercises, walking meditations, mantra-based sessions, and targeted practices for stress, anxiety, pain management, and mood improvement.
 
-## ⚙️ Technical Highlights
+### Technical Highlights
 
 - **Cross-Platform Availability:** Available on both [iOS](https://apps.apple.com/us/app/medito-meditation-wellness/id1500780518?ls=1) and [Android](https://play.google.com/store/apps/details?id=meditofoundation.medito&pli=1).
 - **Open Source:** The app’s codebase is openly available on [GitHub](https://github.com/meditohq/medito-app), allowing community contributions and transparency.
@@ -39,18 +39,18 @@
 - **No Tracking or Data Collection:** Strong privacy practices with no user data tracking, ensuring a secure meditation experience.
 - **Offline Storage:** Securely stores downloaded content locally, minimizing data usage while maintaining high-quality audio.
 
-## Revenue Model
+### Revenue Model
 GitHub Sponsors.
 
 <img width="619" alt="Screenshot 2025-02-10 at 1 15 30 PM" src="https://github.com/user-attachments/assets/88177b1b-a348-4710-b014-67343fb589c4" />
 
-## Popularity
+### Popularity
 The app has gained popularity due to its simplicity, high-quality content, and completely free nature, with a growing community of users worldwide of over 1 million.
 
 <img width="1248" alt="Screenshot 2025-02-10 at 1 23 12 PM_new" src="https://github.com/user-attachments/assets/3e8eba7e-036d-4ad2-a7ff-5b012e3c7054" />
 
 
-## Advantages
+### Advantages
 
 - **Free & Open Access:** No sign-in required, no ads, no subscriptions.
 - **User-Friendly Interface:** Simple navigation with tabs to track meditation streaks.
@@ -59,22 +59,22 @@ The app has gained popularity due to its simplicity, high-quality content, and c
 - **Sleep Enhancements:** Includes a comprehensive sleep section with relaxing content.
 - **Inclusive Content:** Special sections for teens, young adults, and beginners.
 
-## Disadvantages
+### Disadvantages
 
 - **Confusing Menus:** Some users report the menu structure can be overwhelming at first.
 - **Limited Emotional Tracking:** Lacks features to monitor emotional progress over time.
 - **Inconsistent Session Lengths:** Some users wish for longer, more consistent recordings.
 
-## Interesting Aspects
+### Interesting Aspects
 
 - **Community-Driven:** Developed and maintained by volunteers from around the world through the Medito Foundation.
 - **Non-Profit Philosophy:** Focused solely on improving mental health, without commercial interests.
 - **Data Privacy:** No user tracking, ensuring a secure and private meditation experience.
 - **Global Reach:** Translated into multiple languages, making mindfulness accessible worldwide.
 
-# 2. App Repository
+## 2. App Repository
 
-## General information
+### General information
 
 **Name:** Medito  
 
@@ -122,62 +122,62 @@ The 'main' branch (which has not been updated for 3 years) contains 9039 lines o
 
 <img width="456" alt="Image" src="https://github.com/user-attachments/assets/795a3a75-0ea9-43a2-be53-eaa668aa5310" />
 
-## Code Structure  
+### Code Structure  
 
-### Dart Code (lib/)  
+#### Dart Code (lib/)  
 
 The main Dart code resides in the lib/ folder, which contains the core files of the application.  
 
-#### 1.1 lib/constants/  
+##### 1.1 lib/constants/  
 This directory holds constant values used throughout the app, such as colors and predefined texts.  
 
 - 'color_constants.dart': Defines the colors used in the user interface.  
 - 'string_constants.dart': Stores constant texts to avoid redundant code.  
 
-#### 1.2 lib/controllers/  
+##### 1.2 lib/controllers/  
 Contains the application's logic, including state management and change notifications.  
 
 - 'path_notifier.dart': Handles route changes within the app.  
 
-#### 1.3 lib/mappers/  
+##### 1.3 lib/mappers/  
 Defines how data is transformed between different formats.  
 
 - 'path_mapper.dart': Possibly converts paths or addresses into more manageable objects.  
 
-#### 1.4 lib/models/  
+##### 1.4 lib/models/  
 Holds the data structures used in the application.  
 
-#### 1.5 lib/providers/  
+##### 1.5 lib/providers/  
 Manages global states and user preferences. Key files include:  
 
 - 'duration_preference_provider.dart': Stores session duration preferences.  
 - 'stats_provider.dart': Handles meditation statistics.  
 
-#### 1.6 lib/repositories/  
+##### 1.6 lib/repositories/  
 Responsible for accessing external data, authentication, and other services.  
 
 - 'auth/': Manages user authentication.  
 - 'pack/': Stores data about meditation packs.  
 - 'track/': Handles audio tracks for meditation sessions.  
 
-#### 1.7 lib/routes/  
+##### 1.7 lib/routes/  
 Defines navigation between screens.  
 
 - 'routes.dart': Contains the application's route definitions.  
 
-#### 1.8 lib/services/  
+##### 1.8 lib/services/  
 Manages background processes and business logic.  
 
 - 'stats_service.dart': Handles usage statistics.  
 - 'task_update_service.dart': Manages update-related tasks within the app.  
 
-#### 1.9 lib/utils/  
+##### 1.9 lib/utils/  
 Contains utility functions and extensions.  
 
 - 'validation_utils.dart': Provides data validation functions.  
 - 'stats_manager.dart': Manages statistical calculations.  
 
-#### 1.10 lib/views/  
+##### 1.10 lib/views/  
 Contains the user interface (UI), organized into sections:  
 
 - 'home/': Main screen.  
@@ -188,7 +188,7 @@ Contains the user interface (UI), organized into sections:
 
 ---
 
-### Kotlin Code (android/)  
+#### Kotlin Code (android/)  
 
 The android/ folder contains Android configurations and Kotlin classes (7.5%), including:  
 
@@ -197,7 +197,7 @@ The android/ folder contains Android configurations and Kotlin classes (7.5%), i
 
 ---
 
-### Swift and Objective-C Code (ios/)  
+#### Swift and Objective-C Code (ios/)  
 
 The ios/ folder contains iOS configurations with Swift and Objective-C files, including:  
 
@@ -206,7 +206,7 @@ The ios/ folder contains iOS configurations with Swift and Objective-C files, in
 
 ---
 
-## Important Folders  
+### Important Folders  
 
 - '.github/' and '.run/' → Configuration for GitHub workflows.  
 - 'android/' → Android-specific code and configurations.  
@@ -214,9 +214,9 @@ The ios/ folder contains iOS configurations with Swift and Objective-C files, in
 - 'assets/' → Stores images, fonts, and other graphic resources.  
 - 'test/' → Contains automated tests written in Dart.  
 
-## Branches  
+### Branches  
 
-### Most Recent Branches  
+#### Most Recent Branches  
 
 - **develop**: Last updated 3 days ago (main development branch).  
 - **widget**: Last updated 3 months ago.  
@@ -224,14 +224,14 @@ The ios/ folder contains iOS configurations with Swift and Objective-C files, in
 - **lines**: Last updated 4 months ago.  
 - **feature/update-ios**: Last updated 11 months ago.  
 
-### Main Branch (master)  
+#### Main Branch (master)  
 - Last updated 3 years ago, with **1234 commits**.  
 
 In the active branches filter, the **widget** and **revenue** branches appear:  
 
 <img width="1128" alt="Image" src="https://github.com/user-attachments/assets/f3c98a59-257d-4d8a-824c-003f4c625b3e" />
 
-### About the widget Branch  
+#### About the widget Branch  
 
 The widget branch is one of the most active in the repository and focuses on the implementation and improvement of widgets in iOS. Developers have been working on new functionalities for the app's widgets, enhancing the interface and adding key data such as audio progression. Some notable changes include:  
 
@@ -242,14 +242,14 @@ The widget branch is one of the most active in the repository and focuses on the
 - **Frequent synchronization with the develop branch**, indicating the integration of recent changes from the main development version.  
 - **Optimized background updates for the widget.**  
 
-### About the revenue Branch  
+#### About the revenue Branch  
 
 This branch includes modifications to the app’s code and structure, with the most significant changes being:  
 
 - **Integration of new monetization strategies or improvements in the revenue model.**  
 - **Compatibility with widgets**, as this branch has also received commits related to widget implementation.  
 
-### Key Functionalities  
+#### Key Functionalities  
 
 The 'main.dart' file is fundamental to the application, handling initialization and configuration of essential services. It ensures proper setup for a seamless user experience by managing:  
 
@@ -260,10 +260,10 @@ The 'main.dart' file is fundamental to the application, handling initialization 
 
 Overall, 'main.dart' serves as the **entry point** of the application, ensuring all services and configurations are properly established for a smooth user experience.   
 
-# 3. Business Questions
+## 3. Business Questions
 
-## Type 2
-### Question 1: How many consecutive days has the user used Medito to meditate?
+### Type 2
+#### Question 1: How many consecutive days has the user used Medito to meditate?
  - Possible data source: Usage data by the user, as every time they meditate using the app, the app can have new data about the latest meditation session.
 -  How it is displayed on the mobile app: On the main menu, there is a fire icon resembling a streak. When clicked, it shows different user stats (even with the user not having to log into an account), including the current meditation streak the user has. <br>
 <div align="center">
@@ -272,7 +272,7 @@ Overall, 'main.dart' serves as the **entry point** of the application, ensuring 
 
 
 
-### Question 2: What meditation courses has the user already listened and completed?
+#### Question 2: What meditation courses has the user already listened and completed?
  - Possible data source: Usage data by the user. When they finish listening to a meditation course, or when they slide the course's option from right to left, that specific course gets updated to an already completed status.
 -  How it is displayed on the mobile app: On any meditation pack, courses that have already been marked as complete have a gray check mark on the right side of that course's button. <br>
 <div align="center">
@@ -280,8 +280,8 @@ Overall, 'main.dart' serves as the **entry point** of the application, ensuring 
 </div>
 
 
-## Type 4
-### Question 1: At what hour do the most users connect to the app and use its services?
+### Type 4
+#### Question 1: At what hour do the most users connect to the app and use its services?
 - Possible data source: Usage data by the user. When the user opens the app and opens any meditation course, Medito collects "the date, time, and duration of your sessions, the App version, what you tapped on, the content you accessed, what you listened to, and the route you took to navigate through the App."<sup>1</sup> With this information, data analysts can find out peak usage hours.
 <br> <sup>1</sup> [Medito Privacy Policy](https://meditofoundation.org/privacy)
 - How it benefits the user: These metrics allow the Medito Team to predict and scale their cloud services during peak usage hours and scale them down when user usage is low, saving on Cloud services costs.
