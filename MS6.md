@@ -1,6 +1,6 @@
 # 1. Value Proposition
 
-## iOs Version
+## iOS Version
 
 ## What Makes Our Solution Unique?
 
