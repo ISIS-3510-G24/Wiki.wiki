@@ -110,15 +110,24 @@ Unlike icons, which are standardized, product images are uploaded by students, m
 By keeping the UI clean and structured while allowing **organic variation in images**, UnniMarket balances **user-generated content with design harmony**, making it both **functional and visually appealing**.
 
 
-## UI Prototype
+## UI Prototype iOs Version
 
 ### Link
 [Link to the interactive UI prototype](https://www.figma.com/proto/rYDbJjFMD5K9652N6yszKS/Mockup-UniMarket?node-id=0-1&t=Xhw7yV66zmxKgTbN-1)
 
-### User Flow and Screens Overview
+### User Flow and Screens Overview 
 
 <p align="center">
 <img width="500" alt="Screenshot 2025-02-19 at 3 28 25 PM" src="https://github.com/user-attachments/assets/7a35db29-07fc-4bb7-ab24-42f7bfa1154d" />
+ </p>
+
+## UI Prototype Android Version
+
+### Link
+[Link to the interactive UI prototype Android Version](PONER LINK)
+
+<p align="center">
+<img width="500" alt="Screenshot 2025-02-19 at 3 28 25 PM" src="PONER IMAGEN" />
  </p>
 
 #### **1.1 Onboarding and Authentication**
