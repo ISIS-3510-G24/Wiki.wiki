@@ -113,7 +113,7 @@ By keeping the UI clean and structured while allowing **organic variation in ima
 ## UI Prototype iOs Version
 
 ### Link
-[Link to the interactive UI prototype](https://www.figma.com/proto/rYDbJjFMD5K9652N6yszKS/Mockup-UniMarket?node-id=0-1&t=Xhw7yV66zmxKgTbN-1)
+[Link to the interactive UI prototype iOS Version](https://www.figma.com/proto/rYDbJjFMD5K9652N6yszKS/Mockup-UniMarket?node-id=0-1&t=Xhw7yV66zmxKgTbN-1)
 
 ### User Flow and Screens Overview 
 
@@ -124,10 +124,10 @@ By keeping the UI clean and structured while allowing **organic variation in ima
 ## UI Prototype Android Version
 
 ### Link
-[Link to the interactive UI prototype Android Version](PONER LINK)
+[Link to the interactive UI prototype Android Version](https://www.figma.com/proto/PgVwPE0nDUCTZlY6e3GBV9/Mockup-UniMarket-Android?node-id=0-1&t=BuZrK4hM9Pp9HAdo-1)
 
 <p align="center">
-<img width="500" alt="Screenshot 2025-02-19 at 3 28 25 PM" src="PONER IMAGEN" />
+<img width="500" alt="Screenshot 2025-02-19 at 3 28 25 PM" src="https://github.com/user-attachments/assets/0df53c5a-7790-4736-b631-3e2d4f69118e" />
  </p>
 
 #### **1.1 Onboarding and Authentication**
