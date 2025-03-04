@@ -988,7 +988,15 @@ This pattern would **improve user interaction handling** and make commands **und
 
 ![image](https://github.com/user-attachments/assets/cc11adfa-af67-4dc8-9a58-4418f41cab08)
 
+#### Conclusions
+Adding these patterns would 
 
+- Improve **scalability**  
+- Reduce **code duplication**  
+- Enhance **maintainability**  
+- Make the app **more testable**
+
+Implementing these would future-proof the application while keeping it flexible for new features. 🚀
 
 ## 5. UI/UX
 
