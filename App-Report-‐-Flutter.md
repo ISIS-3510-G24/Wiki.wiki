@@ -733,7 +733,152 @@ Future<void> cancelDailyNotification() async {
 This method **removes** a scheduled notification. If a widget is displaying active reminders, it will reflect the cancellation automatically. The observer pattern ensures that canceling a notification reflects in the app’s UI, removing any associated reminder indicators.
 
 
-#### Pattern 3: [Nombre del patrón]
+#### Pattern 3: Decorator
+
+The **Decorator Pattern** is a structural design pattern that allows behavior to be dynamically added to an object at runtime, without modifying its structure. In Flutter, this pattern is often seen in **widgets** and **extensions**, where UI elements or functions are wrapped with additional functionality.
+
+![image](https://github.com/user-attachments/assets/de66b2c7-c0b1-4bb4-aedb-a649616120e4)
+Credits: https://refactoring.guru/design-patterns/decorator
+
+In the **Medito App**, the **Decorator Pattern** is used primarily for:
+- **Modifying UI elements dynamically** (e.g., wrapping widgets with additional styling or functionality).
+- **Enhancing functionality in utility functions** (e.g., extending `Duration` formatting).
+- **Allowing widget composition without subclassing** (e.g., shimmer effects, network images).
+
+##### Wrapping Widgets
+Flutter's widget-based architecture naturally supports the **Decorator Pattern**, where widgets are wrapped in other widgets to **extend functionality**. Let's take a look at some examples:
+
+The HandleBarWidget, located at: `lib/widgets/handle_bar_widget.dart`
+
+```dart
+import 'package:medito/constants/constants.dart';
+import 'package:flutter/material.dart';
+
+class HandleBarWidget extends StatelessWidget {
+  const HandleBarWidget({
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 4,
+      width: 44,
+      decoration: BoxDecoration(
+        color: ColorConstants.white,
+        borderRadius: BorderRadius.circular(12),
+      ),
+    );
+  }
+}
+````
+It **wraps** a `Container` and **adds styling** dynamically. It **decorates** the container by applying `BoxDecoration`, defining color and border radius. This avoids modifying the `Container` itself and allows for flexible styling.
+
+##### Extensions
+Another use case are extensions in Dart, which provide a way to **extend existing functionality without modifying the original class**, which aligns with the **Decorator Pattern**.
+
+Example: DurationExtensions, located at: `lib/utils/duration_extensions.dart`
+
+```dart
+extension DurationExtensions on Duration {
+  /// Converts the duration into a readable string
+  /// 05:35 -> 05 min 35 sec
+  String toMinutesSeconds() {
+    var twoDigitMinutes = _toTwoDigits(inMinutes.remainder(100));
+    var twoDigitSeconds = _toTwoDigits(inSeconds.remainder(60));
+    return '$twoDigitMinutes:$twoDigitSeconds';
+  }
+
+  String toReadable() {
+    var twoDigitMinutes = _toTwoDigits(inMinutes.remainder(100));
+    var twoDigitSeconds = _toTwoDigits(inSeconds.remainder(60));
+
+    if (twoDigitSeconds.isNotNullAndNotEmpty() && twoDigitMinutes != '00') {
+      return '$twoDigitMinutes min $twoDigitSeconds sec';
+    }
+
+    return '$twoDigitSeconds sec';
+  }
+
+  String _toTwoDigits(int n) {
+    return n >= 10 ? '$n' : '0$n';
+  }
+}
+```
+This extension **decorates** the `Duration` class by adding methods that convert durations into readable formats. It wraps the existing `Duration` functionality with additional **string formatting logic**. This avoids modifying the core Dart `Duration` class while **extending its behavior**.
+
+Example: Shimmer Widget, located at: `lib/widgets/shimmers/home/home_shimmer_widget.dart`
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:shimmer/shimmer.dart';
+
+class HomeShimmerWidget extends StatelessWidget {
+  const HomeShimmerWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Shimmer.fromColors(
+      baseColor: Colors.grey[300]!,
+      highlightColor: Colors.grey[100]!,
+      child: Container(
+        height: 100,
+        width: double.infinity,
+        color: Colors.white,
+      ),
+    );
+  }
+}
+```
+
+`Shimmer.fromColors(...)` **wraps** the `Container`, adding an animated effect. The `Shimmer` widget **decorates** the `Container`, giving it a loading animation instead of modifying the base UI component. This aligns with the **Decorator Pattern**, allowing UI enhancement without changing the core widget.
+
+##### Network Image Wrapping
+
+Another common use of the **Decorator Pattern** in Medito is wrapping **network images** with custom error handling and placeholders.
+
+Example: Network Image Widget, located at: `lib/widgets/network_image_widget.dart`
+
+```dart
+import 'package:flutter/material.dart';
+
+class NetworkImageWidget extends StatelessWidget {
+  final String imageUrl;
+  final double width;
+  final double height;
+
+  const NetworkImageWidget({
+    super.key,
+    required this.imageUrl,
+    this.width = 100,
+    this.height = 100,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: Image.network(
+        imageUrl,
+        width: width,
+        height: height,
+        fit: BoxFit.cover,
+        errorBuilder: (context, error, stackTrace) {
+          return Icon(Icons.error, size: 40, color: Colors.red);
+        },
+      ),
+    );
+  }
+}
+```
+
+The `ClipRRect` **wraps** the `Image.network` widget, adding rounded corners dynamically. The `errorBuilder` **decorates** the image loading process, handling errors by displaying an icon instead. This pattern allows **enhancing an existing widget’s functionality** without modifying `Image.network` itself.
+
+![image](https://github.com/user-attachments/assets/f6a4b5be-08ed-4e22-b17b-5ef8cd51baa3)
+
+So to conclude, this pattern basically ensures **modularity, flexibility, and reusability** throughout the app, making it easier to maintain and extend functionalities without altering core implementations.
+
+
 ### Missing Design Patterns and Recommendations
 
 ## 5. UI/UX
