@@ -810,74 +810,54 @@ This extension **decorates** the `Duration` class by adding methods that convert
 Example: Shimmer Widget, located at: `lib/widgets/shimmers/home/home_shimmer_widget.dart`
 
 ```dart
+import 'package:medito/constants/constants.dart';
 import 'package:flutter/material.dart';
-import 'package:shimmer/shimmer.dart';
+
+import '../widgets/box_shimmer_widget.dart';
 
 class HomeShimmerWidget extends StatelessWidget {
   const HomeShimmerWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Shimmer.fromColors(
-      baseColor: Colors.grey[300]!,
-      highlightColor: Colors.grey[100]!,
-      child: Container(
-        height: 100,
-        width: double.infinity,
-        color: Colors.white,
+    var chips = _chips();
+
+  // ...  CODE
+
+  Padding _chips() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
+      child: Row(
+        children: List.generate(
+          5,
+          (index) => const Flexible(
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 5),
+              child: BoxShimmerWidget( // TAKE A LOOK HERE
+                height: 40,
+                borderRadius: 12,
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
-}
+// MORE CODE ...
 ```
 
-`Shimmer.fromColors(...)` **wraps** the `Container`, adding an animated effect. The `Shimmer` widget **decorates** the `Container`, giving it a loading animation instead of modifying the base UI component. This aligns with the **Decorator Pattern**, allowing UI enhancement without changing the core widget.
-
-##### Network Image Wrapping
-
-Another common use of the **Decorator Pattern** in Medito is wrapping **network images** with custom error handling and placeholders.
-
-Example: Network Image Widget, located at: `lib/widgets/network_image_widget.dart`
+Take the `BoxShimmerWidget` usage here. This is the best example because it wraps UI elements to provide a shimmer effect without modifying the core structure of the widgets. Specifically in:
 
 ```dart
-import 'package:flutter/material.dart';
-
-class NetworkImageWidget extends StatelessWidget {
-  final String imageUrl;
-  final double width;
-  final double height;
-
-  const NetworkImageWidget({
-    super.key,
-    required this.imageUrl,
-    this.width = 100,
-    this.height = 100,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: Image.network(
-        imageUrl,
-        width: width,
-        height: height,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) {
-          return Icon(Icons.error, size: 40, color: Colors.red);
-        },
-      ),
-    );
-  }
-}
+BoxShimmerWidget(
+   height: 40,
+   borderRadius: 12,
+);
 ```
-
-The `ClipRRect` **wraps** the `Image.network` widget, adding rounded corners dynamically. The `errorBuilder` **decorates** the image loading process, handling errors by displaying an icon instead. This pattern allows **enhancing an existing widget’s functionality** without modifying `Image.network` itself.
-
-![image](https://github.com/user-attachments/assets/f6a4b5be-08ed-4e22-b17b-5ef8cd51baa3)
 
 So to conclude, this pattern basically ensures **modularity, flexibility, and reusability** throughout the app, making it easier to maintain and extend functionalities without altering core implementations.
 
+![image](https://github.com/user-attachments/assets/f6a4b5be-08ed-4e22-b17b-5ef8cd51baa3)
 
 ### Missing Design Patterns and Recommendations
 
