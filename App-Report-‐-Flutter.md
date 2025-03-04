@@ -634,7 +634,50 @@ The **<code>main.dart</code>** file is a critical part of the application, respo
 ## 4. Architecture
 ### Design Patterns Identified
 #### Pattern 1: [Nombre del patrón]
-#### Pattern 2: [Nombre del patrón]
+
+#### Pattern 2: Observer Pattern
+
+The Observer Pattern is ideal for managing reactive state changes across the app. Providers act as state holders that notify consumers (widgets, services, or other parts of the app) whenever the data they expose changes. This ensures efficient UI updates without unnecessary rebuilds.
+
+![image](https://github.com/user-attachments/assets/e94d5c12-84e9-40ed-a0cf-fe05dc653103)
+Credits: https://refactoring.guru/design-patterns/observer
+
+We have several examples of this in the providers folder. 
+
+- **`duration_preference_provider.dart`** → Stores user-selected meditation durations. When the user updates their preference, any UI component displaying session lengths gets notified automatically.
+- **`feature_flags_provider.dart`** → Manages feature toggles. If a feature is enabled/disabled dynamically, all dependent widgets are updated accordingly.
+- **`notification/` directory** → Handles notifications in a reactive manner, ensuring that if new alerts or reminders are added, the UI reflects them without manual intervention.
+- **`player/` directory** → Manages audio playback state, tracking progress and playing status, ensuring that UI elements like the play button react to changes in real time.
+- **`meditation/` directory** → Provides access to meditation sessions, updating the UI when new content is available.
+
+Now let's dive deep into an example, there is an implementation of the Observer Pattern using Riverpod in the file `lib/providers/task_update_provider.dart`:
+
+```dart
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../models/path/path_result.dart';
+
+class TaskUpdateNotifier extends Notifier<List<TaskUpdate>> {
+  @override
+  List<TaskUpdate> build() => [];
+
+  void addUpdate(TaskUpdate update) {
+    state = [...state, update];
+  }
+
+  void clearUpdates() {
+    state = [];
+  }
+}
+
+final taskUpdateProvider = NotifierProvider<TaskUpdateNotifier, List<TaskUpdate>>(
+  TaskUpdateNotifier.new,
+); 
+```
+
+The class TaskUpdateNotifier extends Notifier<List<TaskUpdate>>, which allows notifying consumers whenever the state changes, taskUpdateProvider uses NotifierProvider, which listens for changes in TaskUpdateNotifier and automatically updates the subscribed widgets. The method addUpdate(TaskUpdate update) modifies the state (state = [...state, update]), which triggers an automatic notification to observers (widgets consuming this Provider).
+
+Essentially, Provider in Riverpod is an implementation of the Observer Pattern because it enables reactivity and unidirectional data flow, where state changes automatically update the widgets observing it.
+
 #### Pattern 3: [Nombre del patrón]
 ### Missing Design Patterns and Recommendations
 
