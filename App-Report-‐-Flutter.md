@@ -74,6 +74,125 @@ The app has gained popularity due to its simplicity, high-quality content, and c
 - **Data Privacy:** No user tracking, ensuring a secure and private meditation experience.
 - **Global Reach:** Translated into multiple languages, making mindfulness accessible worldwide.
 
+### Impact of Medito  
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Aspect</b></td>
+      <td align="left"><b>Details</b></td>
+    </tr>
+    <tr>
+      <td><b>Community Contribution</b></td>
+      <td>Medito is developed by volunteers and supported by donations, making it a true community-driven project.</td>
+    </tr>
+    <tr>
+      <td><b>Non-Profit Model</b></td>
+      <td>Unlike other meditation apps that rely on premium subscriptions, Medito is completely free, ensuring that mindfulness is accessible to everyone.</td>
+    </tr>
+    <tr>
+      <td><b>Data Privacy</b></td>
+      <td>Unlike competitors, Medito does not track users or collect personal data, aligning with ethical tech practices.</td>
+    </tr>
+    <tr>
+      <td><b>Global Reach</b></td>
+      <td>Medito is available in multiple languages, ensuring accessibility across different cultures and regions.</td>
+    </tr>
+    <tr>
+      <td><b>Scientific Approach</b></td>
+      <td>The meditation sessions are designed based on psychological research, mindfulness techniques, and cognitive behavioral therapy (CBT) principles.</td>
+    </tr>
+    <tr>
+      <td><b>Collaboration with Experts</b></td>
+      <td>The app features guided meditations from psychologists, mindfulness instructors, and institutions such as UCLA’s Mindful Awareness Research Center.</td>
+    </tr>
+    <tr>
+      <td><b>Impact on Mental Health</b></td>
+      <td>Medito has been recognized by users as an effective tool for reducing stress, improving sleep, and increasing focus.</td>
+    </tr>
+  </table>
+</div>
+
+---
+
+### Comparison with Other Meditation Apps  
+
+Below is a comparison between Medito and other popular meditation apps:
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Feature</b></td>
+      <td align="left"><b>Medito</b></td>
+      <td align="left"><b>Headspace</b></td>
+      <td align="left"><b>Calm</b></td>
+    </tr>
+    <tr>
+      <td><b>Pricing</b></td>
+      <td>Completely Free</td>
+      <td>Paid Subscription</td>
+      <td>Paid Subscription</td>
+    </tr>
+    <tr>
+      <td><b>Ads</b></td>
+      <td>None</td>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td><b>Offline Mode</b></td>
+      <td>Yes</td>
+      <td>Yes (Premium)</td>
+      <td>Yes (Premium)</td>
+    </tr>
+    <tr>
+      <td><b>Guided Meditations</b></td>
+      <td>Yes (Extensive Library)</td>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td><b>Sleep Stories & Sounds</b></td>
+      <td>Yes</td>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+    <tr>
+      <td><b>Customization</b></td>
+      <td>High</td>
+      <td>Medium</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td><b>Community-Driven</b></td>
+      <td>Yes</td>
+      <td>No</td>
+      <td>No</td>
+    </tr>
+    <tr>
+      <td><b>Scientific Approach</b></td>
+      <td>Yes</td>
+      <td>Yes</td>
+      <td>Yes</td>
+    </tr>
+  </table>
+</div>
+
+---
+
+#### Why Medito Stands Out?
+
+Medito stands out due to its commitment to accessibility, privacy, and community-driven development. Below are key aspects that make Medito unique:
+
+- Unlike other meditation apps, Medito is completely **free and ad-free**.
+- Its **non-profit model** ensures it remains accessible to everyone.
+- **Privacy-focused**: No tracking, no data collection.
+- **Community-supported**: Developed by volunteers and funded through donations.
+- Offers **scientifically-backed** meditation techniques for stress, anxiety, and sleep improvement.
+
+Medito’s commitment to **mental health, accessibility, and ethical technology** makes it a unique alternative in the meditation app space.
+
+
 ## 2. App Repository
 
 ### General Information
