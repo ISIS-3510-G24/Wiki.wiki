@@ -866,6 +866,7 @@ While Medito follows a well-structured architecture and applies various design p
 #### 1. Factory Pattern for Object Creation
 
 ![image](https://github.com/user-attachments/assets/39396d6a-fbdf-415f-9e3c-b8931e850834)
+Credits: https://refactoring.guru/design-patterns/factory-method
 
 - **Current Issue**: The app manually instantiates objects, leading to tight coupling between components.
 - **Recommendation**: Implement a **Factory Pattern** for creating objects like services, models, or API handlers dynamically.
@@ -894,6 +895,7 @@ This would help **decouple platform-specific services** and improve testability.
 #### 2. Strategy Pattern for Different Meditation Approaches
 
 ![image](https://github.com/user-attachments/assets/a3b178b3-74aa-44c2-90c1-c4ea777f762f)
+Credits: https://refactoring.guru/design-patterns/strategy
 
 - **Current Issue**: Meditation types (guided, unguided, mantra-based) could be **abstracted** into a reusable strategy rather than being conditionally handled.
 - **Recommendation**: Implement a **Strategy Pattern** to allow dynamic selection of meditation approaches.
@@ -937,6 +939,7 @@ class MeditationPlayer {
 #### 3. Command Pattern for Handling User Actions
 
 ![image](https://github.com/user-attachments/assets/1bc7379a-0e04-43c4-9927-448b33e1e767)
+Credits: https://refactoring.guru/design-patterns/command
 
 - **Current Issue**: The app relies on direct method calls to handle UI interactions.
 - **Recommendation**: Introduce a **Command Pattern** for handling actions like play/pause, notifications, and user interactions.
