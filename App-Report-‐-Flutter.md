@@ -861,6 +861,132 @@ So to conclude, this pattern basically ensures **modularity, flexibility, and re
 
 ### Missing Design Patterns and Recommendations
 
+While Medito follows a well-structured architecture and applies various design patterns effectively, there are some missing patterns that could improve maintainability, scalability, and performance.
+
+#### 1. Factory Pattern for Object Creation
+
+![image](https://github.com/user-attachments/assets/39396d6a-fbdf-415f-9e3c-b8931e850834)
+
+- **Current Issue**: The app manually instantiates objects, leading to tight coupling between components.
+- **Recommendation**: Implement a **Factory Pattern** for creating objects like services, models, or API handlers dynamically.
+
+**Example Implementation:**
+```dart
+abstract class NotificationFactory {
+  NotificationService createService();
+}
+
+class AndroidNotificationFactory implements NotificationFactory {
+  @override
+  NotificationService createService() => AndroidNotificationService();
+}
+
+class IOSNotificationFactory implements NotificationFactory {
+  @override
+  NotificationService createService() => IOSNotificationService();
+}
+````
+
+This would help **decouple platform-specific services** and improve testability.
+
+![image](https://github.com/user-attachments/assets/fd268e8c-2807-4404-9760-5a9ccbc369e3)
+
+#### 2. Strategy Pattern for Different Meditation Approaches
+
+![image](https://github.com/user-attachments/assets/a3b178b3-74aa-44c2-90c1-c4ea777f762f)
+
+- **Current Issue**: Meditation types (guided, unguided, mantra-based) could be **abstracted** into a reusable strategy rather than being conditionally handled.
+- **Recommendation**: Implement a **Strategy Pattern** to allow dynamic selection of meditation approaches.
+
+**Example Implementation:**
+
+```dart
+abstract class MeditationStrategy {
+  void playMeditation();
+}
+
+class GuidedMeditation implements MeditationStrategy {
+  @override
+  void playMeditation() {
+    print("Playing guided meditation...");
+  }
+}
+
+class MantraMeditation implements MeditationStrategy {
+  @override
+  void playMeditation() {
+    print("Playing mantra-based meditation...");
+  }
+}
+
+class MeditationPlayer {
+  MeditationStrategy strategy;
+
+  MeditationPlayer(this.strategy);
+
+  void startSession() {
+    strategy.playMeditation();
+  }
+}
+```
+
+- This pattern **reduces conditionals** and **allows easy expansion** for new meditation types.
+
+![image](https://github.com/user-attachments/assets/95d75db1-f256-4257-9497-9b1fe0ffde95)
+
+#### 3. Command Pattern for Handling User Actions
+
+![image](https://github.com/user-attachments/assets/1bc7379a-0e04-43c4-9927-448b33e1e767)
+
+- **Current Issue**: The app relies on direct method calls to handle UI interactions.
+- **Recommendation**: Introduce a **Command Pattern** for handling actions like play/pause, notifications, and user interactions.
+
+**Example Implementation:**
+
+```dart
+abstract class Command {
+  void execute();
+}
+
+class PlayMeditationCommand implements Command {
+  final MeditationService service;
+
+  PlayMeditationCommand(this.service);
+
+  @override
+  void execute() {
+    service.play();
+  }
+}
+
+class PauseMeditationCommand implements Command {
+  final MeditationService service;
+
+  PauseMeditationCommand(this.service);
+
+  @override
+  void execute() {
+    service.pause();
+  }
+}
+
+class MeditationController {
+  final Command command;
+
+  MeditationController(this.command);
+
+  void trigger() {
+    command.execute();
+  }
+}
+```
+
+This pattern would **improve user interaction handling** and make commands **undoable**.
+
+![image](https://github.com/user-attachments/assets/cc11adfa-af67-4dc8-9a58-4418f41cab08)
+
+
+
 ## 5. UI/UX
 
 ### View 1: Main
