@@ -650,7 +650,7 @@ We have several examples of this in the providers folder.
 - **`player/` directory** → Manages audio playback state, tracking progress and playing status, ensuring that UI elements like the play button react to changes in real time.
 - **`meditation/` directory** → Provides access to meditation sessions, updating the UI when new content is available.
 
-Now let's dive deep into an example, there is an implementation of the Observer Pattern using Riverpod in the file `lib/providers/task_update_provider.dart`:
+Now let's dive deep into some examples, there is an implementation of the Observer Pattern using Riverpod in the file `lib/providers/task_update_provider.dart`:
 
 ```dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -681,6 +681,56 @@ Essentially, **Provider in Riverpod (The dart library they are using) is an impl
 - The method `addUpdate(TaskUpdate update)` modifies the state (`state = [...state, update]`), which **triggers an automatic notification to observers** (widgets consuming this Provider).
 
 By leveraging **Riverpod’s providers**, the app ensures **efficient state management** using the **Observer Pattern**, automatically notifying all relevant parts of the app whenever a change occurs.
+
+Now another example in `lib/providers/notification/reminder_provider.dart`. The **Observer Pattern** is present in this file because **the state of notifications is being managed reactively**. Specifically, the `reminderProvider` is used as a **central state manager** that allows different parts of the app to observe and respond to changes in notification scheduling.
+
+```dart
+final reminderProvider = Provider<ReminderProvider>((ref) {
+  return ReminderProvider();
+});
+```
+This defines a **global provider** that ensures **stateful changes in the `ReminderProvider`** can be observed and accessed by other parts of the application. Widgets or services that consume `reminderProvider` will be updated whenever a notification-related action is performed.
+
+Another one here:
+
+```dart
+class ReminderProvider {
+  final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
+      FlutterLocalNotificationsPlugin();
+```
+
+This acts as the **observable object** that manages the state of notifications. Whenever a new reminder is scheduled or canceled, other components that rely on notifications (e.g., UI elements) will be indirectly affected.
+
+
+```dart
+ReminderProvider() {
+    _initializeNotifications();
+}
+```
+This **initializes** notification settings when the provider is first created, ensuring that the app is ready to send notifications.
+
+Another one:
+
+```dart
+await _flutterLocalNotificationsPlugin.zonedSchedule(
+    dailyNotificationId,
+    StringConstants.reminderNotificationTitle,
+    StringConstants.reminderNotificationBody,
+    scheduledDateTz,
+    ...
+);
+```
+This method **schedules a notification**, meaning it alters the notification state. If a UI component is listening for scheduled reminders, it will react accordingly. Any UI component displaying "Next Reminder at X Time" would be updated automatically.
+
+And finally:
+```dart
+Future<void> cancelDailyNotification() async {
+    await _flutterLocalNotificationsPlugin.cancel(dailyNotificationId);
+    await clearBadge();
+}
+```
+
+This method **removes** a scheduled notification. If a widget is displaying active reminders, it will reflect the cancellation automatically. The observer pattern ensures that canceling a notification reflects in the app’s UI, removing any associated reminder indicators.
 
 
 #### Pattern 3: [Nombre del patrón]
