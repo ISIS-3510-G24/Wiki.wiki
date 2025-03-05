@@ -109,7 +109,7 @@ DuckDuckGo has grown significantly due to increasing privacy concerns among inte
 
 ### Comparison with Other Browsers
 
-Below is a comparison between DuckDuckGo and other popular meditation apps:
+Below is a comparison between DuckDuckGo and other popular browser apps:
 
 <div align="center">
   <table>
@@ -303,7 +303,7 @@ Below is a comparison between DuckDuckGo and other popular meditation apps:
 DuckDuckGo stands out due to its unique commitment to protecting user privacy, delivering unbiased search results and fostering community-driven innovation. Below are key aspects that make DuckDuckGo unique:
 
 - **Privacy-focused**: Des not track or store personal information, ensuring a secure and private search experience.
-- Unlike other meditation apps, Avoids personalization based on user history, offering more neutral and objective search outcomes.
+- Unlike other browser apps, Avoids personalization based on user history, offering more neutral and objective search outcomes.
 - With clear privacy policies and ethical data practices, it establishes trust with its users..
 - **Community-supported**: This browser continuously evolves its features based on real user feedback.
 - **Transparency**: With clear privacy policies and ethical data practices, it establishes trust with its users.
@@ -311,6 +311,28 @@ DuckDuckGo stands out due to its unique commitment to protecting user privacy, d
 DuckDuckGo’s commitment to privacy, unbiased search and the ethical data practices makes it a unique alternative in the search engine space.
 
 # 2. App Repository
+
+### General Information
+
+<div align="left">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/871e15c7-8037-48b6-ac24-370b7eacc14f" width="300">
+      </td>
+      <td align="left">
+        <b>Name:</b> DuckDuckGo <br>
+        <b>Link:</b> <a href="https://github.com/duckduckgo/Android">GitHub Repository</a> <br>
+        <b>Description:</b> Free Browser app developed with Kotlin. Available on Android and iOS.
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
+
+
 The DuckDuckGo Android app repository provides insights into its development and community engagement.
 
 - **Number of Collaborators**: The project has contributions from 92 developers.
