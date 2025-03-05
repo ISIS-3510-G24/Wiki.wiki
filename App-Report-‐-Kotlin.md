@@ -349,6 +349,55 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
 
 ---
 
+### Forks and Branches
+
+<div align="left">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/619f29ec-6d10-4813-a77b-504597b8d0bd" width="300">
+      </td>
+      <td align="left">
+        <b>Forks:</b> 948  
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/1d894827-27d7-461b-a9bb-d863d718202e
+" width="300">
+      </td>
+      <td align="left">
+        <b>Branches:</b> 262  
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
+### Languages Used
+
+<div align="left">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/3c6a6f6a-decb-4f9e-8063-5415827a8293" width="300">
+      </td>
+      <td align="left">
+        <b>Languages used:</b>  
+        - Kotlin: 99.0%  
+        - HTML: 0.4%  
+        - Java: 0.2%  
+        - Ruby: 0.1%  
+        - Python: 0.1%  
+        - C++: 0.1%  
+        - Other: 0.1%  
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
 
 The DuckDuckGo Android app repository provides insights into its development and community engagement.
 
