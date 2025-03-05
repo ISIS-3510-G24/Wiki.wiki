@@ -441,54 +441,64 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
     </tr>
     <tr>
       <td><code>android/support/</code></td>
-      <td>Holds support values used throughout the app.<br>
-        - <code>AndroidSupportInjection.kt</code>: Llenar.<br>
+      <td>
+        Holds support logic and utilities used throughout the DuckDuckGo app.<br><br>
+        - <code>AndroidSupportInjection.kt</code>: Implements dependency injection support for Android, providing the necessary modules and configurations.
+      </td>
     </tr>
     <tr>
       <td><code>android/vpn/</code></td>
-      <td>Contains the <br>
-        - <code>Vpn.kt</code>: Llenar.</td>
-        - <code>WorkerExtensions.kt</code>: Llenar.</td>
-        - <code>ProtocolVersion.kt</code>: Llenar.</td>
-        - <code>AppTpVpnFeature.kt</code>: Llenar.</td>
-        - <code>VpnFeaturesRegistry.kt</code>: Llenar.</td>
-        - <code>VpnFeaturesRegistryImpl.kt</code>: Llenar.</td>
-        - <code>UnprotectedAppsBucketPixelSender.kt</code>: Llenar.</td>
+      <td>
+        Contains the core logic for the DuckDuckGo VPN feature, including configuration, lifecycle management, and related functionalities.<br><br>
+        - <code>Vpn.kt</code>: Main entry point for the VPN, controlling initialization and shutdown procedures.<br>
+        - <code>WorkerExtensions.kt</code>: Defines extension functions to manage background tasks related to the VPN.<br>
+        - <code>ProtocolVersion.kt</code>: Specifies the supported VPN protocol versions and handles version checks.<br>
+        - <code>AppTpVpnFeature.kt</code>: Implements the DuckDuckGo App Tracking Protection VPN features.<br>
+        - <code>VpnFeaturesRegistry.kt</code>: Registers and tracks the status of available VPN features.<br>
+        - <code>VpnFeaturesRegistryImpl.kt</code>: Concrete implementation of <code>VpnFeaturesRegistry</code>, managing feature flags and toggles.<br>
+        - <code>UnprotectedAppsBucketPixelSender.kt</code>: Sends pixel data about unprotected apps for analytics purposes.
+      </td>
     </tr>
     <tr>
       <td><code>android/vpn/</code></td>
-      <td>Responsible for .<br>
-        - <code>ui/</code>: LLenar.<br>
-        - <code>di/</code>: LLenar.<br>
-        - <code>service/</code>: LLenar.</td>
-        - <code>cohort/</code>: LLenar.</td>
-        - <code>network/</code>: LLenar.</td>
-        - <code>store/</code>: LLenar.</td>
-        - <code>dao/</code>: LLenar.</td>
-        - <code>state/</code>: LLenar.</td>
-        - <code>tackers/</code>: LLenar.</td>
-        - <code>exclusion/</code>: LLenar.</td>
-        - <code>health/</code>: LLenar.</td>
-        - <code>model/</code>: LLenar.</td>
-        - <code>pixels/</code>: LLenar.</td>
-        - <code>logging/</code>: LLenar.</td>
-        - <code>feature/</code>: LLenar.</td>
-        - <code>bugreport/</code>: LLenar.</td>
-        - <code>appupdates/</code>: LLenar.</td>
-        - <code>breakage/</code>: LLenar.</td>
-        - <code>apps/</code>: LLenar.</td>
-        - <code>integration/</code>: LLenar.</td>
-        - <code>heartbeat/</code>: LLenar.</td>
-        - <code>debug/</code>: LLenar.</td>
-        - <code>blocklist/</code>: LLenar.</td>
+      <td>
+        Responsible for organizing additional VPN-related components and features:<br><br>
+        - <code>ui/</code>: Contains UI components for VPN configuration, status screens, and user notifications related to the VPN.<br>
+        - <code>di/</code>: Provides dependency injection modules specific to VPN functionalities, ensuring proper provisioning of VPN-related objects.<br>
+        - <code>service/</code>: Manages background services that maintain the VPN connection, monitor network changes, and handle reconnection logic.<br>
+        - <code>cohort/</code>: Handles grouping of users for A/B testing and feature rollouts specific to VPN usage.<br>
+        - <code>network/</code>: Contains networking components responsible for packet routing, data tunneling, and handling VPN-specific network requests.<br>
+        - <code>store/</code>: Manages local storage of VPN configurations, settings, and user preferences using databases or shared preferences.<br>
+        - <code>dao/</code>: Contains Data Access Objects for persisting VPN logs, configurations, and other related data in the local database.<br>
+        - <code>state/</code>: Maintains and tracks the current state of the VPN connection (e.g., connected, disconnected, error states).<br>
+        - <code>trackers/</code>: Implements logic to detect, monitor, and block trackers while the VPN is active.<br>
+        - <code>exclusion/</code>: Manages the list and logic for excluding specific apps or domains from VPN routing.<br>
+        - <code>health/</code>: Provides health checks and monitoring tools to assess the performance and stability of the VPN.<br>
+        - <code>model/</code>: Defines data models representing VPN configurations, connection status, and other relevant entities.<br>
+        - <code>pixels/</code>: Handles the sending of pixel tracking data for analytics and usage monitoring of the VPN feature.<br>
+        - <code>logging/</code>: Contains logging utilities and frameworks to record errors, events, and performance metrics for debugging purposes.<br>
+        - <code>feature/</code>: Manages feature toggles and flags related to VPN functionalities, allowing dynamic enablement or disablement.<br>
+        - <code>bugreport/</code>: Captures and aggregates bug reports and crash logs related to the VPN, facilitating troubleshooting.<br>
+        - <code>appupdates/</code>: Handles update notifications and version checks specifically for VPN-related components.<br>
+        - <code>breakage/</code>: Contains mechanisms to detect and manage failures or breakdowns in the VPN service.<br>
+        - <code>apps/</code>: Monitors and manages the integration of other apps that interact with or are affected by the VPN.<br>
+        - <code>integration/</code>: Coordinates integration with third-party services and internal modules to ensure seamless VPN operation.<br>
+        - <code>heartbeat/</code>: Implements periodic health checks (heartbeat signals) to verify the VPN connection is active and stable.<br>
+        - <code>debug/</code>: Provides debugging tools and diagnostics specifically for VPN-related issues.<br>
+        - <code>blocklist/</code>: Manages blocklists used to filter traffic, block malicious sites, and enhance privacy during VPN use.
+      </td>
     </tr>
     <tr>
       <td><code>android/app/</code></td>
-      <td>Responsible for .<br>
-        - <code>tracking/</code>: LLenar.<br>
+      <td>
+        Responsible for core application logic not strictly related to the VPN.<br><br>
+        - <code>tracking/</code>: Collects and manages user or app tracking events within DuckDuckGo, ensuring they comply with privacy standards.
+      </td>
     </tr>
   </table>
 </div>
+
+
 
 ---
 
