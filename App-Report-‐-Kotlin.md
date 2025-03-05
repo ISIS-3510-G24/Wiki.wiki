@@ -363,8 +363,7 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
     </tr>
     <tr>
       <td align="center">
-        <img src="https://github.com/user-attachments/assets/1d894827-27d7-461b-a9bb-d863d718202e
-" width="300">
+        <img src="https://github.com/user-attachments/assets/1d894827-27d7-461b-a9bb-d863d718202e" width="300">
       </td>
       <td align="left">
         <b>Branches:</b> 262  
