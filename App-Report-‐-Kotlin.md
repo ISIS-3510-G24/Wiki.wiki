@@ -407,7 +407,7 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
         <img src="https://github.com/user-attachments/assets/310c5a36-17ca-426e-a169-91b8d4dc145d" width="300">
       </td>
       <td align="left">
-        <b>Lines of code:</b> The <code>develop</code> branch is the default branch of the repository, currently containing 835997 lines of code (this data was obtained by using an online tool called 'Count LOC').
+        <b>Lines of code:</b> The <code>develop</code> branch is the default branch of the repository, currently containing 658120 lines of code (this data was obtained by using an online tool called 'Count LOC').
       </td>
     </tr>
     <tr>
@@ -415,7 +415,7 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
         <img src="https://github.com/user-attachments/assets/2bfff62f-bf59-404f-b0bf-035de7a888b2" width="300">
       </td>
       <td align="left">
-        The <code>main</code> branch which has been updated last week and contains 815327 lines of code.
+        The <code>main</code> branch which has been updated last week and contains 639255 lines of code.
       </td>
     </tr>
 <tr>
