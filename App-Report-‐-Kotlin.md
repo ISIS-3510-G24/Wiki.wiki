@@ -17,6 +17,8 @@
 <img src="https://user-images.githubusercontent.com/84932430/132010305-b4b30735-c6ad-4aca-b4e5-051cf8871bfc.jpg" style="width: 70px;">
 </div>
 
+# Part 1 (First App Report)
+
 # 1. Chosen App
 
 **DuckDuckGo** is a search engine and browser which is mainy focused on privacy with the objective of prioritize user anonymity by blocking trackers, enforcing encryption and never storing personal data of its users. Providing a secure and non-intrusive browsing experience without compromising functionality.
@@ -31,7 +33,8 @@
 
 ## ⚙️ Technical Highlights
 
-- Open Source: The code is available on GitHub for everyone and allowing transparency with community contributions.
+- **Cross-Platform Availability:** Available on both [iOS](https://apps.apple.com/us/app/duckduckgo-browser-search-ai/id663592361) and [Android](https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android).
+- Open Source: The code is available on [GitHub](https://github.com/duckduckgo/Android) for everyone and allowing transparency with community contributions.
 - Multi-Platform: This browser and extension in terms of mobiles is available in both Android and iOs and in terms of Computers is is available in Windows, MacOs and Linux.
 - Private Search API: Provides anonymous search results without the risk of being tracked among the users.
 - Developed with Kotlin: The Android app is primarily developed using Kotlin, ensuring modern and efficient code practices.
@@ -66,6 +69,246 @@ DuckDuckGo has grown significantly due to increasing privacy concerns among inte
 - Philosophy Focused on Privacy: Devotion on online anonymity and data protection.
 - Growing in Popularity: More users decide to try it as a privacy-first search alternative.
 - Community Engagement: Encourages community contributions and feedback through its open-source platform.
+
+## Impact of DuckDuckGo
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Aspect</b></td>
+      <td align="left"><b>Details</b></td>
+    </tr>
+    <tr>
+      <td><b>Community Contribution</b></td>
+      <td>DuckDuckGo benefits from active community feedback and open-source contributions, which continuously drive improvements in its features and privacy practices.</td>
+    </tr>
+    <tr>
+      <td><b>Privacy-Centered Model</b></td>
+      <td>Unlike other search engines, DuckDuckGo does not track or store personal data, ensuring that users enjoy a secure, unintrusive search experience free from profiling.</td>
+    </tr>
+    <tr>
+      <td><b>Data Privacy</b></td>
+      <td>It employs encrypted connections and avoids using personal data to tailor search results, preventing filter bubbles and safeguarding user identity.</td>
+    </tr>
+    <tr>
+      <td><b>Global accesibility</b></td>
+      <td>Available in multiple languages, DuckDuckGo serves a growing global audience, ensuring that privacy and unbiased search results are accessible to everyone.</td>
+    </tr>
+    <tr>
+      <td><b>Impartial Search Results/b></td>
+      <td>By delivering neutral, unpersonalized results without algorithms, DuckDuckGo promotes a more objective view of the information available online.</td>
+    </tr>
+    <tr>
+      <td><b>Transparency and Ethics</b></td>
+      <td>With clear privacy policies and a commitment to ethical data handling, DuckDuckGo builds strong trust with its users.</td>
+    </tr>
+  </table>
+</div>
+
+---
+
+### Comparison with Other Browsers
+
+Below is a comparison between DuckDuckGo and other popular meditation apps:
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Feature</b></td>
+      <td align="left"><b>DuckFuckGo</b></td>
+      <td align="left"><b>Google Chrome</b></td>
+      <td align="left"><b>Edge</b></td>
+    </tr>
+    <tr>
+      <td><b>Block third-party trackers</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Prevents fingerprint tracking</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Block link tracking</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Protects against DNS CNAME cloaking</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Protects against sender tracking</b></td>
+      <td>Significant protection</td>
+      <td>Limited protection</td>
+      <td>Limited protection</td>
+    </tr>
+    <tr>
+      <td><b>Block third-party tracking cookies</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Limited protection</td>
+    </tr>
+    <tr>
+      <td><b>Restrict own cookies</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Searches are private by default</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Anonymize local search results</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Generate AI responses anonymously</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Provides private access to AI chatbots</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Limited protection</td>
+    </tr>
+    <tr>
+      <td><b>Block tracking ads</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Block ads without tracking</b></td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Block cookie pop-ups</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Block cookie pop-ups</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Block app trackers on Android devices</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Block email trackers</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Generate private email addresses</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Block Google AMP Tracking</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Block Google login pop-ups</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Block Facebook embedded content that tracks you</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Delete browsing data with a single button</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Global Privacy Control</b></td>
+      <td>Significant protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Delete your personal data from sites that sell it</b></td>
+      <td>Payment protection</td>
+      <td>Without protection</td>
+      <td>Without protection</td>
+    </tr>
+    <tr>
+      <td><b>Help restore your identity</b></td>
+      <td>Payment protection</td>
+      <td>Without protection</td>
+      <td>Payment protection</td>
+    </tr>
+    <tr>
+      <td><b>Protect your connection with a VPN</b></td>
+      <td>Payment protection</td>
+      <td>Without protection</td>
+      <td>Limited protection</td>
+    </tr>
+    <tr>
+      <td><b>Automatic updates of written URLs to HTTPS</b></td>
+      <td>Significant protection</td>
+      <td>Significant protection</td>
+      <td>Significant protection</td>
+    </tr>
+    <tr>
+      <td><b>Auto-update links to HTTPS</b></td>
+      <td>Significant protection</td>
+      <td>Significant protection</td>
+      <td>Significant protection</td>
+    </tr>
+    <tr>
+      <td><b>Encrypt DNS queries over HTTPS</b></td>
+      <td>Limited protection</td>
+      <td>Limited protection</td>
+      <td>Limited protection</td>
+    </tr>
+  </table>
+</div>
+
+---
+
+#### Why DuckDuckGo Stands Out?
+
+DuckDuckGo stands out due to its unique commitment to protecting user privacy, delivering unbiased search results and fostering community-driven innovation. Below are key aspects that make DuckDuckGo unique:
+
+- **Privacy-focused**: Des not track or store personal information, ensuring a secure and private search experience.
+- Unlike other meditation apps, Avoids personalization based on user history, offering more neutral and objective search outcomes.
+- With clear privacy policies and ethical data practices, it establishes trust with its users..
+- **Community-supported**: This browser continuously evolves its features based on real user feedback.
+- **Transparency**: With clear privacy policies and ethical data practices, it establishes trust with its users.
+
+DuckDuckGo’s commitment to privacy, unbiased search and the ethical data practices makes it a unique alternative in the search engine space.
 
 # 2. App Repository
 The DuckDuckGo Android app repository provides insights into its development and community engagement.
