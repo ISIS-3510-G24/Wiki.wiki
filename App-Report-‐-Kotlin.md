@@ -460,7 +460,7 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
       </td>
     </tr>
     <tr>
-      <td><code>android/vpn/</code></td>
+      <td><code>android/vpn/"folder"</code></td>
       <td>
         Responsible for organizing additional VPN-related components and features:<br><br>
         - <code>ui/</code>: Contains UI components for VPN configuration, status screens, and user notifications related to the VPN.<br>
