@@ -398,6 +398,38 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
 
 ---
 
+### Lines of Code Analysis
+
+<div align="left">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/310c5a36-17ca-426e-a169-91b8d4dc145d" width="300">
+      </td>
+      <td align="left">
+        <b>Lines of code:</b> The <code>develop</code> branch is the default branch of the repository, currently containing 835997 lines of code (this data was obtained by using an online tool called 'Count LOC').
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/2bfff62f-bf59-404f-b0bf-035de7a888b2" width="300">
+      </td>
+      <td align="left">
+        The <code>main</code> branch which has been updated last week and contains 815327 lines of code.
+      </td>
+    </tr>
+<tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/e03975df-1ac0-4071-a0dc-8fdd4e3dee44" width="300">
+      </td>
+      <td align="left">
+        The <code>master</code> is not present in DuckDuckGo.
+      </td>
+    </tr>
+  </table>
+</div>
+
+
 The DuckDuckGo Android app repository provides insights into its development and community engagement.
 
 - **Number of Collaborators**: The project has contributions from 92 developers.
