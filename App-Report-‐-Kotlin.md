@@ -115,7 +115,7 @@ Below is a comparison between DuckDuckGo and other popular meditation apps:
   <table>
     <tr>
       <td align="left"><b>Feature</b></td>
-      <td align="left"><b>DuckFuckGo</b></td>
+      <td align="left"><b>DuckDuckGo</b></td>
       <td align="left"><b>Google Chrome</b></td>
       <td align="left"><b>Edge</b></td>
     </tr>
