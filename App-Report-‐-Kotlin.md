@@ -498,6 +498,32 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
   </table>
 </div>
 
+---
+
+### HTML Code (resources/)
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Folder</b></td>
+      <td align="left"><b>Description</b></td>
+    </tr>
+    <tr>
+      <td><code>resources/bookmarks/</code></td>
+      <td>
+        Contains HTML bookmark files tailored for various browsers and platforms, used to import or export DuckDuckGo bookmark collections.<br><br>
+        - <code>bookmarks_brave.html</code>: A bookmark file formatted for the Brave browser, including curated DuckDuckGo bookmarks and recommended privacy resources.<br>
+        - <code>bookmarks_safari.html</code>: A bookmark file optimized for Apple's Safari, featuring DuckDuckGo bookmarks with a clean, minimal design.<br>
+        - <code>bookmarks_invalid.html</code>: A sample file listing invalid or deprecated bookmark entries to help test error handling in the import process.<br>
+        - <code>bookmarks_ddg_macos.html</code>: A bookmark file designed for DuckDuckGo users on macOS, preloaded with popular DuckDuckGo search pages and privacy tools.<br>
+        - <code>bookmarks_firefox.html</code>: A bookmark file formatted for Mozilla Firefox, containing DuckDuckGo bookmarks and privacy-related links.<br>
+        - <code>bookmarks_favorites_ddg.html</code>: A bookmark file featuring the top favorite pages from DuckDuckGo, ideal for users who want quick access to their preferred resources.<br>
+        - <code>bookmarks_ddg_android.html</code>: A bookmark file optimized for DuckDuckGo users on Android devices, ensuring compatibility with mobile bookmark importers.<br>
+        - <code>bookmarks_chrome.html</code>: A bookmark file formatted for Google Chrome, integrating DuckDuckGo’s privacy-first bookmarks with browser compatibility.
+      </td>
+    </tr>
+  </table>
+</div>
 
 
 ---
