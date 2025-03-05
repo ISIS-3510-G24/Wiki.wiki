@@ -486,7 +486,6 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
       <td><code>android/app/</code></td>
       <td>Responsible for .<br>
         - <code>tracking/</code>: LLenar.<br>
-
     </tr>
   </table>
 </div>
