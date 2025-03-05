@@ -331,6 +331,23 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
 
 ---
 
+### Development and Contributions
+
+<div align="left">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/887fba36-5ad8-4986-9a0e-224a7d3d4c34" width="300">
+      </td>
+      <td align="left">
+        <b>Details:</b>  
+        DuckDuckGo is an application primarily developed in Android with Kotlin, integrating support for both Android and iOS. Active development takes place in the <code>develop</code> branch, the <code>master</code> branch had its last update last week and this repository doesn't have <code>master</code> branch. The project follows a well-organized modular structure, with separate repositories, services, and controllers. It has an active community and consistent contributors.
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
 
 
 The DuckDuckGo Android app repository provides insights into its development and community engagement.
