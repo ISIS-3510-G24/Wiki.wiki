@@ -423,7 +423,7 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
         <img src="https://github.com/user-attachments/assets/e03975df-1ac0-4071-a0dc-8fdd4e3dee44" width="300">
       </td>
       <td align="left">
-        The <code>master</code> is not present in DuckDuckGo.
+        The <code>master</code> branch is not present in DuckDuckGo.
       </td>
     </tr>
   </table>
