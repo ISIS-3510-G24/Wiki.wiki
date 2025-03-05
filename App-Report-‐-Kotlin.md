@@ -341,7 +341,7 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
       </td>
       <td align="left">
         <b>Details:</b>  
-        DuckDuckGo is an application primarily developed in Android with Kotlin, integrating support for both Android and iOS. Active development takes place in the <code>develop</code> branch, the <code>master</code> branch had its last update last week and this repository doesn't have <code>master</code> branch. The project follows a well-organized modular structure, with separate repositories, services, and controllers. It has an active community and consistent contributors.
+        DuckDuckGo is an application primarily developed in Android with Kotlin, integrating support for both Android and iOS. Active development takes place in the <code>develop</code> branch, the <code>master</code> branch had its last update last week and this repository doesn't have <code>master</code> branch. The project follows a well-organized modular structure, with separate repositories, services and controllers. It has an active community and consistent contributors.
       </td>
     </tr>
   </table>
@@ -449,7 +449,7 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
     <tr>
       <td><code>android/vpn/</code></td>
       <td>
-        Contains the core logic for the DuckDuckGo VPN feature, including configuration, lifecycle management, and related functionalities.<br><br>
+        Contains the core logic for the DuckDuckGo VPN feature, including configuration, lifecycle management and related functionalities.<br><br>
         - <code>Vpn.kt</code>: Main entry point for the VPN, controlling initialization and shutdown procedures.<br>
         - <code>WorkerExtensions.kt</code>: Defines extension functions to manage background tasks related to the VPN.<br>
         - <code>ProtocolVersion.kt</code>: Specifies the supported VPN protocol versions and handles version checks.<br>
@@ -463,20 +463,20 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
       <td><code>android/vpn/"folder"</code></td>
       <td>
         Responsible for organizing additional VPN-related components and features:<br><br>
-        - <code>ui/</code>: Contains UI components for VPN configuration, status screens, and user notifications related to the VPN.<br>
+        - <code>ui/</code>: Contains UI components for VPN configuration, status screens and user notifications related to the VPN.<br>
         - <code>di/</code>: Provides dependency injection modules specific to VPN functionalities, ensuring proper provisioning of VPN-related objects.<br>
-        - <code>service/</code>: Manages background services that maintain the VPN connection, monitor network changes, and handle reconnection logic.<br>
+        - <code>service/</code>: Manages background services that maintain the VPN connection, monitor network changes and handle reconnection logic.<br>
         - <code>cohort/</code>: Handles grouping of users for A/B testing and feature rollouts specific to VPN usage.<br>
-        - <code>network/</code>: Contains networking components responsible for packet routing, data tunneling, and handling VPN-specific network requests.<br>
-        - <code>store/</code>: Manages local storage of VPN configurations, settings, and user preferences using databases or shared preferences.<br>
-        - <code>dao/</code>: Contains Data Access Objects for persisting VPN logs, configurations, and other related data in the local database.<br>
-        - <code>state/</code>: Maintains and tracks the current state of the VPN connection (e.g., connected, disconnected, error states).<br>
-        - <code>trackers/</code>: Implements logic to detect, monitor, and block trackers while the VPN is active.<br>
+        - <code>network/</code>: Contains networking components responsible for packet routing, data tunneling and handling VPN-specific network requests.<br>
+        - <code>store/</code>: Manages local storage of VPN configurations, settings and user preferences using databases or shared preferences.<br>
+        - <code>dao/</code>: Contains Data Access Objects for persisting VPN logs, configurations and other related data in the local database.<br>
+        - <code>state/</code>: Maintains and tracks the current state of the VPN connection.<br>
+        - <code>trackers/</code>: Implements logic to detect, monitor and block trackers while the VPN is active.<br>
         - <code>exclusion/</code>: Manages the list and logic for excluding specific apps or domains from VPN routing.<br>
         - <code>health/</code>: Provides health checks and monitoring tools to assess the performance and stability of the VPN.<br>
-        - <code>model/</code>: Defines data models representing VPN configurations, connection status, and other relevant entities.<br>
+        - <code>model/</code>: Defines data models representing VPN configurations, connection status and other relevant entities.<br>
         - <code>pixels/</code>: Handles the sending of pixel tracking data for analytics and usage monitoring of the VPN feature.<br>
-        - <code>logging/</code>: Contains logging utilities and frameworks to record errors, events, and performance metrics for debugging purposes.<br>
+        - <code>logging/</code>: Contains logging utilities and frameworks to record errors, events and performance metrics for debugging purposes.<br>
         - <code>feature/</code>: Manages feature toggles and flags related to VPN functionalities, allowing dynamic enablement or disablement.<br>
         - <code>bugreport/</code>: Captures and aggregates bug reports and crash logs related to the VPN, facilitating troubleshooting.<br>
         - <code>appupdates/</code>: Handles update notifications and version checks specifically for VPN-related components.<br>
@@ -485,7 +485,7 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
         - <code>integration/</code>: Coordinates integration with third-party services and internal modules to ensure seamless VPN operation.<br>
         - <code>heartbeat/</code>: Implements periodic health checks (heartbeat signals) to verify the VPN connection is active and stable.<br>
         - <code>debug/</code>: Provides debugging tools and diagnostics specifically for VPN-related issues.<br>
-        - <code>blocklist/</code>: Manages blocklists used to filter traffic, block malicious sites, and enhance privacy during VPN use.
+        - <code>blocklist/</code>: Manages blocklists used to filter traffic, block malicious sites and enhance privacy during VPN use.
       </td>
     </tr>
     <tr>
@@ -534,7 +534,7 @@ The DuckDuckGo Android app repository provides insights into its development and
 - **Tags**: 1669, correspond to app versions and additional features
 - **Open Issues**: 46 open issues, indicating active development and ongoing improvements.
 - **Closed Issues**: 469.
-- **Programming Languages**: Primarily Kotlin (98.9%), with minor usage of HTML (0.4%), Java (0.3%), and others.
+- **Programming Languages**: Primarily Kotlin (98.9%), with minor usage of HTML (0.4%), Java (0.3%) and others.
 
 ![image](https://github.com/user-attachments/assets/829e7da8-22bb-41a0-94af-7b8419a5f584)
 
@@ -542,7 +542,7 @@ The DuckDuckGo Android app repository provides insights into its development and
 
 ![image](https://github.com/user-attachments/assets/387198af-dee8-4fc8-ae64-926cf649df86)
 
-- **Components**: The repository is organized into various modules, including app, common, and feature-specific directories.
+- **Components**: The repository is organized into various modules, including app, common and feature-specific directories.
 - **Forks**: 937 forks, demonstrating community interest and collaboration.
 - **Branches**: Multiple branches for feature development and maintenance. 242 active.
 
@@ -555,13 +555,13 @@ The DuckDuckGo Android app repository provides insights into its development and
 
 ### Type 1: App’s Telemetry
 
-- ## **Question**: How do users interact with the 'Burn Button' feature, and what percentage utilize it regularly?
+- ## **Question**: How do users interact with the 'Burn Button' feature and what percentage utilize it regularly?
 - Possible data source: Registers every tap on the Burn Button along with session duration of each user, the navigation path and the moments when the button is used.
 - How it benefits the user: With the Burn Button each user can ensure the privacy features is efficient. Improving the user control over personal data resulting in a smoother and safer app experience.
 
 # Type 2: Direct User Experience Improvement
 
-- ## **Question**: Which app features are most frequently used, and how can underutilized features be enhanced to improve user engagement?
+- ## **Question**: Which app features are most frequently used and how can underutilized features be enhanced to improve user engagement?
 - Possible data source: User interaction data like feature click rates, time spent in each feature and navigation patterns collected from the analytics and statistics of the app.
 - How it is displayed on the mobile app: The option menu within the app that shows some highlighting features, offering more options to enhance user engagement and make the users feel more secure.
 
@@ -571,8 +571,8 @@ The DuckDuckGo Android app repository provides insights into its development and
 
 # Type 3: New or Deprecated/Updated Features
 
-- ## **Question**: What new privacy features are users requesting, and how can the app evolve to meet these demands?
-- Possible data source: Feedbacks through surveys, reviews, and social media discussions, providing insights into desired privacy enhancements.
+- ## **Question**: What new privacy features are users requesting and how can the app evolve to meet these demands?
+- Possible data source: Feedbacks through surveys, reviews and social media discussions, providing insights into desired privacy enhancements.
 - How it benefits the user: Identifying and implementing new privacy features that users request, the app can better protect user data and solve the most possible privacy concerns. This not only enforces user trust but also ensures the app remains innovative and updated with the most recent privacy standards with the objective of directly improving the experience of each user.
 
 
