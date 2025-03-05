@@ -429,6 +429,69 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
   </table>
 </div>
 
+## Code Structure
+
+### Kotlin (android/)
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Folder</b></td>
+      <td align="left"><b>Description</b></td>
+    </tr>
+    <tr>
+      <td><code>android/support/</code></td>
+      <td>Holds support values used throughout the app.<br>
+        - <code>AndroidSupportInjection.kt</code>: Llenar.<br>
+    </tr>
+    <tr>
+      <td><code>android/vpn/</code></td>
+      <td>Contains the <br>
+        - <code>Vpn.kt</code>: Llenar.</td>
+        - <code>WorkerExtensions.kt</code>: Llenar.</td>
+        - <code>ProtocolVersion.kt</code>: Llenar.</td>
+        - <code>AppTpVpnFeature.kt</code>: Llenar.</td>
+        - <code>VpnFeaturesRegistry.kt</code>: Llenar.</td>
+        - <code>VpnFeaturesRegistryImpl.kt</code>: Llenar.</td>
+        - <code>UnprotectedAppsBucketPixelSender.kt</code>: Llenar.</td>
+    </tr>
+    <tr>
+      <td><code>android/vpn/</code></td>
+      <td>Responsible for .<br>
+        - <code>ui/</code>: LLenar.<br>
+        - <code>di/</code>: LLenar.<br>
+        - <code>service/</code>: LLenar.</td>
+        - <code>cohort/</code>: LLenar.</td>
+        - <code>network/</code>: LLenar.</td>
+        - <code>store/</code>: LLenar.</td>
+        - <code>dao/</code>: LLenar.</td>
+        - <code>state/</code>: LLenar.</td>
+        - <code>tackers/</code>: LLenar.</td>
+        - <code>exclusion/</code>: LLenar.</td>
+        - <code>health/</code>: LLenar.</td>
+        - <code>model/</code>: LLenar.</td>
+        - <code>pixels/</code>: LLenar.</td>
+        - <code>logging/</code>: LLenar.</td>
+        - <code>feature/</code>: LLenar.</td>
+        - <code>bugreport/</code>: LLenar.</td>
+        - <code>appupdates/</code>: LLenar.</td>
+        - <code>breakage/</code>: LLenar.</td>
+        - <code>apps/</code>: LLenar.</td>
+        - <code>integration/</code>: LLenar.</td>
+        - <code>heartbeat/</code>: LLenar.</td>
+        - <code>debug/</code>: LLenar.</td>
+        - <code>blocklist/</code>: LLenar.</td>
+    </tr>
+    <tr>
+      <td><code>android/app/</code></td>
+      <td>Responsible for .<br>
+        - <code>tracking/</code>: LLenar.<br>
+
+    </tr>
+  </table>
+</div>
+
+---
 
 The DuckDuckGo Android app repository provides insights into its development and community engagement.
 
