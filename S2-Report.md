@@ -1,1 +1,111 @@
-F
+# 1. Business Questions (BQs)
+List of all business questions (BQs) that will be implemented in this sprint, along with their type and rationale.
+
+> **Note:** If any changes were made based on feedback from Sprint 1, include comments explaining the modifications.
+
+# 2. Analytics Pipeline (AP)
+- **Description:** Overview of the analytics pipeline designed for the app.
+- **Diagram:** Provide a visual representation of the pipeline.
+- **Rationale:** Justification of the design choices.
+
+# 3. Architectural Design (AD)
+- **Overview:** Complete architectural design.
+- **Diagrams:** Include necessary diagrams showing:
+  - General architecture
+  - Design patterns
+  - Tactics applied
+- **Rationale:** Explanation of each architectural decision.
+
+# 4. Implemented Features (IF)
+List of all the features implemented in this sprint.
+
+> **Note:** This section is required to present the Viva-Voce.
+
+# 5. Ethics Video
+Of ethical considerations.
+
+# 6. Extras
+
+## Repository usage (GitFlow)
+
+### 1. Considerations
+This is the proposed structure that we followed, except for the first 3~ish commits on the repos (because these are not for integration, but for the creation of them and the file uploads. Below, we detail how branches will be organized, named, and the steps to follow to integrate changes while ensuring code quality before deployment.
+
+---
+
+### 2. Main Branch: `master`
+The **master** branch is the **deployment branch**.
+- **Purpose:** Only changes that are ready for production will be integrated.
+- **Rule:** No developer will work directly on `master`; all changes must go through **Pull Requests (PRs)** from `develop`.
+
+---
+
+### 3. Feature Branches: `feature`
+Feature branches are created for every **new feature or improvement**.
+- **Naming Convention:**
+```
+
+feature/ (e.g., feature/create-user-model)
+
+```
+- **Purpose:** Allows each team member to develop and test changes in isolation before integrating them into `develop`.
+- **Rules:** Each `feature` branch must:
+- Start from `develop`.
+- Contain **clear and descriptive commits**.
+- Be merged back into `develop` via a **PR** after completion and review.
+
+---
+
+### 4. Workflow
+
+#### 5.1 Creating a new branch
+
+
+1. Create a new feature branch:
+    
+    ```sh
+    git checkout -b feature/your-feature-name
+    ```
+    
+
+#### 5.2 Making Changes
+
+- Follow **atomic commits**: Keep changes small and modular with clear commit messages.
+    
+    ```sh
+    git add .
+    git commit -m "Brief and clear description of the change"
+    ```
+    
+
+#### 5.3 Pushing changes to the remote repository
+
+1. Push the feature branch:
+    
+    ```sh
+    git push origin feature/your-feature-name
+    ```
+    
+2. Open a **Pull Request (PR)**:
+    - Open a **PR from `feature/your-feature-name` to `develop`**.
+    - Provide a **clear description** of the change, including any relevant context.
+
+#### 5.4 Code Review & Approval
+
+- **Team Review:**
+    - Other developers will review the PR, provide feedback, and ensure it meets the standards. (THIS IS SET IN THE RULES OF THE REPOSITORY)
+- **Approval:**
+    - Once approved, the feature can be merged into `develop`.
+
+---
+
+### 7. Additional Rules
+
+- **No direct work on `master`.**
+- **Descriptive branches:** Use names that clearly indicate the feature or change.
+- **Clear commit messages:** Each commit should concisely describe its purpose.
+- **Mandatory reviews:** All branches must be reviewed before being merged.
+
+---
+
+This is the GitFlow strategy that we used and it ensures an **organized, scalable, and efficient** workflow for our team.
