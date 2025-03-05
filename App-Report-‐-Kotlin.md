@@ -204,7 +204,7 @@ Below is a comparison between DuckDuckGo and other popular meditation apps:
       <td>Without protection</td>
     </tr>
     <tr>
-      <td><b>Block cookie pop-ups</b></td>
+      <td><b>Play YouTube videos without targeted ads</b></td>
       <td>Significant protection</td>
       <td>Without protection</td>
       <td>Without protection</td>
