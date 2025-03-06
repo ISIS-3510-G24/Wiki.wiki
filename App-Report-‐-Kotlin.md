@@ -817,11 +817,26 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
 
 ## 4. Architecture
 ### Design Patterns Identified
-#### Pattern 1: [Nombre del patrón]
+#### Pattern 1: State Pattern
 
+This pattern centralizes the management of VPN functionality in the DuckDuckGo Android app, which enables the VPN only when one or more app features require its protection and disables it when no feature is using it. This ensures that the VPN is running only when necessary with the intention of optimizing resource usage and reinforcing privacy.
 
+![image](https://github.com/user-attachments/assets/59c2a2b5-521e-4a04-90c0-5e44a2818f34)
+Credits: https://refactoring.guru/design-patterns/state
 
+We have several examples of this in the providers folder. 
 
+- **`Vpn.kt`** → Acts as the primary interface for controlling VPN connectivity. When a user triggers actions such as start, pause, stop, or snooze, the VPN’s state is updated. These state changes automatically notify any UI components (like the VPN status indicator) or services observing the VPN state.
+
+- **`VpnFeaturesRegistry.kt`** → Manages the registration of features that require VPN access. When a feature is registered or unregistered, the registry updates the VPN’s active state, ensuring that all components dependent on VPN connectivity (such as VPN settings and status screens) are refreshed automatically.
+
+- **`android/vpn/state/` directory** → Contains classes that represent the different states of the VPN (e.g., RunningState, PausedState, StoppedState, SnoozedState). As the VPN transitions between these states, any observing modules (UI elements, background services, etc.) receive immediate notifications and update their behavior accordingly.
+
+- **`android/vpn/service/` directory** → Manages background services that maintain and monitor VPN connectivity. These services react to changes—such as network interruptions or reconnections—and propagate updates through reactive streams, ensuring that UI components display the current VPN status without manual intervention.
+
+- **`android/vpn/notification/` directory** → Handles VPN-related notifications. When VPN connectivity changes (for example, when the VPN is paused or resumed), this module automatically updates the notification system, ensuring that users receive real-time alerts and that UI elements reflecting these changes are updated accordingly.
+
+Now let's dive deep into some examples, there is an implementation of the State Pattern in the file `android/vpn/vpn.kt`:
 
 
 ## 5. UI/UX
