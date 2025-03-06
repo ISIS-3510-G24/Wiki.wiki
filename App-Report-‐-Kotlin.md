@@ -528,6 +528,27 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
 
 ---
 
+### Java Code (tabs/)
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Folder</b></td>
+      <td align="left"><b>Description</b></td>
+    </tr>
+    <tr>
+      <td><code>tabs/adapter/</code></td>
+      <td>
+        Contains the adapter implementation used to manage browser tab fragments within the DuckDuckGo Android app.<<br><br>
+        - <code>fragmentstateadapter.java/</code>: Provides an efficient mechanism for handling the state and lifecycle of browser tab fragments, ensuring smooth transitions and optimal resource management as users navigate between different tabs..
+      </td>
+    </tr>
+  </table>
+</div>
+
+
+---
+
 The DuckDuckGo Android app repository provides insights into its development and community engagement.
 
 - **Number of Collaborators**: The project has contributions from 92 developers.
