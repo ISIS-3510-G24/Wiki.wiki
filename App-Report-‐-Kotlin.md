@@ -970,11 +970,44 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
 ### UI/UX Improvements
 
 #### What We Liked
-- **Minimalist & Clean Design:** The dark theme and streamlined interface emphasize privacy and simplicity, creating a focused user experience.
+- **Minimalist & Clean Design:** The dark theme and interface emphasize privacy and simplicity, creating a focused user experience.
 - **Intuitive Navigation:** The floating bottom navigation bar and clear action buttons ensure quick access to essential features.
 - **Customizable Experience:** Options for adjusting privacy settings, theme and search preferences allow users to tailor the app to their needs.
-- **Privacy-First Approach:** The dedicated “Fire Button” and transparent data policies reinforce DuckDuckGo’s commitment to protecting user data.
-- **Consistent Visual Identity:** Uniform typography, color schemes and design elements create a cohesive, polished appearance across all views.
+- **Privacy-First Approach:** The dedicated “Fire Button” reinforce DuckDuckGo’s commitment to protecting user data.
+- **Consistent Visual Identity:** Uniform typography with color schemes and design elements create a good appearance across all views.
+
+### What Could Be Improved
+
+- **Better Menu Organization**  
+  The home screen displays numerous options that can appear cluttered. Grouping related features such as search, bookmarks and settings—could help streamline navigation and improve clarity.
+
+- **Inconsistent Sizes**  
+  While some call-to-action buttons, like the prominent “Search” field, are well emphasized, while others as the privacy notifications or the fire button might be too understated. Improving consistent sizing and styling for all those functions.
+
+- **Font Size Hierarchy Issues**  
+  Some headings are overly bold while the subtext is too small, making it difficult for users to quickly scan the content and establishing a better typography would improve overall readability.
+
+- **Customization Needs More Visibility**  
+  Key privacy and customization settings are often hidden deep within menus. Integrating these options more prominently into the main interface could empower users to easily manage their privacy preferences.
+
+- **Search Bar Functionality**  
+  The search bar, although visually appealing, sometimes lacks integrated advanced filtering options would provide a more refined and efficient search experience.
+
+- **Search Results UI**  
+  The layout of search results is sleek but can feel too minimal, making interactive elements less obvious. A redesign which highlights actionable items like link previews and result categories would improve usability.
+
+- **Privacy Settings Accessibility**  
+  Despite DuckDuckGo’s strong commitment to privacy, the settings for managing privacy controls could be more accessible and reducing the number of steps required to adjust these settings would enhance the user experience and reinforce trust.
+
+- **Home Screen Feature Overload**  
+  The home screen offers a wide array of options, which can be overwhelming for new users. Consolidating features into collapsible sections could simplify the interface and help users focus on their primary tasks.
+
+---
+
+### Final Thoughts
+
+DuckDuckGo delivers a robust, privacy-centric search experience that distinguishes it from other search engines. However, by refining menu organization, establishing a clearer font hierarchy and making privacy and customization controls more accessible, the app can further elevate its user experience. These elements will reduce visual clutter and ensure users can effortlessly navigate and take full advantage of DuckDuckGo’s commitment to privacy and simplicity.
+
 
 ---
 
