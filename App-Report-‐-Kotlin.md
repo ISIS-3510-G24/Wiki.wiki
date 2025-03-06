@@ -648,6 +648,28 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
 
 ---
 
+### Main Branches (Develop and Main)  
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Branch</b></td>
+      <td align="left"><b>Last Updated</b></td>
+      <td align="left"><b>Commits</b></td>
+    </tr>
+    <tr>
+      <td><code>develop</code></td>
+      <td>12 hours ago</td>
+      <td>5337 commits</td>
+    </tr>
+ <tr>
+      <td><code>main</code></td>
+      <td>1 week ago</td>
+      <td>5287 commits</td>
+    </tr>
+  </table>
+</div>
+
 The DuckDuckGo Android app repository provides insights into its development and community engagement.
 
 - **Number of Collaborators**: The project has contributions from 92 developers.
