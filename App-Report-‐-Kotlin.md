@@ -302,7 +302,7 @@ Below is a comparison between DuckDuckGo and other popular browser apps:
 
 DuckDuckGo stands out due to its unique commitment to protecting user privacy, delivering unbiased search results and fostering community-driven innovation. Below are key aspects that make DuckDuckGo unique:
 
-- **Privacy-focused**: Des not track or store personal information, ensuring a secure and private search experience.
+- **Privacy-focused**: Does not track or store personal information, ensuring a secure and private search experience.
 - Unlike other browser apps, Avoids personalization based on user history, offering more neutral and objective search outcomes.
 - With clear privacy policies and ethical data practices, it establishes trust with its users.
 - **Community-supported**: This browser continuously evolves its features based on real user feedback.
@@ -341,7 +341,7 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
       </td>
       <td align="left">
         <b>Details:</b>  
-        DuckDuckGo is an application primarily developed in Android with Kotlin, integrating support for both Android and iOS. Active development takes place in the <code>develop</code> branch, the <code>master</code> branch had its last update last week and this repository doesn't have <code>master</code> branch. The project follows a well-organized modular structure, with separate repositories, services and controllers. It has an active community and consistent contributors.
+        DuckDuckGo is an application primarily developed in Android with Kotlin with the support and integration for both Android and iOS. Active development takes place in the <code>develop</code> branch, the <code>master</code> branch had its last update last week and this repository doesn't have <code>master</code> branch. The project follows a well organized modular structure, with separate repositories, services and controllers. It has an active community and consistent contributors.
       </td>
     </tr>
   </table>
@@ -713,7 +713,7 @@ The **develop** branch is the primary integration branch for ongoing development
 
 ### About the main Branch
 
-The **main** branch represents the stable, production-ready version of the DuckDuckGo Android repository. It contains thoroughly tested code that reflects the latest approved features and bug fixes from the develop branch, ensuring a reliable user experience.
+The **main** branch represents the stable version of the DuckDuckGo Android repository. It contains thoroughly tested code that reflects the latest approved features and bug fixes from the develop branch, ensuring a reliable user experience.
 
 <div align="center">
   <table>
@@ -733,7 +733,7 @@ The **main** branch represents the stable, production-ready version of the DuckD
       <td>- Enhanced battery optimization features, ensuring efficient performance during extended usage.</td>
     </tr>
     <tr>
-      <td>- Updated UI components across the app for a more streamlined and user-friendly experience.</td>
+      <td>- Updated UI components across the app for a more simplified and user-friendly experience.</td>
     </tr>
     <tr>
       <td>- Strengthened analytics and tracking mechanisms to ensure compliance with privacy standards while providing actionable insights.</td>
@@ -777,7 +777,7 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
 ### Summary
 
 - The **<code>develop</code>** branch is the primary integration branch where new features, bug fixes and performance improvements are merged and tested before being promoted to production.
-- The **<code>main</code>** branch contains the stable, production-ready version of the DuckDuckGo Android app, ensuring a reliable and secure user experience.
+- The **<code>main</code>** branch contains the stable version of the DuckDuckGo Android app, ensuring a reliable and secure user experience.
 - **<code>vpn.kt</code>** plays a crucial role in managing the VPN functionality by providing methods to start, pause, stop and snooze the VPN tunnel, which is essential for maintaining secure and privacy-focused connectivity.
 
 ---
@@ -834,9 +834,9 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
         <img src="https://github.com/user-attachments/assets/46b62b4e-c115-4e45-b2a9-187265a0bef7" width="500">
       </td>
       <td align="left">
-        <b>General Layout:</b> The intro screen features a minimalist design with the iconic DuckDuckGo logo and a privacy-focused tagline. The dark background and subtle animations create a calm with the intention of engaging welcome experience.<br><br>
+        <b>General Layout:</b> The intro screen features a minimalist design with the iconic DuckDuckGo logo and a privacy-focused tagline. The dark background and the options create a calm experience as a form of welcome in the app.<br><br>
         <b>Navigation & Accessibility:</b> A clear “Get Started” button directs users to the main search interface, emphasizing ease of use right from the start.<br><br>
-        <b>Brand Identity:</b> Reinforces DuckDuckGo’s commitment to privacy and unbiased search through its simple, uncluttered design.
+        <b>Brand Identity:</b> Reinforces DuckDuckGo’s commitment to privacy and unbiased search through its simple and easy use design.
       </td>
     </tr>
   </table>
@@ -852,7 +852,7 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
       </td>
       <td align="left">
         <b>Privacy Message:</b> A prominent alert displays on the intro screen reinforcing DuckDuckGo’s commitment to protecting user privacy.<br><br>
-        <b>Design & Placement:</b> The message is paired with a noticeable shield icon, inviting users to tap for further details on the tracking prevention measures in place.<br><br>
+        <b>Design & Placement:</b> The message is paired with a noticeable shield icon, inviting users to tap for further details on the tracking prevention measures.<br><br>
         <b>User Engagement:</b> This clear and bold alert builds trust by informing users about the active blocking of trackers, encouraging them to explore the app's privacy features.
       </td>
     </tr>
@@ -869,7 +869,7 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
         <img src="https://github.com/user-attachments/assets/a2a129b6-474b-4c2e-8f60-adf0aa17aff6" width="500">
       </td>
       <td align="left">
-        <b>General Layout:</b> The main screen presents a streamlined interface centered on a prominent search bar. The dark theme reduces eye strain while providing a modern, focused look.<br><br>
+        <b>General Layout:</b> The main screen presents a interface centered on a prominent search bar. The dark theme reduces eye strain while providing a modern, focused look.<br><br>
         <b>Navigation & Accessibility:</b> A floating bottom navigation bar offers quick access to Home, Bookmarks and Settings, ensuring intuitive navigation throughout the app.<br><br>
         <b>Typography & Color Scheme:</b> High-contrast text and clear, modern fonts enhance readability, while subtle animations add a touch of dynamism.
       </td>
@@ -903,10 +903,11 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
         <img src="https://github.com/user-attachments/assets/1fe9f4fe-c5cf-4c9c-b82b-cf5b5f0f37b1" width="300">
       </td>
       <td align="left">
-        <b>Search Interface:</b> The image search view features a clean, intuitive search bar for entering keywords to quickly find relevant images.<br><br>
-        <b>Grid Layout:</b> Image results are presented in a visually appealing grid format, allowing users to easily browse through high-quality thumbnails with smooth infinite scrolling.<br><br>
+        <b>Search Interface:</b> The image search view features a clean and intuitive search bar for entering keywords to quickly find relevant images.<br><br>
+        <b>Grid Layout:</b> Image results are presented in a visually appealing grid format, allowing users to easily browse through high
+ quality thumbnails with scrolling.<br><br>
         <b>Privacy Focus:</b> True to DuckDuckGo’s values, the image search does not track user behavior or personalize results, ensuring an unbiased and private search experience.<br><br>
-        <b>User Experience:</b> With minimal distractions and clear visual cues, the view enhances user engagement and efficiency when exploring image content.
+        <b>User Experience:</b> With minimal distractions and clear visual stuff, the view enhances user engagement and efficiency when exploring image content.
       </td>
     </tr>
   </table>
@@ -979,7 +980,7 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
 ### What Could Be Improved
 
 - **Better Menu Organization**  
-  The home screen displays numerous options that can appear cluttered. Grouping related features such as search, bookmarks and settings—could help streamline navigation and improve clarity.
+  The home screen displays numerous options that can appear cluttered. Grouping related features such as search, bookmarks and settings could help a better navigation and improve clarity.
 
 - **Inconsistent Sizes**  
   While some call-to-action buttons, like the prominent “Search” field, are well emphasized, while others as the privacy notifications or the fire button might be too understated. Improving consistent sizing and styling for all those functions.
