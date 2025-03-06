@@ -607,6 +607,47 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
   </table>
 </div>
 
+## Branches Overview
+
+### Most Recent Branches  
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Branch</b></td>
+      <td align="left"><b>Last Updated</b></td>
+      <td align="left"><b>Description</b></td>
+    </tr>
+    <tr>
+      <td><code>automated/update-ref-tests-dependencies-1741215780</code></td>
+      <td>2 hours ago</td>
+      <td>One of the many automated branches.</td>
+    </tr>
+    <tr>
+      <td><code>feature/cristian/update_tagline_protection_privacy_peace_translation</code></td>
+      <td>5 hours ago</td>
+      <td>One of the many feature branches.</td>
+    </tr>
+    <tr>
+      <td><code>feature/cristian/sync/align_recovery_with_connect_flow</code></td>
+      <td>10 hours ago</td>
+      <td>One of the many feature branches.</td>
+    </tr>
+    <tr>
+      <td><code>feature/ondrej/tab-multi-selection-tab-closing</code></td>
+      <td>11 hours ago</td>
+      <td>One of the many feature branches.</td>
+    </tr>
+    <tr>
+      <td><code>feature/ana/implementation_android_tracker_blocking_animation_new_miniui_bar</code></td>
+      <td>11 hours ago</td>
+      <td>One of the many feature branches.</td>
+    </tr>
+  </table>
+</div>
+
+---
+
 The DuckDuckGo Android app repository provides insights into its development and community engagement.
 
 - **Number of Collaborators**: The project has contributions from 92 developers.
