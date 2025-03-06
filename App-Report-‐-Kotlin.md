@@ -671,10 +671,10 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
 </div>
 
 **Active Branches Filter:**  
-The **widget** and **revenue** branches appear as active in the repository.  
+Many branches appear as active in the repository.  
 
 <div align="center">
-  <img src="https://github.com/user-attachments/assets/858a8dfd-5384-48c3-94fd-d3a76996b288" width="600">
+  <img src="https://github.com/user-attachments/assets/858a8dfd-5384-48c3-94fd-d3a76996b288" width="1000">
 </div>
 
 ---
