@@ -304,7 +304,7 @@ DuckDuckGo stands out due to its unique commitment to protecting user privacy, d
 
 - **Privacy-focused**: Des not track or store personal information, ensuring a secure and private search experience.
 - Unlike other browser apps, Avoids personalization based on user history, offering more neutral and objective search outcomes.
-- With clear privacy policies and ethical data practices, it establishes trust with its users..
+- With clear privacy policies and ethical data practices, it establishes trust with its users.
 - **Community-supported**: This browser continuously evolves its features based on real user feedback.
 - **Transparency**: With clear privacy policies and ethical data practices, it establishes trust with its users.
 
@@ -540,7 +540,39 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
       <td><code>tabs/adapter/</code></td>
       <td>
         Contains the adapter implementation used to manage browser tab fragments within the DuckDuckGo Android app.<<br><br>
-        - <code>fragmentstateadapter.java/</code>: Provides an efficient mechanism for handling the state and lifecycle of browser tab fragments, ensuring smooth transitions and optimal resource management as users navigate between different tabs..
+        - <code>fragmentstateadapter.java/</code>: Provides an efficient mechanism for handling the state and lifecycle of browser tab fragments, ensuring smooth transitions and optimal resource management as users navigate between different tabs.
+      </td>
+    </tr>
+  </table>
+</div>
+
+
+---
+
+### Python Code (scripts/)
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Folder</b></td>
+      <td align="left"><b>Description</b></td>
+    </tr>
+    <tr>
+      <td><code>scripts/ps-analysis/</code></td>
+      <td>
+        Contains Python scripts used to analyze performance and process statistics, helping to detect anomalies in system behavior.<br><br>
+        - <code>ps_review_anomaly.py</code>: Reviews and identifies anomalies in performance logs or process statistics, facilitating troubleshooting and optimization.
+      </td>
+    </tr>
+    <tr>
+      <td align="left"><b>Folder</b></td>
+      <td align="left"><b>Description</b></td>
+    </tr>
+    <tr>
+      <td><code>scripts/piranha/</code></td>
+      <td>
+        Contains Python scripts designed for cleaning and processing data logs to maintain data integrity for further analysis.<br><br>
+        - <code>clean.py</code>: Cleans and processes log data, removing redundant or erroneous entries to ensure reliable datasets for subsequent analysis.
       </td>
     </tr>
   </table>
