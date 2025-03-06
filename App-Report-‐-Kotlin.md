@@ -983,31 +983,31 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
   The home screen displays numerous options that can appear cluttered. Grouping related features such as search, bookmarks and settings could help a better navigation and improve clarity.
 
 - **Inconsistent Sizes**  
-  While some call-to-action buttons, like the prominent “Search” field, are well emphasized, while others as the privacy notifications or the fire button might be too understated. Improving consistent sizing and styling for all those functions.
+  While some call-to-action buttons, like the “Search” field are well emphasized, others as the privacy notifications or the fire button might be too understated. Improving the sizes and styling for all those functions will improve the user experience in general.
 
 - **Font Size Hierarchy Issues**  
-  Some headings are overly bold while the subtext is too small, making it difficult for users to quickly scan the content and establishing a better typography would improve overall readability.
+  Some headings are overly bold while the subtext is too small which may make it difficult for some users to quickly scan the content and establishing a better typography would improve overall readability.
 
 - **Customization Needs More Visibility**  
   Key privacy and customization settings are often hidden deep within menus. Integrating these options more prominently into the main interface could empower users to easily manage their privacy preferences.
 
 - **Search Bar Functionality**  
-  The search bar, although visually appealing, sometimes lacks integrated advanced filtering options would provide a more refined and efficient search experience.
+  The search bar, although visually appealing sometimes lacks integrated advanced filtering options would provide a more refined and efficient search experience.
 
 - **Search Results UI**  
   The layout of search results is sleek but can feel too minimal, making interactive elements less obvious. A redesign which highlights actionable items like link previews and result categories would improve usability.
 
 - **Privacy Settings Accessibility**  
-  Despite DuckDuckGo’s strong commitment to privacy, the settings for managing privacy controls could be more accessible and reducing the number of steps required to adjust these settings would enhance the user experience and reinforce trust.
+  Despite DuckDuckGo’s strong commitment to privacy and the settings for managing privacy controls could be more accessible and reducing the number of steps required to put these settings would improve the user experience and reinforce that trust which the app wants.
 
 - **Home Screen Feature Overload**  
-  The home screen offers a wide array of options, which can be overwhelming for new users. Consolidating features into collapsible sections could simplify the interface and help users focus on their primary tasks.
+  The home screen offers a wide array of options which can be overwhelming for new users. Consolidating features into collapsible sections could simplify the interface and help users focus on their primary tasks.
 
 ---
 
 ### Final Thoughts
 
-DuckDuckGo delivers a robust, privacy-centric search experience that distinguishes it from other search engines. However, by refining menu organization, establishing a clearer font hierarchy and making privacy and customization controls more accessible, the app can further elevate its user experience. These elements will reduce visual clutter and ensure users can effortlessly navigate and take full advantage of DuckDuckGo’s commitment to privacy and simplicity.
+DuckDuckGo delivers a robust, privacy-centric search experience that distinguishes it from other search engines. However, by refining menu organization, establishing clearer fonts and making privacy and customization controls more accessible, the app can further improvie its user experience. These elements will reduce visual clutter and ensure users can navigate properly and take full advantage of DuckDuckGo’s commitment to privacy and simplicity.
 
 
 ---
