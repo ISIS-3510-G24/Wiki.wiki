@@ -565,10 +565,6 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
       </td>
     </tr>
     <tr>
-      <td align="left"><b>Folder</b></td>
-      <td align="left"><b>Description</b></td>
-    </tr>
-    <tr>
       <td><code>scripts/piranha/</code></td>
       <td>
         Contains Python scripts designed for cleaning and processing data logs to maintain data integrity for further analysis.<br><br>
@@ -578,8 +574,38 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
   </table>
 </div>
 
-
 ---
+
+### Important Folders
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Folder</b></td>
+      <td align="left"><b>Description</b></td>
+    </tr>
+    <tr>
+      <td><code>.app/</code> and <code>.browser-api</code></td>
+      <td>Features of the app and browser.</td>
+    </tr>
+    <tr>
+      <td><code>scripts/</code></td>
+      <td>Specific scripts on the app.</td>
+    </tr>
+    <tr>
+      <td><code>vpn-network/</code></td>
+      <td>vpn-related specific code and configurations.</td>
+    </tr>
+    <tr>
+      <td><code>privacy-config/</code>,<code>privacy-dashboard/</code> and <code>privacy-protections-popup/</code></td>
+      <td>All the code related to privacy.</td>
+    </tr>
+    <tr>
+      <td><code>malicious-site-protection/</code></td>
+      <td>Contains many secutury features.</td>
+    </tr>
+  </table>
+</div>
 
 The DuckDuckGo Android app repository provides insights into its development and community engagement.
 
