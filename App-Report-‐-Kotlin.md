@@ -670,28 +670,117 @@ DuckDuckGo’s commitment to privacy, unbiased search and the ethical data pract
   </table>
 </div>
 
-The DuckDuckGo Android app repository provides insights into its development and community engagement.
+**Active Branches Filter:**  
+The **widget** and **revenue** branches appear as active in the repository.  
 
-- **Number of Collaborators**: The project has contributions from 92 developers.
-- **Tags**: 1669, correspond to app versions and additional features
-- **Open Issues**: 46 open issues, indicating active development and ongoing improvements.
-- **Closed Issues**: 469.
-- **Programming Languages**: Primarily Kotlin (98.9%), with minor usage of HTML (0.4%), Java (0.3%) and others.
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/858a8dfd-5384-48c3-94fd-d3a76996b288" width="600">
+</div>
 
-![image](https://github.com/user-attachments/assets/829e7da8-22bb-41a0-94af-7b8419a5f584)
+---
 
-- **Commits**: 5,266 commits, showcasing a robust development history.
+### About the develop Branch
 
-![image](https://github.com/user-attachments/assets/387198af-dee8-4fc8-ae64-926cf649df86)
+The **develop** branch is the primary integration branch for ongoing development on the DuckDuckGo Android repository. This branch serves as a staging area where new features, bug fixes and performance improvements are merged and tested before they are released in the production (main) branch.
 
-- **Components**: The repository is organized into various modules, including app, common and feature-specific directories.
-- **Forks**: 937 forks, demonstrating community interest and collaboration.
-- **Branches**: Multiple branches for feature development and maintenance. 242 active.
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Key Changes</b></td>
+    </tr>
+    <tr>
+      <td>- Integrated advanced dependency injection modules to enhance code maintainability and modularity.</td>
+    </tr>
+    <tr>
+      <td>- Updated the VPN feature with improved protocol compatibility and lifecycle management.</td>
+    </tr>
+    <tr>
+      <td>- Optimized browser tab transitions by enhancing the FragmentStateAdapter implementation.</td>
+    </tr>
+    <tr>
+      <td>- Implemented battery optimization strategies to improve performance during extended use.</td>
+    </tr>
+    <tr>
+      <td>- Refined tracking and analytics integration to ensure user privacy while providing useful insights.</td>
+    </tr>
+    <tr>
+      <td>- Redesigned key UI components in the settings and browser sections to offer a better user experience.</td>
+    </tr>
+  </table>
+</div>
 
-![image](https://github.com/user-attachments/assets/5c730b7b-9228-4c7e-86cf-5acfcddd9594)
+---
 
-- **Dependency Management**: Utilizes Gradle for efficient build and dependency management.
-- **Pull Requests**: 30 open pull requests, indicating active contributions and reviews.
+### About the main Branch
+
+The **main** branch represents the stable, production-ready version of the DuckDuckGo Android repository. It contains thoroughly tested code that reflects the latest approved features and bug fixes from the develop branch, ensuring a reliable user experience.
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Key Changes</b></td>
+    </tr>
+    <tr>
+      <td>- Optimized the VPN module for enhanced stability and performance in production environments.</td>
+    </tr>
+    <tr>
+      <td>- Refined browser tab transitions by improving the FragmentStateAdapter, resulting in smoother user interactions.</td>
+    </tr>
+    <tr>
+      <td>- Implemented critical bug fixes and security enhancements to strengthen overall app reliability and user privacy.</td>
+    </tr>
+    <tr>
+      <td>- Enhanced battery optimization features, ensuring efficient performance during extended usage.</td>
+    </tr>
+    <tr>
+      <td>- Updated UI components across the app for a more streamlined and user-friendly experience.</td>
+    </tr>
+    <tr>
+      <td>- Strengthened analytics and tracking mechanisms to ensure compliance with privacy standards while providing actionable insights.</td>
+    </tr>
+  </table>
+</div>
+
+---
+
+### Key Functionalities in <code>Vpn.kt</code>
+
+The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. It defines a public interface for managing the device VPN, providing methods to start, pause, stop and snooze the VPN tunnel. These functionalities ensure secure and privacy-focused connectivity by enabling dynamic control over the VPN lifecycle.
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="left"><b>Functionality</b></td>
+      <td align="left"><b>Description</b></td>
+    </tr>
+    <tr>
+      <td><b>VPN Start</b></td>
+      <td>Initiates the device VPN by invoking <code>start()</code>, enabling all registered VPN features (e.g., AppTP, NetP) and establishing a secure connection.</td>
+    </tr>
+    <tr>
+      <td><b>VPN Pause</b></td>
+      <td>Temporarily suspends the VPN tunnel via <code>pause()</code> without unregistering associated features, allowing for a quick resume when needed.</td>
+    </tr>
+    <tr>
+      <td><b>VPN Stop</b></td>
+      <td>Completely terminates the VPN connection and unregisters all dependent features by calling <code>stop()</code>, ensuring that no background VPN processes remain active.</td>
+    </tr>
+    <tr>
+      <td><b>VPN Snooze</b></td>
+      <td>Temporarily disables the VPN for a specified period by using <code>snooze(triggerAtMillis)</code>, after which the VPN can automatically resume.</td>
+    </tr>
+  </table>
+</div>
+
+---
+
+### Summary
+
+- The **<code>develop</code>** branch is the primary integration branch where new features, bug fixes, and performance improvements are merged and tested before being promoted to production.
+- The **<code>main</code>** branch contains the stable, production-ready version of the DuckDuckGo Android app, ensuring a reliable and secure user experience.
+- **<code>vpn.kt</code>** plays a crucial role in managing the VPN functionality by providing methods to start, pause, stop, and snooze the VPN tunnel, which is essential for maintaining secure and privacy-focused connectivity.
+
+---
 
 # 3. Business Questions
 
@@ -723,3 +812,29 @@ The DuckDuckGo Android app repository provides insights into its development and
 - ## **Question**: How can anonymized user interaction data inform the optimization of app performance and user satisfaction?
 - Possible data source:Anonym user metrics like navigation paths, interactions with features and load times which are related with privacy policies.
 - How it benefits the user: This data makes optimizations with the intention of resulting in faster load times and smoother app performance improving the satisfaction and efficiency.
+
+# Part 2 (Second App Report)
+
+## 4. Architecture
+### Design Patterns Identified
+#### Pattern 1: [Nombre del patrón]
+
+
+
+
+
+
+## 5. UI/UX
+
+
+
+## 6. Quality Attributes
+### Quality Attribute 1: [Nombre del atributo]
+### Quality Attribute 2: [Nombre del atributo]
+### Quality Attribute 3: [Nombre del atributo]
+
+## 7. Libraries
+### List of Libraries and Dependencies
+### Purpose of Each Library
+
+## Repository Link
