@@ -826,15 +826,15 @@ Credits: https://refactoring.guru/design-patterns/state
 
 We have several examples of this in the providers folder. 
 
-- **`Vpn.kt`** → Acts as the primary interface for controlling VPN connectivity. When a user triggers actions such as start, pause, stop, or snooze, the VPN’s state is updated. These state changes automatically notify any UI components (like the VPN status indicator) or services observing the VPN state.
+- **`Vpn.kt`** → Acts as the primary interface for controlling VPN connectivity. When a user triggers actions such as start, pause, stop, or snooze, the VPN’s state is updated. These state changes automatically notify any UI components or services observing the VPN state.
 
-- **`VpnFeaturesRegistry.kt`** → Manages the registration of features that require VPN access. When a feature is registered or unregistered, the registry updates the VPN’s active state, ensuring that all components dependent on VPN connectivity (such as VPN settings and status screens) are refreshed automatically.
+- **`VpnFeaturesRegistry.kt`** → Manages the registration of features that require VPN access. When a feature is registered or unregistered, the registry updates the VPN’s active state, ensuring that all components dependent on VPN connectivity are refreshed automatically.
 
-- **`android/vpn/state/` directory** → Contains classes that represent the different states of the VPN (e.g., RunningState, PausedState, StoppedState, SnoozedState). As the VPN transitions between these states, any observing modules (UI elements, background services, etc.) receive immediate notifications and update their behavior accordingly.
+- **`android/vpn/state/` directory** → Contains classes that represent the different states of the VPN. As the VPN transitions between these states, any observing modules to receive immediate notifications and update their behavior accordingly.
 
-- **`android/vpn/service/` directory** → Manages background services that maintain and monitor VPN connectivity. These services react to changes—such as network interruptions or reconnections—and propagate updates through reactive streams, ensuring that UI components display the current VPN status without manual intervention.
+- **`android/vpn/service/` directory** → Manages background services that maintain and monitor VPN connectivity. These services react to changes such as network interruptions or reconnections and propagate updates through reactive streams, ensuring that UI components display the current VPN status without manual intervention.
 
-- **`android/vpn/notification/` directory** → Handles VPN-related notifications. When VPN connectivity changes (for example, when the VPN is paused or resumed), this module automatically updates the notification system, ensuring that users receive real-time alerts and that UI elements reflecting these changes are updated accordingly.
+- **`android/vpn/notification/` directory** → Handles VPN-related notifications. When VPN connectivity changes this module automatically updates the notification system, ensuring that users receive real-time alerts and that UI elements reflecting these changes are updated accordingly.
 
 Now let's dive deep into some examples, there is an implementation of the State Pattern in the file `android/vpn/vpn.kt`:
 
