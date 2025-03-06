@@ -776,9 +776,9 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
 
 ### Summary
 
-- The **<code>develop</code>** branch is the primary integration branch where new features, bug fixes, and performance improvements are merged and tested before being promoted to production.
+- The **<code>develop</code>** branch is the primary integration branch where new features, bug fixes and performance improvements are merged and tested before being promoted to production.
 - The **<code>main</code>** branch contains the stable, production-ready version of the DuckDuckGo Android app, ensuring a reliable and secure user experience.
-- **<code>vpn.kt</code>** plays a crucial role in managing the VPN functionality by providing methods to start, pause, stop, and snooze the VPN tunnel, which is essential for maintaining secure and privacy-focused connectivity.
+- **<code>vpn.kt</code>** plays a crucial role in managing the VPN functionality by providing methods to start, pause, stop and snooze the VPN tunnel, which is essential for maintaining secure and privacy-focused connectivity.
 
 ---
 
@@ -826,7 +826,157 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
 
 ## 5. UI/UX
 
+### View 1: Intro
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/46b62b4e-c115-4e45-b2a9-187265a0bef7" width="500">
+      </td>
+      <td align="left">
+        <b>General Layout:</b> The intro screen features a minimalist design with the iconic DuckDuckGo logo and a privacy-focused tagline. The dark background and subtle animations create a calm with the intention of engaging welcome experience.<br><br>
+        <b>Navigation & Accessibility:</b> A clear “Get Started” button directs users to the main search interface, emphasizing ease of use right from the start.<br><br>
+        <b>Brand Identity:</b> Reinforces DuckDuckGo’s commitment to privacy and unbiased search through its simple, uncluttered design.
+      </td>
+    </tr>
+  </table>
+</div>
 
+#### Intro message and Privacy shield
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/0ad20056-6d39-4c6e-8514-6eaff3531279" width="300">
+      </td>
+      <td align="left">
+        <b>Privacy Message:</b> A prominent alert displays on the intro screen reinforcing DuckDuckGo’s commitment to protecting user privacy.<br><br>
+        <b>Design & Placement:</b> The message is paired with a noticeable shield icon, inviting users to tap for further details on the tracking prevention measures in place.<br><br>
+        <b>User Engagement:</b> This clear and bold alert builds trust by informing users about the active blocking of trackers, encouraging them to explore the app's privacy features.
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
+### View 2: Main
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/a2a129b6-474b-4c2e-8f60-adf0aa17aff6" width="500">
+      </td>
+      <td align="left">
+        <b>General Layout:</b> The main screen presents a streamlined interface centered on a prominent search bar. The dark theme reduces eye strain while providing a modern, focused look.<br><br>
+        <b>Navigation & Accessibility:</b> A floating bottom navigation bar offers quick access to Home, Bookmarks and Settings, ensuring intuitive navigation throughout the app.<br><br>
+        <b>Typography & Color Scheme:</b> High-contrast text and clear, modern fonts enhance readability, while subtle animations add a touch of dynamism.
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
+### View 3: Search
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/ae6b8f9a-f7ac-4df5-b806-0bfb0dfb8cf6" width="300">
+      </td>
+      <td align="left">
+        <b>Search Bar:</b> Positioned at the top, it invites users to enter search queries effortlessly with the options of images, videos and so on, just like every other browser.<br><br>
+        <b>Results Layout:</b> Search results appear in a clean, list-based format with distinct separators between organic results and ads, ensuring clarity and ease of navigation.<br><br>
+        <b>Consistency in Design:</b> Maintains the dark theme and high-contrast typography across the view, delivering a coherent visual experience.
+      </td>
+    </tr>
+  </table>
+</div>
+
+### Search of images
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/1fe9f4fe-c5cf-4c9c-b82b-cf5b5f0f37b1" width="300">
+      </td>
+      <td align="left">
+        <b>Search Interface:</b> The image search view features a clean, intuitive search bar for entering keywords to quickly find relevant images.<br><br>
+        <b>Grid Layout:</b> Image results are presented in a visually appealing grid format, allowing users to easily browse through high-quality thumbnails with smooth infinite scrolling.<br><br>
+        <b>Privacy Focus:</b> True to DuckDuckGo’s values, the image search does not track user behavior or personalize results, ensuring an unbiased and private search experience.<br><br>
+        <b>User Experience:</b> With minimal distractions and clear visual cues, the view enhances user engagement and efficiency when exploring image content.
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
+### View 4: Fire Button (Privacy Clear Button)
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/e968c17b-7d61-4163-a5c7-9048fd4fe765" width="300">
+      </td>
+      <td align="left">
+        <b>Functionality:</b> The “Fire Button” enables users to instantly clear their browsing data including search history, cookies and trackers to maintain privacy with a single tap.<br><br>
+        <b>Design & Placement:</b> Prominently positioned with a distinctive fiery icon, it is easily accessible from the main screen to emphasize DuckDuckGo’s privacy-first approach.<br><br>
+        <b>User Interaction:</b> Upon activation, the button quickly purges sensitive data and displays a confirmation animation, assuring users of a secure session.
+      </td>
+    </tr>
+  </table>
+</div>
+
+#### Message about Fire Button
+
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/917b4b9a-fd76-4a54-91ec-76314cfeb40d" width="300">
+      </td>
+      <td align="left">
+        <b>Message:</b> "Importante message displayed when the user interacts with this feature at the beggining.<br><br>
+        <b>Design and Functionality:</b> The message is positioned near the Fire Button. When the button is tapped, the app immediately clears the browsing data and a confirmation animation reinforces the privacy action.<br><br>
+        <b>User Impact:</b> This clear call-to-action builds trust by assuring users that their browsing data is protected, reinforcing DuckDuckGo’s commitment to privacy.
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
+### View 5: Options
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <img src="https://github.com/user-attachments/assets/539b2efa-3f09-4a89-bdf2-d798be5a7145" width="300">
+      </td>
+      <td align="left">
+        <b>General Layout:</b> The options screen provides a comprehensive set of settings for privacy, establishing it as the main browser, protections and other stuff like passwords, visual things and so on.<br><br>
+        <b>Navigation & Accessibility:</b> A list based layout with clear sections (Privacy, appearance, notifications, etc.) allows users to quickly find and adjust settings.<br><br>
+        <b>Customization:</b> Users can toggle features like tracker blocking, theme settings and bookmark management, ensuring the app meets individual needs.
+      </td>
+    </tr>
+  </table>
+</div>
+
+---
+
+### UI/UX Improvements
+
+#### What We Liked
+- **Minimalist & Clean Design:** The dark theme and streamlined interface emphasize privacy and simplicity, creating a focused user experience.
+- **Intuitive Navigation:** The floating bottom navigation bar and clear action buttons ensure quick access to essential features.
+- **Customizable Experience:** Options for adjusting privacy settings, theme and search preferences allow users to tailor the app to their needs.
+- **Privacy-First Approach:** The dedicated “Fire Button” and transparent data policies reinforce DuckDuckGo’s commitment to protecting user data.
+- **Consistent Visual Identity:** Uniform typography, color schemes and design elements create a cohesive, polished appearance across all views.
+
+---
 
 ## 6. Quality Attributes
 ### Quality Attribute 1: [Nombre del atributo]
