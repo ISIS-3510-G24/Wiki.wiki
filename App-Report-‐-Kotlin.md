@@ -871,7 +871,7 @@ interface Vpn {
 }
 ```
 
-This code fragment defines the VpnFeaturesRegistry interface, which is responsible for managing VPN-dependent features. It ensures that when a feature is registered, the VPN is enabled, and when it is unregistered (and no other feature remains), the VPN is disabled. This reactive management ensures that any state changes in feature registration automatically affect the VPN’s operation.
+This code fragment defines the VpnFeaturesRegistry interface, which is responsible for managing VPN-dependent features. It ensures that when a feature is registered, the VPN is enabled and when it is unregistered the VPN is disabled. This reactive management ensures that any state changes in feature registration automatically affect the VPN’s operation.
 
 ```VPN
 /*
@@ -962,6 +962,52 @@ fun VpnFeature(block: () -> String): VpnFeature = object : VpnFeature {
 
 These fragments illustrate how DuckDuckGo implements a reactive system for managing VPN-dependent features. The Changes in the registration of these features trigger automatic updates to the VPN’s state, ensuring that all relevant components are kept in sync with the current VPN usage, similar to the Observer Pattern used elsewhere in the app.
 
+#### Pattern 2: Chain of Responsibility
+
+The Chain of Responsibility Pattern decouples senders and receivers by passing a request along a chain of potential handlers until one of them handles it. In DuckDuckGo’s Android app, the dependency injection mechanism leverages this pattern. When a Fragment or View needs dependencies injected, the injection request is passed through a chain of possible injectors until the correct one is found, ensuring that the proper dependencies are provided without the caller needing to know the injector’s location.
+
+![image](https://github.com/user-attachments/assets/26076abb-c19d-4685-b180-3519a485e28f)
+Credits: https://refactoring.guru/design-patterns/chain-of-responsibility
+
+
+In the DuckDuckGo Android app, the Decorator Pattern is used primarily for:
+
+- **Dynamically Modifying UI Components:** Wrapping views with additional styling or functionality to enhance the user interface—for example, adding animations or overlays to browser tabs without altering their core structure.
+- **Enhancing Utility Functions:** Extending existing functionality in utility classes without modifying the underlying code, allowing for flexible feature enhancements.
+- **Flexible Composition Without Subclassing:** Enabling the combination of UI elements to achieve richer user interactions while keeping the original components intact.
+
+
+We have an implementation of this pattern in the Dagger support code for DuckDuckGo:
+
+- **`AndroidSupportInjection.kt`** → This class uses inline functions to traverse the component hierarchy and find the appropriate injector for Fragments or Views. It delegates the injection call to the first object in the chain capable of handling it, thus implementing the Chain of Responsibility.
+
+```support
+package dagger.android.support
+
+import android.view.View
+import androidx.fragment.app.Fragment
+import dagger.android.AndroidInjection
+import dagger.android.AndroidInjector
+
+class AndroidSupportInjection {
+    companion object {
+        inline fun <reified T : Fragment> inject(instance: T) {
+            // Finds the first parent in the fragment hierarchy with a Dagger injector,
+            // then delegates the injection request to that injector.
+            AndroidInjector.inject(AndroidInjection.findHasDaggerInjectorForFragment(instance), instance)
+        }
+
+        inline fun <reified T : View> inject(instance: T) {
+            // Traverses the view hierarchy to locate a Dagger injector and then injects dependencies.
+            AndroidInjector.inject(AndroidInjection.findHasDaggerInjectorForView(instance), instance)
+        }
+    }
+}
+```
+
+By employing this pattern, DuckDuckGo ensures that dependency injection is handled flexibly and transparently, allowing the app’s components to receive their required dependencies without tightly coupling the injection logic to a specific class or hierarchy level.
+
+### Missing Design Patterns and Recommendations
 
 ## 5. UI/UX
 
