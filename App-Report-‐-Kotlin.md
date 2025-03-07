@@ -95,7 +95,7 @@ DuckDuckGo has grown significantly due to increasing privacy concerns among inte
       <td>Available in multiple languages, DuckDuckGo serves a growing global audience, ensuring that privacy and unbiased search results are accessible to everyone.</td>
     </tr>
     <tr>
-      <td><b>Impartial Search Results/b></td>
+      <td><b>Impartial Search Results</b></td>
       <td>By delivering neutral, unpersonalized results without algorithms, DuckDuckGo promotes a more objective view of the information available online.</td>
     </tr>
     <tr>
