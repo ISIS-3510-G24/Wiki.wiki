@@ -1140,13 +1140,20 @@ Implementing these would future-proof the application while keeping it flexible 
 Medito has solid UI/UX fundamentals, but some design choices could be more intuitive. It’s a great meditation app, but a few tweaks could make it feel less like a maze and more like a seamless experience. At the very least, let’s make sure the search function doesn’t feel like an existential crisis once they fix it (if they would ever).
 
 ## 6. Quality Attributes
-### Quality Attribute 1: Performance efficiency
+### Quality Attribute 1: Performance 
 
-This attribute evaluates the application's performance in relation to the resources used under predefined conditions.
+This attribute evaluates the system's response when performing specific actions over a given period. Taking that in account, the main screen loads quickly, and the search remains active when switching between views, which is a positive aspect. However, certain interactions show noticeable latency. When removing a filter, the cards with images, titles, and descriptions take time to load, particularly the images. Similarly, selecting an audio file results in a delay before displaying the associated information, and when selecting a card, the image reloads with a noticeable delay. These response times indicate areas where optimization could improve latency and overall system efficiency.
 
-The main screen loads quickly, and the search remains active when switching between views, which is a positive aspect. However, when removing a filter, the cards with images, titles, and descriptions take time to load, especially the images. Additionally, when selecting an audio file, the associated information does not appear immediately, and when selecting a card, the image takes time to load again. These delays suggest a possible pending optimization in the management of dynamic content.
+### Quality Attribute 2: Usability
 
-### Quality Attribute 2: [Nombre del atributo]
+Look & Feel
+The interface is visually appealing and maintains a consistent design. The colors, typography, and layout are well-chosen and pleasant, adapting well to the device screen. This contributes to a visually cohesive and enjoyable experience.
+
+Operability
+Although navigation is generally clear, there is one aspect that might affect user intuition: the back button is located at the bottom left instead of the top left, where it is typically found in iOS. This could cause confusion for users accustomed to the standard placement.
+
+UX/UI
+The cards are well-designed, making it easy to understand the content they represent. The titles, images, and descriptions are clear and accurately correspond to the meditation collections, facilitating content exploration. However, the option to change the narrator’s voice is not intuitive. Seeing the name "Will" initially made it seem like the default user name, but upon selecting it, the option to choose "Sara" appeared, making it clear that this was a voice selection feature. This suggests that the function could benefit from a clearer visual or textual indication to improve usability.
 ### Quality Attribute 3: [Nombre del atributo]
 
 ## 7. Libraries
