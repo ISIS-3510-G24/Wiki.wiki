@@ -1147,14 +1147,25 @@ This attribute evaluates the system's response when performing specific actions 
 ### Quality Attribute 2: Usability
 
 Look & Feel
+
 The interface is visually appealing and maintains a consistent design. The colors, typography, and layout are well-chosen and pleasant, adapting well to the device screen. This contributes to a visually cohesive and enjoyable experience.
 
 Operability
+
 Although navigation is generally clear, there is one aspect that might affect user intuition: the back button is located at the bottom left instead of the top left, where it is typically found in iOS. This could cause confusion for users accustomed to the standard placement.
 
 UX/UI
+
 The cards are well-designed, making it easy to understand the content they represent. The titles, images, and descriptions are clear and accurately correspond to the meditation collections, facilitating content exploration. However, the option to change the narrator’s voice is not intuitive. Seeing the name "Will" initially made it seem like the default user name, but upon selecting it, the option to choose "Sara" appeared, making it clear that this was a voice selection feature. This suggests that the function could benefit from a clearer visual or textual indication to improve usability.
-### Quality Attribute 3: [Nombre del atributo]
+
+### Quality Attribute 3: Portability
+
+The application demonstrates good portability across different aspects:
+
+Ease of Installation: The installation process is quick and does not require any unusual permissions.
+Replaceability: Upon uninstalling and reinstalling the app, user data remains intact since access requires registration. Additionally, the app integrates with Apple's Health app, allowing synchronization.
+Adaptability: The app functions well on different iPhone models and iPads. It also performs efficiently on older iOS versions, not just the latest release.
+These factors indicate that the application is well-optimized for portability across devices and operating system versions
 
 ## 7. Libraries
 ### List of Libraries and Dependencies
