@@ -839,7 +839,7 @@ We have several examples of this in the providers folder.
 Now let's dive deep into some examples, there is an implementation of the State Pattern in the file `android/vpn/vpn.kt`:
 
 
-```VPN
+```kotlin
 package com.duckduckgo.mobile.android.vpn
 
 /**
@@ -873,7 +873,7 @@ interface Vpn {
 
 This code fragment defines the VpnFeaturesRegistry interface, which is responsible for managing VPN-dependent features. It ensures that when a feature is registered, the VPN is enabled and when it is unregistered the VPN is disabled. This reactive management ensures that any state changes in feature registration automatically affect the VPN’s operation.
 
-```VPN
+```kotlin
 /*
  * Copyright (c) 2022 DuckDuckGo
  *
@@ -946,7 +946,7 @@ interface VpnFeaturesRegistry {
 
 This code fragment defines the VpnFeature interface. It represents any feature that requires VPN access, uniquely identified by its featureName. This abstraction allows the VPN registry to manage diverse features uniformly.
 
-```VPN
+```kotlin
 fun VpnFeature(block: () -> String): VpnFeature = object : VpnFeature {
     override val featureName: String = block()
 }
@@ -954,7 +954,7 @@ fun VpnFeature(block: () -> String): VpnFeature = object : VpnFeature {
 
 This code fragment provides a factory function for creating instances of VpnFeature. Instead of using verbose anonymous objects, developers can use this onstructor to instantiate VPN features, simplifying the code.
 
-```VPN
+```kotlin
 fun VpnFeature(block: () -> String): VpnFeature = object : VpnFeature {
     override val featureName: String = block()
 }
@@ -1007,7 +1007,146 @@ class AndroidSupportInjection {
 
 By employing this pattern, DuckDuckGo ensures that dependency injection is handled flexibly and transparently, allowing the app’s components to receive their required dependencies without tightly coupling the injection logic to a specific class or hierarchy level.
 
-### Missing Design Patterns and Recommendations
+#### Missing Design Patterns and Recommendations
+
+While DuckDuckGo Android is built with a robust architecture and applies several design patterns effectively, there are some missing patterns that could further improve maintainability, scalability and performance.
+
+---
+
+#### 1. Factory Method pattern
+
+![image](https://github.com/user-attachments/assets/39396d6a-fbdf-415f-9e3c-b8931e850834)
+Credits: https://refactoring.guru/design-patterns/factory-method
+
+- **Current Issue**: The app manually instantiates objects, leading to tight coupling between components.
+- **Recommendation**: Implement a **Factory Pattern** for creating objects like services, models, or API handlers dynamically.
+
+**Example Implementation:**
+
+```kotlin
+// Define a common interface for notification services.
+interface NotificationService {
+    fun sendNotification(message: String)
+}
+
+// Android-specific implementation.
+class AndroidNotificationService : NotificationService {
+    override fun sendNotification(message: String) {
+        // Implementation for sending a notification on Android.
+        println("Android Notification: $message")
+    }
+}
+
+
+
+// Factory interface to create notification services.
+interface NotificationFactory {
+    fun createService(): NotificationService
+}
+
+// Factory implementation for Android.
+class AndroidNotificationFactory : NotificationFactory {
+    override fun createService(): NotificationService = AndroidNotificationService()
+}
+```
+
+#### 2. Abstract Factory Pattern
+
+![image](https://github.com/user-attachments/assets/e8c56f83-b19d-4ac6-8da0-bdc9385e0b61)
+Credits: https://refactoring.guru/design-patterns/abstract-factory
+
+- **Current Issue**: The app manually instantiates objects for different service families (e.g., notification and tracking services), resulting in tight coupling between components.
+- **Recommendation**: Implement an **Abstract Factory Pattern** to create families of related objects dynamically. This approach decouples client code from concrete implementations and facilitates cross-platform support.
+
+**Example Implementation:**
+
+```kotlin
+// Define abstract products for different service families.
+interface NotificationService {
+    fun sendNotification(message: String)
+}
+
+interface TrackingService {
+    fun trackEvent(event: String)
+}
+
+// Android-specific implementation for NotificationService.
+class AndroidNotificationService : NotificationService {
+    override fun sendNotification(message: String) {
+        // Implementation for sending a notification on Android.
+        println("Android Notification: $message")
+    }
+}
+
+// Android-specific implementation for TrackingService.
+class AndroidTrackingService : TrackingService {
+    override fun trackEvent(event: String) {
+        // Implementation for tracking an event on Android.
+        println("Android Tracking: $event")
+    }
+}
+
+// Define the abstract factory interface for creating families of services.
+interface ServiceAbstractFactory {
+    fun createNotificationService(): NotificationService
+    fun createTrackingService(): TrackingService
+}
+
+// Concrete factory implementation for Android.
+class AndroidServiceFactory : ServiceAbstractFactory {
+    override fun createNotificationService(): NotificationService = AndroidNotificationService()
+    override fun createTrackingService(): TrackingService = AndroidTrackingService()
+}
+```
+
+#### Pattern 3: Observer Pattern
+
+The Observer Pattern is ideal for managing reactive state changes across the DuckDuckGo Android app. By using reactive streams (e.g., Kotlin Flow), components can observe and automatically react to state changes without explicit callbacks. This ensures efficient UI updates and decoupled data flow.
+
+![image](https://github.com/user-attachments/assets/1d421f7b-1a9d-4976-ab48-84c6a8611af7)
+Image Credits: https://refactoring.guru/design-patterns/observer
+
+We have several examples of this in the DuckDuckGo codebase. For instance, consider the management of VPN status:
+
+**VpnStatusObserver.kt**  
+This class acts as an observable object that holds the current VPN status. When the VPN status changes, all subscribed components (such as UI indicators or background services) are automatically notified.
+
+```kotlin
+package com.duckduckgo.mobile.android.vpn
+
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+
+// Enum representing the possible VPN statuses.
+enum class VpnStatus {
+    RUNNING, PAUSED, STOPPED, SNOOZED
+}
+
+// Observable object that manages the VPN status.
+class VpnStatusObserver {
+    // Internal mutable state.
+    private val _vpnStatus = MutableStateFlow<VpnStatus>(VpnStatus.STOPPED)
+    
+    // Publicly exposed immutable state.
+    val vpnStatus: StateFlow<VpnStatus> = _vpnStatus
+
+    // Updates the VPN status and notifies all observers.
+    fun updateStatus(newStatus: VpnStatus) {
+        _vpnStatus.value = newStatus
+    }
+}
+```
+
+### Conclusions
+
+Integrating these design patterns into the DuckDuckGo Android app would:
+
+- **Improve Scalability:** Decoupling object creation and reactive state management allows the app to scale seamlessly as new features are added.
+- **Reduce Code Duplication:** By centralizing common functionalities through patterns like the Abstract Factory and Observer, redundant code is minimized.
+- **Enhance Maintainability:** Modular and well-defined architecture makes the codebase easier to update, debug and maintain.
+- **Increase Testability:** Clear separation of concerns and decoupled components facilitate robust unit and integration testing.
+- **Future-Proof the Application:** Implementing these patterns ensures that DuckDuckGo remains flexible and adaptable to emerging requirements while continuing to deliver a privacy-centric and efficient user experience. 🚀
+
 
 ## 5. UI/UX
 
