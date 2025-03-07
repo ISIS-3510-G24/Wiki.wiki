@@ -839,6 +839,130 @@ We have several examples of this in the providers folder.
 Now let's dive deep into some examples, there is an implementation of the State Pattern in the file `android/vpn/vpn.kt`:
 
 
+```VPN
+package com.duckduckgo.mobile.android.vpn
+
+/**
+ * Public API to handle start/stop type of actions for the device VPN
+ */
+interface Vpn {
+    /**
+     * Enables the device VPN by starting the VPN service
+     */
+    suspend fun start()
+
+    /**
+     * Pauses the VPN tunnel.
+     * All features that were registered to use the VPN tunnel (eg. AppTP, NetP) continue to be registered and so a subsequent
+     * [start] call will re-enable them all
+     */
+    suspend fun pause()
+
+    /**
+     * Stops the VPN tunnel AND all features registered to use the VPN tunnel (eg. AppTP, NetP). A subsequent call to [start]
+     * will not re-start the VPN because no feature would be registered.
+     */
+    suspend fun stop()
+
+    /**
+     * Snoozes the VPN for [triggerAtMillis] milliseconds
+     */
+    suspend fun snooze(triggerAtMillis: Long)
+}
+```
+
+This code fragment defines the VpnFeaturesRegistry interface, which is responsible for managing VPN-dependent features. It ensures that when a feature is registered, the VPN is enabled, and when it is unregistered (and no other feature remains), the VPN is disabled. This reactive management ensures that any state changes in feature registration automatically affect the VPN’s operation.
+
+```VPN
+/*
+ * Copyright (c) 2022 DuckDuckGo
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.duckduckgo.mobile.android.vpn
+
+/**
+ * Use this class to register features that require VPN access.
+ *
+ * Registering a feature will cause the VPN to be enabled.
+ * Unregistering a feature will cause the VPN to be disabled if no other feature is registered.
+ */
+interface VpnFeaturesRegistry {
+
+    /**
+     * Registers a feature that requires VPN access. If the VPN is not enabled, it will be started.
+     */
+    suspend fun registerFeature(feature: VpnFeature)
+
+    /**
+     * Unregisters a feature that requires VPN access. The VPN will be disabled if this is the last registered feature.
+     */
+    suspend fun unregisterFeature(feature: VpnFeature)
+
+    /**
+     * @return `true` if this feature is registered and the VPN is running, `false` otherwise.
+     */
+    suspend fun isFeatureRunning(feature: VpnFeature): Boolean
+
+    /**
+     * @return `true` if this feature is registered, `false` otherwise.
+     */
+    suspend fun isFeatureRegistered(feature: VpnFeature): Boolean
+
+    /**
+     * @return `true` if any feature is using the VPN and the VPN is running, `false` otherwise.
+     */
+    suspend fun isAnyFeatureRunning(): Boolean
+
+    /**
+     * @return `true` if any feature is currently registered, `false` otherwise.
+     */
+    suspend fun isAnyFeatureRegistered(): Boolean
+
+    /**
+     * Refreshes the given feature, causing the VPN to be restarted if it is already enabled.
+     */
+    suspend fun refreshFeature(feature: VpnFeature)
+
+    /**
+     * @return a list of all currently registered VPN features.
+     */
+    suspend fun getRegisteredFeatures(): List<VpnFeature>
+}
+```
+
+
+
+This code fragment defines the VpnFeature interface. It represents any feature that requires VPN access, uniquely identified by its featureName. This abstraction allows the VPN registry to manage diverse features uniformly.
+
+```VPN
+fun VpnFeature(block: () -> String): VpnFeature = object : VpnFeature {
+    override val featureName: String = block()
+}
+```
+
+This code fragment provides a factory function for creating instances of VpnFeature. Instead of using verbose anonymous objects, developers can use this onstructor to instantiate VPN features, simplifying the code.
+
+```VPN
+fun VpnFeature(block: () -> String): VpnFeature = object : VpnFeature {
+    override val featureName: String = block()
+}
+```
+
+These fragments illustrate how DuckDuckGo implements a reactive system for managing VPN-dependent features. The Changes in the registration of these features trigger automatic updates to the VPN’s state, ensuring that all relevant components are kept in sync with the current VPN usage, similar to the Observer Pattern used elsewhere in the app.
+
+
 ## 5. UI/UX
 
 ### View 1: Intro
