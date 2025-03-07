@@ -981,7 +981,7 @@ We have an implementation of this pattern in the Dagger support code for DuckDuc
 
 - **`AndroidSupportInjection.kt`** → This class uses inline functions to traverse the component hierarchy and find the appropriate injector for Fragments or Views. It delegates the injection call to the first object in the chain capable of handling it, thus implementing the Chain of Responsibility.
 
-```support
+```kotlin
 package dagger.android.support
 
 import android.view.View
@@ -992,13 +992,10 @@ import dagger.android.AndroidInjector
 class AndroidSupportInjection {
     companion object {
         inline fun <reified T : Fragment> inject(instance: T) {
-            // Finds the first parent in the fragment hierarchy with a Dagger injector,
-            // then delegates the injection request to that injector.
             AndroidInjector.inject(AndroidInjection.findHasDaggerInjectorForFragment(instance), instance)
         }
 
         inline fun <reified T : View> inject(instance: T) {
-            // Traverses the view hierarchy to locate a Dagger injector and then injects dependencies.
             AndroidInjector.inject(AndroidInjection.findHasDaggerInjectorForView(instance), instance)
         }
     }
@@ -1024,27 +1021,21 @@ Credits: https://refactoring.guru/design-patterns/factory-method
 **Example Implementation:**
 
 ```kotlin
-// Define a common interface for notification services.
 interface NotificationService {
     fun sendNotification(message: String)
 }
 
-// Android-specific implementation.
+
 class AndroidNotificationService : NotificationService {
     override fun sendNotification(message: String) {
-        // Implementation for sending a notification on Android.
         println("Android Notification: $message")
     }
 }
 
-
-
-// Factory interface to create notification services.
 interface NotificationFactory {
     fun createService(): NotificationService
 }
 
-// Factory implementation for Android.
 class AndroidNotificationFactory : NotificationFactory {
     override fun createService(): NotificationService = AndroidNotificationService()
 }
@@ -1061,7 +1052,6 @@ Credits: https://refactoring.guru/design-patterns/abstract-factory
 **Example Implementation:**
 
 ```kotlin
-// Define abstract products for different service families.
 interface NotificationService {
     fun sendNotification(message: String)
 }
@@ -1070,29 +1060,23 @@ interface TrackingService {
     fun trackEvent(event: String)
 }
 
-// Android-specific implementation for NotificationService.
 class AndroidNotificationService : NotificationService {
     override fun sendNotification(message: String) {
-        // Implementation for sending a notification on Android.
         println("Android Notification: $message")
     }
 }
 
-// Android-specific implementation for TrackingService.
 class AndroidTrackingService : TrackingService {
     override fun trackEvent(event: String) {
-        // Implementation for tracking an event on Android.
         println("Android Tracking: $event")
     }
 }
 
-// Define the abstract factory interface for creating families of services.
 interface ServiceAbstractFactory {
     fun createNotificationService(): NotificationService
     fun createTrackingService(): TrackingService
 }
 
-// Concrete factory implementation for Android.
 class AndroidServiceFactory : ServiceAbstractFactory {
     override fun createNotificationService(): NotificationService = AndroidNotificationService()
     override fun createTrackingService(): TrackingService = AndroidTrackingService()
@@ -1117,20 +1101,15 @@ package com.duckduckgo.mobile.android.vpn
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-// Enum representing the possible VPN statuses.
 enum class VpnStatus {
     RUNNING, PAUSED, STOPPED, SNOOZED
 }
 
-// Observable object that manages the VPN status.
 class VpnStatusObserver {
-    // Internal mutable state.
     private val _vpnStatus = MutableStateFlow<VpnStatus>(VpnStatus.STOPPED)
     
-    // Publicly exposed immutable state.
     val vpnStatus: StateFlow<VpnStatus> = _vpnStatus
 
-    // Updates the VPN status and notifies all observers.
     fun updateStatus(newStatus: VpnStatus) {
         _vpnStatus.value = newStatus
     }
