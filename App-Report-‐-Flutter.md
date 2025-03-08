@@ -633,7 +633,91 @@ The **<code>main.dart</code>** file is a critical part of the application, respo
 
 ## 4. Architecture
 ### Design Patterns Identified
-#### Pattern 1: [Nombre del patrón]
+#### Pattern 1: MVVM
+
+The **MVVM (Model-View-ViewModel)** pattern can be observed, for example, in the clear separation between data, state management, and the user interface.  
+
+**Models**  
+
+This can be seen, for example, in the definition of **Models**, where data is encapsulated without additional logic. An example of this is `TrackModel`, which represents an audio track, and `PlaybackState`, which stores playback state:  
+
+```dart
+class TrackModel {
+  final String id;
+  List<Audio> audio;
+
+  TrackModel({required this.id, required this.audio});
+}
+
+class PlaybackState {
+  final int position;
+  final bool isPlaying;
+  final bool isBuffering;
+  final bool isSeeking;
+  final bool isCompleted;
+  final int duration;
+  final Speed speed;
+  final int volume;
+  final Track track;
+
+  PlaybackState({
+    required this.position,
+    required this.isPlaying,
+    required this.isBuffering,
+    required this.isSeeking,
+    required this.isCompleted,
+    required this.duration,
+    required this.speed,
+    required this.volume,
+    required this.track,
+  });
+}
+
+The ViewModel is responsible for managing application logic and state. This can be seen, for example, in AudioStateNotifier, which extends StateNotifier<PlaybackState> and updates playback state accordingly:
+
+```dart
+class AudioStateNotifier extends StateNotifier<PlaybackState> {
+  AudioStateNotifier()
+      : super(
+          PlaybackState(
+            position: 0,
+            isPlaying: false,
+            isBuffering: false,
+            isSeeking: false,
+            isCompleted: false,
+            duration: 0,
+            speed: Speed(speed: 1),
+            volume: 100,
+            track: Track(
+              id: '',
+              title: '',
+              description: '',
+              imageUrl: '',
+              artist: '',
+            ),
+          ),
+        );
+}
+
+**View**
+
+The View layer is responsible for presenting data and responding to user interactions. This can be seen, for example, in the use of ConsumerWidget, which listens to audioStateProvider and updates the UI accordingly:
+
+```dart
+class AudioPlayerScreen extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final audioState = ref.watch(audioStateProvider);
+
+    return Column(
+      children: [
+        Text(audioState.track.title),
+        Text(audioState.isPlaying ? "Playing" : "Paused"),
+      ],
+    );
+  }
+}
+
 
 #### Pattern 2: Observer Pattern
 
