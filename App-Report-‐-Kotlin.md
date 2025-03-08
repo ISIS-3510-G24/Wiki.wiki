@@ -784,34 +784,33 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
 
 # 3. Business Questions
 
-### Type 1: App’s Telemetry
+### Type 1: Telemetry for External Stakeholders
 
-- ## **Question**: How do users interact with the 'Burn Button' feature and what percentage utilize it regularly?
-- Possible data source: Registers every tap on the Burn Button along with session duration of each user, the navigation path and the moments when the button is used.
-- How it benefits the user: With the Burn Button each user can ensure the privacy features is efficient. Improving the user control over personal data resulting in a smoother and safer app experience.
+- **Question:** How can anonymized user interaction data inform the optimization of app performance and user satisfaction?
+- **Possible Data Source:** Aggregated metrics such as navigation paths, feature interactions, session durations and load times collected through analytics.
+- **How it benefits third parties:** This telemetry data provides external stakeholders—such as partners and investors—with insights into the app’s operational efficiency and user experience, facilitating data-driven decisions to further enhance performance.
 
-# Type 2: Direct User Experience Improvement
+### Type 2: Direct User Experience Improvement
 
-- ## **Question**: Which app features are most frequently used and how can underutilized features be enhanced to improve user engagement?
-- Possible data source: User interaction data like feature click rates, time spent in each feature and navigation patterns collected from the analytics and statistics of the app.
-- How it is displayed on the mobile app: The option menu within the app that shows some highlighting features, offering more options to enhance user engagement and make the users feel more secure.
+- **Question:** How intuitive is the app's navigation and what immediate adjustments can improve user interactions?
+- **Possible Data Source:** Direct user feedback from surveys and in-app analytics detailing navigation patterns, error rates and common user pain points.
+- **How it benefits the user:** Streamlining navigation and addressing usability issues result in a more seamless experience, reducing user confusion and increasing overall satisfaction.
 
 <div align="center">
   <img src="https://github.com/user-attachments/assets/90fd63ef-ef26-4a75-9b68-d58d7cd1fe7b" width="300">
 </div>
 
-# Type 3: New or Deprecated/Updated Features
+### Type 3: New or Deprecated/Updated Features
 
-- ## **Question**: What new privacy features are users requesting and how can the app evolve to meet these demands?
-- Possible data source: Feedbacks through surveys, reviews and social media discussions, providing insights into desired privacy enhancements.
-- How it benefits the user: Identifying and implementing new privacy features that users request, the app can better protect user data and solve the most possible privacy concerns. This not only enforces user trust but also ensures the app remains innovative and updated with the most recent privacy standards with the objective of directly improving the experience of each user.
+- **Question:** Which app features are most frequently used and how can underutilized features be enhanced to boost user engagement?
+- **Possible Data Source:** Detailed usage statistics, including feature click rates, time spent per feature and user journey analytics.
+- **How it benefits the user:** By refining popular features and improving or removing less-used ones, the app delivers a richer, more user-centric experience that directly enhances engagement and functionality.
 
+### Type 4: Benefits from Data for Third Parties
 
-# Type 4: Benefits from Data
-
-- ## **Question**: How can anonymized user interaction data inform the optimization of app performance and user satisfaction?
-- Possible data source:Anonym user metrics like navigation paths, interactions with features and load times which are related with privacy policies.
-- How it benefits the user: This data makes optimizations with the intention of resulting in faster load times and smoother app performance improving the satisfaction and efficiency.
+- **Question:** How do users interact with the 'Burn Button' feature and what percentage utilize it regularly?
+- **Possible Data Source:** Interaction logs capturing every tap on the Burn Button, session durations, navigation paths and frequency of use.
+- **How it benefits third parties:** This data validates the effectiveness of DuckDuckGo’s privacy measures, providing external partners and regulators with transparent evidence of the app’s commitment to safeguarding user data.
 
 # Part 2 (Second App Report)
 
