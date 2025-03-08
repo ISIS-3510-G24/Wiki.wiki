@@ -1385,3 +1385,5 @@ The architecture supports a multi-platform deployment with features like synchro
 ### Purpose of Each Library
 
 ## Repository Link
+
+[DuckDuckGo](https://github.com/duckduckgo/Android)
