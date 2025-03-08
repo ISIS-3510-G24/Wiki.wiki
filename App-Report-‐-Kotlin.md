@@ -1365,7 +1365,20 @@ With the open-source code it invites all the community contributions and promoti
 
 DuckDuckGo's performance is optimized to deliver fast and responsive search results through advanced caching, with the help of efficient algorithms and a defined design that minimizes possible problems in terms of functioning. The application maintains quick response times even under heavy activity with some occasional delays high-resolution images are being proccesed.
 
-With continuous performance monitoring and iterative optimizations are implemented to address these issues and enhance efficiency. Providing strong performance with a smooth and satisfying browsing experience for users.
+With continuous performance monitoring and iterative optimizations are implemented to address these issues and enhance efficiency and providing strong performance with a smooth and satisfying browsing experience for users.
+
+### Quality Attribute 4: Usability
+
+DuckDuckGo’s usability is designed with an approach that prioritizes navigation and intuitive interaction. The interface employs a clean and minimalistic design with clear typography and consistent color schemes ensuring that users can quickly locate features, bookmarks and privacy settings.
+
+Interactive elements like buttons and icons are prominently displayed and designed to be accessible while detailed onboarding and contextual hints guide new users through key functionalities, reducing the learning curve and continuous user feedback is incorporated into iterative updates, ensuring that usability improvements directly address user needs and enhance the overall browsing experience.
+
+### Quality Attribute 5: Portability
+
+Portability in DuckDuckGo is achieved through a responsive design and cross-platform compatibility that guarantees a consistent experience across various devices and operating systems. The app is developed using modern frameworks that allow it to seamlessly adapt to different screen sizes from smartphones and tablets to desktops, while maintaining functionality and performance. 
+
+The architecture supports a multi-platform deployment with features like synchronized settings and privacy controls across devices. This commitment to portability not only broadens DuckDuckGo’s global reach but also enhances user satisfaction by providing a reliable and uniform experience regardless of which device is being used.
+
 
 ## 7. Libraries
 ### List of Libraries and Dependencies
