@@ -1118,8 +1118,7 @@ class AndroidServiceFactory : ServiceAbstractFactory {
     override fun createTrackingService(): TrackingService = AndroidTrackingService()
 }
 ```
-
-#### Pattern 3: Observer Pattern
+#### 3. Observer Pattern
 
 The Observer Pattern is ideal for managing reactive state changes across the DuckDuckGo Android app. By using reactive streams (e.g., Kotlin Flow), components can observe and automatically react to state changes without explicit callbacks. This ensures efficient UI updates and decoupled data flow.
 
