@@ -1159,7 +1159,7 @@ Integrating these design patterns into the DuckDuckGo Android app would:
 - **Reduce Code Duplication:** By centralizing common functionalities through patterns like the Abstract Factory and Observer, redundant code is minimized.
 - **Enhance Maintainability:** Modular and well-defined architecture makes the codebase easier to update, debug and maintain.
 - **Increase Testability:** Clear separation of concerns and decoupled components facilitate robust unit and integration testing.
-- **Future-Proof the Application:** Implementing these patterns ensures that DuckDuckGo remains flexible and adaptable to emerging requirements while continuing to deliver a privacy-centric and efficient user experience. 🚀
+- **Future-Proof the Application:** Implementing these patterns ensures that DuckDuckGo remains flexible and adaptable to emerging requirements while continuing to deliver a privacy-centric and efficient user experience.
 
 
 ## 5. UI/UX
