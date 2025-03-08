@@ -1402,7 +1402,7 @@ In this file, firebase is used to initialize Firebase messaging and request noti
 ### hugeicons
 
 This package is different from every other used by Medito, since it is shown on the pubspec.yaml file that this is the only package hosted not on [the main package repository for Dart](pub.dev). This package is used, as its name hints, for high quality icons that Medito uses throughout its app. This is implemented on the `medito_huge_icon.dart` file, as seen by:
-```
+```dart
 import 'package:hugeicons/hugeicons.dart';
 
   IconData _getIconData(String iconString) {
