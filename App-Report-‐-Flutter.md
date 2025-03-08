@@ -1154,7 +1154,7 @@ Operability
 
 Although navigation is generally clear, there is one aspect that might affect user intuition: the back button is located at the bottom left instead of the top left, where it is typically found in iOS. This could cause confusion for users accustomed to the standard placement.
 
-UX/UI
+User Interface Aesthetics
 
 The cards are well-designed, making it easy to understand the content they represent. The titles, images, and descriptions are clear and accurately correspond to the meditation collections, facilitating content exploration. However, the option to change the narrator’s voice is not intuitive. Seeing the name "Will" initially made it seem like the default user name, but upon selecting it, the option to choose "Sara" appeared, making it clear that this was a voice selection feature. This suggests that the function could benefit from a clearer visual or textual indication to improve usability.
 
