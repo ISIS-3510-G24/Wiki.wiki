@@ -1142,7 +1142,7 @@ Medito has solid UI/UX fundamentals, but some design choices could be more intui
 ## 6. Quality Attributes
 ### Quality Attribute 1: Performance 
 
-This attribute evaluates the system's response when performing specific actions over a given period. Taking that in account, the main screen loads quickly, and the search remains active when switching between views, which is a positive aspect. However, certain interactions show noticeable latency. When removing a filter, the cards with images, titles, and descriptions take time to load, particularly the images. Similarly, selecting an audio file results in a delay before displaying the associated information, and when selecting a card, the image reloads with a noticeable delay. These response times indicate areas where optimization could improve latency and overall system efficiency.
+This attribute evaluates the system's response when performing specific actions over a given period. Taking that into account, the main screen loads quickly, and the search remains active when switching between views, which is a positive aspect. However, certain interactions show noticeable latency. When removing a filter, the cards with images, titles, and descriptions take time to load, particularly the images. Similarly, selecting an audio file results in a delay before displaying the associated information, and when selecting a card, the image reloads with a noticeable delay. These response times indicate areas where optimization could improve latency and overall system efficiency.
 
 ### Quality Attribute 2: Usability
 
@@ -1158,14 +1158,30 @@ UX/UI
 
 The cards are well-designed, making it easy to understand the content they represent. The titles, images, and descriptions are clear and accurately correspond to the meditation collections, facilitating content exploration. However, the option to change the narrator’s voice is not intuitive. Seeing the name "Will" initially made it seem like the default user name, but upon selecting it, the option to choose "Sara" appeared, making it clear that this was a voice selection feature. This suggests that the function could benefit from a clearer visual or textual indication to improve usability.
 
+Learnability
+
+The app is easy to learn without requiring additional documentation. Titles are intuitive and lead users to meditation audios based on themes. The design follows a consistent pattern, making navigation predictable.
+
 ### Quality Attribute 3: Portability
 
 The application demonstrates good portability across different aspects:
 
-Ease of Installation: The installation process is quick and does not require any unusual permissions.
-Replaceability: Upon uninstalling and reinstalling the app, user data remains intact since access requires registration. Additionally, the app integrates with Apple's Health app, allowing synchronization.
-Adaptability: The app functions well on different iPhone models and iPads. It also performs efficiently on older iOS versions, not just the latest release.
-These factors indicate that the application is well-optimized for portability across devices and operating system versions
+Ease of Installation
+
+The installation process is quick and does not require any unusual permissions.
+
+Adaptability
+
+The app functions well on different iPhone models and iPads. It also performs efficiently on older iOS versions, not just the latest release. These factors indicate that the application is well-optimized for portability across devices and operating system versions.
+
+### Quality Attribute 4: Reliability
+
+The app consistently responds to user actions, demonstrating stability. Downloading and playing meditation audios occur without lag or interruption. Even after closing and reopening the app, the user’s previous state is maintained. Additionally, error-handling mechanisms ensure smooth functionality. If the Wi-Fi connection is lost, the app first notifies the user with a "No connection" message and suggests accessing previously downloaded meditations that work offline.
+
+### Quality Attribute 5: Interoperability
+
+The app synchronizes effectively with Apple Health, allowing meditation minutes calculated within the app to be recorded as mindfulness activity in Apple Health. This ensures accurate tracking and enhances the user's experience by integrating meditation data with their overall wellness metrics. By maintaining data consistency across platforms, this interoperability ensures that users can track their meditation habits alongside other health metrics such as sleep quality, heart rate variability, and physical activity.
+
 
 ## 7. Libraries
 ### List of Libraries and Dependencies
