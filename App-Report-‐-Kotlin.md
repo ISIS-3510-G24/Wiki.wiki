@@ -1002,6 +1002,43 @@ class AndroidSupportInjection {
 }
 ```
 
+#### Pattern 3: Observer Pattern
+
+The Observer Pattern is ideal for managing reactive state changes across the app. In DuckDuckGo’s VPN module, this pattern ensures that whenever VPN-dependent features are registered or unregistered, any subscribed components which are automatically notified of these changes. This decouples the source of state changes from the consumers of that state, enabling a reactive and unidirectional data flow.
+
+![image](https://github.com/user-attachments/assets/a6a25a7c-d1dc-4cb9-8b75-3199e3c66c46)
+Credits: https://refactoring.guru/design-patterns/observer
+
+We have an implementation of this behavior in the VPN features registry. For example:
+
+**VpnFeaturesRegistry.kt**  
+This interface defines the contract for registering and managing features that require VPN access.
+```kotlin
+package com.duckduckgo.mobile.android.vpn
+
+interface VpnFeaturesRegistry {
+    suspend fun registerFeature(feature: VpnFeature)
+    suspend fun unregisterFeature(feature: VpnFeature)
+    suspend fun isFeatureRunning(feature: VpnFeature): Boolean
+    suspend fun isFeatureRegistered(feature: VpnFeature): Boolean
+    suspend fun isAnyFeatureRunning(): Boolean
+    suspend fun isAnyFeatureRegistered(): Boolean
+    suspend fun refreshFeature(feature: VpnFeature)
+    suspend fun getRegisteredFeatures(): List<VpnFeature>
+}
+
+interface VpnFeature {
+    val featureName: String
+}
+
+fun VpnFeature(block: () -> String): VpnFeature = object : VpnFeature {
+    override val featureName: String = block()
+}
+```
+
+In this setup any component that subscribes to registeredFeatures will be immediately notified when the list of VPN dependent features changes. This automatic update mechanism embodies the Observer Pattern to ensure the VPN's state remains consistent across the application without requiring manual intervention.
+
+
 By employing this pattern, DuckDuckGo ensures that dependency injection is handled flexibly and transparently, allowing the app’s components to receive their required dependencies without tightly coupling the injection logic to a specific class or hierarchy level.
 
 #### Missing Design Patterns and Recommendations
@@ -1009,16 +1046,15 @@ By employing this pattern, DuckDuckGo ensures that dependency injection is handl
 While DuckDuckGo Android is built with a robust architecture and applies several design patterns effectively, there are some missing patterns that could further improve maintainability, scalability and performance.
 
 ---
-
 #### 1. Factory Method pattern
 
 ![image](https://github.com/user-attachments/assets/39396d6a-fbdf-415f-9e3c-b8931e850834)
 Credits: https://refactoring.guru/design-patterns/factory-method
 
-- **Current Issue**: The app manually instantiates objects, leading to tight coupling between components.
+- **Current Issue**: The app manually instantiates objects which lead to tight coupling between components.
 - **Recommendation**: Implement a **Factory Pattern** for creating objects like services, models, or API handlers dynamically.
 
-**Example Implementation:**
+**Example Implementation:**00
 
 ```kotlin
 interface NotificationService {
