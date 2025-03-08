@@ -1230,11 +1230,356 @@ dependencies:
   internet_connection_checker: ^3.0.1
   do_not_disturb: ^1.0.3
 ```
-The main dependencies that Medito uses and we will analyze are:
-1. Firebase
+The main dependencies (called packages) that Medito uses and we will analyze are:
+1. firebase_core
 2. hugeicons
-3. 
+3. flutter_riverpod
 ### Purpose of Each Library
+
+### Firebase
+This package allows the Flutter app to access the Firebase Core API, which enables connecting to one or multiple Firebase apps. This package is mainly used on the first screen shown to the user when accessing the app, which is `splash_view.dart`:
+```dart
+import 'package:firebase_core/firebase_core.dart';
+
+...
+
+Future<void> _initialiseApp() async {
+    if (Firebase.apps.isEmpty) {
+      await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform,
+      );
+    }
+
+    _checkAuthAndInitialize();
+  }
+
+Future<void> _checkAuthAndInitialize() async {
+    var auth = ref.read(authRepositoryProvider);
+
+    try {
+      await auth.initializeSupabase();
+
+      if (auth.currentUser != null) {
+        await _initializeServices();
+        if (!mounted) return;
+
+        await Navigator.of(context).pushReplacement(
+          MaterialPageRoute(
+            builder: (context) => const RootPageView(
+              firstChild: BottomNavigationBarView(),
+            ),
+          ),
+        );
+      } else {
+        if (!mounted) return;
+        setState(() {
+          _showAccountButtons = true;
+          _isLoading = false;
+        });
+      }
+    } catch (e) {
+      dev.log('Failed to initialize Supabase', error: e);
+      if (!mounted) return;
+
+      showSnackBar(context, StringConstants.offlineMode);
+
+      await Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => const DownloadsView(),
+        ),
+      );
+    }
+  }
+
+...
+
+Future<void> _handleAnonymousSignIn() async {
+    setState(() => _isSigningIn = true);
+    var auth = ref.read(authRepositoryProvider);
+
+    try {
+      await auth.initializeUser();
+      await _initializeServices();
+      ref.read(meRefreshProvider)();
+
+      if (!mounted) return;
+
+      await Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => const OnboardingPagerScreen(),
+        ),
+      );
+    } catch (e) {
+      dev.log('Failed to initialize user', error: e);
+      if (!mounted) return;
+
+      showSnackBar(context, StringConstants.offlineMode);
+
+      await Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => const DownloadsView(),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isSigningIn = false);
+      }
+    }
+  }
+```
+
+In this file, it is shown how Medito uses Firebase_core to initialize the connection to the Firebase API, most likely to a firebase authentication service already set up. 
+It is also worthwhile to mention that, even though an authentication service is connected to Firebase, Medito also adds the option for users to use the Medito app and services without signing in. This is where the method `_handleAnonymousSignIn` comes into play. When the app is launched, on startup it is checked if the user is already logged in (`auth.currentUser != null`). If it is already different to null, it redirects to RootPageView. On the contrary, if the user still hasn't signed in, the app loads the `showAccountButtons` buttons and  allows the option of either signing in (which will persist even if the user closes the app) or continuing anonymously, which is when the `_handleAnonymousSignIn` method is called.
+
+Also, firebase_core is used on the file `firebase_notifications_service.dart`, as it is shown next:
+```dart
+Future<void> _setupFlutterNotifications() async {
+    if (_isFlutterLocalNotificationsInitialized) {
+      return;
+    }
+
+    _channel = const AndroidNotificationChannel(
+      'high_importance_channel', // id
+      'Medito Notifications', // title
+      description: 'Stay up-to-date with the latest from Medito', // description
+      importance: Importance.high,
+    );
+
+    // Check if the channel already exists (it might have been created in the native code)
+    final androidImplementation =
+        _flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>();
+
+    final channelExists =
+        await androidImplementation?.areNotificationsEnabled() ?? false;
+    if (!channelExists) {
+      // Only create the channel if needed
+      await androidImplementation?.createNotificationChannel(_channel!);
+    }
+
+    _isFlutterLocalNotificationsInitialized = true;
+
+    if (kDebugMode) {
+      print("Flutter notifications setup complete");
+    }
+  }
+Future<void> _handleMessageOpenedApp(
+    RemoteMessage message,
+    BuildContext context,
+    WidgetRef ref,
+  ) async {
+    _navigate(context, ref, message.data);
+    await ref.read(reminderProvider).clearBadge();
+  }
+
+  void _navigate(
+    BuildContext context,
+    WidgetRef ref,
+    Map<String, dynamic> data,
+  ) {
+    var payload = NotificationPayloadModel.fromJson(data);
+
+    if (payload.type?.isNotNullAndNotEmpty() == true) {
+      handleNavigation(
+        payload.type,
+        [payload.id.toString().getIdFromPath(), payload.path],
+        context,
+        ref: ref,
+      );
+    } else {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => const BottomNavigationBarView(),
+        ),
+      );
+    }
+  }
+
+```
+
+In this file, firebase is used to initialize Firebase messaging and request notification permissions. After it, it handles receiving notifications from the Firebase server and showing them to the user. It is also responsible for redirecting to the respective View in case the user taps or clicks on the notification (thorugh the `_handleMessageOpenedApp` method) 
+
+### hugeicons
+
+This package is different from every other used by Medito, since it is shown on the pubspec.yaml file that this is the only package hosted not on [the main package repository for Dart](pub.dev). This package is used, as its name hints, for high quality icons that Medito uses throughout its app. This is implemented on the `medito_huge_icon.dart` file, as seen by:
+```
+import 'package:hugeicons/hugeicons.dart';
+
+  IconData _getIconData(String iconString) {
+    switch (iconString) {
+      // custom ids:
+      case 'Current Streak':
+        return HugeIcons.solidRoundedFire;
+      case 'Longest Streak':
+        return HugeIcons.solidRoundedCalendar01;
+      case 'Total Tracks Completed':
+        return HugeIcons.solidRoundedPlayCircle;
+      case 'Total Time Listened':
+        return HugeIcons.solidRoundedHourglass;
+      case streakIcon:
+        return HugeIcons.solidRoundedFire;
+      case 'duohome':
+      case 'filledhome':
+        return HugeIcons.solidRoundedHome01;
+      case 'duoSearch':
+      case 'filledSearch':
+        return HugeIcons.solidRoundedSearch01;
+      case 'duoSettings':
+      case 'filledSettings':
+        return HugeIcons.solidRoundedSettings01;
+      // ids from the package:
+      case 'solidRoundedBook02':
+        return HugeIcons.solidRoundedBook02;
+      case 'solidRoundedSun01':
+        return HugeIcons.solidRoundedSun01;
+      case 'solidRoundedDownloadSquare02':
+        return HugeIcons.solidRoundedDownloadSquare02;
+      case 'solidRoundedTime01':
+        return HugeIcons.solidRoundedTime01;
+      case 'solidRoundedSleeping':
+        return HugeIcons.solidRoundedSleeping;
+      case 'solidRoundedMedal06':
+        return HugeIcons.solidRoundedMedal06;
+      case 'solidRoundedHealtcare':
+        return HugeIcons.solidRoundedHealtcare;
+      case 'solidRoundedStar':
+        return HugeIcons.solidRoundedStar;
+      default:
+        return HugeIcons.solidRoundedQuestion;
+    }
+  }
+```
+which is the main method of the file. This method can be seen as an implementation of the Data Access Object, since everywhere on the app, this method is called to get a specific icon where needed, so the app does not need to know the logic of how this method is getting the icon, it only needs to worry about calling the method and acquiring the icon.
+
+### flutter_riverpod
+
+Riverpod is a state management library for Flutter that helps manage and share application states, for example, if the user is logged in or out, if the phone is connected to the internet or not, on what screen the user is currently at, etc. Riverpod stores global states and makes it easy to access them wherever needed, and can help updating the UI automatically when the data on a state changes. For example, this is seen working in tandem with the firebase package to handle authentication, again on the `splash_screen.dart` file:
+```dart
+Future<void> _handleAnonymousSignIn() async {
+    setState(() => _isSigningIn = true);
+    var auth = ref.read(authRepositoryProvider);
+
+    try {
+      await auth.initializeUser();
+      await _initializeServices();
+      ref.read(meRefreshProvider)();
+
+      if (!mounted) return;
+
+      await Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => const OnboardingPagerScreen(),
+        ),
+      );
+    } catch (e) {
+      dev.log('Failed to initialize user', error: e);
+      if (!mounted) return;
+
+      showSnackBar(context, StringConstants.offlineMode);
+
+      await Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (context) => const DownloadsView(),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isSigningIn = false);
+      }
+    }
+  }
+```
+On this code snippet, Riverpod is used on the line `var auth = ref.read(authRepositoryProvider);`,since ref is the Riverpod content provider, and it is being called to check the authRepositoryProvider to get its current state without modifying it. What this line does is fetch the authentication data the app currently has on the user, whether it is actual data (the user has logged in) or a null value (the user has yet to sign in or is signing anonymously), which allows the app to work as described in the firebase_core section.
+
+Besides this, Riverpod also allows Widgets to be rebuilt authomatically without the need of a specific call. This can be seen as an example in the file `stats_provider.dart`, in this section
+```dart
+...
+final stats = ref.watch(statsProvider).valueOrNull;
+...
+final editStatsUrlProvider = Provider<String>((ref) {
+  final clientId = ref.watch(userIdProvider).valueOrNull ?? '';
+  final stats = ref.watch(statsProvider).valueOrNull;
+  final deviceInfo = ref.watch(deviceAndAppInfoProvider).valueOrNull;
+
+  if (deviceInfo == null || stats == null) {
+    return '$editStatsUrl?clientid=$clientId';
+  }
+
+  final timeListened = (stats.totalTimeListened / 60000).round();
+  final timezone = DateTime.now().timeZoneName;
+  final os = deviceInfo.os;
+  final platform = deviceInfo.platform;
+  final appVersion = deviceInfo.appVersion;
+  final model = deviceInfo.model;
+
+  return '$editStatsUrl?clientid=$clientId'
+      '&streakcurrent=${stats.streakCurrent}'
+      '&streaklongest=${stats.streakLongest}'
+      '&trackscompleted=${stats.totalTracksCompleted}'
+      '&timelistened=$timeListened'
+      '&timezone=$timezone'
+      '&os=$os'
+      '&platform=$platform'
+      '&appVersion=$appVersion'
+      '&model=$model';
+});
+
+@Riverpod(keepAlive: true)
+class StatsNotifier extends AsyncNotifier<LocalAllStats> {
+  static DateTime? _lastRefresh;
+  static const _minRefreshInterval = Duration(seconds: 2);
+
+  @override
+  Future<LocalAllStats> build() async {
+    dev.log('StatsNotifier: Building');
+    return _fetchStats();
+  }
+
+  Future<LocalAllStats> _fetchStats() async {
+    var statsManager = ref.read(statsManagerProvider);
+
+    try {
+      var authRepository = ref.read(authRepositoryProvider);
+      if (authRepository.currentUser != null) {
+        dev.log('StatsNotifier: Starting fetch');
+        await statsManager.initialize();
+        await statsManager.sync();
+      } else {
+        dev.log('StatsNotifier: User not signed in, skipping stats sync');
+      }
+
+      return await statsManager.localAllStats;
+    } catch (error) {
+      dev.log('StatsNotifier: Error during fetch', error: error);
+
+      if (error is AppError) {
+        rethrow;
+      }
+      throw const UnknownError();
+    }
+  }
+
+  Future<void> refresh() async {
+    dev.log('StatsNotifier: Starting refresh');
+    if (_lastRefresh != null) {
+      var timeSinceLastRefresh = DateTime.now().difference(_lastRefresh!);
+      if (timeSinceLastRefresh < _minRefreshInterval) {
+        dev.log('StatsNotifier: Skipping refresh - too soon');
+        return;
+      }
+    }
+
+    _lastRefresh = DateTime.now();
+    state = await AsyncValue.guard(() => _fetchStats());
+    dev.log('StatsNotifier: Refresh completed');
+  }
+}
+
+```
+
+In this snippet, `ref.watch(statsProvider).valueOrNull` allows the app to continuously check on the state of statsProvider, and update any widget it has a binding on automatically if the state of statsProvider changes, and reduces the coupling that would be created were the states being sent between views manually.
+
 
 ## Repository Link
 
+[Medito App](https://github.com/meditohq/medito-app)
