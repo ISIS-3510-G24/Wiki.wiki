@@ -635,11 +635,17 @@ The **<code>main.dart</code>** file is a critical part of the application, respo
 ### Design Patterns Identified
 #### Pattern 1: MVVM
 
+The MVVM pattern facilitates a clear distinction between an application's business logic, presentation logic, and user interface (UI). Keeping application logic separate from the UI helps resolve various development challenges while enhancing testability, maintainability, and scalability. Additionally, it promotes better code reusability and enables seamless collaboration between developers and UI designers as they work on different aspects of the application.
+
+![Image](https://github.com/user-attachments/assets/3314b725-b50f-4a73-8d7d-530863bc3050)
+
+Credits: https://ramonesteban78.github.io/es/tutorials/mvvm/xamarin-forms-and-mvvm.html
+
 The **MVVM (Model-View-ViewModel)** pattern can be observed, for example, in the clear separation between data, state management, and the user interface.  
 
-**Models**  
+**Model**  
 
-This can be seen, for example, in the definition of **Models**, where data is encapsulated without additional logic. An example of this is `TrackModel`, which represents an audio track, and `PlaybackState`, which stores playback state:  
+This can be seen, for example, in the definition of **Model**, where data is encapsulated. An example of this is TrackModel, which represents an audio track, and `PlaybackState`, which stores playback state:  
 
 ```dart
 class TrackModel {
@@ -648,7 +654,12 @@ class TrackModel {
 
   TrackModel({required this.id, required this.audio});
 }
+```
+The TrackModel class is a pure data model, containing only fields and constructors, without methods that modify state or interact with other components.
 
+Another example is the PlaybackState class, which represents the state of audio playback:
+
+```dart
 class PlaybackState {
   final int position;
   final bool isPlaying;
@@ -672,8 +683,14 @@ class PlaybackState {
     required this.track,
   });
 }
+```
+Here, PlaybackState represents the current playback state, including whether the audio is playing, buffering, seeking, or completed. It does not contain UI logic, adhering to MVVM principles.
 
-The ViewModel is responsible for managing application logic and state. This can be seen, for example, in AudioStateNotifier, which extends StateNotifier<PlaybackState> and updates playback state accordingly:
+**ViewModel**
+
+The ViewModel is responsible for managing business logic and state. Unlike the Model, it contains logic that processes data before passing it to the View. The ViewModel does not directly interact with UI elements but provides state updates that the View listens to.
+
+This can be observed in the AudioStateNotifier class, which extends StateNotifier<PlaybackState> and manages audio playback state:
 
 ```dart
 class AudioStateNotifier extends StateNotifier<PlaybackState> {
@@ -698,10 +715,17 @@ class AudioStateNotifier extends StateNotifier<PlaybackState> {
           ),
         );
 }
+```
+
+- State Management: StateNotifier is used to manage and update state reactively.
+- Separation of Concerns: The ViewModel does not contain UI logic; it only updates playback state.
+- Encapsulation of Business Logic: Methods like play() and pause() modify the state and notify the View
 
 **View**
 
-The View layer is responsible for presenting data and responding to user interactions. This can be seen, for example, in the use of ConsumerWidget, which listens to audioStateProvider and updates the UI accordingly:
+The View is responsible for displaying data and handling user interactions. However, it does not manage state directly; instead, it listens to the ViewModel and updates accordingly.
+
+This can be seen, for example, in the use of ConsumerWidget, which listens to audioStateProvider and rebuilds the UI when the state changes:
 
 ```dart
 class AudioPlayerScreen extends ConsumerWidget {
@@ -717,7 +741,18 @@ class AudioPlayerScreen extends ConsumerWidget {
     );
   }
 }
+```
+- UI Reactivity: Uses ConsumerWidget to listen for state changes.
+- Separation from Business Logic: The View does not directly modify state but interacts with the ViewModel through ref.read(audioStateProvider.notifier).
+- Declarative UI: The UI updates dynamically based on audioState.isPlaying.
 
+**Conclusion:** 
+
+This implementation demonstrates a clear MVVM structure, where:
+
+- ViewModels manage state logic.
+- Views update based on state changes without directly modifying the data.
+- The use of StateNotifier and ConsumerWidget ensures reactivity and separation of concerns, making the application more scalable and maintainable
 
 #### Pattern 2: Observer Pattern
 
