@@ -1128,7 +1128,7 @@ Image Credits: https://refactoring.guru/design-patterns/observer
 We have several examples of this in the DuckDuckGo codebase. For instance, consider the management of VPN status:
 
 **VpnStatusObserver.kt**  
-This class acts as an observable object that holds the current VPN status. When the VPN status changes, all subscribed components (such as UI indicators or background services) are automatically notified.
+This class acts as an observable object that holds the current VPN status. When the VPN status changes all subscribed components are automatically notified.
 
 ```kotlin
 package com.duckduckgo.mobile.android.vpn
