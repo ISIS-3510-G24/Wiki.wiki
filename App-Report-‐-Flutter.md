@@ -1186,7 +1186,7 @@ The app synchronizes effectively with Apple Health, allowing meditation minutes 
 ## 7. Libraries
 
 For this section we will list the main libraries and dependencies Medito uses for it's functionning. The main way of seeing this is through the `pubspec.yaml` file, which lists everything the app is depending on to run:
-```
+```yaml
 
 dependencies:
   flutter:
