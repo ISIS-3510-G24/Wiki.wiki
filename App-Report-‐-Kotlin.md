@@ -1316,9 +1316,22 @@ DuckDuckGo delivers a robust, privacy-centric search experience that distinguish
 ---
 
 ## 6. Quality Attributes
-### Quality Attribute 1: [Nombre del atributo]
-### Quality Attribute 2: [Nombre del atributo]
-### Quality Attribute 3: [Nombre del atributo]
+### Quality Attribute 1: Security
+
+DuckDuckGo is built with a strong focus on privacy and security ensuring that all data is protected through multiple layers of safeguards. The app enforces encrypted connections by default with the intention of reducing the risk of possible attacks during user interactions by blocking third-party trackers and preventing advertisers from gathering personal data and helps maintain user anonymity.
+
+Features like the Fire Button enable users to instantly clear browsing data or selectively preserve session information, reinforcing all the privacy control. Additionally, DuckDuckGo opts users out of data collection and also limiting permissions to only those which are essential for functionality. Its fundamental to prioritize security measures collectively enhance user trust and uphold data integrity throughout every aspect of the browsing experience.
+
+### Quality Attribute 2: Maintainability
+DuckDuckGo ensures maintainability through a modular codebase that isolates all core functionalities into independent components. The development team consistently releases frequent updates that incorporate security patches, UI refinements and performance enhancements which helps reduce all possible technical issues.
+
+With the open-source code it invites all the community contributions and promoting transparency in development. These mutual collaborations makes it easier to add new features or modify existing ones without causing major changes across all the codebase. Focusing on maintainability the application ensures it can quickly adapt to new requirements and technological advancements while remaining stable and efficient.
+
+### Quality Attribute 3: Performance
+
+DuckDuckGo's performance is optimized to deliver fast and responsive search results through advanced caching, with the help of efficient algorithms and a defined design that minimizes possible problems in terms of functioning. The application maintains quick response times even under heavy activity with some occasional delays high-resolution images are being proccesed.
+
+With continuous performance monitoring and iterative optimizations are implemented to address these issues and enhance efficiency. Providing strong performance with a smooth and satisfying browsing experience for users.
 
 ## 7. Libraries
 ### List of Libraries and Dependencies
