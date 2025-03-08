@@ -1184,7 +1184,56 @@ The app synchronizes effectively with Apple Health, allowing meditation minutes 
 
 
 ## 7. Libraries
-### List of Libraries and Dependencies
+
+For this section we will list the main libraries and dependencies Medito uses for it's functionning. The main way of seeing this is through the `pubspec.yaml` file, which lists everything the app is depending on to run:
+```
+
+dependencies:
+  flutter:
+    sdk: flutter
+  audio_session: ^0.1.21
+  audio_service: ^0.18.15
+  cached_network_image: ^3.2.3
+  device_info_plus: ^10.1.2
+  email_validator: ^3.0.0
+  equatable: ^2.0.5
+  firebase_core: ^3.10.1
+  firebase_messaging: ^15.2.1
+  flutter_local_notifications: ^18.0.0
+  flutter_markdown: ^0.7.4+1
+  flutter_riverpod: ^2.4.9
+  flutter_svg: ^2.0.9
+  freezed_annotation: ^2.4.4
+  health: ^11.0.0
+  http: ^1.3.0
+  image: ^4.1.4
+  intl: ^0.19.0
+  just_audio: ^0.9.41
+  package_info_plus: ^8.0.1
+  path_provider: ^2.1.2
+  permission_handler: ^11.3.1
+  reorderables: ^0.6.0
+  riverpod_annotation: ^2.3.3
+  rxdart: ^0.28.0
+  shimmer: ^3.0.0
+  shared_preferences: ^2.2.2
+  timezone: ^0.9.2
+  url_launcher: ^6.2.3
+  uuid: ^4.5.0
+  hugeicons:
+    hosted: https://onepub.dev/api/kdpxxpsdav
+    version: ^0.0.1
+  flutter_staggered_grid_view: ^0.7.0
+  share_plus: ^7.2.1
+  app_links: ^6.3.2
+  supabase_flutter: ^2.0.0
+  internet_connection_checker: ^3.0.1
+  do_not_disturb: ^1.0.3
+```
+The main dependencies that Medito uses and we will analyze are:
+1. Firebase
+2. hugeicons
+3. 
 ### Purpose of Each Library
 
 ## Repository Link
