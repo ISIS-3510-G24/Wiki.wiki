@@ -1384,7 +1384,7 @@ The architecture supports a multi-platform deployment with features like synchro
 
 ### List of Libraries and Dependencies
 
-DuckDuckGo has the following libraries inside a folder called gradle, which shows the libraries in android in the file `build.gradle` listing every dependency on the application.
+DuckDuckGo has the following libraries inside a folder called gradle, which shows the libraries in android in the file `Android/app/build.gradle` listing every dependency on the application.
 
 ```gradle
 plugins {
@@ -1985,15 +1985,17 @@ task newModule(type: com.duckduckgo.gradle.ModuleCreator) {
 
 The main dependencies on this file inside the Android version of DuckDuckGo are:
 
-1. duckchat-ap
-2. 
-3. 
+1. duckchat-api
+2. malicious-site-protection-api
+3. data-store-api
 
 
 ### Purpose of Each Library
 
 ### duckchat-api
-This package  with the code `DuckChat.kt`:
+This package enables the app to interact with DuckChat services seamlessly where the interface allows the application to check if DuckChat is enabled via remote configuration, control whether it should appear in the browser menu based on user settings, and open the DuckChat WebView.
+
+Additionally, it includes utilities for determining if a given URL belongs to DuckChat and for tracking whether DuckChat has been opened previously and this API is primarily used in screens where user interaction with DuckChat is initiated, such as when accessing the chat feature from the browser menu or through dedicated prompts. with the code `DuckChat.kt`:
 
 ```kotlin
 /*
@@ -2059,13 +2061,14 @@ interface DuckChat {
     suspend fun wasOpenedBefore(): Boolean
 }
 ```
-
-
+This allows developers to update the DuckChat access logic in a single place without affecting the rest of the application, promoting a cleaner and more maintainable codebase.
 
 
 
 ### malicious-site-protection-api
-This package  with the code `MaliciousSiteProtection.kt`:
+This package enables the app to interact seamlessly with DuckDuckGo's malicious site protection services where the interface allows the application to determine if a given URL is malicious by checking it against known threat feeds for phishing and malware. 
+
+It also provides methods to check whether the malicious site protection feature is enabled via remote configuration and to perform asynchronous verification using a callback mechanism and this API is primarily used in areas of the app where user navigation must be safeguarded, ensuring that potentially harmful URLs are detected before being loaded with the code `MaliciousSiteProtection.kt`:
 
 ```kotlin
 /*
@@ -2111,13 +2114,15 @@ interface MaliciousSiteProtection {
 }
 ```
 
+This centralized API allows developers to update the malicious site protection logic in a single place without affecting the rest of the application, promoting a cleaner and more maintainable codebase.
 
-
-bbbb
 
 
 ### SharedPreferencesProvider.kt
-This package with the code `SharedPreferencesProvider.kt`:
+
+This package enables the app to manage persistent storage through a centralized interface for SharedPreferences where this interface abstracts the creation of both standard and encrypted SharedPreferences ensuring that sensitive data is stored securely and efficiently. 
+
+By using this interface different parts of the DuckDuckGo Android app can access configuration settings, user preferences, and other persistent data without needing to know the underlying implementation details and this promotes a cleaner, more maintainable, and testable codebase, as any changes to the storage logic can be made in one place without impacting the rest of the application with the code `SharedPreferencesProvider.kt`:
 
 ```kotlin
 /*
@@ -2159,6 +2164,7 @@ interface SharedPreferencesProvider {
     fun getEncryptedSharedPreferences(name: String, multiprocess: Boolean = false): SharedPreferences?
 }
 ```
+Using this interface, developers can update the underlying persistent storage mechanism in one centralized location without affecting the rest of the application, thereby ensuring that the code remains clean, maintainable, and secure.
 
 ## Repository Link
 
