@@ -1384,12 +1384,620 @@ The architecture supports a multi-platform deployment with features like synchro
 
 ### List of Libraries and Dependencies
 
-DuckDuckGo has the following libraries inside a folder called gradle, which shows the libraries in android in the file `android-library.gradle` listing every dependency on the application.
+DuckDuckGo has the following libraries inside a folder called gradle, which shows the libraries in android in the file `build.gradle` listing every dependency on the application.
 
 ```gradle
+plugins {
+    id 'com.android.application'
 
+    id 'kotlin-android'
+    id 'kotlin-kapt'
+    id 'com.google.devtools.ksp'
+    id 'com.squareup.anvil'
+}
+apply from: '../versioning.gradle'
+apply from: "$rootDir/code-formatting.gradle"
+
+ext {
+    USE_ORCHESTRATOR = project.hasProperty('orchestrator') ? project.property('orchestrator') : false
+    CI_HOME_DIR = "${System.getenv('HOME')}/jenkins_static/com.duckduckgo.mobile.android"
+}
+
+android {
+    defaultConfig {
+        applicationId "com.duckduckgo.mobile.android"
+
+        minSdk min_sdk
+        targetSdk target_sdk
+        compileSdk compile_sdk
+        versionCode buildVersionCode()
+        versionName buildVersionName()
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        archivesBaseName = "duckduckgo-$versionName"
+        vectorDrawables.useSupportLibrary = true
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = ["room.schemaLocation": "$projectDir/schemas".toString()]
+            }
+        }
+        sourceSets {
+            androidTest.assets.srcDirs += files("$projectDir/schemas".toString())
+            main {
+                java {
+                    resources {
+                        srcDirs += files("$projectDir/../node_modules/@duckduckgo/autofill/dist/".toString())
+                        srcDirs += files("$projectDir/../submodules/".toString())
+                    }
+                }
+                assets {
+                    srcDirs += files("$projectDir/../node_modules/@duckduckgo/privacy-dashboard/build/app".toString())
+                    srcDirs += files("$projectDir/../node_modules/@duckduckgo/content-scope-scripts/build/android/pages".toString())
+                }
+            }
+        }
+
+        if (project.hasProperty('perf-test')) {
+            buildConfigField "boolean", "IS_PERFORMANCE_TEST", "true"
+        } else {
+            buildConfigField "boolean", "IS_PERFORMANCE_TEST", "false"
+        }
+        if (project.hasProperty('force-default-variant')) {
+            buildConfigField "boolean", "FORCE_DEFAULT_VARIANT", "true"
+        } else {
+            buildConfigField "boolean", "FORCE_DEFAULT_VARIANT", "false"
+        }
+        if (project.hasProperty('skip-onboarding')) {
+            buildConfigField "boolean", "CAN_SKIP_ONBOARDING", "true"
+        } else {
+            buildConfigField "boolean", "CAN_SKIP_ONBOARDING", "false"
+        }
+        if (project.hasProperty('build-date-time')) {
+            buildConfigField "long", "BUILD_DATE_MILLIS", "${System.currentTimeMillis()}"
+        } else {
+            buildConfigField "long", "BUILD_DATE_MILLIS", "0"
+        }
+
+        namespace 'com.duckduckgo.app.browser'
+    }
+    buildFeatures {
+        viewBinding = true
+    }
+    compileOptions {
+        coreLibraryDesugaringEnabled = true
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlin {
+        jvmToolchain(17)
+    }
+    ksp {
+        arg("room.generateKotlin", "true")
+    }
+    signingConfigs {
+        debug {
+            def localPropertiesFile = project.rootProject.file('local.properties')
+            if (localPropertiesFile.exists()) {
+                def properties = new Properties()
+                localPropertiesFile.withInputStream { properties.load(it) }
+
+                if (properties.getProperty("useCustomDebugCert")?.toBoolean()) {
+                    storeFile = file(properties['customDebugCertPath']?.toString())
+                    storePassword = properties['customDebugCertStorePassword']?.toString()
+                    keyAlias = properties['customDebugCertAlias']?.toString()
+                    keyPassword properties['customDebugCertKeyPassword']?.toString()
+                }
+            }
+        }
+        release {
+            def propertiesPath = "${CI_HOME_DIR}/ddg_android_build.properties"
+            def propertiesFile = new File(propertiesPath)
+            if (propertiesFile.exists()) {
+                def props = new Properties()
+                props.load(new FileInputStream(propertiesFile))
+                storeFile = file("${CI_HOME_DIR}/${props['key.store']}")
+                storePassword = props['key.store.password']
+                keyAlias = props['key.alias']
+                keyPassword = props['key.alias.password']
+            }
+        }
+        upload {
+            def propertiesPath = "${CI_HOME_DIR}/ddg_android_build_upload.properties"
+            def propertiesFile = new File(propertiesPath)
+            if (propertiesFile.exists()) {
+                def props = new Properties()
+                props.load(new FileInputStream(propertiesFile))
+                storeFile = file("${CI_HOME_DIR}/${props['key.store']}")
+                storePassword = props['key.store.password']
+                keyAlias = props['key.alias']
+                keyPassword = props['key.alias.password']
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix ".debug"
+            pseudoLocalesEnabled false
+            manifestPlaceholders = [
+                    appIcon     : "@mipmap/ic_launcher_blue",
+                    appIconRound: "@mipmap/ic_launcher_blue_round"
+            ]
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            manifestPlaceholders = [
+                    appIcon     : "@mipmap/ic_launcher_red",
+                    appIconRound: "@mipmap/ic_launcher_red_round"
+            ]
+
+            if (project.hasProperty('useUploadSigning')) {
+                signingConfig = signingConfigs.upload
+            } else if (isValidSigningConfig(signingConfigs.release)) {
+                signingConfig = signingConfigs.release
+            } else {
+                println "Signing properties not found, release artifacts will not be signed."
+                signingConfig = null
+            }
+        }
+    }
+    flavorDimensions "store"
+    productFlavors {
+        internal {
+            dimension "store"
+        }
+        fdroid {
+            dimension "store"
+        }
+        play {
+            dimension "store"
+        }
+    }
+    variantFilter { variant ->
+        def names = variant.flavors*.name
+        if (names.contains("fdroid") && variant.buildType.name == "debug") {
+            // We don't need fdroidDebug build type
+            setIgnore(true)
+        }
+    }
+    lint {
+        abortOnError true
+        ignoreTestSources false
+        baseline file("lint-baseline.xml")
+    }
+    testOptions {
+        unitTests.returnDefaultValues = true
+        animationsDisabled = true
+        unitTests.all {
+            jvmArgs '-XX:+TieredCompilation', '-XX:TieredStopAtLevel=1'
+        }
+    }
+}
+
+static def isValidSigningConfig(signingConfig) {
+    return signingConfig != null &&
+            signingConfig.storeFile?.exists() &&
+            signingConfig.storePassword &&
+            signingConfig.keyAlias &&
+            signingConfig.keyPassword
+}
+
+fulladleModuleConfig {
+    variant.set("playDebug")
+}
+
+fladle {
+    configs {
+        privacyTests {
+            async.set(false)
+            variant.set("playDebug")
+            flankVersion.set("21.+")
+            useOrchestrator.set(true)
+            environmentVariables.set([
+                    "clearPackageData": "true"
+            ])
+            testTargets.set([
+                    "annotation com.duckduckgo.espresso.PrivacyTest"
+            ])
+            devices.set([
+                    ["model": "redfin", "version": "30"]
+            ])
+            localResultsDir.set("fladleResults")
+            flakyTestAttempts.set(2)
+            testShards.set(1)
+        }
+    }
+}
+
+dependencies {
+	implementation project(":duckchat-api")
+	implementation project(":duckchat-impl")
+	implementation project(":malicious-site-protection-impl")
+	implementation project(":malicious-site-protection-api")
+	implementation project(":custom-tabs-impl")
+	implementation project(":custom-tabs-api")
+	implementation project(":duckplayer-impl")
+	implementation project(":duckplayer-api")
+	implementation project(":history-impl")
+	implementation project(":history-api")
+	implementation project(":data-store-impl")
+	implementation project(":data-store-api")
+
+	implementation project(":new-tab-page-impl")
+	implementation project(":new-tab-page-api")
+
+	implementation project(":verified-installation-impl")
+	implementation project(":verified-installation-api")
+
+    implementation project(':navigation-api')
+    implementation project(':navigation-impl')
+
+    implementation project(path: ':vpn-network-api')
+    implementation project(path: ':vpn-network-impl')
+
+    implementation project(':library-loader-api')
+
+    implementation project(':autofill-api')
+    implementation project(':autofill-impl')
+    implementation project(':autofill-store')
+    internalImplementation project(':autofill-internal')
+    testImplementation project(':autofill-test')
+
+    anvil project(':anvil-compiler')
+    implementation project(':anvil-annotations')
+
+    implementation project(':app-build-config-api')
+    implementation project(':browser-api')
+    implementation project(":statistics-api")
+    implementation project(':statistics-impl')
+    implementation project(':experiments-api')
+    implementation project(':experiments-impl')
+    implementation project(':common-utils')
+    implementation project(':app-store')
+    implementation project(':common-ui')
+    internalImplementation project(':common-ui-internal')
+    implementation project(':di')
+    implementation project(':app-tracking-api')
+    implementation project(':vpn-impl')
+    implementation project(':vpn-api')
+    implementation project(':vpn-store')
+    internalImplementation project(':vpn-internal')
+
+    implementation project(':feature-toggles-api')
+    implementation project(':feature-toggles-internal-api')
+    testImplementation project(':feature-toggles-test')
+    implementation project(':feature-toggles-impl')
+    internalImplementation project(":feature-toggles-internal")
+    implementation project(':privacy-config-api')
+    implementation project(':privacy-config-impl')
+    implementation project(':privacy-config-store')
+    internalImplementation project(':privacy-config-internal')
+
+    implementation project(':anrs-api')
+    implementation project(':anrs-store')
+    implementation project(':anrs-impl')
+    internalImplementation project(':anrs-internal')
+    implementation project(':macos-api')
+    implementation project(':macos-impl')
+
+    internalImplementation project(':pir-internal')
+
+    implementation project(':privacy-dashboard-api')
+    implementation project(':privacy-dashboard-impl')
+
+    implementation project(":privacy-protections-popup-api")
+    implementation project(":privacy-protections-popup-impl")
+
+    implementation project(':remote-messaging-api')
+    implementation project(':remote-messaging-impl')
+    implementation project(':remote-messaging-store')
+    internalImplementation project(":remote-messaging-internal")
+
+    implementation project(':voice-search-api')
+    implementation project(':voice-search-impl')
+    implementation project(':voice-search-store')
+
+    implementation project(':downloads-api')
+    implementation project(':downloads-impl')
+    implementation project(':downloads-store')
+
+    internalImplementation project(':traces-api')
+    internalImplementation project(':traces-impl')
+
+    implementation project(':site-permissions-api')
+    implementation project(':site-permissions-impl')
+
+    implementation project(':ad-click-api')
+    implementation project(':ad-click-impl')
+
+    implementation project(':autoconsent-api')
+    implementation project(':autoconsent-impl')
+
+    implementation project(':cookies-api')
+    implementation project(':cookies-impl')
+    implementation project(':cookies-store')
+
+    implementation project(':content-scope-scripts-api')
+    implementation project(':content-scope-scripts-impl')
+
+    implementation project(':network-protection-api')
+    implementation project(':network-protection-impl')
+    internalImplementation project(':network-protection-internal')
+    implementation project(':network-protection-store')
+
+    implementation project(':fingerprint-protection-api')
+    implementation project(':fingerprint-protection-impl')
+    implementation project(':fingerprint-protection-store')
+
+    implementation project(':element-hiding-impl')
+    implementation project(':element-hiding-store')
+
+    implementation project(':httpsupgrade-api')
+    implementation project(':httpsupgrade-impl')
+    implementation project(':httpsupgrade-store')
+
+    implementation project(':sync-api')
+    implementation project(':sync-impl')
+    internalImplementation project(':sync-internal')
+    implementation project(':sync-store')
+    implementation project(':sync-lib')
+    implementation project(':sync-settings-api')
+    implementation project(':sync-settings-impl')
+
+    implementation project(':request-filterer-api')
+    implementation project(':request-filterer-impl')
+    implementation project(':request-filterer-store')
+
+    implementation project(':windows-api')
+    implementation project(':windows-impl')
+    implementation project(':saved-sites-api')
+    implementation project(':saved-sites-impl')
+    implementation project(':saved-sites-store')
+
+    implementation project(':runtime-checks-impl')
+    implementation project(':runtime-checks-store')
+
+    implementation project(':installation-impl')
+
+    implementation project(':internal-features-api')
+
+    implementation project(':web-compat-impl')
+    implementation project(':web-compat-store')
+
+    implementation project(':subscriptions-api')
+
+    internalImplementation project(':subscriptions-impl')
+    playImplementation project(':subscriptions-impl')
+    fdroidImplementation project(':subscriptions-dummy-impl')
+
+    internalImplementation project(':subscriptions-internal')
+
+    implementation project(':user-agent-api')
+    implementation project(':user-agent-impl')
+    implementation project(':user-agent-store')
+
+    implementation project(':js-messaging-api')
+    implementation project(':js-messaging-impl')
+
+    implementation project(':settings-api')
+    implementation project(':settings-impl')
+
+    implementation project(':broken-site-api')
+    implementation project(':broken-site-impl')
+    implementation project(':broken-site-store')
+
+    implementation project(':survey-api')
+    implementation project(':survey-impl')
+
+    implementation project(':breakage-reporting-impl')
+
+    // Deprecated. TODO: Stop using this artifact.
+    implementation "androidx.legacy:legacy-support-v4:_"
+    debugImplementation Square.leakCanary.android
+
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+
+    implementation KotlinX.coroutines.core
+    implementation KotlinX.coroutines.android
+    androidTestImplementation(KotlinX.coroutines.test) {
+        // https://github.com/Kotlin/kotlinx.coroutines/issues/2023
+        // conflicts with mockito due to direct inclusion of byte buddy
+        exclude group: "org.jetbrains.kotlinx", module: "kotlinx-coroutines-debug"
+    }
+
+    implementation AndroidX.appCompat
+    implementation Google.android.material
+    implementation AndroidX.constraintLayout
+    implementation AndroidX.recyclerView
+    implementation AndroidX.swipeRefreshLayout
+    implementation AndroidX.webkit
+    implementation Square.okHttp3.okHttp
+    implementation "com.squareup.okhttp3:okhttp-tls:_"
+    implementation Square.retrofit2.retrofit
+    implementation Square.retrofit2.converter.moshi
+    implementation "com.squareup.moshi:moshi-kotlin:_"
+    implementation Square.retrofit2.adapter.rxJava2
+    implementation Square.retrofit2.converter.scalars
+    implementation "com.jakewharton.retrofit:retrofit2-kotlin-coroutines-adapter:_"
+    implementation "io.reactivex.rxjava2:rxjava:_"
+    implementation "io.reactivex.rxjava2:rxandroid:_"
+    implementation JakeWharton.timber
+    implementation 'nl.dionsegijn:konfetti:1.2.5'
+    implementation("io.github.pcmind:leveldb:_") {
+        exclude group: 'com.google.guava', module: 'guava'
+    }
+
+    // Required by LevelDB
+    implementation("org.iq80.snappy:snappy:_")
+    implementation("com.google.guava:guava:_")
+
+    // RxRelay
+    implementation "com.jakewharton.rxrelay2:rxrelay:_"
+
+    // Android KTX
+    implementation AndroidX.core.ktx
+    implementation AndroidX.core.splashscreen
+    implementation AndroidX.fragment.ktx
+
+    // ViewModel and LiveData
+    implementation AndroidX.lifecycle.runtime.ktx
+    implementation AndroidX.lifecycle.viewModelKtx
+    implementation AndroidX.lifecycle.liveDataKtx
+    implementation AndroidX.lifecycle.process
+
+    implementation AndroidX.lifecycle.commonJava8
+    testImplementation AndroidX.archCore.testing
+    androidTestImplementation AndroidX.archCore.testing
+
+    // Room
+    implementation AndroidX.room.runtime
+    implementation AndroidX.room.rxJava2
+    implementation AndroidX.room.ktx
+    ksp AndroidX.room.compiler
+    testImplementation AndroidX.room.testing
+    androidTestImplementation AndroidX.room.testing
+
+    // WorkManager
+    implementation AndroidX.work.runtimeKtx
+    implementation "androidx.work:work-multiprocess:_"
+    androidTestImplementation AndroidX.work.testing
+    testImplementation AndroidX.work.testing
+    implementation AndroidX.work.rxJava2
+
+    // Dagger
+    kapt Google.dagger.compiler
+    implementation Google.dagger
+
+    // Glide
+    implementation "com.github.bumptech.glide:glide:_"
+    implementation "com.github.bumptech.glide:okhttp3-integration:_"
+    ksp "com.github.bumptech.glide:ksp:_"
+
+    // Lottie
+    implementation "com.airbnb.android:lottie:_"
+
+    // Security crypto
+    implementation AndroidX.security.crypto
+
+    // Play Store referrer library
+    playImplementation("com.android.installreferrer:installreferrer:_")
+
+    // HTML
+    implementation 'org.jsoup:jsoup:_'
+
+    // Browser
+    implementation "androidx.browser:browser:_"
+
+    // Flipper
+    internalImplementation "com.facebook.flipper:flipper:_"
+    internalImplementation "com.facebook.soloader:soloader:_"
+
+    // Testing dependencies
+    androidTestUtil AndroidX.test.orchestrator
+    androidTestImplementation AndroidX.archCore.testing
+    androidTestImplementation AndroidX.test.runner
+    androidTestImplementation AndroidX.test.rules
+    androidTestImplementation "org.mockito:mockito-android:_"
+    androidTestImplementation "org.mockito.kotlin:mockito-kotlin:_"
+    androidTestImplementation Square.okHttp3.mockWebServer
+    androidTestImplementation CashApp.turbine
+    androidTestUtil AndroidX.test.orchestrator
+    androidTestImplementation AndroidX.test.ext.junit
+    androidTestImplementation "androidx.test.ext:junit-ktx:_"
+    androidTestImplementation "androidx.test.espresso:espresso-core:_"
+    androidTestImplementation "androidx.test.espresso:espresso-web:_"
+
+    testImplementation project(':vpn-api-test')
+    testImplementation "org.mockito.kotlin:mockito-kotlin:_"
+    testImplementation Testing.junit4
+    testImplementation AndroidX.archCore.testing
+    testImplementation AndroidX.core
+    testImplementation AndroidX.test.ext.junit
+    testImplementation Testing.robolectric
+    testImplementation CashApp.turbine
+    testImplementation "androidx.test:runner:_"
+    testImplementation (KotlinX.coroutines.test) {
+        // https://github.com/Kotlin/kotlinx.coroutines/issues/2023
+        // conflicts with mockito due to direct inclusion of byte buddy
+        exclude group: "org.jetbrains.kotlinx", module: "kotlinx-coroutines-debug"
+    }
+
+    androidTestImplementation project(':common-test')
+    testImplementation project(':common-test')
+    testImplementation project(':feature-toggles-test')
+    androidTestImplementation project(':feature-toggles-test')
+    lintChecks project(":lint-rules")
+
+    coreLibraryDesugaring Android.tools.desugarJdkLibs
+}
+
+tasks.register('fastlaneVersionCode') {
+    doLast {
+        print buildVersionCode()
+    }
+}
+
+tasks.register('checks') {
+    dependsOn 'jvm_checks', 'android_checks'
+}
+
+tasks.register('android_checks') {
+    dependsOn 'connectedPlayDebugAndroidTest'
+}
+
+tasks.register('jvm_checks') {
+    dependsOn 'spotlessCheck', 'lint', 'testPlayDebugUnitTest'
+}
+
+tasks.register('lint_check') {
+    dependsOn 'lint'
+}
+
+tasks.register('jvm_tests') {
+    dependsOn 'testPlayDebugUnitTest'
+}
+
+tasks.register('androidTestsBuild') {
+    dependsOn 'assemblePlayDebug', 'assemblePlayDebugAndroidTest'
+}
+
+tasks.register('releaseTestLocal', Exec) {
+    commandLine 'maestro', 'test', '--include-tags', 'releaseTest', '../.maestro'
+    dependsOn 'installPlayReleaseDefaultVariant'
+}
+
+tasks.register('releaseTestCloud', Exec) {
+    commandLine 'maestro', 'cloud', '--include-tags', 'releaseTest', "build/outputs/apk/play/release/duckduckgo-${buildVersionName()}-play-release.apk", '../.maestro'
+    dependsOn 'assemblePlayReleaseDefaultVariant'
+}
+
+tasks.register('installPlayReleaseDefaultVariant', Exec) {
+    commandLine "$rootDir/gradlew", ':app:installPlayRelease', "-Pforce-default-variant"
+}
+
+tasks.register('assemblePlayReleaseDefaultVariant', Exec) {
+    commandLine "$rootDir/gradlew", ':app:assemblePlayRelease', "-Pforce-default-variant"
+}
+
+task newModule(type: com.duckduckgo.gradle.ModuleCreator) {
+    feature = project.hasProperty('feature') ? project.getProperty('feature') : null
+}
+```
+
+The main dependencies on this file inside the Android version of DuckDuckGo are:
+
+1. duckchat-ap
+2. 
+3. 
+
+
+### Purpose of Each Library
+
+### duckchat-api
+This package  with the code `DuckChat.kt`:
+
+```kotlin
 /*
- * Copyright (c) 2021 DuckDuckGo
+ * Copyright (c) 2025 DuckDuckGo
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -1404,77 +2012,153 @@ DuckDuckGo has the following libraries inside a folder called gradle, which show
  * limitations under the License.
  */
 
-apply from: "$rootDir/code-formatting.gradle"
+package com.duckduckgo.duckchat.api
 
-android {
-    compileSdkVersion compile_sdk
+import android.net.Uri
 
-    defaultConfig {
-        minSdk min_sdk
-        targetSdk target_sdk
-        versionCode 1
-        versionName "1.0"
+/**
+ * DuckChat interface provides a set of methods for interacting and controlling DuckChat.
+ */
+interface DuckChat {
+    /**
+     * Checks whether DuckChat is enabled based on remote config flag.
+     * Uses a cached value - does not perform disk I/O.
+     *
+     * @return true if DuckChat is enabled, false otherwise.
+     */
+    fun isEnabled(): Boolean
 
-        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        consumerProguardFiles "consumer-rules.pro"
-        vectorDrawables.useSupportLibrary = true
-    }
+    /**
+     * Checks whether DuckChat should be shown in browser menu based on user settings.
+     * Uses cached values - does not perform disk I/O.
+     *
+     * @return true if DuckChat should be shown, false otherwise.
+     */
+    fun showInBrowserMenu(): Boolean
 
-    lint {
-        abortOnError true
-        ignoreTestSources false
-    }
+    /**
+     * Opens the DuckChat WebView with optional pre-filled [String] query.
+     */
+    fun openDuckChat(query: String? = null)
 
-    buildTypes {
-        release {
-            minifyEnabled false
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
-    }
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_17
-        targetCompatibility JavaVersion.VERSION_17
-    }
-    kotlin {
-        jvmToolchain(17)
-    }
-    buildFeatures {
-        viewBinding = true
-    }
-}
-dependencies {
-    lintChecks project(':lint-rules')
-}
+    /**
+     * Auto-prompts the DuckChat WebView with the provided [String] query.
+     */
+    fun openDuckChatWithAutoPrompt(query: String)
 
-tasks.register('checks') {
-    dependsOn 'jvm_checks', 'android_checks'
-}
+    /**
+     * Determines whether a given [Uri] is a DuckChat URL.
+     *
+     * @return true if it is a DuckChat URL, false otherwise.
+     */
+    fun isDuckChatUrl(uri: Uri): Boolean
 
-tasks.register('android_checks') {
-    dependsOn 'connectedDebugAndroidTest'
-}
-
-tasks.register('jvm_checks') {
-    dependsOn 'spotlessCheck', 'lint', 'testDebugUnitTest'
-}
-
-tasks.register('jvm_tests') {
-    dependsOn 'testDebugUnitTest'
-}
-
-tasks.register('lint_check') {
-    dependsOn 'lint'
+    /**
+     * Returns `true` if Duck Chat was ever opened before.
+     */
+    suspend fun wasOpenedBefore(): Boolean
 }
 ```
 
-The main dependencies on this file inside the Android version of DuckDuckGo are:
-
-1.
-2.
-3.
 
 
-### Purpose of Each Library
+
+
+### malicious-site-protection-api
+This package  with the code `MaliciousSiteProtection.kt`:
+
+```kotlin
+/*
+ * Copyright (c) 2024 DuckDuckGo
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.duckduckgo.malicioussiteprotection.api
+
+import android.net.Uri
+
+interface MaliciousSiteProtection {
+
+    suspend fun isMalicious(url: Uri, confirmationCallback: (maliciousStatus: MaliciousStatus) -> Unit): IsMaliciousResult
+
+    fun isFeatureEnabled(): Boolean
+
+    sealed class MaliciousStatus {
+        data class Malicious(val feed: Feed) : MaliciousStatus()
+        data object Safe : MaliciousStatus()
+    }
+
+    enum class Feed {
+        PHISHING,
+        MALWARE,
+    }
+
+    sealed class IsMaliciousResult {
+        data class ConfirmedResult(val status: MaliciousStatus) : IsMaliciousResult()
+        data object WaitForConfirmation : IsMaliciousResult()
+    }
+}
+```
+
+
+
+bbbb
+
+
+### SharedPreferencesProvider.kt
+This package with the code `SharedPreferencesProvider.kt`:
+
+```kotlin
+/*
+ * Copyright (c) 2024 DuckDuckGo
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.duckduckgo.data.store.api
+
+import android.content.SharedPreferences
+
+interface SharedPreferencesProvider {
+    /**
+     * Returns an instance of Shared preferences
+     * @param name Name of the shared preferences
+     * @param multiprocess `true` if the shared preferences will be accessed from several processes else `false`
+     * @param migrate `true` if the shared preferences existed prior to use the [SharedPreferencesProvider], else `false`
+     */
+    fun getSharedPreferences(name: String, multiprocess: Boolean = false, migrate: Boolean = false): SharedPreferences
+
+    /**
+     * Returns and instance of Encrypted Shared PReferences
+     * @param name Name of the shared preferences
+     * @param multiprocess `true` if the shared preferences will be accessed from several processes else `false`
+     *
+     * @return the encrypted shared preferences of null if there was any error (eg. devices doesn't support it)
+     */
+    fun getEncryptedSharedPreferences(name: String, multiprocess: Boolean = false): SharedPreferences?
+}
+```
 
 ## Repository Link
 
