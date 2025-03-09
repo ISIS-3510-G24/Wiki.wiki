@@ -1993,7 +1993,7 @@ The main dependencies on this file inside the Android version of DuckDuckGo are:
 ### Purpose of Each Library
 
 ### duckchat-api
-This package enables the app to interact with DuckChat services seamlessly where the interface allows the application to check if DuckChat is enabled via remote configuration, control whether it should appear in the browser menu based on user settings, and open the DuckChat WebView.
+This package enables the app to interact with DuckChat services seamlessly where the interface allows the application to check if DuckChat is enabled via remote configuration, control whether it should appear in the browser menu based on user settings and open the DuckChat WebView.
 
 Additionally, it includes utilities for determining if a given URL belongs to DuckChat and for tracking whether DuckChat has been opened previously and this API is primarily used in screens where user interaction with DuckChat is initiated, such as when accessing the chat feature from the browser menu or through dedicated prompts. with the code `DuckChat.kt`:
 
@@ -2122,7 +2122,7 @@ This centralized API allows developers to update the malicious site protection l
 
 This package enables the app to manage persistent storage through a centralized interface for SharedPreferences where this interface abstracts the creation of both standard and encrypted SharedPreferences ensuring that sensitive data is stored securely and efficiently. 
 
-By using this interface different parts of the DuckDuckGo Android app can access configuration settings, user preferences, and other persistent data without needing to know the underlying implementation details and this promotes a cleaner, more maintainable, and testable codebase, as any changes to the storage logic can be made in one place without impacting the rest of the application with the code `SharedPreferencesProvider.kt`:
+By using this interface different parts of the DuckDuckGo Android app can access configuration settings, user preferences and other persistent data without needing to know the underlying implementation details and this promotes a cleaner, more maintainable and testable codebase, as any changes to the storage logic can be made in one place without impacting the rest of the application with the code `SharedPreferencesProvider.kt`:
 
 ```kotlin
 /*
@@ -2164,7 +2164,7 @@ interface SharedPreferencesProvider {
     fun getEncryptedSharedPreferences(name: String, multiprocess: Boolean = false): SharedPreferences?
 }
 ```
-Using this interface, developers can update the underlying persistent storage mechanism in one centralized location without affecting the rest of the application, thereby ensuring that the code remains clean, maintainable, and secure.
+Using this interface, developers can update the underlying persistent storage mechanism in one centralized location without affecting the rest of the application, thereby ensuring that the code remains clean, maintainable and secure.
 
 ## Repository Link
 
