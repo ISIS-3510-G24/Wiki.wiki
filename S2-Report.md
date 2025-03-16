@@ -44,6 +44,14 @@ classDiagram
     Widgets --> Buttons
     Buttons --> FloatingActionButtonFactory
 
+   style Widgets fill:#4a90e2,stroke:#004080,stroke-width:2px,color:#fff
+    style Buttons fill:#4a90e2,stroke:#004080,stroke-width:2px,color:#fff
+    style Tabs fill:#4a90e2,stroke:#004080,stroke-width:2px,color:#fff
+
+    style FloatingActionButtonFactory fill:#ff4d4d,stroke:#800000,stroke-width:2px,color:#fff
+
+    style ExploreScreen fill:#4CAF50,stroke:#1B5E20,stroke-width:2px,color:#fff
+
 ```
 
 #### Rationale
@@ -118,6 +126,17 @@ classDiagram
     Services --> FirebaseDAO
     Models --> Data
     Screens --> Services
+
+    %% Estilos aplicados
+    style FirebaseDAO fill:#B58E6A,stroke:#6D4C41,stroke-width:2px,color:#fff
+    style FirebaseFirestore fill:#A7C7E7,stroke:#005792,stroke-width:2px,color:#fff
+    style FirebaseAuth fill:#A7C7E7,stroke:#005792,stroke-width:2px,color:#fff
+
+    style Data fill:#D1BDAA,stroke:#8D6E63,stroke-width:2px,color:#fff
+    style Services fill:#D1BDAA,stroke:#8D6E63,stroke-width:2px,color:#fff
+    style Models fill:#D1BDAA,stroke:#8D6E63,stroke-width:2px,color:#fff
+    style Screens fill:#D1BDAA,stroke:#8D6E63,stroke-width:2px,color:#fff
+
 ```
 
 #### Rationale
@@ -200,6 +219,18 @@ classDiagram
     Models --> ProductModel
     Services --> ProductService
     Screens --> ExploreScreen
+
+    %% Estilos aplicados
+    style FirebaseDAO fill:#FFC857,stroke:#D19A24,stroke-width:2px,color:#000
+    style ProductService fill:#77DD77,stroke:#4CAF50,stroke-width:2px,color:#000
+    style ProductModel fill:#FF6961,stroke:#C23B22,stroke-width:2px,color:#fff
+    style ExploreScreen fill:#84C1FF,stroke:#4A90E2,stroke-width:2px,color:#000
+
+    style Data fill:#FFDD99,stroke:#D19A24,stroke-width:2px,color:#000
+    style Models fill:#FF928B,stroke:#C23B22,stroke-width:2px,color:#fff
+    style Screens fill:#84C1FF,stroke:#4A90E2,stroke-width:2px,color:#fff
+    style Services fill:#A0D995,stroke:#4CAF50,stroke-width:2px,color:#000
+
 ```
 
 ---
