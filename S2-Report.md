@@ -60,7 +60,6 @@ classDiagram
         <li><code>widgets/buttons/</code> contains reusable button components.</li>
         <li><code>screens/tabs/</code> contains individual screen implementations for each tab.</li>
       </ul>
-      <p>This structure ensures that all components are designed independently and can be reused across multiple screens and keeps a clean architecture because each component has a <strong>single responsibility</strong>, making debugging and updates more manageable.</p>
     </td>
     <td style="text-align: center; width: 50%;">
       <img src="https://github.com/user-attachments/assets/f75361c7-b735-41ec-958c-bef22041518a" width="336" alt="Project Structure">
@@ -68,6 +67,8 @@ classDiagram
   </tr>
 </table>
 
+#### Rationale
+This structure ensures that all components are designed independently and can be reused across multiple screens and keeps a clean architecture because each component has a <strong>single responsibility</strong>, making debugging and updates more manageable.
 
 
 # 4. Implemented Features (IF)
