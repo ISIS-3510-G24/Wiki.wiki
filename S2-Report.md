@@ -70,6 +70,58 @@ classDiagram
 #### Rationale
 This structure ensures that all components are designed independently and can be reused across multiple screens and keeps a clean architecture because each component has a <strong>single responsibility</strong>, making debugging and updates more manageable.
 
+### 3. DAO (Data Access Object)
+
+The DAO (Data Access Object) Pattern is applied in UniMarket to abstract the interaction with Firebase. Instead of directly calling Firebase services across the app, the FirebaseDAO centralizes all authentication and database operations.
+
+```mermaid
+classDiagram
+    class FirebaseDAO {
+        +signIn(email: String, password: String) bool
+        +getCurrentUser() User?
+        +getCurrentUserId() String?
+        +getAllProducts() List<Map<String, dynamic>>
+        +getProductsForCurrentSELLER() Map<String, Map<String, dynamic>>
+        +getProductsForCurrentBUYER() Map<String, String>
+        +updateOrderStatusDelivered(orderId: String, hashConfirm: String) void
+        +updateOrderStatusPurchased(orderId: String) void
+    }
+
+    class FirebaseFirestore {
+        +collection(name: String) CollectionReference
+    }
+
+    class FirebaseAuth {
+        +currentUser : User?
+        +signInWithEmailAndPassword(email: String, password: String) Future<UserCredential>
+    }
+
+    class Data {
+        <<Folder>>
+    }
+
+    class Services {
+        <<Folder>>
+    }
+
+    class Models {
+        <<Folder>>
+    }
+
+    class Screens {
+        <<Folder>>
+    }
+
+    FirebaseDAO --> FirebaseFirestore : Uses
+    FirebaseDAO --> FirebaseAuth : Uses
+    Data --> FirebaseDAO
+    Services --> FirebaseDAO
+    Models --> Data
+    Screens --> Services
+```
+
+#### Rationale
+The decision to implement the DAO pattern is driven by the need for a structured and modular architecture in handling Firebase operations. Placing all Firebase interactions within FirebaseDAO ensures that UI components and business logic remain independent of direct database calls. This separation prevents Firebase-specific code from being scattered across the application and it allows easy refactoring or replacement of Firebase with another database solution without modifying the business logic. By centralizing database operations in a dedicated class we ensure that all data-related operations (authentication, queries, updates) are in one place, reducing redundancy. Also, since direct access to Firebase from multiple parts of the application increases the risk of inconsistent queries and security vulnerabilities, the DAO pattern ensures that all database interactions go through a single controlled interface and it allows future enhancements like caching or additional validation checks within FirebaseDAO (much simpler).
 
 # 4. Implemented Features (IF)
 List of all the features implemented in this sprint.
