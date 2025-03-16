@@ -266,13 +266,11 @@ This hybrid architecture (MVC-DAO) makes the app **scalable, maintainable, and f
 ### **5. Singleton (Themes)**
 The **Singleton Pattern** is applied in the **App Colors** system to ensure a **single instance of the theme configuration** is used throughout the application. 
 
+
 <table>
   <tr>
     <td style="vertical-align: top; padding: 10px;">
-      <p>The <code>app_colors.dart</code> file centralizes theme-related configurations such as 
-        <strong>primary colors, highlights, and UI consistency</strong>. 
-        Instead of defining colors separately in each widget, the app references a 
-        <strong>single shared instance</strong> of <code>AppTheme</code>.
+      <p>This approach prevents multiple instances of color configurations and ensures global consistency across all UI components.
       </p>
     </td>
     <td style="padding: 10px;">
@@ -282,8 +280,11 @@ The **Singleton Pattern** is applied in the **App Colors** system to ensure a **
   </tr>
 </table>
 
-
-This approach prevents multiple instances of color configurations and ensures **global consistency** across all UI components.
+ <p>The <code>app_colors.dart</code> file centralizes theme-related configurations such as 
+        <strong>primary colors, highlights, and UI consistency</strong>. 
+        Instead of defining colors separately in each widget, the app references a 
+        <strong>single shared instance</strong> of <code>AppTheme</code>.
+</p>
 
 ```mermaid
 classDiagram
