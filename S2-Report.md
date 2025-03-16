@@ -1,7 +1,51 @@
-# 1. Business Questions (BQs)
-List of all business questions (BQs) that will be implemented in this sprint, along with their type and rationale.
+# **1. Business Questions (BQs)**  
 
-> **Note:** If any changes were made based on feedback from Sprint 1, include comments explaining the modifications.
+This section outlines the key business questions (BQs) being addressed in this sprint, their classification, and the tools used to analyze them. These questions are essential for improving **performance, stability, and user engagement** within the UniMarket platform.  
+
+---
+
+## **BQ1: What is the average response time for search queries, and how does it fluctuate during peak usage hours?**  
+
+### **Type:** 1
+### **Tool:** Firebase Performance  
+
+### **Rationale:**  
+To ensure a **smooth and efficient search experience**, we will track the **average response time** of search queries across all sessions. By **monitoring fluctuations during peak hours**, we can identify **bottlenecks** that could degrade the user experience.  
+
+**Implementation:**  
+- We integrated **Firebase Performance Monitoring** to **track response times** for search queries.  
+- Performance data will be segmented by **time of day** to analyze trends during high-traffic periods.  
+- If significant slowdowns are detected, optimizations such as **caching, indexing, or backend scaling** will be prioritized.  
+
+---
+
+## **BQ2: What is the average crash rate per 1,000 sessions, and does it vary by device type or OS version?**  
+
+### **Type:** 1
+### **Tool:** Firebase Crashlytics  
+
+### **Rationale:**  
+Ensuring app stability across different devices and OS versions is critical for **user retention**. By analyzing **crash rates per 1,000 sessions**, we can identify device- or OS-specific patterns and prioritize **bug fixes** where they matter most.  
+
+**Implementation:**  
+- **Firebase Crashlytics** will track crash occurrences and segment them by **device type** and **OS version**.  
+- We will investigate high-crash areas and **fix bugs** that disproportionately affect certain user groups.  
+- The goal is to reduce the crash rate and improve the app’s overall **stability and reliability**.  
+
+---
+
+## **BQ3: When do users browse or purchase products most frequently?**  
+
+### **Type:** 2
+### **Tool:** Firebase In-App Messaging  
+
+### **Rationale:**  
+Understanding peak **browsing and purchasing hours** allows UniMarket to optimize **notifications, promotions, and engagement strategies**. If users are most active during specific time windows, we can **adjust marketing efforts** to **increase conversions** and **boost engagement**.  
+
+**Implementation:**  
+- **Firebase Analytics** will log user activity related to **product views and purchases**.  
+- **Firebase In-App Messaging** will be used to send notifications or promotions **during peak hours** to increase engagement.  
+- If trends indicate **higher evening activity**, we may schedule promotions accordingly to **maximize impact**.  
 
 # 2. Analytics Pipeline (AP)
 - **Description:** Overview of the analytics pipeline designed for the app.
@@ -477,7 +521,75 @@ With this approach, **UI components can remain independent** while still using a
 # 4. Implemented Features (IF)
 List of all the features implemented in this sprint.
 
-> **Note:** This section is required to present the Viva-Voce.
+## Flutter
+# Features Overview  
+
+## **1. Sensor: QR Camera**  
+The application integrates a **QR code scanner** using the device’s camera. This feature enables quick access to product details, allowing users to scan QR codes instead of manually searching for items.  
+
+## **2. Type 2 Question related Feature: Product Preferences and Filters**  
+Users can refine their browsing experience with **custom recommendations** based on their interests. These filters applied automatically to their home screen ensure that products shown are tailored to individual preferences, improving usability and engagement. 
+
+## **3. Context-Aware Feature: Bluetooth Proximity**  
+The app leverages **Bluetooth connectivity** to detect nearby users or available offers within a specific range. This enhances location-based interactions, enabling real-time recommendations and localized product discovery.  
+
+## **4. Smart Feature: Wishlist Activity Notifications**  
+Users receive **notifications** when items in their wishlist are trending or being frequently viewed. This helps them stay informed about demand changes, ensuring they don’t miss out on popular products.  
+
+## **5. Authentication**  
+A secure authentication system is already implemented, allowing users to **sign in, register, and manage their accounts** within the platform.  
+
+## **6. External Services: In-App Messaging**  
+The app integrates **Firebase In-App Messaging**, enabling seamless real-time communication between users. This feature supports transactional messages, promotional updates, and personalized interactions.  
+
+## **7. Mini Feature: Fake Payment System**  
+A simulated **payment system** allows users to complete transactions within the app **without real monetary transactions**. This is useful for testing, UI demonstration, and non-monetary exchanges.
+
+## **8. Onboarding Screen**  
+
+### **Description:**  
+The **onboarding screen** introduces new users to the core functionalities of UniMarket. It provides an overview of how to **search, offer, and purchase** items, ensuring a smooth first-time experience.  
+
+### **Implementation Details:**  
+- Step-by-step tutorial with visuals  
+- Skip option for experienced users  
+- Firebase Analytics tracking to measure engagement  
+
+---
+
+## **9. Extra: Splash Screen**  
+
+### **Description:**  
+A **splash screen** enhances the app’s branding while **loading essential resources** before the main interface appears. It ensures a polished and professional user experience.  
+
+### **Implementation Details:**  
+- Displays UniMarket’s logo and theme  
+- Implemented using **Flutter’s native splash screen API**  
+- Optimized to minimize load time  
+
+---
+
+## **10. Find and Offer Screen**  
+
+### **Description:**  
+This screen allows users to either **search for products** (Find) or **list items for sale or exchange** (Offer). It serves as the core interface for browsing and offering items within UniMarket.  
+
+### **Implementation Details:**  
+- Toggle between **Find** and **Offer** modes  
+- Category filters for easy navigation  
+- Integration with Firebase for real-time data updates  
+
+---
+
+## **11. Order Tracking Screen**  
+
+### **Description:**  
+Users can **track the status of their orders** in real-time, ensuring they stay informed about purchases and deliveries.  
+
+### **Implementation Details:**  
+- Displays **order status updates** (e.g., Processing, Shipped, Delivered)  
+- Firebase Firestore integration for **real-time order tracking**  
+- Push notifications for **status changes**  
 
 # 5. Ethics Video
 Of ethical considerations.
