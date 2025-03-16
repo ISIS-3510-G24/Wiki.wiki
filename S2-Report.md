@@ -9,12 +9,66 @@ List of all business questions (BQs) that will be implemented in this sprint, al
 - **Rationale:** Justification of the design choices.
 
 # 3. Architectural Design (AD)
-- **Overview:** Complete architectural design.
-- **Diagrams:** Include necessary diagrams showing:
-  - General architecture
-  - Design patterns
-  - Tactics applied
-- **Rationale:** Explanation of each architectural decision.
+
+## Flutter
+
+### 1. Factory Pattern
+The **Factory Pattern** is applied to create a **floating action button (FAB)** that can be easily instantiated with different parameters such as **button text** and **destination screen**. This approach allows for a modular and reusable UI component, reducing code duplication.
+
+```mermaid
+classDiagram
+    class ExploreScreen {
+        +build(context) Widget
+    }
+
+    class FloatingActionButtonFactory {
+        +buttonText : String
+        +destinationScreen : Widget
+        +build(context) Widget
+    }
+
+    class Widgets {
+        <<Folder>>
+    }
+
+    class Buttons {
+        <<Folder>>
+    }
+
+    class Tabs {
+        <<Folder>>
+    }
+
+    ExploreScreen --> FloatingActionButtonFactory : Uses
+    Tabs --> ExploreScreen
+    Widgets --> Buttons
+    Buttons --> FloatingActionButtonFactory
+
+```
+
+#### Rationale
+- It simplifies the creation of **custom FABs** with different labels and navigation targets.
+- Encourages **code reusability**, avoiding redundant button code across screens.
+- Enhances **maintainability** by centralizing the logic for creating buttons.
+
+### 2. Separation of Concerns (SoC)
+<table>
+  <tr>
+    <td style="vertical-align: top; width: 50%;">
+      <p>The project also follows the <strong>Separation of Concerns (SoC)</strong> design principle by organizing UI components into separate folders like:</p>
+      <ul>
+        <li><code>widgets/buttons/</code> contains reusable button components.</li>
+        <li><code>screens/tabs/</code> contains individual screen implementations for each tab.</li>
+      </ul>
+      <p>This structure ensures that all components are designed independently and can be reused across multiple screens and keeps a clean architecture because each component has a <strong>single responsibility</strong>, making debugging and updates more manageable.</p>
+    </td>
+    <td style="text-align: center; width: 50%;">
+      <img src="https://github.com/user-attachments/assets/f75361c7-b735-41ec-958c-bef22041518a" width="336" alt="Project Structure">
+    </td>
+  </tr>
+</table>
+
+
 
 # 4. Implemented Features (IF)
 List of all the features implemented in this sprint.
