@@ -522,74 +522,38 @@ With this approach, **UI components can remain independent** while still using a
 List of all the features implemented in this sprint.
 
 ## Flutter
-# Features Overview  
-
-## **1. Sensor: QR Camera**  
+### **1. Sensor: QR Camera**  
 The application integrates a **QR code scanner** using the device’s camera. This feature enables quick access to product details, allowing users to scan QR codes instead of manually searching for items.  
 
-## **2. Type 2 Question related Feature: Product Preferences and Filters**  
+### **2. Type 2 Question related Feature: Product Preferences and Filters**  
 Users can refine their browsing experience with **custom recommendations** based on their interests. These filters applied automatically to their home screen ensure that products shown are tailored to individual preferences, improving usability and engagement. 
 
-## **3. Context-Aware Feature: Bluetooth Proximity**  
+### **3. Context-Aware Feature: Bluetooth Proximity**  
 The app leverages **Bluetooth connectivity** to detect nearby users or available offers within a specific range. This enhances location-based interactions, enabling real-time recommendations and localized product discovery.  
 
-## **4. Smart Feature: Wishlist Activity Notifications**  
+### **4. Smart Feature: Wishlist Activity Notifications**  
 Users receive **notifications** when items in their wishlist are trending or being frequently viewed. This helps them stay informed about demand changes, ensuring they don’t miss out on popular products.  
 
-## **5. Authentication**  
+### **5. Authentication**  
 A secure authentication system is already implemented, allowing users to **sign in, register, and manage their accounts** within the platform.  
 
-## **6. External Services: In-App Messaging**  
+### **6. External Services: In-App Messaging**  
 The app integrates **Firebase In-App Messaging**, enabling seamless real-time communication between users. This feature supports transactional messages, promotional updates, and personalized interactions.  
 
-## **7. Mini Feature: Fake Payment System**  
+### **7. Mini Feature: Fake Payment System**  
 A simulated **payment system** allows users to complete transactions within the app **without real monetary transactions**. This is useful for testing, UI demonstration, and non-monetary exchanges.
 
-## **8. Onboarding Screen**  
-
-### **Description:**  
+### **8. Onboarding Screen**  
 The **onboarding screen** introduces new users to the core functionalities of UniMarket. It provides an overview of how to **search, offer, and purchase** items, ensuring a smooth first-time experience.  
 
-### **Implementation Details:**  
-- Step-by-step tutorial with visuals  
-- Skip option for experienced users  
-- Firebase Analytics tracking to measure engagement  
-
----
-
 ## **9. Extra: Splash Screen**  
-
-### **Description:**  
 A **splash screen** enhances the app’s branding while **loading essential resources** before the main interface appears. It ensures a polished and professional user experience.  
 
-### **Implementation Details:**  
-- Displays UniMarket’s logo and theme  
-- Implemented using **Flutter’s native splash screen API**  
-- Optimized to minimize load time  
-
----
-
 ## **10. Find and Offer Screen**  
-
-### **Description:**  
 This screen allows users to either **search for products** (Find) or **list items for sale or exchange** (Offer). It serves as the core interface for browsing and offering items within UniMarket.  
 
-### **Implementation Details:**  
-- Toggle between **Find** and **Offer** modes  
-- Category filters for easy navigation  
-- Integration with Firebase for real-time data updates  
-
----
-
 ## **11. Order Tracking Screen**  
-
-### **Description:**  
 Users can **track the status of their orders** in real-time, ensuring they stay informed about purchases and deliveries.  
-
-### **Implementation Details:**  
-- Displays **order status updates** (e.g., Processing, Shipped, Delivered)  
-- Firebase Firestore integration for **real-time order tracking**  
-- Push notifications for **status changes**  
 
 # 5. Ethics Video
 Of ethical considerations.
