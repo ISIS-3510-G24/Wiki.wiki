@@ -10,6 +10,136 @@ List of all business questions (BQs) that will be implemented in this sprint, al
 
 # 3. Architectural Design (AD)
 
+## Database
+
+This Firestore database schema is structured to efficiently manage a marketplace application, allowing users to sell, buy, and interact with products. Below is a detailed breakdown of each collection and subcollection, along with the reasoning behind the design choices.
+
+```mermaid
+graph TD
+  %% Colecci€n USERS
+  subgraph users Collection
+    US[uid: string; 
+    displayName: string; 
+    email: string; 
+    profilePicture: string; 
+    bio: string; 
+    createdAt: timestamp; 
+    updatedAt: timestamp; 
+    ratingAverage: number; 
+    reviewsCount: number]
+  end
+
+  %% Subcolecci€n WISHLIST (dentro de USERS)
+  subgraph wishlist Subcollection
+    UW[productID: string; addedAt: timestamp]
+  end
+
+  %% Subcolecci€n REVIEWS (dentro de USERS para vendedores)
+  subgraph reviews Subcollection
+    UR[reviewerID: string; 
+    rating: number; 
+    comment: string; 
+    createdAt: timestamp]
+  end
+
+  %% Colecci€n PRODUCTS
+  subgraph products Collection
+    P[productID: string; 
+    type: string; 
+    title: string; 
+    description: string; 
+    price: number; 
+    sellerID: string; 
+    imageUrls: array of string; 
+    status: string; 
+    createdAt: timestamp; 
+    updatedAt: timestamp; 
+    likedBy: array of string; 
+    classId: string optional; 
+    majorId: string optional]
+  end
+
+  subgraph subGraph4["offers Collection"]
+    PO[offerID: string; 
+    sellerID: string; 
+    offerDetails: string; 
+    createdAt: timestamp]
+  end
+
+  %% Colecci€n ORDERS
+  subgraph orders Collection
+    O[orderID: string; 
+    productID: string; 
+    buyerID: string; 
+    sellerID: string; 
+    price: number; 
+    orderDate: timestamp; 
+    status: string]
+  end
+
+  %% Colecci€n CLASSES (filtro por clase)
+  subgraph classes Collection
+    C[classId: string; 
+    className: string; 
+    majorId: string; 
+    createdAt: timestamp]
+  end
+
+  %% Colecci€n MAJORS (cada clase tiene un major)
+  subgraph majors Collection
+    M[majorId: string; 
+    majorName: string; 
+    description: string; 
+    createdAt: timestamp]
+  end
+
+  %% Relaciones
+  US -- "contiene" --> UW
+  US -->|"tiene subcoleccion"| UR
+  P -->|"si type es ask_offer, tiene referencia"| PO
+  P -- "opcional: classId referencia" --> C
+  C["name: string; <br>major: string;<br>image: string;"] -- "asocia su majorId" --> M["    name: string; <br>    description: string; "]
+  O -- "refiere a producto (productID)" --> P["productID: string; <br>    type: string; <br>    title: string; <br>    description: string; <br>    price: number; <br>    sellerID: string; <br>    imageUrls: array of string; <br>    status: string; <br>    createdAt: timestamp; <br>    updatedAt: timestamp; <br>    likedBy: array of string; <br>    classId: string optional; <br>    majorId: string optional<br>    labels: array of string;"]
+  O["orderID: string; <br>    productID: string; <br>    buyerID: string; <br>    sellerID: string; <br>    price: number; <br>    orderDate: timestamp; <br>    status: string<br>    hash: string"] -- "involucra usuarios (buyerID y sellerID)" --> US
+
+  %% Comentarios (no aparecen en el diagrama, pero se explican a continuaci€n)
+	style subGraph5 fill:#5ba8e1
+    style subGraph0 fill:#5ba8e1 
+    style subGraph7 fill:#5ba8e1 
+    style subGraph6 fill:#5ba8e1
+    style subGraph4 fill:#5ba8e1
+    style subGraph3 fill:#5ba8e1
+    style subGraph2 fill:#5ba8e1
+    style subGraph1 fill:#5ba8e1
+	subGraph7
+```
+
+This database schema **balances performance, flexibility, and usability**, ensuring:
+- **Users can easily navigate the marketplace** (wishlist, reviews).
+- **Orders are securely tracked** with buyer/seller references.
+- **Products can be categorized** based on academic disciplines.
+- **Firestore queries remain optimized** to reduce costs.
+
+This setup provides a **future-proof** structure for an expanding marketplace, supporting **growth, analytics, and secure transactions**.
+
+#### Rationale
+- **Academic Context:** Helps users find products **relevant to their studies**.
+- **Better Filtering:** Users can explore listings based on **their major or classes**.
+
+##### 1. Subcollections for Efficiency
+- By storing **wishlist** and **reviews** as **subcollections**, we avoid bloating the main user document.
+- Orders are **kept separate** from products, ensuring **clear separation of concerns**.
+
+##### 2. Firestore Query Optimization
+- The structure enables **fast lookups**, for example:
+  - Retrieving all **products for a user**.
+  - Fetching a **seller’s rating** without loading other user details.
+
+##### 3. Scalability and Performance
+- The schema **avoids deep nesting**, keeping most collections at the **root level** for **faster access**.
+- Using **subcollections only when needed** (like `wishlist` & `reviews`) keeps read/write costs **manageable**.
+
+
 ## Flutter
 
 ### 1. Factory Pattern
