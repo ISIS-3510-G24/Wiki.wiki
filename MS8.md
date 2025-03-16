@@ -23,7 +23,7 @@ We completed the **Mobile Development Midterm Exam**, which covered fundamental 
   - `feature/*` branches for implementing new functionalities.
 - Set up **pull request** review processes to maintain code quality.
 
-### 5. Git Actions
+### 5. GitHub Actions
 - Created a git action to correctly tag pull request upon creation. 
 This helps identifying which categories it belongs to and better asignment of who should review it.
 
