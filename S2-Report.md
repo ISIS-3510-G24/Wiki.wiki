@@ -157,9 +157,16 @@ The project follows the **Model-View-Controller (MVC)** architectural pattern to
   Manages data flow between models and views, fetching and updating data as needed.
   - Example: `ProductService` retrieves product data from Firestore and converts it into `ProductModel`.
 
-<img width="311" alt="Captura de pantalla 2025-03-16 a la(s) 11 43 46 a m" src="https://github.com/user-attachments/assets/3690b7c9-efed-4d3f-b930-e9a041a65be4" />
-
-While **MVC** structures the app into three core layers (**Model, View, Controller**), **DAO (Data Access Object)** serves as an abstraction layer within the **Model** or **Service** layer. It encapsulates direct database operations, ensuring that the app adheres to the **Single Responsibility Principle** by separating data persistence from business logic.
+<table>
+  <tr>
+    <td>
+      <p>While <strong>MVC</strong> structures the app into three core layers (<strong>Model, View, Controller</strong>), <strong>DAO (Data Access Object)</strong> serves as an abstraction layer within the <strong>Model</strong> or <strong>Service</strong> layer. It encapsulates direct database operations, ensuring that the app adheres to the <strong>Single Responsibility Principle</strong> by separating data persistence from business logic.</p>
+    </td>
+    <td>
+      <img width="311" alt="MVC-DAO Diagram" src="https://github.com/user-attachments/assets/3690b7c9-efed-4d3f-b930-e9a041a65be4" />
+    </td>
+  </tr>
+</table>
 
 
 ```mermaid
@@ -255,6 +262,77 @@ Even though **MVC** structures the app, it does not dictate **how data is retrie
 - **Easier debugging & testing** (database logic is isolated)  
 
 This hybrid architecture (MVC-DAO) makes the app **scalable, maintainable, and future-proof**.
+
+### 5. Singleton (Themes)
+
+<img width="348" alt="Captura de pantalla 2025-03-16 a la(s) 11 56 52 a m" src="https://github.com/user-attachments/assets/07096353-3fc4-4543-80ea-203c99dcc849" />
+
+Aquí tienes la explicación del **Singleton Pattern** aplicado al manejo de temas en la app, junto con un diagrama en **Mermaid** con colores indicativos.
+
+---
+
+### **5. Singleton (Themes)**
+The **Singleton Pattern** is applied in the **App Colors** system to ensure a **single instance of the theme configuration** is used throughout the application. The `app_colors.dart` file centralizes theme-related configurations such as **primary colors, highlights, and UI consistency**. Instead of defining colors separately in each widget, the app references a **single shared instance** of `AppTheme`.
+
+This approach prevents multiple instances of color configurations and ensures **global consistency** across all UI components.
+
+```mermaid
+classDiagram
+    class AppColors {
+        +primaryBlue : Color
+        +lightGreyBackground : Color
+        +transparentGrey : Color
+    }
+
+    class Theme {
+        <<Folder>>
+    }
+
+    class Widgets {
+        <<Folder>>
+    }
+
+    class Screens {
+        <<Folder>>
+    }
+
+    class Services {
+        <<Folder>>
+    }
+
+    Widgets --> AppColors : Uses
+    Screens --> AppColors : Uses
+    Services --> AppColors : Uses
+    Theme --> AppColors
+
+    style AppColors fill:#66B7F0,stroke:#004080,stroke-width:2px
+    style Theme fill:#8A6BBE,stroke:#4B0082,stroke-width:2px
+    style Widgets fill:#F4A261,stroke:#B5651D,stroke-width:2px
+    style Screens fill:#E9C46A,stroke:#B08968,stroke-width:2px
+    style Services fill:#2A9D8F,stroke:#1B6B6A,stroke-width:2px
+```
+
+### Rationale
+- **Ensures Global Consistency:** The UI elements across different screens and widgets use a single source of truth for colors.
+- **Improves Maintainability:** Any modification to colors can be made in one place (`app_colors.dart`), reducing redundancy.
+- **Reduces Memory Usage:** Avoids creating multiple instances of the theme configuration, following the **Singleton Pattern**.
+- **Encapsulates Theme Logic:** The class provides methods like `AppTheme.primaryColor()` to keep color management **modular and structured**.
+
+
+### **Summary**
+1. **Singleton Instance**  
+   - `AppColors` ensures that only one instance of `AppTheme` exists.
+   - When calling `AppColors.primaryColor()`, it always retrieves the same instance.
+
+2. **Theme Accessibility**  
+   - `Widgets`, `Screens`, and `Services` access the theme through `AppTheme`.
+   - The **Theme Folder** encapsulates theme-related logic.
+
+3. **Encapsulation of UI Styling**  
+   - The **primary color, background, highlights**, and **text colors** are defined in a single location.
+
+With this approach, **UI components can remain independent** while still using a **centralized theme configuration**, ensuring flexibility and maintainability, and mantains a consistency in the UI.
+
 
 # 4. Implemented Features (IF)
 List of all the features implemented in this sprint.
