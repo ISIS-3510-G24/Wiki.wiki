@@ -123,6 +123,108 @@ classDiagram
 #### Rationale
 The decision to implement the DAO pattern is driven by the need for a structured and modular architecture in handling Firebase operations. Placing all Firebase interactions within FirebaseDAO ensures that UI components and business logic remain independent of direct database calls. This separation prevents Firebase-specific code from being scattered across the application and it allows easy refactoring or replacement of Firebase with another database solution without modifying the business logic. By centralizing database operations in a dedicated class we ensure that all data-related operations (authentication, queries, updates) are in one place, reducing redundancy. Also, since direct access to Firebase from multiple parts of the application increases the risk of inconsistent queries and security vulnerabilities, the DAO pattern ensures that all database interactions go through a single controlled interface and it allows future enhancements like caching or additional validation checks within FirebaseDAO (much simpler).
 
+### 4. Model-View-Controller (MVC) Architecture
+
+The project follows the **Model-View-Controller (MVC)** architectural pattern to ensure a clean separation of concerns between data management, UI rendering, and business logic. This pattern is particularly useful for **iOS development** since it aligns well with Apple's architectural recommendations and promotes maintainability. 
+
+- **DAO (`data/`)** handles **direct database interactions**, abstracting raw Firestore queries.
+- **Model (`models/`)**  
+  Defines the structure of the data and handles serialization/deserialization from Firestore.
+  - Example: `ProductModel` represents a product with properties like `name`, `price`, and `imageUrl`.
+- **View (`screens/`)**  
+  Contains UI components responsible for displaying data and capturing user input.
+  - Example: `ExploreScreen` renders product listings but does not handle data fetching directly.
+- **Controller (`services/`)**  
+  Manages data flow between models and views, fetching and updating data as needed.
+  - Example: `ProductService` retrieves product data from Firestore and converts it into `ProductModel`.
+
+<img width="311" alt="Captura de pantalla 2025-03-16 a la(s) 11 43 46 a m" src="https://github.com/user-attachments/assets/3690b7c9-efed-4d3f-b930-e9a041a65be4" />
+
+While **MVC** structures the app into three core layers (**Model, View, Controller**), **DAO (Data Access Object)** serves as an abstraction layer within the **Model** or **Service** layer. It encapsulates direct database operations, ensuring that the app adheres to the **Single Responsibility Principle** by separating data persistence from business logic.
+
+
+```mermaid
+classDiagram
+    class ProductModel {
+        +id: String
+        +name: String
+        +description: String
+        +price: int
+        +quantity: int
+        +availability: int
+        +characteristics: List<String>
+        +imageUrl: String
+        +views: int
+        +classId: int
+        +fromFirestore(data: Map<String, dynamic>, id: String) ProductModel
+    }
+
+    class FirebaseDAO {
+        +signIn(email: String, password: String) bool
+        +getAllProducts() List<Map<String, dynamic>>
+        +getProductsForCurrentSELLER() Map<String, Map<String, dynamic>>
+        +getProductsForCurrentBUYER() Map<String, String>
+        +updateOrderStatusDelivered(orderId: String, hashConfirm: String) void
+        +updateOrderStatusPurchased(orderId: String) void
+    }
+
+    class ProductService {
+        +fetchProducts() List<ProductModel>
+    }
+
+    class ExploreScreen {
+        +build(context) Widget
+    }
+
+    class Data {
+        <<Folder>>
+    }
+
+    class Models {
+        <<Folder>>
+    }
+
+    class Screens {
+        <<Folder>>
+    }
+
+    class Services {
+        <<Folder>>
+    }
+
+    FirebaseDAO --> FirebaseFirestore : Uses
+    ProductService --> FirebaseDAO : Uses
+    ProductService --> ProductModel : Converts
+    ExploreScreen --> ProductService : Calls
+    Data --> FirebaseDAO
+    Models --> ProductModel
+    Services --> ProductService
+    Screens --> ExploreScreen
+```
+
+---
+
+Even though **MVC** structures the app, it does not dictate **how data is retrieved** from the database. This is where **DAO complements MVC**:
+
+- Instead of writing raw Firestore queries in **ProductService**, the **FirebaseDAO** centralizes all database-related logic.
+- This makes it easier to switch databases (e.g., from Firestore to SQL) without modifying the service layer.
+- **Without DAO:** The service layer (`ProductService`) would handle **both** Firestore queries and data processing.
+- **With DAO:** The service layer only **processes data** while DAO **fetches raw data** from Firestore.
+
+#### Summary
+- **DAO** = Low-level **data access** (queries, updates, transactions).
+- **Service** = High-level **business logic** (data transformations, validation).
+- **Model** = **Data representation**.
+- **View** = **UI rendering**.
+
+### Rationale
+- **Better organization** (data access vs. processing vs. UI)  
+- **Code reusability** (multiple services using the same DAO methods)  
+- **Database flexibility** (can replace Firestore with another DB)  
+- **Easier debugging & testing** (database logic is isolated)  
+
+This hybrid architecture (MVC-DAO) makes the app **scalable, maintainable, and future-proof**.
+
 # 4. Implemented Features (IF)
 List of all the features implemented in this sprint.
 
