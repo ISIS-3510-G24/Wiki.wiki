@@ -47,6 +47,22 @@ Understanding peak **browsing and purchasing hours** allows UniMarket to optimiz
 - **Firebase In-App Messaging** will be used to send notifications or promotions **during peak hours** to increase engagement.  
 - If trends indicate **higher evening activity**, we may schedule promotions accordingly to **maximize impact**.  
 
+---
+
+## **BQ4: Which percentage of users interact with product-based recommendations and how does this impact their purchasing intentions?**
+
+### **Type:** 4
+### **Tool:** Firebase Analytics  
+
+### **Rationale:**  
+This question analyses how effectively are the product-based recommendations an its influence on purchasing decisions. By measuring the interaction rate with these recommendations, the business team can determine if the recommendations should be optimised with recommendation algorithms to boost revenue.
+  
+
+**Implementation:**  
+- **Firebase Analytics** will track user interactions with recommendation components across the app..  
+- **The data will be segmented** by user demographics, device type, and time to uncover patterns in engagement. 
+- The analysis will be used on recommendation features and inform specific marketing strategies, ensuring that the recommendations **contribute to increased sales and improved user satisfaction**.  
+
 # 2. Analytics Pipeline (AP)
 - **Description:** Overview of the analytics pipeline designed for the app.
 - **Diagram:** Provide a visual representation of the pipeline.
