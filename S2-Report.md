@@ -68,7 +68,7 @@ This question analyses how effectively are the product-based recommendations an 
 
 - **Diagram:** Provide a visual representation of the pipeline.
 
-- **Rationale:**
+#### Rationale:
 - **Data-Driven Insights:** Enables stakeholders to derive actionable insights from user interactions and system performance.
 - **Efficient Data Processing:** Facilitates fast, accurate analysis, supporting timely decision-making.
 
@@ -77,7 +77,7 @@ This question analyses how effectively are the product-based recommendations an 
 - Separating core events from general usage metrics ensures a clear focus on key performance indicators.
 
 ##### 2. Query Optimization and Aggregation
-- The structure of the analytics pipeline enables fast lookups and aggregations, such as:
+- The structure of the analytics pipeline enables fast lookups and aggregations like:
   - Having all user interactions for a specific feature.
   - Computing average response times or error rates without overloading the system.
 - Optimized queries reduce latency and enhance real-time data processing.
