@@ -631,7 +631,8 @@ Users can refine their browsing experience with **custom recommendations** based
 
 ### **3. Context-Aware Feature: Bluetooth Proximity**  
 The app leverages **Bluetooth connectivity** to detect nearby users to securely complete transactions with the QR only if the users are in proximity.
-<img src="https://github.com/user-attachments/assets/953733e9-074d-4268-a94a-3bc1c9a414a2" alt="Bluetooth Proximity Feature" width="300" height="auto">
+
+https://github.com/user-attachments/assets/953733e9-074d-4268-a94a-3bc1c9a414a2
 
 ### **4. Smart Feature: Wishlist Activity Notifications**  
 Users receive **notifications** when items in their wishlist are not available. This helps them stay informed about demand changes, ensuring they don’t miss out on popular products.  
