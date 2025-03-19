@@ -626,6 +626,7 @@ The application integrates a **QR code scanner** using the device's camera. This
 
 ### **2. Type 2 Question related Feature: Product Preferences in Home Screen**  
 Users can refine their browsing experience with **custom recommendations** based on their interests. These filters applied automatically to their home screen ensure that products shown are tailored to individual preferences like their major, improving usability and engagement. 
+
 <img src="https://github.com/user-attachments/assets/fa8997c6-3ec5-4666-95a7-17c7ec191ea6" alt="Product Preferences Screenshot" width="300" height="auto">
 
 ### **3. Context-Aware Feature: Bluetooth Proximity**  
