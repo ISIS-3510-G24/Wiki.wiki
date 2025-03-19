@@ -619,38 +619,40 @@ With this approach, **UI components can remain independent** while still using a
 
 # 4. Implemented Features (IF)
 List of all the features implemented in this sprint.
-
 ## Flutter
 ### **1. Sensor: QR Camera**  
-The application integrates a **QR code scanner** using the device’s camera. This feature enables quick access to product details, allowing users to scan QR codes instead of manually searching for items. (More on that ahead). 
-
-![Simulator Screenshot - iPhone 16 Pro - 2025-03-19 at 16 09 27](https://github.com/user-attachments/assets/eeb63781-6d33-4d65-abf2-40e072e2eca1)
+The application integrates a **QR code scanner** using the device's camera. This feature enables quick access to product details, allowing users to scan QR codes instead of manually searching for items. (More on that ahead). 
+<img src="https://github.com/user-attachments/assets/eeb63781-6d33-4d65-abf2-40e072e2eca1" alt="QR Camera Scanner Screenshot" width="300" height="auto">
 
 ### **2. Type 2 Question related Feature: Product Preferences in Home Screen**  
 Users can refine their browsing experience with **custom recommendations** based on their interests. These filters applied automatically to their home screen ensure that products shown are tailored to individual preferences like their major, improving usability and engagement. 
-
-![Simulator Screenshot - iPhone 16 Pro - 2025-03-19 at 16 11 51](https://github.com/user-attachments/assets/fa8997c6-3ec5-4666-95a7-17c7ec191ea6)
+<img src="https://github.com/user-attachments/assets/fa8997c6-3ec5-4666-95a7-17c7ec191ea6" alt="Product Preferences Screenshot" width="300" height="auto">
 
 ### **3. Context-Aware Feature: Bluetooth Proximity**  
 The app leverages **Bluetooth connectivity** to detect nearby users to securely complete transactions with the QR only if the users are in proximity.
-
-https://github.com/user-attachments/assets/953733e9-074d-4268-a94a-3bc1c9a414a2
+<img src="https://github.com/user-attachments/assets/953733e9-074d-4268-a94a-3bc1c9a414a2" alt="Bluetooth Proximity Feature" width="300" height="auto">
 
 ### **4. Smart Feature: Wishlist Activity Notifications**  
 Users receive **notifications** when items in their wishlist are not available. This helps them stay informed about demand changes, ensuring they don’t miss out on popular products.  
 
-![WhatsApp Image 2025-03-18 at 03 33 58](https://github.com/user-attachments/assets/f1c6731d-179e-4248-aa5d-9e6039b6b870)
+<img src="https://github.com/user-attachments/assets/f1c6731d-179e-4248-aa5d-9e6039b6b870" width="400" height="auto">
 
 ### **5. Authentication**  
 A secure authentication system is already implemented, allowing users to **sign in, register, and manage their accounts** within the platform.  
 
+<img width="350" alt="Captura de pantalla 2025-03-19 a la(s) 4 23 02 p m" src="https://github.com/user-attachments/assets/dd0bcd23-6311-411c-9058-0be310e3ed66" />
+
+
 ### **6. External Services: In-App Messaging**  
 The app integrates **Firebase In-App Messaging**, enabling intelligent communication through campaigns. This answers a Type 2 question about reviews.
-<img width="387" alt="Captura de pantalla 2025-03-19 a la(s) 4 16 24 p m" src="https://github.com/user-attachments/assets/6cd2202f-eea0-472e-819a-a7af3eafaff5" />
+
+<img width="390" alt="Captura de pantalla 2025-03-19 a la(s) 4 20 39 p m" src="https://github.com/user-attachments/assets/8181f0dd-df3b-490f-b203-9178bda79e62" />
 
 
 ### **7. Mini Feature: Fake Payment System**  
 A simulated **payment system** allows users to complete transactions within the app **without real monetary transactions**. This is useful for testing, UI demonstration, and non-monetary exchanges.
+
+![Uploading Captura de pantalla 2025-03-19 a la(s) 4.23.52 p.m..png…]()
 
 ### **8. Onboarding Screen**  
 The **onboarding screen** introduces new users to the core functionalities of UniMarket. It provides an overview of how to **search, offer, and purchase** items, ensuring a smooth first-time experience.  
