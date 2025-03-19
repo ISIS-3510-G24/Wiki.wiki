@@ -167,7 +167,6 @@ This Firestore database schema is structured to efficiently manage a marketplace
 
 ```mermaid
 graph TD
-  %% Colecci€n USERS
   subgraph users Collection
     US[uid: string; 
     displayName: string; 
@@ -180,12 +179,10 @@ graph TD
     reviewsCount: number]
   end
 
-  %% Subcolecci€n WISHLIST (dentro de USERS)
   subgraph wishlist Subcollection
     UW[productID: string; addedAt: timestamp]
   end
 
-  %% Subcolecci€n REVIEWS (dentro de USERS para vendedores)
   subgraph reviews Subcollection
     UR[reviewerID: string; 
     rating: number; 
@@ -193,7 +190,6 @@ graph TD
     createdAt: timestamp]
   end
 
-  %% Colecci€n PRODUCTS
   subgraph products Collection
     P[productID: string; 
     type: string; 
@@ -217,7 +213,6 @@ graph TD
     createdAt: timestamp]
   end
 
-  %% Colecci€n ORDERS
   subgraph orders Collection
     O[orderID: string; 
     productID: string; 
@@ -228,7 +223,6 @@ graph TD
     status: string]
   end
 
-  %% Colecci€n CLASSES (filtro por clase)
   subgraph classes Collection
     C[classId: string; 
     className: string; 
@@ -236,7 +230,6 @@ graph TD
     createdAt: timestamp]
   end
 
-  %% Colecci€n MAJORS (cada clase tiene un major)
   subgraph majors Collection
     M[majorId: string; 
     majorName: string; 
@@ -253,7 +246,6 @@ graph TD
   O -- "refiere a producto (productID)" --> P["productID: string; <br>    type: string; <br>    title: string; <br>    description: string; <br>    price: number; <br>    sellerID: string; <br>    imageUrls: array of string; <br>    status: string; <br>    createdAt: timestamp; <br>    updatedAt: timestamp; <br>    likedBy: array of string; <br>    classId: string optional; <br>    majorId: string optional<br>    labels: array of string;"]
   O["orderID: string; <br>    productID: string; <br>    buyerID: string; <br>    sellerID: string; <br>    price: number; <br>    orderDate: timestamp; <br>    status: string<br>    hash: string"] -- "involucra usuarios (buyerID y sellerID)" --> US
 
-  %% Comentarios (no aparecen en el diagrama, pero se explican a continuaci€n)
 	style subGraph5 fill:#5ba8e1
     style subGraph0 fill:#5ba8e1 
     style subGraph7 fill:#5ba8e1 
@@ -630,22 +622,32 @@ List of all the features implemented in this sprint.
 
 ## Flutter
 ### **1. Sensor: QR Camera**  
-The application integrates a **QR code scanner** using the device’s camera. This feature enables quick access to product details, allowing users to scan QR codes instead of manually searching for items.  
+The application integrates a **QR code scanner** using the device’s camera. This feature enables quick access to product details, allowing users to scan QR codes instead of manually searching for items. (More on that ahead). 
 
-### **2. Type 2 Question related Feature: Product Preferences and Filters**  
-Users can refine their browsing experience with **custom recommendations** based on their interests. These filters applied automatically to their home screen ensure that products shown are tailored to individual preferences, improving usability and engagement. 
+![Simulator Screenshot - iPhone 16 Pro - 2025-03-19 at 16 09 27](https://github.com/user-attachments/assets/eeb63781-6d33-4d65-abf2-40e072e2eca1)
+
+### **2. Type 2 Question related Feature: Product Preferences in Home Screen**  
+Users can refine their browsing experience with **custom recommendations** based on their interests. These filters applied automatically to their home screen ensure that products shown are tailored to individual preferences like their major, improving usability and engagement. 
+
+![Simulator Screenshot - iPhone 16 Pro - 2025-03-19 at 16 11 51](https://github.com/user-attachments/assets/fa8997c6-3ec5-4666-95a7-17c7ec191ea6)
 
 ### **3. Context-Aware Feature: Bluetooth Proximity**  
-The app leverages **Bluetooth connectivity** to detect nearby users or available offers within a specific range. This enhances location-based interactions, enabling real-time recommendations and localized product discovery.  
+The app leverages **Bluetooth connectivity** to detect nearby users to securely complete transactions with the QR only if the users are in proximity.
+
+https://github.com/user-attachments/assets/953733e9-074d-4268-a94a-3bc1c9a414a2
 
 ### **4. Smart Feature: Wishlist Activity Notifications**  
-Users receive **notifications** when items in their wishlist are trending or being frequently viewed. This helps them stay informed about demand changes, ensuring they don’t miss out on popular products.  
+Users receive **notifications** when items in their wishlist are not available. This helps them stay informed about demand changes, ensuring they don’t miss out on popular products.  
+
+![WhatsApp Image 2025-03-18 at 03 33 58](https://github.com/user-attachments/assets/f1c6731d-179e-4248-aa5d-9e6039b6b870)
 
 ### **5. Authentication**  
 A secure authentication system is already implemented, allowing users to **sign in, register, and manage their accounts** within the platform.  
 
 ### **6. External Services: In-App Messaging**  
-The app integrates **Firebase In-App Messaging**, enabling seamless real-time communication between users. This feature supports transactional messages, promotional updates, and personalized interactions.  
+The app integrates **Firebase In-App Messaging**, enabling intelligent communication through campaigns. This answers a Type 2 question about reviews.
+<img width="387" alt="Captura de pantalla 2025-03-19 a la(s) 4 16 24 p m" src="https://github.com/user-attachments/assets/6cd2202f-eea0-472e-819a-a7af3eafaff5" />
+
 
 ### **7. Mini Feature: Fake Payment System**  
 A simulated **payment system** allows users to complete transactions within the app **without real monetary transactions**. This is useful for testing, UI demonstration, and non-monetary exchanges.
