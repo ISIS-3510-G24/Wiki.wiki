@@ -677,6 +677,11 @@ Users can upload a product with smart fetching of the majors and classes.
 
 https://github.com/user-attachments/assets/d8136678-d43c-4ea1-8d0b-00a0a7965712
 
+## **13. Edit user profile** 
+Users can edit their profile
+![Simulator Screenshot - iPhone 16 Pro - 2025-03-19 at 16 34 47](https://github.com/user-attachments/assets/78f56961-e224-4b99-b93b-50294f847faf)
+
+
 # 5. Ethics Video
 Of ethical considerations.
 
