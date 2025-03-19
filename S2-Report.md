@@ -685,7 +685,7 @@ Of ethical considerations.
 ## Repository usage (GitFlow)
 
 ### 1. Considerations
-This is the proposed structure that we followed, except for the first 3~ish commits on the repos (because these are not for integration, but for the creation of them and the file uploads. Below, we detail how branches will be organized, named, and the steps to follow to integrate changes while ensuring code quality before deployment.
+This is the proposed structure that we followed, except for the first 3~ish commits on the repos (because these are not for integration, but for the creation of them and the file uploads). Below, we detail how branches will be organized, named, and the steps to follow to integrate changes while ensuring code quality before deployment.
 
 ---
 
