@@ -653,19 +653,28 @@ The app integrates **Firebase In-App Messaging**, enabling intelligent communica
 ### **7. Mini Feature: Fake Payment System**  
 A simulated **payment system** allows users to complete transactions within the app **without real monetary transactions**. This is useful for testing, UI demonstration, and non-monetary exchanges.
 
-![Uploading Captura de pantalla 2025-03-19 a la(s) 4.23.52 p.m..png…]()
+<img width="496" alt="Captura de pantalla 2025-03-19 a la(s) 4 28 19 p m" src="https://github.com/user-attachments/assets/06c6da6b-68ea-4db4-8637-5810207c5b52" />
 
 ### **8. Onboarding Screen**  
 The **onboarding screen** introduces new users to the core functionalities of UniMarket. It provides an overview of how to **search, offer, and purchase** items, ensuring a smooth first-time experience.  
 
+https://github.com/user-attachments/assets/88b81ab8-88db-4c82-991a-abc78d50208f
+
 ## **9. Extra: Splash Screen**  
 A **splash screen** enhances the app’s branding while **loading essential resources** before the main interface appears. It ensures a polished and professional user experience.  
+
+https://github.com/user-attachments/assets/7f9e316f-bb1a-4e2f-932a-52370724fe78
 
 ## **10. Find and Offer Screen**  
 This screen allows users to either **search for products** (Find) or **list items for sale or exchange** (Offer). It serves as the core interface for browsing and offering items within UniMarket.  
 
 ## **11. Order Tracking Screen**  
 Users can **track the status of their orders** in real-time, ensuring they stay informed about purchases and deliveries.  
+
+## **12. Upload Product**
+Users can upload a product with smart fetching of the majors and classes.
+
+https://github.com/user-attachments/assets/d8136678-d43c-4ea1-8d0b-00a0a7965712
 
 # 5. Ethics Video
 Of ethical considerations.
