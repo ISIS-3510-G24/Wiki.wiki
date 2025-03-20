@@ -617,6 +617,68 @@ classDiagram
 With this approach, **UI components can remain independent** while still using a **centralized theme configuration**, ensuring flexibility and maintainability, and mantains a consistency in the UI.
 
 
+## Kotlin
+
+### 1.  Pattern
+
+```
+
+```
+
+#### Rationale
+- A
+- B
+- C
+
+
+### 2.  Pattern
+
+```
+
+```
+
+#### Rationale
+- A
+- B
+- C
+
+### 3.  Pattern
+
+```
+
+```
+
+#### Rationale
+- A
+- B
+- C
+
+### 4.  Pattern
+
+```
+
+```
+
+#### Rationale
+- A
+- B
+- C
+
+
+### 5.  Pattern
+
+```
+
+```
+
+#### Rationale
+- A
+- B
+- C
+
+### **Summary**
+
+
 # 4. Implemented Features (IF)
 List of all the features implemented in this sprint.
 ## Flutter
@@ -680,6 +742,33 @@ https://github.com/user-attachments/assets/d8136678-d43c-4ea1-8d0b-00a0a7965712
 ## **13. Edit user profile** 
 Users can edit their profile
 ![Simulator Screenshot - iPhone 16 Pro - 2025-03-19 at 16 34 47](https://github.com/user-attachments/assets/78f56961-e224-4b99-b93b-50294f847faf)
+
+
+
+## Kotlin
+### **1. Sensor: QR Camera** 
+
+
+### **2. Type 2 Related Feature** 
+
+ 
+### **3. Context-Aware Feature:** 
+
+
+### **4. Smart Feature:** 
+
+
+### **5. Authentication Feature:** 
+
+
+### **6. External Servies:** 
+
+
+
+### **7. Onboarding Screen:** 
+
+
+### **8. Find&Offer Screen:** 
 
 
 # 5. Ethics Video
