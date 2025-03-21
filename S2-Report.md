@@ -1019,9 +1019,7 @@ When the user enters a screen, they will see an important announcement regarding
 
 ### **7. Onboarding Screen:** 
 
-
-
-### **8. Find&Offer Screen:** 
+https://github.com/user-attachments/assets/e1a4e1a4-a204-48cd-b86c-d25cc78a8aef
 
 This screen allows users to quickly search for products they want or list products they no longer need, offering greater exploration, accessibility, and options to UniMarket users.
 
