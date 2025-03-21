@@ -63,6 +63,19 @@ This question analyses how effectively are the product-based recommendations an 
 - **The data will be segmented** by user demographics, device type and time to uncover patterns in engagement. 
 - The analysis will be used on recommendation features and inform specific marketing strategies, ensuring that the recommendations **contribute to increased sales and improved user satisfaction**.  
 
+## **BQ5: Which product categories have fewer active listings, sales and search filter usage?**
+
+### **Type:** 3
+### **Tool:** Firestore Database
+
+### **Rationale:**  
+This question helps us as developers find effectvely which niches are created from our userbase, as the amount of products created, purchased or searched gives us an indication on which labels are the least used, and could be reconsidered to be changed to labels that work alongside what the users want.
+  
+
+**Implementation:**  
+- **Firestore Database** will update the specific documents that store the amount of times any user has uploaded a product with a specific label, any time a user has purchased a product with a specific label, or used the filters to search by label.
+- **The data will be segmented** by user actions, being product creation, purchasing or search
+- The analysis will be used by the developers to check which labels have the most usage and which ones the least, and this information will be useful to make the decisions regarding which labels are worth leaving and which ones are not used by the current userbase.
 # 2. Analytics Pipeline (AP)
 
 ## General Description
