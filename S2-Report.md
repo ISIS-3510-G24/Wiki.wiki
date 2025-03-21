@@ -876,18 +876,24 @@ classDiagram
 #### Rationale
 - *Uniform Appearance:* Every component across the app draws from one shared theme configuration, ensuring a cohesive look.
 - *Centralized Updates:* Changes to the color scheme are made in one place, streamlining maintenance and reducing repetitive modifications.
-- *Optimized Resource Management:* By maintaining a single instance of the theme settings, the app conserves memory and enhances performance.
+- *Optimized Resource Management:* By maintaining a single instance of the theme settings and the app conserves memory and enhances performance.
 - *Modular Styling:* The singleton object encapsulates all styling details, making it easy to manage and update the UI design consistently.
 
 
-### *Summary*
-
-#### Rationale
-- A
-- B
-- C
-
 ### **Summary**
+Singleton Instance
+
+1.AppColors guarantees that only one instance of AppTheme is utilized.
+   - Every call to AppColors.primaryColor() returns the same instance.
+
+2.  Theme Accessibility
+   - Widgets, Screens, and Services obtain their theme properties through AppTheme.
+   - The Theme Folder centralizes all theme management logic.
+
+3. Encapsulation of UI Styling
+   - Essential elements like the primary color, background, highlights, and text colors are defined in a single location.
+
+UI components work autonomously while still relying on a unified theme configuration, promoting flexibility, ease of maintenance and consistent UI appearance.
 
 
 # 4. Implemented Features (IF)
