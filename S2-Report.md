@@ -1043,13 +1043,13 @@ https://github.com/user-attachments/assets/317e0615-7b70-4937-84a9-932117932627
 
 Users can add products into their wishlist in Find and Offer feature where the app makes filters to each user's interests and ensure all the products are shown according to that criteria, improving general user experience even in the main menu.
 
-<img width="496" alt="FEATURE B" src="https://github.com/user-attachments/assets/83afd27c-ae27-4b1c-b4ce-96b040cdbe5f" />
+
 
 ### **3. Context-Aware Feature:** 
 
 The app keeps track of the time of the device where the app is located in order to make announcements and notifications based on the time so that the user is aware of the app.
 
-<img width="496" alt="FEATURE C" src="https://github.com/user-attachments/assets/d7a41bef-a3c3-4b55-b008-ab079b1676a7" />
+
 
 ### **4. Smart Feature:** 
 
