@@ -746,17 +746,26 @@ Users can edit their profile
 
 
 ## Kotlin
-### **1. Sensor: QR Camera** 
+### **1. Sensor** 
 
 
 ### **2. Type 2 Related Feature** 
 
- 
+Users can add products into their wishlist in Find and Offer feature where the app makes filters to each user's interests and ensure all the products are shown according to that criteria, improving general user experience even in the main menu.
+
+<img width="496" alt="FEATURE B" src="https://github.com/user-attachments/assets/83afd27c-ae27-4b1c-b4ce-96b040cdbe5f" />
+
 ### **3. Context-Aware Feature:** 
 
+The app keeps track of the time of the device where the app is located in order to make announcements and notifications based on the time so that the user is aware of the app.
+
+<img width="496" alt="FEATURE C" src="https://github.com/user-attachments/assets/d7a41bef-a3c3-4b55-b008-ab079b1676a7" />
 
 ### **4. Smart Feature:** 
 
+When the user enters a screen, they will see an important announcement regarding what has happened to their desired products. For example, this will notify the user that one of the items on their wish list has been offered to another user.
+
+<img width="496" alt="FEATURE D" src="https://github.com/user-attachments/assets/5a7bd586-9d1c-483f-b528-8c8e71c769f9" />
 
 ### **5. Authentication Feature:** 
 
@@ -769,6 +778,10 @@ Users can edit their profile
 
 
 ### **8. Find&Offer Screen:** 
+
+This screen allows users to quickly search for products they want or list products they no longer need, offering greater exploration, accessibility, and options to UniMarket users.
+
+
 
 
 # 5. Ethics Video
