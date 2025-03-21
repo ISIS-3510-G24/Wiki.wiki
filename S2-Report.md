@@ -4,6 +4,8 @@ This section outlines the key business questions (BQs) being addressed in this s
 
 ---
 
+## Flutter
+
 ## **BQ1: What is the average response time for login and how does it fluctuate during peak hours?**  
 
 ### **Type:** 1
@@ -49,7 +51,9 @@ Understanding peak **browsing and purchasing hours** allows UniMarket to optimiz
 
 ---
 
-## **BQ4: Which percentage of users interact with product-based recommendations and how does this impact their purchasing intentions?**
+## Kotlin
+
+## **BQ1: Which percentage of users interact with product-based recommendations and how does this impact their purchasing intentions?**
 
 ### **Type:** 4
 ### **Tool:** Firebase Analytics  
@@ -826,11 +830,57 @@ classDiagram
 - **Scalability:** Changes in the data layer or business logic do not directly affect the View, ensuring a modular and scalable codebase.
 
 
-### 5.  Pattern
+### 5. Singleton Pattern
+
+The Singleton Pattern is employed in our theme management system to guarantee that a single instance of our color configuration is used across the entire app. This design choice eliminates the risk of having inconsistencies and ensures that every UI component shares the same, unified color palette.
+
+Kotlin centralizes all theme colors rather than declaring colors in each composable individually, all UI elements simply refer to this shared instance, promoting consistency and reducing redundancy.
+
+```mermaid
+classDiagram
+    class AppColors {
+        +primaryBlue: Color
+        +lightGreyBackground: Color
+        +transparentGrey: Color
+    }
+
+    class Theme {
+        <<Folder>>
+    }
+
+    class Widgets {
+        <<Folder>>
+    }
+
+    class Screens {
+        <<Folder>>
+    }
+
+    class Services {
+        <<Folder>>
+    }
+
+    Widgets --> AppColors : references
+    Screens --> AppColors : references
+    Services --> AppColors : references
+    Theme --> AppColors
+
+    style AppColors fill:#4FC3F7,stroke:#0277BD,stroke-width:2px,color:#FFFFFF
+    style Theme fill:#BA68C8,stroke:#6A1B9A,stroke-width:2px,color:#FFFFFF
+    style Widgets fill:#FFB74D,stroke:#F57C00,stroke-width:2px,color:#FFFFFF
+    style Screens fill:#AED581,stroke:#558B2F,stroke-width:2px,color:#FFFFFF
+    style Services fill:#4DB6AC,stroke:#00897B,stroke-width:2px,color:#FFFFFF
 
 ```
 
-```
+#### Rationale
+- *Uniform Appearance:* Every component across the app draws from one shared theme configuration, ensuring a cohesive look.
+- *Centralized Updates:* Changes to the color scheme are made in one place, streamlining maintenance and reducing repetitive modifications.
+- *Optimized Resource Management:* By maintaining a single instance of the theme settings, the app conserves memory and enhances performance.
+- *Modular Styling:* The singleton object encapsulates all styling details, making it easy to manage and update the UI design consistently.
+
+
+### *Summary*
 
 #### Rationale
 - A
