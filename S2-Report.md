@@ -746,16 +746,71 @@ classDiagram
 - **Customization:** Allows subclasses to override specific steps to adapt the UI without changing the framework.
 - **Reusability and Maintainability:** Centralizes the common logic in the abstract class and reducing code duplication and making future modifications easier.
 
-### 4.  Pattern
+### 4. Model-View-View Model (MVVM) Architecture
 
-```
+The MVVM (Model-View-ViewModel) pattern separates the user interface view from the business logic and data model by introducing a ViewModel layer. The ViewModel exposes observable state to the View and interacts with the Model or Repository to fetch data.
+
+
+```mermaid
+classDiagram
+    class ProductModel {
+        +id: String
+        +name: String
+        +description: String
+        +price: Int
+        +imageUrl: String
+        +fromJson(data: Map<String, Any>): ProductModel
+    }
+    class ProductRepository {
+        +fetchProducts(): List<ProductModel>
+    }
+    class ProductViewModel {
+        +products: StateFlow<List<ProductModel>>
+        +loadProducts(): Unit
+    }
+    class ExploreScreen {
+        +build(context): Widget
+    }
+
+    ProductViewModel --> ProductRepository : Uses
+    ExploreScreen --> ProductViewModel : Observes
+    ExploreScreen --> ProductModel : Displays
+
+    class Data {
+      <<Folder>>
+    }
+    class Models {
+      <<Folder>>
+    }
+    class Screens {
+      <<Folder>>
+    }
+    class ViewModels {
+      <<Folder>>
+    }
+
+    Data --> ProductRepository
+    Models --> ProductModel
+    ViewModels --> ProductViewModel
+    Screens --> ExploreScreen
+
+    style ProductModel fill:#FF928B,stroke:#C23B22,stroke-width:2px,color:#fff
+    style ProductRepository fill:#FFC857,stroke:#D19A24,stroke-width:2px,color:#000
+    style ProductViewModel fill:#A0D995,stroke:#4CAF50,stroke-width:2px,color:#000
+    style ExploreScreen fill:#84C1FF,stroke:#4A90E2,stroke-width:2px,color:#000
+
+    style Data fill:#FFDD99,stroke:#D19A24,stroke-width:2px,color:#000
+    style Models fill:#FF928B,stroke:#C23B22,stroke-width:2px,color:#fff
+    style Screens fill:#84C1FF,stroke:#4A90E2,stroke-width:2px,color:#fff
+    style ViewModels fill:#A0D995,stroke:#4CAF50,stroke-width:2px,color:#000
 
 ```
 
 #### Rationale
-- A
-- B
-- C
+- **Separation of Concerns:** MVVM cleanly separates UI rendering View, business logic ViewModel, and data Model, making the app easier to maintain and test.
+- **Reactive Data Binding:** The ViewModel exposes observable state and allowing the UI to react to data changes automatically.
+- **Reusability:** The ViewModel and Repository layers can be reused across different screens and reducing code duplication and centralizing data operations.
+- **Scalability:** Changes in the data layer or business logic do not directly affect the View, ensuring a modular and scalable codebase.
 
 
 ### 5.  Pattern
