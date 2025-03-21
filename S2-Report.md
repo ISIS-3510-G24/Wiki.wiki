@@ -746,10 +746,10 @@ Users can edit their profile
 
 
 ## Kotlin
-### **1. Sensor** 
+### **1. Sensor Feature:** 
 
 
-### **2. Type 2 Related Feature** 
+### **2. Type 2 Related Feature:** 
 
 Users can add products into their wishlist in Find and Offer feature where the app makes filters to each user's interests and ensure all the products are shown according to that criteria, improving general user experience even in the main menu.
 
@@ -770,11 +770,13 @@ When the user enters a screen, they will see an important announcement regarding
 ### **5. Authentication Feature:** 
 
 
-### **6. External Servies:** 
+
+### **6. External Servies Feature:** 
 
 
 
 ### **7. Onboarding Screen:** 
+
 
 
 ### **8. Find&Offer Screen:** 
