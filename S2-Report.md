@@ -683,247 +683,157 @@ With this approach, **UI components can remain independent** while still using a
 ## Kotlin
 
 ### 1. Observer Pattern
-
-The Observer Pattern is used in the FindOfferScreen to automatically update UI elements when state changes occur. In this implementation the functions use state management methods to observe and react to changes.
-
+The Observer Pattern is extensively used in the `ExploreScreen` and `PublishProductScreen` to automatically update UI components when state changes occur. This implementation leverages Kotlin's `StateFlow `to observe state emitted by ViewModels.
 ```mermaid
 classDiagram
-    class FindOfferScreen {
-        +showBadNewsDialog : Boolean
-        +showGreetingBanner : Boolean
-        +isSearchVisible : Boolean
-        +searchText : String
-        +build() : Widget
-    }
-
-    class StateManager {
-        +mutableStateOf(value: T) : State<T>
-        +remember() : State<T>
-        +LaunchedEffect(trigger: Any) : Unit
-    }
-
-    class AlertDialog {
-        +onDismissRequest() : Unit
-        +title : String
-        +text : String
-        +confirmButton : Button
-    }
-
-    class TopBarWithSearch {
-        +build() : Widget
-    }
-
-    class ProductCard {
-        +build() : Widget
-    }
-
-    FindOfferScreen --> StateManager : Observes
-    FindOfferScreen --> AlertDialog : Displays
-    FindOfferScreen --> TopBarWithSearch : Uses
-    FindOfferScreen --> ProductCard : Renders
-
-    style StateManager fill:#ffcc00,stroke:#e68a00,stroke-width:2px,color:#000
-    style AlertDialog fill:#ff4d4d,stroke:#800000,stroke-width:2px,color:#fff
-    style TopBarWithSearch fill:#4a90e2,stroke:#004080,stroke-width:2px,color:#fff
-    style ProductCard fill:#4a90e2,stroke:#004080,stroke-width:2px,color:#fff
-    style FindOfferScreen fill:#4CAF50,stroke:#1B5E20,stroke-width:2px,color:#fff
-
-
-```
-
-#### Rationale
-- **Dynamic Updates:** UI components automatically react to state changes without manual intervention.
-- **Decoupled Architecture:** The state management is separated from the UI and enhancing reusability and maintainability.
-- **Simplified Communication:** By using observer methods, the UI listens for changes and updates accordingly and providing a smoother user experience.
-
-
-### 2. Command Pattern
-
-The Command Pattern encapsulates a request as an object and decoupling the sender of the request from its receiver. In our mobile app this pattern is applied to handle user actions and allowing commands to be listed, executed, or even undone without altering the UI components.
-
-```mermaid
-classDiagram
-    class ProductCard {
-        +onClick() void
-    }
-    class CommandInvoker {
-        +executeCommand(cmd: Command) void
-    }
-    class BuyCommand {
-        +execute() void
-    }
-    class SearchCommand {
-        +execute() void
-    }
-    class Command {
-        <<interface>>
-        +execute() void
-    }
-
-    ProductCard --> CommandInvoker : sends command
-    CommandInvoker --> Command : executes
-    BuyCommand ..|> Command
-    SearchCommand ..|> Command
-
-    style ProductCard fill:#4CAF50,stroke:#1B5E20,stroke-width:2px,color:#fff
-    style CommandInvoker fill:#4a90e2,stroke:#004080,stroke-width:2px,color:#fff
-    style BuyCommand fill:#ff4d4d,stroke:#800000,stroke-width:2px,color:#fff
-    style SearchCommand fill:#ff4d4d,stroke:#800000,stroke-width:2px,color:#fff
-
-
-```
-
-#### Rationale
-- **Encapsulation:** Actions are encapsulated as command objects and allowing for flexible management of requests.
-- **Decoupling:** The UI component does not need to know the details of the action, as it simply sends a command to the invoker.
-- **Extendibility:** It facilitates features like undo/redo and command listing and promoting modularity and enhancing user experience.
-
-### 3. Template Method Pattern
-
-The Template Method Pattern is used to define the skeleton of an algorithm in an abstract base class, with the posibility of allowing subclasses to override specific steps without changing the overall algorithm structure. This approach ensures consistency while permitting customization for different behaviors
-
-```mermaid
-classDiagram
-    class AbstractProductScreen {
-        +buildUI() Widget
-        #setupHeader() void
-        #setupContent() void
-        #setupFooter() void
-    }
-    class ConcreteProductScreen {
-        +buildUI() Widget
-        +setupHeader() void
-        +setupContent() void
-        +setupFooter() void
-    }
-    AbstractProductScreen <|-- ConcreteProductScreen
-
-    style AbstractProductScreen fill:#ffcc00,stroke:#ff9900,stroke-width:2px,color:#000
-    style ConcreteProductScreen fill:#4CAF50,stroke:#1B5E20,stroke-width:2px,color:#fff
-
-```
-
-#### Rationale
-
-- **Consistency:** Provides a consistent structure for building screens by defining the overall algorithm in a base class.
-- **Customization:** Allows subclasses to override specific steps to adapt the UI without changing the framework.
-- **Reusability and Maintainability:** Centralizes the common logic in the abstract class and reducing code duplication and making future modifications easier.
-
-### 4. Model-View-View Model (MVVM) Architecture
-
-The MVVM (Model-View-ViewModel) pattern separates the user interface view from the business logic and data model by introducing a ViewModel layer. The ViewModel exposes observable state to the View and interacts with the Model or Repository to fetch data.
-
-
-```mermaid
-classDiagram
-    class ProductModel {
-        +id: String
-        +name: String
-        +description: String
-        +price: Int
-        +imageUrl: String
-        +fromJson(data: Map<String, Any>): ProductModel
-    }
-    class ProductRepository {
-        +fetchProducts(): List<ProductModel>
-    }
-    class ProductViewModel {
-        +products: StateFlow<List<ProductModel>>
-        +loadProducts(): Unit
-    }
     class ExploreScreen {
-        +build(context): Widget
+        +productList: List<Product>
+        +errorMessage: String
+        +isLoading: Boolean
+        +build() Widget
     }
 
-    ProductViewModel --> ProductRepository : Uses
-    ExploreScreen --> ProductViewModel : Observes
-    ExploreScreen --> ProductModel : Displays
-
-    class Data {
-      <<Folder>>
-    }
-    class Models {
-      <<Folder>>
-    }
-    class Screens {
-      <<Folder>>
-    }
-    class ViewModels {
-      <<Folder>>
+    class ExploreViewModel {
+        +products: StateFlow<List<Product>>
+        +errorMessage: StateFlow<String?>
+        +isLoading: StateFlow<Boolean>
+        +refreshProducts(): void
     }
 
-    Data --> ProductRepository
-    Models --> ProductModel
-    ViewModels --> ProductViewModel
-    Screens --> ExploreScreen
+    class StateFlow {
+        <<interface>>
+        +collect(): Unit
+    }
 
-    style ProductModel fill:#FF928B,stroke:#C23B22,stroke-width:2px,color:#fff
-    style ProductRepository fill:#FFC857,stroke:#D19A24,stroke-width:2px,color:#000
-    style ProductViewModel fill:#A0D995,stroke:#4CAF50,stroke-width:2px,color:#000
-    style ExploreScreen fill:#84C1FF,stroke:#4A90E2,stroke-width:2px,color:#000
+    ExploreScreen --> ExploreViewModel : Observes
+    ExploreViewModel --> StateFlow : Emits State
 
-    style Data fill:#FFDD99,stroke:#D19A24,stroke-width:2px,color:#000
-    style Models fill:#FF928B,stroke:#C23B22,stroke-width:2px,color:#fff
-    style Screens fill:#84C1FF,stroke:#4A90E2,stroke-width:2px,color:#fff
-    style ViewModels fill:#A0D995,stroke:#4CAF50,stroke-width:2px,color:#000
-
+    style ExploreScreen fill:#4CAF50,stroke:#1B5E20,stroke-width:2px,color:#fff
+    style ExploreViewModel fill:#ffcc00,stroke:#e68a00,stroke-width:2px,color:#000
+    style StateFlow fill:#4a90e2,stroke:#004080,stroke-width:2px,color:#fff
 ```
+### Rationale
+- **Dynamic Updates:** UI components automatically reflect state changes, enhancing responsiveness.
+- **Decoupled Architecture:** State management separated from UI, increasing maintainability.
+- **Simplified Communication:** Clear and automatic update flow without manual interventions.
 
-#### Rationale
-- **Separation of Concerns:** MVVM cleanly separates UI rendering View, business logic ViewModel, and data Model, making the app easier to maintain and test.
-- **Reactive Data Binding:** The ViewModel exposes observable state and allowing the UI to react to data changes automatically.
-- **Reusability:** The ViewModel and Repository layers can be reused across different screens and reducing code duplication and centralizing data operations.
-- **Scalability:** Changes in the data layer or business logic do not directly affect the View, ensuring a modular and scalable codebase.
+### 2. Singleton Pattern
 
+The Singleton Pattern is used for global access to resources such as Firebase services and user preferences. Classes like `FirebaseFirestoreSingleton` and `PreferencesManager` maintain a single instance throughout the app lifecycle.
+```mermaid
+classDiagram
+    class FirebaseFirestoreSingleton {
+        +firestoreInstance: FirebaseFirestore
+        +getCollection(collectionName: String): CollectionReference
+    }
 
-### 5. Singleton Pattern
+    class PreferencesManager {
+        +setOnboardingCompleted(context, completed: Boolean): void
+        +isOnboardingCompleted(context): Flow<Boolean>
+    }
 
-The Singleton Pattern is employed in our theme management system to guarantee that a single instance of our color configuration is used across the entire app. This design choice eliminates the risk of having inconsistencies and ensures that every UI component shares the same, unified color palette.
+    Screens --> PreferencesManager : references
+    ViewModels --> FirebaseFirestoreSingleton : references
 
-Kotlin centralizes all theme colors rather than declaring colors in each composable individually, all UI elements simply refer to this shared instance, promoting consistency and reducing redundancy.
+    style FirebaseFirestoreSingleton fill:#4FC3F7,stroke:#0277BD,stroke-width:2px,color:#FFFFFF
+    style PreferencesManager fill:#BA68C8,stroke:#6A1B9A,stroke-width:2px,color:#FFFFFF
+    style Screens fill:#AED581,stroke:#558B2F,stroke-width:2px,color:#FFFFFF
+    style ViewModels fill:#FFB74D,stroke:#F57C00,stroke-width:2px,color:#FFFFFF
+```
+### Rationale
+- **Global Accessibility:** Ensures consistent data access across components.
+- **Consistency:** Manages shared resources from one central point.
+- **Efficiency:** Avoids redundant instances, optimizing resource use.
+
+### 3. Client-Server Architecture (Firebase Backend)
+
+The app uses a client-server architecture, leveraging Firebase as the backend. Firebase provides storage, authentication, analytics, and real-time updates without needing extensive backend management.
 
 ```mermaid
 classDiagram
-    class AppColors {
-        +primaryBlue: Color
-        +lightGreyBackground: Color
-        +transparentGrey: Color
+    class UniMarketApp {
+        +fetchData()
+        +authenticateUser()
+        +uploadData()
     }
 
-    class Theme {
-        <<Folder>>
+    class FirebaseBackend {
+        +Firestore Database
+        +Firebase Authentication
+        +Firebase Storage
+        +Firebase Analytics
+        +Firebase Crashlytics
     }
 
-    class Widgets {
-        <<Folder>>
-    }
+    UniMarketApp --> FirebaseBackend : requests services
 
-    class Screens {
-        <<Folder>>
-    }
-
-    class Services {
-        <<Folder>>
-    }
-
-    Widgets --> AppColors : references
-    Screens --> AppColors : references
-    Services --> AppColors : references
-    Theme --> AppColors
-
-    style AppColors fill:#4FC3F7,stroke:#0277BD,stroke-width:2px,color:#FFFFFF
-    style Theme fill:#BA68C8,stroke:#6A1B9A,stroke-width:2px,color:#FFFFFF
-    style Widgets fill:#FFB74D,stroke:#F57C00,stroke-width:2px,color:#FFFFFF
-    style Screens fill:#AED581,stroke:#558B2F,stroke-width:2px,color:#FFFFFF
-    style Services fill:#4DB6AC,stroke:#00897B,stroke-width:2px,color:#FFFFFF
-
+    style UniMarketApp fill:#4CAF50,stroke:#1B5E20,stroke-width:2px,color:#FFFFFF
+    style FirebaseBackend fill:#FF7043,stroke:#C23B22,stroke-width:2px,color:#FFFFFF
 ```
+### Rationale
+- **Scalability:** Handles increasing demands easily.
+- **Real-Time:** Offers immediate synchronization between client and server.
+- **Simplified Development:** Reduces backend complexity and allows greater focus on frontend features.
 
-#### Rationale
-- *Uniform Appearance:* Every component across the app draws from one shared theme configuration, ensuring a cohesive look.
-- *Centralized Updates:* Changes to the color scheme are made in one place, streamlining maintenance and reducing repetitive modifications.
-- *Optimized Resource Management:* By maintaining a single instance of the theme settings and the app conserves memory and enhances performance.
-- *Modular Styling:* The singleton object encapsulates all styling details, making it easy to manage and update the UI design consistently.
+### 4. Model-View-ViewModel (MVVM) Architecture
+
+MVVM clearly separates the presentation logic (View), business logic (ViewModel), and data management (Model), facilitating easier development, maintenance, and testing.
+
+```mermaid
+classDiagram
+    class Product {
+        +id: String
+        +title: String
+        +price: Double
+        +description: String
+    }
+
+    class ProductRepository {
+        +fetchProducts(): List<Product>
+        +publishProduct(Product): void
+    }
+
+    class ExploreViewModel {
+        +products: StateFlow<List<Product>>
+        +loadProducts(): void
+    }
+
+    class ExploreScreen {
+        +build(): Widget
+    }
+
+    ProductRepository --> Product : manages
+    ExploreViewModel --> ProductRepository : accesses
+    ExploreScreen --> ExploreViewModel : observes
+
+    style Product fill:#FF928B,stroke:#C23B22,stroke-width:2px,color:#FFFFFF
+    style ProductRepository fill:#FFC857,stroke:#D19A24,stroke-width:2px,color:#000000
+    style ExploreViewModel fill:#A0D995,stroke:#4CAF50,stroke-width:2px,color:#000000
+    style ExploreScreen fill:#84C1FF,stroke:#4A90E2,stroke-width:2px,color:#FFFFFF
+```
+### Rationale
+- **Separation of Concerns:** Cleanly separates UI, logic, and data.
+- **Reactive Data Binding:** Enables UI to automatically update with data changes.
+- **Reusability:** Promotes reuse of business logic across different UI components.
+- **Scalability:** Facilitates easy changes and feature expansions.
+
+### 5. Layered Architecture
+
+The app utilizes a layered architecture consisting of Presentation, Business Logic, and Data layers, clearly defining roles and simplifying the overall structure.
+
+```mermaid
+classDiagram
+    PresentationLayer --> BusinessLogicLayer : interacts with
+    BusinessLogicLayer --> DataLayer : retrieves data from
+
+    style PresentationLayer fill:#84C1FF,stroke:#4A90E2,stroke-width:2px,color:#FFFFFF
+    style BusinessLogicLayer fill:#A0D995,stroke:#4CAF50,stroke-width:2px,color:#FFFFFF
+    style DataLayer fill:#FFC857,stroke:#D19A24,stroke-width:2px,color:#000000
+```
+### Rationale
+- **Modularity:** Clearly defines interactions, enhancing maintainability.
+- **Easy Maintenance:** Allows isolated updates and debugging.
+- **Testability:** Layers can be tested independently, increasing reliability.
 
 
 ### **Summary**
