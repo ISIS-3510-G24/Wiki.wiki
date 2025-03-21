@@ -6,7 +6,7 @@ This section outlines the key business questions (BQs) being addressed in this s
 
 ## **BQ1: What is the average response time for login and how does it fluctuate during peak hours?**  
 
-### **Type:** 1
+### **Type:** 1vido
 ### **Tool:** Firebase Performance  
 
 ### **Rationale:**  
@@ -772,6 +772,8 @@ Users can edit their profile
 
 
 # 5. Ethics Video
+
+[![IMAGE ALT TEXT HERE](https://github.com/user-attachments/assets/8441fb0f-d474-4a3c-8cbd-3dc1223cce04)](https://drive.google.com/file/d/1b4jLwsA4d5VS7bSMIevV9aS4G_jLQGbs/view?usp=sharing)
 
 https://drive.google.com/file/d/1b4jLwsA4d5VS7bSMIevV9aS4G_jLQGbs/view?usp=sharing
 
