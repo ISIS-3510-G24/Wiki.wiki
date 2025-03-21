@@ -1035,7 +1035,9 @@ Users can edit their profile
 ## Kotlin
 ### **1. Sensor Feature:** 
 
-Users can refresh products with the tip o
+Users can refresh products with the tip which is about shaking their devices and the refresh feature completes.
+
+https://github.com/user-attachments/assets/317e0615-7b70-4937-84a9-932117932627
 
 ### **2. Type 2 Related Feature:** 
 
