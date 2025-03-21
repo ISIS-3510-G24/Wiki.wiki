@@ -51,23 +51,7 @@ Understanding peak **browsing and purchasing hours** allows UniMarket to optimiz
 
 ---
 
-## Kotlin
-
-## **BQ1: Which percentage of users interact with product-based recommendations and how does this impact their purchasing intentions?**
-
-### **Type:** 4
-### **Tool:** Firebase Analytics  
-
-### **Rationale:**  
-This question analyses how effectively are the product-based recommendations an its influence on purchasing decisions. By measuring the interaction rate with these recommendations, the business team can determine if the recommendations should be optimised with recommendation algorithms to boost revenue.
-  
-
-**Implementation:**  
-- **Firebase Analytics** will track user interactions with recommendation components across the app..  
-- **The data will be segmented** by user demographics, device type and time to uncover patterns in engagement. 
-- The analysis will be used on recommendation features and inform specific marketing strategies, ensuring that the recommendations **contribute to increased sales and improved user satisfaction**.  
-
-## **BQ5: Which product categories have fewer active listings, sales and search filter usage?**
+## **BQ4: Which product categories have fewer active listings, sales and search filter usage?**
 
 ### **Type:** 3
 ### **Tool:** Firestore Database
@@ -80,6 +64,23 @@ This question helps us as developers find effectvely which niches are created fr
 - **Firestore Database** will update the specific documents that store the amount of times any user has uploaded a product with a specific label, any time a user has purchased a product with a specific label, or used the filters to search by label.
 - **The data will be segmented** by user actions, being product creation, purchasing or search
 - The analysis will be used by the developers to check which labels have the most usage and which ones the least, and this information will be useful to make the decisions regarding which labels are worth leaving and which ones are not used by the current userbase.
+
+## Kotlin
+
+## **BQ1: What is the impact of our time-based re-engagement notifications on user retention?**
+
+### **Type:** 4  
+### **Tool:** Firebase Analytics  
+
+### **Rationale:**  
+This question evaluates the effectiveness of our re-engagement notifications on a message displayed at specific intervals of time which reminds users to check the app the following day. By tracking how many users view and interact with this notification, we can assess whether it successfully drives its purpose and increases overall retention, without being intrusive with their privacy. The insights gained will help refine the notification timing and content to ensure optimal impact on user engagement.
+
+**Implementation:**  
+- **Firebase Analytics** will track events related to the display and interaction with the re-engagement notification.  
+- **Data will be segmented** by user demographics, device type, and the time of interaction to reveal trends in re-engagement.  
+- The analysis will guide adjustments to our notification strategy and ensuring that timely reminders effectively boost user retention and overall app usage.
+
+
 # 2. Analytics Pipeline (AP)
 
 ## General Description
