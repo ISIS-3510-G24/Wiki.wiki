@@ -741,6 +741,10 @@ This screen allows users to either **search for products** (Find) or **list item
 
 <img width="393" alt="Image" src="https://github.com/user-attachments/assets/25a2bc19-9faa-40fc-8e2f-14d2f0c100a5" />
 
+**For reviewing the offers of a "find":**
+
+<img width="398" alt="Image" src="https://github.com/user-attachments/assets/18d82562-e276-4ed8-8884-0e152978b40d" />
+
 ## **11. Order Tracking Screen**  
 Users can **track the status of their orders** in real-time, ensuring they stay informed about purchases and deliveries.  
 
