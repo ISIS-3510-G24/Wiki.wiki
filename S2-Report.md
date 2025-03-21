@@ -669,9 +669,9 @@ classDiagram
 ```
 
 #### Rationale
-- A
-- B
-- C
+- **Dynamic Updates:** UI components automatically react to state changes without manual intervention.
+- **Decoupled Architecture:** The state management is separated from the UI and enhancing reusability and maintainability.
+- **Simplified Communication:** By using observer methods, the UI listens for changes and updates accordingly and providing a smoother user experience.
 
 
 ### 2.  Pattern
