@@ -781,8 +781,7 @@ When the user enters a screen, they will see an important announcement regarding
 
 This screen allows users to quickly search for products they want or list products they no longer need, offering greater exploration, accessibility, and options to UniMarket users.
 
-
-
+https://github.com/user-attachments/assets/7dafbda1-6d07-44d0-bb1d-ce0ce7ee46de
 
 # 5. Ethics Video
 
