@@ -80,6 +80,51 @@ This question evaluates the effectiveness of our re-engagement notifications on 
 - **Data will be segmented** by user demographics, device type, and the time of interaction to reveal trends in re-engagement.  
 - The analysis will guide adjustments to our notification strategy and ensuring that timely reminders effectively boost user retention and overall app usage.
 
+---
+
+## **BQ2: What is the average response time for login and how does it fluctuate during peak hours?**
+
+### **Type:** 1  
+### **Tool:** Firebase Performance  
+
+### **Rationale:**  
+To ensure a **smooth and efficient login experience**, we will track the **average login time** of users across all sessions. By **monitoring fluctuations during peak hours**, we can identify **bottlenecks** that could degrade the user experience and take informed decisions to optimize our service.
+
+**Implementation:**  
+- We integrated **Firebase Performance Monitoring** to **track response times** for user login times.
+- Performance data will be segmented by **time of day** to analyze trends during high-traffic periods.
+- If significant slowdowns are detected, optimizations such as **caching, indexing, or backend scaling** will be prioritized.
+
+---
+
+## **BQ3: What is the average crash rate per 1,000 sessions, and does it vary by device type or OS version?**
+
+### **Type:** 1  
+### **Tool:** Firebase Crashlytics  
+
+### **Rationale:**  
+Ensuring app stability across different devices and OS versions is critical for user retention. By analyzing the **crash rate per 1,000 sessions** and segmenting the data by device type and OS version, we can identify **patterns** and prioritize fixes for issues that disproportionately affect certain user groups.
+
+**Implementation:**  
+- Firebase Crashlytics automatically tracks crashes along with detailed device information.
+- We enhanced the reporting by setting **custom keys** (such as OS version and device model) to better segment crash data.
+- Crash data will be analyzed relative to session counts (obtained from Firebase Analytics) to calculate the crash rate and identify trends for targeted improvements.
+
+---
+
+## **BQ4: Which communication methods do users prefer when interacting with buyers or sellers, and how does this impact engagement on the platform?**
+
+### **Type:** 3  
+### **Tool:** Firebase Analytics & In-App Messaging  
+
+### **Rationale:**  
+To optimize user interactions, it is essential to understand which **communication channels** (e.g., in-app chat vs. external messaging apps) are most frequently used by our users. By tracking the **usage frequency** of each method, we can evaluate their impact on **engagement and transaction success**, enabling us to focus on the most effective communication methods.
+
+**Implementation:**  
+- We integrated **Firebase Analytics** to log events when users select a communication method, such as tapping the **Chat** option in the bottom navigation bar.
+- Analytics data will be segmented by **communication method** to identify trends and compare usage across different channels.
+- **Firebase In-App Messaging** can be used to deliver targeted messages and promotions during peak engagement periods, further enhancing user interaction.
+
 
 # 2. Analytics Pipeline (AP)
 
