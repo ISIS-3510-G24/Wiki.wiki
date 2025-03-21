@@ -1035,6 +1035,7 @@ Users can edit their profile
 ## Kotlin
 ### **1. Sensor Feature:** 
 
+Users can refresh products with the tip o
 
 ### **2. Type 2 Related Feature:** 
 
@@ -1052,14 +1053,19 @@ The app keeps track of the time of the device where the app is located in order 
 
 When the user enters a screen, they will see an important announcement regarding what has happened to their desired products. For example, this will notify the user that one of the items on their wish list has been offered to another user.
 
-<img width="496" alt="FEATURE D" src="https://github.com/user-attachments/assets/5a7bd586-9d1c-483f-b528-8c8e71c769f9" />
+
 
 ### **5. Authentication Feature:** 
 
+- Registration Process
 
+https://github.com/user-attachments/assets/d4e60dcd-f000-4300-9e0c-638a02ec78cd
+
+- Login Process
+
+https://github.com/user-attachments/assets/ecb4aaeb-ebe2-44e2-a566-fe0eda8d3ee4
 
 ### **6. External Servies Feature:** 
-
 
 
 ### **7. Onboarding Screen:** 
