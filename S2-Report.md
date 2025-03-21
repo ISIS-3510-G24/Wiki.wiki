@@ -619,9 +619,52 @@ With this approach, **UI components can remain independent** while still using a
 
 ## Kotlin
 
-### 1.  Pattern
+### 1. Observer Pattern
 
-```
+The Observer Pattern is used in the FindOfferScreen to automatically update UI elements when state changes occur. In this implementation the functions use state management methods to observe and react to changes.
+
+```mermaid
+classDiagram
+    class FindOfferScreen {
+        +showBadNewsDialog : Boolean
+        +showGreetingBanner : Boolean
+        +isSearchVisible : Boolean
+        +searchText : String
+        +build() : Widget
+    }
+
+    class StateManager {
+        +mutableStateOf(value: T) : State<T>
+        +remember() : State<T>
+        +LaunchedEffect(trigger: Any) : Unit
+    }
+
+    class AlertDialog {
+        +onDismissRequest() : Unit
+        +title : String
+        +text : String
+        +confirmButton : Button
+    }
+
+    class TopBarWithSearch {
+        +build() : Widget
+    }
+
+    class ProductCard {
+        +build() : Widget
+    }
+
+    FindOfferScreen --> StateManager : Observes
+    FindOfferScreen --> AlertDialog : Displays
+    FindOfferScreen --> TopBarWithSearch : Uses
+    FindOfferScreen --> ProductCard : Renders
+
+    style StateManager fill:#ffcc00,stroke:#e68a00,stroke-width:2px,color:#000
+    style AlertDialog fill:#ff4d4d,stroke:#800000,stroke-width:2px,color:#fff
+    style TopBarWithSearch fill:#4a90e2,stroke:#004080,stroke-width:2px,color:#fff
+    style ProductCard fill:#4a90e2,stroke:#004080,stroke-width:2px,color:#fff
+    style FindOfferScreen fill:#4CAF50,stroke:#1B5E20,stroke-width:2px,color:#fff
+
 
 ```
 
