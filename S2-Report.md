@@ -731,8 +731,28 @@ https://github.com/user-attachments/assets/7f9e316f-bb1a-4e2f-932a-52370724fe78
 ## **10. Find and Offer Screen**  
 This screen allows users to either **search for products** (Find) or **list items for sale or exchange** (Offer). It serves as the core interface for browsing and offering items within UniMarket.  
 
+<img width="375" alt="Image" src="https://github.com/user-attachments/assets/fb2e8176-4d06-4785-afc8-a9e2679dd9cd" />
+
+**For submitting a "find":**
+
+<img width="394" alt="Image" src="https://github.com/user-attachments/assets/ba614951-5b2c-408f-80b5-a3090cc1808a" />
+
+**For submitting an "offer":**
+
+<img width="393" alt="Image" src="https://github.com/user-attachments/assets/25a2bc19-9faa-40fc-8e2f-14d2f0c100a5" />
+
 ## **11. Order Tracking Screen**  
 Users can **track the status of their orders** in real-time, ensuring they stay informed about purchases and deliveries.  
+
+**For the buyer:**
+
+<img width="348" alt="Image" src="https://github.com/user-attachments/assets/a1f0977c-abd7-4167-83b1-5932d243d520" />
+
+<img width="370" alt="Image" src="https://github.com/user-attachments/assets/8d09af6f-05cc-470d-ae42-fdd0c8be1aac" />
+
+**For the seller:**
+
+<img width="359" alt="Image" src="https://github.com/user-attachments/assets/c64bd1a7-1290-4e8f-838b-b5fde28b2855" />
 
 ## **12. Upload Product**
 Users can upload a product with smart fetching of the majors and classes.
