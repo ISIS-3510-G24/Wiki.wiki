@@ -715,16 +715,36 @@ classDiagram
 - **Decoupling:** The UI component does not need to know the details of the action, as it simply sends a command to the invoker.
 - **Extendibility:** It facilitates features like undo/redo and command listing and promoting modularity and enhancing user experience.
 
-### 3.  Pattern
+### 3. Template Method Pattern
 
-```
+The Template Method Pattern is used to define the skeleton of an algorithm in an abstract base class, with the posibility of allowing subclasses to override specific steps without changing the overall algorithm structure. This approach ensures consistency while permitting customization for different behaviors
+
+```mermaid
+classDiagram
+    class AbstractProductScreen {
+        +buildUI() Widget
+        #setupHeader() void
+        #setupContent() void
+        #setupFooter() void
+    }
+    class ConcreteProductScreen {
+        +buildUI() Widget
+        +setupHeader() void
+        +setupContent() void
+        +setupFooter() void
+    }
+    AbstractProductScreen <|-- ConcreteProductScreen
+
+    style AbstractProductScreen fill:#ffcc00,stroke:#ff9900,stroke-width:2px,color:#000
+    style ConcreteProductScreen fill:#4CAF50,stroke:#1B5E20,stroke-width:2px,color:#fff
 
 ```
 
 #### Rationale
-- A
-- B
-- C
+
+- **Consistency:** Provides a consistent structure for building screens by defining the overall algorithm in a base class.
+- **Customization:** Allows subclasses to override specific steps to adapt the UI without changing the framework.
+- **Reusability and Maintainability:** Centralizes the common logic in the abstract class and reducing code duplication and making future modifications easier.
 
 ### 4.  Pattern
 
