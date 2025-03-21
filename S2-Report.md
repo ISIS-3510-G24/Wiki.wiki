@@ -772,7 +772,9 @@ Users can edit their profile
 
 
 # 5. Ethics Video
-Of ethical considerations.
+
+https://drive.google.com/file/d/1b4jLwsA4d5VS7bSMIevV9aS4G_jLQGbs/view?usp=sharing
+
 
 # 6. Extras
 
