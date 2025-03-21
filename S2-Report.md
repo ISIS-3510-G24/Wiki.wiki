@@ -6,7 +6,7 @@ This section outlines the key business questions (BQs) being addressed in this s
 
 ## **BQ1: What is the average response time for login and how does it fluctuate during peak hours?**  
 
-### **Type:** 1vido
+### **Type:** 1
 ### **Tool:** Firebase Performance  
 
 ### **Rationale:**  
