@@ -674,16 +674,46 @@ classDiagram
 - **Simplified Communication:** By using observer methods, the UI listens for changes and updates accordingly and providing a smoother user experience.
 
 
-### 2.  Pattern
+### 2. Command Pattern
 
-```
+The Command Pattern encapsulates a request as an object and decoupling the sender of the request from its receiver. In our mobile app this pattern is applied to handle user actions and allowing commands to be listed, executed, or even undone without altering the UI components.
+
+```mermaid
+classDiagram
+    class ProductCard {
+        +onClick() void
+    }
+    class CommandInvoker {
+        +executeCommand(cmd: Command) void
+    }
+    class BuyCommand {
+        +execute() void
+    }
+    class SearchCommand {
+        +execute() void
+    }
+    class Command {
+        <<interface>>
+        +execute() void
+    }
+
+    ProductCard --> CommandInvoker : sends command
+    CommandInvoker --> Command : executes
+    BuyCommand ..|> Command
+    SearchCommand ..|> Command
+
+    style ProductCard fill:#4CAF50,stroke:#1B5E20,stroke-width:2px,color:#fff
+    style CommandInvoker fill:#4a90e2,stroke:#004080,stroke-width:2px,color:#fff
+    style BuyCommand fill:#ff4d4d,stroke:#800000,stroke-width:2px,color:#fff
+    style SearchCommand fill:#ff4d4d,stroke:#800000,stroke-width:2px,color:#fff
+
 
 ```
 
 #### Rationale
-- A
-- B
-- C
+- **Encapsulation:** Actions are encapsulated as command objects and allowing for flexible management of requests.
+- **Decoupling:** The UI component does not need to know the details of the action, as it simply sends a command to the invoker.
+- **Extendibility:** It facilitates features like undo/redo and command listing and promoting modularity and enhancing user experience.
 
 ### 3.  Pattern
 
