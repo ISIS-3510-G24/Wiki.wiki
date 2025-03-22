@@ -77,7 +77,7 @@ This question evaluates the effectiveness of our re-engagement notifications on 
 
 **Implementation:**  
 - **Firebase Analytics** will track events related to the display and interaction with the re-engagement notification.  
-- **Data will be segmented** by user demographics, device type, and the time of interaction to reveal trends in re-engagement.  
+- **Data will be segmented** by user demographics, device type and the time of interaction to reveal trends in re-engagement.  
 - The analysis will guide adjustments to our notification strategy and ensuring that timely reminders effectively boost user retention and overall app usage.
 
 ---
@@ -97,7 +97,7 @@ To ensure a **smooth and efficient login experience**, we will track the **avera
 
 ---
 
-## **BQ3: What is the average crash rate per 1,000 sessions, and does it vary by device type or OS version?**
+## **BQ3: What is the average crash rate per 1,000 sessions and does it vary by device type or OS version?**
 
 ### **Type:** 1  
 ### **Tool:** Firebase Crashlytics  
@@ -112,7 +112,7 @@ Ensuring app stability across different devices and OS versions is critical for 
 
 ---
 
-## **BQ4: Which communication methods do users prefer when interacting with buyers or sellers, and how does this impact engagement on the platform?**
+## **BQ4: Which communication methods do users prefer when interacting with buyers or sellers and how does this impact engagement on the platform?**
 
 ### **Type:** 3  
 ### **Tool:** Firebase Analytics & In-App Messaging  
@@ -747,7 +747,7 @@ classDiagram
 
 ### 3. Client-Server Architecture (Firebase Backend)
 
-The app uses a client-server architecture, leveraging Firebase as the backend. Firebase provides storage, authentication, analytics, and real-time updates without needing extensive backend management.
+The app uses a client-server architecture, leveraging Firebase as the backend. Firebase provides storage, authentication, analytics and real-time updates without needing extensive backend management.
 
 ```mermaid
 classDiagram
@@ -777,7 +777,7 @@ classDiagram
 
 ### 4. Model-View-ViewModel (MVVM) Architecture
 
-MVVM clearly separates the presentation logic (View), business logic (ViewModel), and data management (Model), facilitating easier development, maintenance, and testing.
+MVVM clearly separates the presentation logic (View), business logic (ViewModel) and data management (Model), facilitating easier development, maintenance and testing.
 
 ```mermaid
 classDiagram
@@ -812,14 +812,14 @@ classDiagram
     style ExploreScreen fill:#84C1FF,stroke:#4A90E2,stroke-width:2px,color:#FFFFFF
 ```
 ### Rationale
-- **Separation of Concerns:** Cleanly separates UI, logic, and data.
+- **Separation of Concerns:** Cleanly separates UI, logic and data.
 - **Reactive Data Binding:** Enables UI to automatically update with data changes.
 - **Reusability:** Promotes reuse of business logic across different UI components.
 - **Scalability:** Facilitates easy changes and feature expansions.
 
 ### 5. Layered Architecture
 
-The app utilizes a layered architecture consisting of Presentation, Business Logic, and Data layers, clearly defining roles and simplifying the overall structure.
+The app utilizes a layered architecture consisting of Presentation, Business Logic and Data layers, clearly defining roles and simplifying the overall structure.
 
 ```mermaid
 classDiagram
@@ -982,9 +982,9 @@ https://github.com/user-attachments/assets/e1a4e1a4-a204-48cd-b86c-d25cc78a8aef
 
 ### **8. Find And Offer Screen:** 
 
-This screen allows users to quickly find for products they want or offer products they no longer need, offering greater exploration, accessibility, and options to UniMarket users.
+This screen allows users to quickly find for products they want or offer products they no longer need, offering greater exploration, accessibility and options to UniMarket users.
 
-https://github.com/user-attachments/assets/9b09ac3e-9f12-4f7e-b8ec-51f54b775c20
+https://github.com/user-attachments/assets/7e0738f7-6de2-412b-b0e1-9de75d70e481
 
 # 5. Ethics Video
 
