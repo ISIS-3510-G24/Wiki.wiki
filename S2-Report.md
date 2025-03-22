@@ -836,22 +836,6 @@ classDiagram
 - **Testability:** Layers can be tested independently, increasing reliability.
 
 
-### **Summary**
-Singleton Instance
-
-1.AppColors guarantees that only one instance of AppTheme is utilized.
-   - Every call to AppColors.primaryColor() returns the same instance.
-
-2.  Theme Accessibility
-   - Widgets, Screens, and Services obtain their theme properties through AppTheme.
-   - The Theme Folder centralizes all theme management logic.
-
-3. Encapsulation of UI Styling
-   - Essential elements like the primary color, background, highlights, and text colors are defined in a single location.
-
-UI components work autonomously while still relying on a unified theme configuration, promoting flexibility, ease of maintenance and consistent UI appearance.
-
-
 # 4. Implemented Features (IF)
 List of all the features implemented in this sprint.
 ## Flutter
