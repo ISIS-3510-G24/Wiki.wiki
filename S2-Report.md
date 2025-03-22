@@ -950,27 +950,29 @@ https://github.com/user-attachments/assets/f01b4dbe-edd2-4e64-a52a-50951fb533d2
 
 Users can refresh products with the tip which is about shaking their devices and the refresh feature completes.
 
-https://github.com/user-attachments/assets/317e0615-7b70-4937-84a9-932117932627
+https://github.com/user-attachments/assets/d3de6123-f192-401b-8ac5-f0f657484920
 
 ### **2. Type 2 Related Feature:** 
 
 Users can add products into their wishlist in Find and Offer feature where the app makes filters to each user's interests and ensure all the products are shown according to that criteria, improving general user experience even in the main menu.
 
-
+https://github.com/user-attachments/assets/d2522410-c941-43a2-94c7-bdeb698c8640
 
 ### **3. Context-Aware Feature:** 
 
 The app keeps track of the time of the device where the app is located in order to make announcements and notifications based on the time so that the user is aware of the app.
 
-
+https://github.com/user-attachments/assets/89b40c08-c02c-4bf8-bb82-2d764f598f6e
 
 ### **4. Smart Feature:** 
 
 When the user enters a screen, they will see an important announcement regarding what has happened to their desired products. For example, this will notify the user that one of the items on their wish list has been offered to another user.
 
-
+https://github.com/user-attachments/assets/00c59df0-7a99-4004-a046-c69d9f724b03
 
 ### **5. Authentication Feature:** 
+
+This feature gives the option of registration and login into the app
 
 - Registration Process
 
@@ -985,11 +987,15 @@ https://github.com/user-attachments/assets/ecb4aaeb-ebe2-44e2-a566-fe0eda8d3ee4
 
 ### **7. Onboarding Screen:** 
 
+This screen welcomes the users on the App with the possibility of skipping or not the intro
+
 https://github.com/user-attachments/assets/e1a4e1a4-a204-48cd-b86c-d25cc78a8aef
 
-This screen allows users to quickly search for products they want or list products they no longer need, offering greater exploration, accessibility, and options to UniMarket users.
+### **8. Find And Offer Screen:** 
 
-https://github.com/user-attachments/assets/7dafbda1-6d07-44d0-bb1d-ce0ce7ee46de
+This screen allows users to quickly find for products they want or offer products they no longer need, offering greater exploration, accessibility, and options to UniMarket users.
+
+https://github.com/user-attachments/assets/9b09ac3e-9f12-4f7e-b8ec-51f54b775c20
 
 # 5. Ethics Video
 
