@@ -984,6 +984,8 @@ https://github.com/user-attachments/assets/ecb4aaeb-ebe2-44e2-a566-fe0eda8d3ee4
 
 ### **6. External Servies Feature:** 
 
+The app integrates Firebase In-App Messaging, enabling intelligent communication through campaigns. 
+
 This feature has access into other applications like the gallery of the device and when the product is created a banner appears
 
 https://github.com/user-attachments/assets/cff8399f-5793-479f-8d9c-6e816ce79c8a
