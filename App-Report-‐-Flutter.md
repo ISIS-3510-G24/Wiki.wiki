@@ -42,44 +42,6 @@ Future<Map<String, dynamic>> _handleRequest(
 
 This method handles HTTP requests asynchronously, using `await` to wait for request completion, response, and content decoding without blocking the UI thread.
 
-**Example 2: Player Initialization**
-
-In `lib/views/player/player_view.dart`, initializing the player uses async/await:
-
-```dart
-Future<void> _initializePlayer() async {
-  final currentlyPlayingTrack = ref.watch(playerProvider);
-  if (currentlyPlayingTrack?.hasBackgroundSound ?? false) {
-    ref
-        .read(backgroundSoundsNotifierProvider.notifier)
-        .playBackgroundSoundFromPref();
-  }
-
-  var healthKitManager = HealthKitManager();
-  if (await healthKitManager.isHealthSyncPermitted() != true) {
-    await healthKitManager.requestAuthorization();
-  }
-
-  // Only enable DND if permission is already granted and toggle is on
-  if (Platform.isAndroid) {
-    final dndNotifier = ref.read(dndProvider.notifier);
-    final hasAccess = await dndNotifier.checkNotificationPolicyAccess();
-    if (hasAccess) {
-      await dndNotifier.setDndMode(true);
-    }
-  }
-}
-```
-
-This function initializes the player asynchronously, checking health permissions and Do Not Disturb settings without blocking the UI.
-
-### c) Associated Functionalities
-- API communication with backend servers
-- File operations (downloading and reading)
-- UI state updates
-- Authentication flows
-- Health kit and device permission handling
-
 ## 2. Event-Driven Programming with Streams
 
 The app uses Dart's Stream API for handling continuous data flows and event-driven programming.
