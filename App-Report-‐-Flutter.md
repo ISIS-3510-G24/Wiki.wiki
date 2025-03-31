@@ -684,8 +684,6 @@ These immutable models ensure data consistency and prevent memory issues from un
 
 ## 4. Singleton Pattern for Service Classes
 
-https://github.com/meditohq/medito-app/blob/develop/lib/services/network/http_api_service.dart
-
 The app implements singletons for service classes to prevent multiple instances consuming memory.
 
 ### a) Memory Mechanism Identification
@@ -696,6 +694,8 @@ Singletons limit resource usage by ensuring only one instance of a service exist
 **Example: HTTP API Service Singleton**
 
 In `lib/services/network/http_api_service.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/services/network/http_api_service.da
 
 ```dart
 class HttpApiService {
