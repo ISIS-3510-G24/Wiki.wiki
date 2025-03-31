@@ -53,7 +53,37 @@ The app employs Streams for continuous data flows, particularly for audio playba
 
 ### b) Code Snippets
 
-**Example: Authentication Callbacks in HttpApiService**
+**Example 1: Audio State Streaming in IosAudioHandler**
+
+In `lib/providers/player/ios_audio_handler.dart`, streams are used to communicate audio playback state:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+
+```dart
+Stream<IosStateData> get iosStateStream => Rx.combineLatest6<double,
+        PlayerState, Track, Duration, Duration, Duration?, IosStateData>(
+      _player.speedStream,
+      _player.playerStateStream,
+      _trackStateStream,
+      _player.positionStream,
+      _player.bufferedPositionStream,
+      _player.durationStream,
+      (speed, state, track, position, bufferedPosition, duration) {
+        return IosStateData(
+          speed,
+          state,
+          track,
+          position,
+          bufferedPosition,
+          duration ?? Duration.zero,
+        );
+      },
+    );
+```
+
+This combines multiple audio state streams into a single stream for UI updates, providing real-time position, buffering, and playback state information.
+
+**Example 2: Authentication Callbacks in HttpApiService**
 
 In `lib/services/network/http_api_service.dart`, event streams handle authentication events:
 
