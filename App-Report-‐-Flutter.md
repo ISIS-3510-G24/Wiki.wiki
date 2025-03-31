@@ -10,9 +10,11 @@ The app extensively uses `async`/`await` and `Future` constructs for non-blockin
 
 ### b) Code Snippets
 
-**Example 1: API Requests in HTTP Service**
+**Example: API Requests in HTTP Service**
 
 In `lib/services/network/http_api_service.dart`, API requests are handled asynchronously:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/services/network/http_api_service.dart
 
 ```dart
 Future<Map<String, dynamic>> _handleRequest(
@@ -51,37 +53,11 @@ The app employs Streams for continuous data flows, particularly for audio playba
 
 ### b) Code Snippets
 
-**Example 1: Audio State Streaming in IosAudioHandler**
-
-In `lib/views/player/widgets/ios_audio_handler.dart`, streams are used to communicate audio playback state:
-
-```dart
-Stream<IosStateData> get iosStateStream => Rx.combineLatest6<double,
-        PlayerState, Track, Duration, Duration, Duration?, IosStateData>(
-      _player.speedStream,
-      _player.playerStateStream,
-      _trackStateStream,
-      _player.positionStream,
-      _player.bufferedPositionStream,
-      _player.durationStream,
-      (speed, state, track, position, bufferedPosition, duration) {
-        return IosStateData(
-          speed,
-          state,
-          track,
-          position,
-          bufferedPosition,
-          duration ?? Duration.zero,
-        );
-      },
-    );
-```
-
-This combines multiple audio state streams into a single stream for UI updates, providing real-time position, buffering, and playback state information.
-
-**Example 2: Authentication Callbacks in HttpApiService**
+**Example: Authentication Callbacks in HttpApiService**
 
 In `lib/services/network/http_api_service.dart`, event streams handle authentication events:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/services/network/http_api_service.dart
 
 ```dart
 // Event bus or callback type for auth events
@@ -134,6 +110,8 @@ Riverpod provides a reactive state management system with built-in concurrency s
 **Example 1: Stats Provider with AsyncNotifier**
 
 In `lib/providers/stats_provider.dart`, an `AsyncNotifier` manages statistics state:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/stats_provider.dart
 
 ```dart
 @Riverpod(keepAlive: true)
@@ -188,6 +166,8 @@ This uses Riverpod's `AsyncNotifier` to manage async state loading, with proper 
 **Example 2: Favorites Provider with State Management**
 
 In `lib/providers/favorites/favorites_provider.dart`, a `Notifier` handles favorites data:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/favorites/favorites_provider.dart
 
 ```dart
 class FavoritesNotifier extends Notifier<AsyncValue<List<FavoriteItem>>> {
@@ -252,6 +232,8 @@ Debouncing is used to prevent too frequent API calls or expensive operations.
 
 In `lib/views/explore/widgets/explore_view.dart`, debouncing is used for search:
 
+https://github.com/meditohq/medito-app/blob/develop/lib/views/explore/widgets/explore_view.dart
+
 ```dart
 void _onSearchChanged(String value) {
   if (_debounce?.isActive ?? false) _debounce!.cancel();
@@ -269,6 +251,8 @@ This delays executing search until the user stops typing for 500ms, reducing unn
 **Example 2: Stats Refresh Rate Limiting**
 
 In `lib/providers/stats_provider.dart`, rate limiting prevents too frequent refreshes:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/stats_provider.dart
 
 ```dart
 Future<void> refresh() async {
@@ -307,6 +291,8 @@ Exponential backoff and retry logic are used for critical network operations.
 **Example: Player Audio Retry in PlayerProvider**
 
 In `lib/providers/player/player_provider.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/player_provider.dart
 
 ```dart
 // Retry playing audio with exponential backoff
@@ -364,6 +350,8 @@ Platform channels are used to communicate with native Android and iOS code for b
 **Example: Background Sound Processing in BackgroundSoundsNotifier**
 
 In `lib/providers/background_sounds/background_sounds_notifier.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/background_sounds/background_sounds_notifier.dart
 
 ```dart
 final _api = MeditoAudioServiceApi();
@@ -436,6 +424,8 @@ The app uses the `unawaited` pattern for fire-and-forget operations that don't n
 
 In `lib/providers/player/ios_audio_handler.dart`:
 
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+
 ```dart
 @override
 Future<void> play() async {
@@ -489,6 +479,8 @@ The Repository pattern centralizes data access logic and provides a clean API fo
 **Example: TrackRepository Implementation**
 
 In `lib/repositories/track/track_repository.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/repositories/track/track_repository.dart
 
 ```dart
 abstract class TrackRepository {
@@ -565,6 +557,8 @@ Shared Preferences provides lightweight persistent storage for primitive data.
 
 In `lib/providers/shared_preference/shared_preference_provider.dart`:
 
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/shared_preference/shared_preference_provider.dart
+
 ```dart
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
   throw UnimplementedError(
@@ -574,19 +568,6 @@ final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
 
 Future<SharedPreferences> initializeSharedPreferences() async {
   return await SharedPreferences.getInstance();
-}
-```
-
-And in `lib/views/home/widgets/home_provider.dart`, it's used to store user preferences:
-
-```dart
-@override
-Future<void> setShortcutIdsInPreference(
-  List<String> ids,
-) async {
-  await ref
-      .read(sharedPreferencesProvider)
-      .setStringList(SharedPreferenceConstants.shortcuts, ids);
 }
 ```
 
@@ -618,6 +599,8 @@ Immutable data models prevent unexpected state mutations and memory leaks.
 **Example: Freezed Model in PackModel**
 
 In `lib/models/pack/pack_model.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/models/pack/pack_model.dart
 
 ```dart
 @Freezed(makeCollectionsUnmodifiable: false)
@@ -670,6 +653,8 @@ These immutable models ensure data consistency and prevent memory issues from un
 - Making these models immutable prevents accidental modification and related bugs
 
 ## 4. Singleton Pattern for Service Classes
+
+https://github.com/meditohq/medito-app/blob/develop/lib/services/network/http_api_service.dart
 
 The app implements singletons for service classes to prevent multiple instances consuming memory.
 
@@ -739,6 +724,9 @@ Network image caching prevents repeated downloads of the same assets.
 
 In `lib/widgets/network_image_widget.dart` (reference from `lib/views/player/widgets/overlay_cover_image_widget.dart`):
 
+https://github.com/meditohq/medito-app/blob/develop/lib/widgets/network_image_widget.dart
+https://github.com/meditohq/medito-app/blob/develop/lib/views/player/widgets/overlay_cover_image_widget.dart
+
 ```dart
 class NetworkImageWidget extends StatelessWidget {
   const NetworkImageWidget({super.key, required this.url, required this.shouldCache});
@@ -782,6 +770,8 @@ Controlled file storage with progress tracking and file management.
 **Example: Download Repository Implementation**
 
 In `lib/repositories/downloader/downloader_repository.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/repositories/downloader/downloader_repository.dart
 
 ```dart
 class DownloaderRepositoryImpl extends DownloaderRepository {
@@ -867,6 +857,8 @@ Encrypted storage for sensitive authentication data.
 **Example: Secure Storage Service**
 
 In `lib/services/secure_storage_service.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/services/secure_storage_service.dart
 
 ```dart
 class SecureStorageService {
@@ -958,8 +950,7 @@ The app uses a dedicated network image widget with caching capabilities.
 
 In multiple places (e.g., `lib/views/player/widgets/overlay_cover_image_widget.dart`), the app uses a custom `NetworkImageWidget` that supports caching:
 
-File: [[lib/views/player/widgets/overlay_cover_image_widget.dart](https://github.com/meditohq/medito-app/blob/develop/lib/views/player/widgets/overlay_cover_image_widget.dart)](https://github.com/meditohq/medito-app/blob/develop/lib/views/player/widgets/overlay_cover_image_widget.dart)
-
+https://github.com/meditohq/medito-app/blob/develop/lib/views/player/widgets/overlay_cover_image_widget.dart
 
 ```dart
 class OverlayCoverImageWidget extends StatelessWidget {
@@ -987,7 +978,7 @@ class OverlayCoverImageWidget extends StatelessWidget {
 
 The app extensively uses SharedPreferences for caching simple data:
 
-File: [[lib/repositories/background_sounds/background_sounds_repository.dart](https://github.com/meditohq/medito-app/blob/develop/lib/repositories/background_sounds/background_sounds_repository.dart)](https://github.com/meditohq/medito-app/blob/develop/lib/repositories/background_sounds/background_sounds_repository.dart)
+https://github.com/meditohq/medito-app/blob/develop/lib/repositories/background_sounds/background_sounds_repository.dart
 
 ```dart
 @override
@@ -1006,7 +997,8 @@ void saveSelectedBgSoundToSharedPreferences(BackgroundSoundsModel sound) {
 
 The app implements a download system for audio files to enable offline playback:
 
-File: [[lib/providers/player/download/audio_downloader_provider.dart](https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/download/audio_downloader_provider.dart)](https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/download/audio_downloader_provider.dart)
+File: `lib/providers/player/download/audio_downloader_provider.dart`
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/download/audio_downloader_provider.dart
 
 ```dart
 Future<void> downloadTrackAudio(
@@ -1037,7 +1029,8 @@ Future<void> downloadTrackAudio(
 
 The app uses repositories to abstract data sources and cache data:
 
-File: [[lib/repositories/track/track_repository.dart](https://github.com/meditohq/medito-app/blob/develop/lib/repositories/track/track_repository.dart)](https://github.com/meditohq/medito-app/blob/develop/lib/repositories/track/track_repository.dart)
+File: `lib/repositories/track/track_repository.dart`
+https://github.com/meditohq/medito-app/blob/develop/lib/repositories/track/track_repository.dart
 
 ```dart
 @override
@@ -1062,7 +1055,9 @@ Future<List<TrackModel>> fetchTrackFromPreference() async {
 
 The app implements secure token caching for authentication:
 
-File: [[lib/services/secure_storage_service.dart](https://github.com/meditohq/medito-app/blob/develop/lib/services/secure_storage_service.dart)](https://github.com/meditohq/medito-app/blob/develop/lib/services/secure_storage_service.dart)
+File: `lib/services/secure_storage_service.dart`
+
+https://github.com/meditohq/medito-app/blob/develop/lib/services/secure_storage_service.dart
 
 ```dart
 Future<void> storeRefreshToken(String token) async {
@@ -1081,7 +1076,9 @@ Future<void> storeRefreshToken(String token) async {
 
 The app caches background sounds to improve playback performance:
 
-File: [[lib/providers/background_sounds/background_sounds_notifier.dart](https://github.com/meditohq/medito-app/blob/develop/lib/providers/background_sounds/background_sounds_notifier.dart)](https://github.com/meditohq/medito-app/blob/develop/lib/providers/background_sounds/background_sounds_notifier.dart)
+File: `lib/providers/background_sounds/background_sounds_notifier.dart` 
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/background_sounds/background_sounds_notifier.dart
 
 ```dart
 Future<void> _play(String? uri) async {
@@ -1114,7 +1111,9 @@ Future<void> _play(String? uri) async {
 
 The app implements caching with controlled refresh behavior for statistics:
 
-File: [[lib/providers/stats_provider.dart](https://github.com/meditohq/medito-app/blob/develop/lib/providers/stats_provider.dart)](https://github.com/meditohq/medito-app/blob/develop/lib/providers/stats_provider.dart)
+File: `lib/providers/stats_provider.dart]`
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/stats_provider.dart
 
 ```dart
 @Riverpod(keepAlive: true)
@@ -1148,6 +1147,7 @@ class StatsNotifier extends AsyncNotifier<LocalAllStats> {
 ```
 
 These caching strategies work together to create a responsive, offline-capable meditation app that minimizes network usage and provides a smooth user experience.
+
 ________________________________________________________________________________________________________________________________
 
 
