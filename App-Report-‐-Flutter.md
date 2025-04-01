@@ -1,1186 +1,3 @@
-# Part 3 (Third App Report)
-# Threading and Concurrency Strategies in the Medito App
-
-## 1. Asynchronous Programming with Future/async-await
-
-The Medito app extensively uses Dart's asynchronous programming model with `Future`, `async`, and `await` to handle operations that might take time to complete, avoiding blocking the main UI thread.
-
-### a) Strategy Identification
-The app extensively uses `async`/`await` and `Future` constructs for non-blocking operations.
-
-### b) Code Snippets
-
-**Example: API Requests in HTTP Service**
-
-In `lib/services/network/http_api_service.dart`, API requests are handled asynchronously:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/services/network/http_api_service.dart
-
-```dart
-Future<Map<String, dynamic>> _handleRequest(
-  Future<HttpClientRequest> Function() requestBuilder, {
-  dynamic body,
-}) async {
-  try {
-    final request = await requestBuilder();
-    _headers.forEach(request.headers.set);
-
-    if (body != null) {
-      final encodedBody = jsonEncode(body);
-      request.write(encodedBody);
-    }
-
-    final response = await request.close().timeout(kTimeoutDuration);
-    final content = await utf8.decodeStream(response);
-    
-    // More processing...
-    
-    return content.isEmpty ? {} : _parseResponseContent(content);
-  } catch (e) {
-    // Error handling...
-  }
-}
-```
-
-This method handles HTTP requests asynchronously, using `await` to wait for request completion, response, and content decoding without blocking the UI thread.
-
-## 2. Event-Driven Programming with Streams
-
-The app uses Dart's Stream API for handling continuous data flows and event-driven programming.
-
-### a) Strategy Identification
-The app employs Streams for continuous data flows, particularly for audio playback state and authentication events.
-
-### b) Code Snippets
-
-**Example 1: Audio State Streaming in IosAudioHandler**
-
-In `lib/providers/player/ios_audio_handler.dart`, streams are used to communicate audio playback state:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
-
-```dart
-Stream<IosStateData> get iosStateStream => Rx.combineLatest6<double,
-        PlayerState, Track, Duration, Duration, Duration?, IosStateData>(
-      _player.speedStream,
-      _player.playerStateStream,
-      _trackStateStream,
-      _player.positionStream,
-      _player.bufferedPositionStream,
-      _player.durationStream,
-      (speed, state, track, position, bufferedPosition, duration) {
-        return IosStateData(
-          speed,
-          state,
-          track,
-          position,
-          bufferedPosition,
-          duration ?? Duration.zero,
-        );
-      },
-    );
-```
-
-This combines multiple audio state streams into a single stream for UI updates, providing real-time position, buffering, and playback state information.
-
-**Example 2: Authentication Callbacks in HttpApiService**
-
-In `lib/services/network/http_api_service.dart`, event streams handle authentication events:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/services/network/http_api_service.dart
-
-```dart
-// Event bus or callback type for auth events
-typedef AuthStateCallback = void Function(AuthEvent event);
-
-// Auth events that can be emitted
-enum AuthEvent {
-  forceLogout,
-}
-
-// List of callbacks to notify on auth events
-final List<AuthStateCallback> _authCallbacks = [];
-
-// Register for auth events
-void addAuthCallback(AuthStateCallback callback) {
-  _authCallbacks.add(callback);
-}
-
-// Remove auth callback
-void removeAuthCallback(AuthStateCallback callback) {
-  _authCallbacks.remove(callback);
-}
-
-// Notify listeners of auth events
-void _notifyAuthEvent(AuthEvent event) {
-  for (final callback in _authCallbacks) {
-    callback(event);
-  }
-}
-```
-
-This implements a simple callback-based event system for authentication state changes, allowing components to respond to events like forced logouts.
-
-### c) Associated Functionalities
-- Media playback state monitoring
-- User authentication state management
-- UI updates in response to ongoing operations
-- Background sound processing
-- Interactive player controls
-
-## 3. State Management with Riverpod
-
-The app uses Riverpod for state management, which includes handling of asynchronous state transitions.
-
-### a) Strategy Identification
-Riverpod provides a reactive state management system with built-in concurrency support through state notifiers and async notifiers.
-
-### b) Code Snippets
-
-**Example 1: Stats Provider with AsyncNotifier**
-
-In `lib/providers/stats_provider.dart`, an `AsyncNotifier` manages statistics state:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/stats_provider.dart
-
-```dart
-@Riverpod(keepAlive: true)
-class StatsNotifier extends AsyncNotifier<LocalAllStats> {
-  static DateTime? _lastRefresh;
-  static const _minRefreshInterval = Duration(seconds: 2);
-
-  @override
-  Future<LocalAllStats> build() async {
-    dev.log('StatsNotifier: Building');
-    return _fetchStats();
-  }
-
-  Future<LocalAllStats> _fetchStats() async {
-    var statsManager = ref.read(statsManagerProvider);
-
-    try {
-      var authRepository = ref.read(authRepositorySyncProvider);
-      if (authRepository.currentUser != null) {
-        dev.log('StatsNotifier: Starting fetch');
-        await statsManager.initialize();
-        await statsManager.sync();
-      } else {
-        dev.log('StatsNotifier: User not signed in, skipping stats sync');
-      }
-
-      return await statsManager.localAllStats;
-    } catch (error) {
-      // Error handling...
-    }
-  }
-
-  Future<void> refresh() async {
-    dev.log('StatsNotifier: Starting refresh');
-    if (_lastRefresh != null) {
-      var timeSinceLastRefresh = DateTime.now().difference(_lastRefresh!);
-      if (timeSinceLastRefresh < _minRefreshInterval) {
-        dev.log('StatsNotifier: Skipping refresh - too soon');
-        return;
-      }
-    }
-
-    _lastRefresh = DateTime.now();
-    state = await AsyncValue.guard(() => _fetchStats());
-    dev.log('StatsNotifier: Refresh completed');
-  }
-}
-```
-
-This uses Riverpod's `AsyncNotifier` to manage async state loading, with proper error handling and debouncing of refresh operations.
-
-**Example 2: Favorites Provider with State Management**
-
-In `lib/providers/favorites/favorites_provider.dart`, a `Notifier` handles favorites data:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/favorites/favorites_provider.dart
-
-```dart
-class FavoritesNotifier extends Notifier<AsyncValue<List<FavoriteItem>>> {
-  late final FavoritesRepository _repository;
-
-  @override
-  AsyncValue<List<FavoriteItem>> build() {
-    _repository = ref.read(favoritesRepositoryProvider);
-    _loadInitialFavorites();
-    return const AsyncValue.loading();
-  }
-
-  void _loadInitialFavorites() {
-    Future.microtask(() async {
-      try {
-        final favorites = await _repository.loadFavorites();
-        state = AsyncValue.data(favorites);
-        await loadFavoritesFromServer();
-      } catch (e) {
-        state = AsyncValue.error(e, StackTrace.current);
-      }
-    });
-  }
-
-  Future<void> loadFavoritesFromServer() async {
-    if (state is AsyncLoading) return;
-
-    try {
-      final serverFavorites = await _repository.loadFavoritesFromServer();
-      state = AsyncValue.data(serverFavorites);
-      await _repository.saveFavorites(serverFavorites);
-    } catch (e) {
-      debugPrint('Failed to load favorites from server: $e');
-      // Keep current state if server load fails
-    }
-  }
-  
-  // Other methods...
-}
-```
-
-This notifier handles loading favorites from both local storage and server, managing asynchronous state transitions without blocking the UI.
-
-### c) Associated Functionalities
-- State management across app components
-- User preferences storage and retrieval
-- Media content discovery and browsing
-- Favorites management
-- User authentication state
-- Audio playback state
-
-## 4. Debouncing and Throttling
-
-The app implements debouncing and throttling to limit the frequency of certain operations.
-
-### a) Strategy Identification
-Debouncing is used to prevent too frequent API calls or expensive operations.
-
-### b) Code Snippets
-
-**Example 1: Search Debouncing**
-
-In `lib/views/explore/widgets/explore_view.dart`, debouncing is used for search:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/views/explore/widgets/explore_view.dart
-
-```dart
-void _onSearchChanged(String value) {
-  if (_debounce?.isActive ?? false) _debounce!.cancel();
-  _debounce = Timer(const Duration(milliseconds: 500), () {
-    setState(() {
-      _searchQuery = value;
-      if (_searchQuery.isEmpty) ref.invalidate(explorePacksProvider);
-    });
-  });
-}
-```
-
-This delays executing search until the user stops typing for 500ms, reducing unnecessary API calls.
-
-**Example 2: Stats Refresh Rate Limiting**
-
-In `lib/providers/stats_provider.dart`, rate limiting prevents too frequent refreshes:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/stats_provider.dart
-
-```dart
-Future<void> refresh() async {
-  dev.log('StatsNotifier: Starting refresh');
-  if (_lastRefresh != null) {
-    var timeSinceLastRefresh = DateTime.now().difference(_lastRefresh!);
-    if (timeSinceLastRefresh < _minRefreshInterval) {
-      dev.log('StatsNotifier: Skipping refresh - too soon');
-      return;
-    }
-  }
-
-  _lastRefresh = DateTime.now();
-  state = await AsyncValue.guard(() => _fetchStats());
-  dev.log('StatsNotifier: Refresh completed');
-}
-```
-
-This throttles stats refreshing to no more than once every 2 seconds.
-
-### c) Associated Functionalities
-- Search functionality in the explore section
-- Statistics refresh operations
-- API call rate limiting
-- UI interaction handling (scrolling, tapping)
-
-## 5. Retry Mechanism for Network Requests
-
-The app implements retry mechanisms for handling transient network failures.
-
-### a) Strategy Identification
-Exponential backoff and retry logic are used for critical network operations.
-
-### b) Code Snippets
-
-**Example: Player Audio Retry in PlayerProvider**
-
-In `lib/providers/player/player_provider.dart`:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/player_provider.dart
-
-```dart
-// Retry playing audio with exponential backoff
-Future<void> _playAudioWithRetry(String url, Track trackData) async {
-  const maxAttempts = 3;
-  const initialDelayMs = 300;
-
-  for (var attempt = 0; attempt < maxAttempts; attempt++) {
-    try {
-      debugPrint(
-          '🔊 Calling playAudio with url: $url (attempt ${attempt + 1})');
-
-      await _api.playAudio(
-        AudioData(
-          url: url,
-          track: trackData,
-        ),
-      );
-
-      debugPrint('🔊 playAudio call succeeded');
-      return; // Success
-    } catch (e) {
-      debugPrint('❌ Error playing audio (attempt ${attempt + 1}): $e');
-
-      if (attempt < maxAttempts - 1) {
-        // Calculate backoff delay
-        final delayMs = initialDelayMs * (1 << attempt);
-        debugPrint('🔊 Retrying playAudio in ${delayMs}ms...');
-        await Future.delayed(Duration(milliseconds: delayMs));
-      } else {
-        rethrow; // Rethrow on final attempt
-      }
-    }
-  }
-}
-```
-
-This implements exponential backoff for audio playback, with delays increasing for each retry attempt.
-
-### c) Associated Functionalities
-- Audio playback initialization
-- Authentication token refresh
-- Network API calls
-- File downloads
-
-## 6. Background Processing with Platform Channels
-
-The app uses platform channels for background processing, especially for audio playback.
-
-### a) Strategy Identification
-Platform channels are used to communicate with native Android and iOS code for background tasks.
-
-### b) Code Snippets
-
-**Example: Background Sound Processing in BackgroundSoundsNotifier**
-
-In `lib/providers/background_sounds/background_sounds_notifier.dart`:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/background_sounds/background_sounds_notifier.dart
-
-```dart
-final _api = MeditoAudioServiceApi();
-final iosBackgroundPlayer = AudioPlayer()..setLoopMode(LoopMode.all);
-
-Future<void> _play(String? uri) async {
-  if (uri == null) {
-    debugPrint('❌ BG Sound: URI is null, cannot play');
-    if (Platform.isAndroid) {
-      unawaited(_api.stopBackgroundSound());
-    } else {
-      unawaited(iosBackgroundPlayer.stop());
-    }
-
-    return;
-  }
-
-  debugPrint('🔊 BG Sound: Playing sound with URI: $uri');
-  getVolumeFromPref();
-
-  var parsedUri = Uri.parse(uri);
-  var isUrl = ['http', 'https'].contains(parsedUri.scheme);
-  debugPrint('🔊 BG Sound: Is URL: $isUrl');
-
-  if (Platform.isAndroid) {
-    try {
-      // First clear any existing background sound
-      debugPrint('🔊 BG Sound: Clearing previous background sound');
-      await _api.setBackgroundSound(null);
-      await _api.stopBackgroundSound();
-
-      // Set new background sound
-      var formattedUri = isUrl ? uri : 'file://$uri';
-      debugPrint(
-          '🔊 BG Sound: Setting Android background sound: $formattedUri');
-      await _api.setBackgroundSound(formattedUri);
-
-      // Play the background sound
-      debugPrint('🔊 BG Sound: Starting background playback');
-      await _api.playBackgroundSound();
-    } catch (e, s) {
-      debugPrint('❌ BG Sound: Error playing Android background sound: $e');
-      debugPrintStack(stackTrace: s);
-    }
-  } else {
-    // iOS background sound handling...
-  }
-}
-```
-
-This uses platform channels (`MeditoAudioServiceApi`) to communicate with native code for background sound playback, with different implementations for Android and iOS.
-
-### c) Associated Functionalities
-- Background audio playback
-- Media session management
-- Notification controls for audio
-- Do Not Disturb mode management
-- Health data integration
-
-## 7. Unawaited Operations
-
-The app uses the `unawaited` pattern for fire-and-forget operations that don't need to block execution.
-
-### a) Strategy Identification
-`unawaited` is used for non-critical operations that can proceed independently.
-
-### b) Code Snippets
-
-**Example 1: IosAudioHandler Play Method**
-
-In `lib/providers/player/ios_audio_handler.dart`:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
-
-```dart
-@override
-Future<void> play() async {
-  final session = await AudioSession.instance;
-  await session.setActive(true);
-
-  unawaited(_player.play());
-  unawaited(iosBackgroundPlayer.play());
-}
-```
-
-This starts both main track and background sound playback without waiting for them to complete.
-
-**Example 2: Shared Preferences Storage**
-
-In `lib/repositories/background_sounds/background_sounds_repository.dart`:
-
-```dart
-@override
-void saveSelectedBgSoundToSharedPreferences(BackgroundSoundsModel sound) {
-  var bgSoundJson = json.encode(sound.toJson());
-  unawaited(
-    ref.read(sharedPreferencesProvider).setString(
-          SharedPreferenceConstants.bgSound,
-          bgSoundJson,
-        ),
-  );
-}
-```
-
-This saves background sound preferences without blocking the current operation.
-
-### c) Associated Functionalities
-- Audio playback control
-- User preferences storage
-- Cache management
-- Background task initiation
-- UI state update triggers
-
-# Memory Management Strategies in the Medito App
-
-## 1. Repository Pattern for Data Management
-
-The Medito app implements the Repository pattern to abstract data sources and manage memory usage.
-
-### a) Memory Mechanism Identification
-The Repository pattern centralizes data access logic and provides a clean API for the rest of the application.
-
-### b) Code Snippets
-
-**Example: TrackRepository Implementation**
-
-In `lib/repositories/track/track_repository.dart`:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/repositories/track/track_repository.dart
-
-```dart
-abstract class TrackRepository {
-  Future<TrackModel> fetchTrack(String trackId);
-  Future<List<TrackModel>> fetchTrackFromPreference();
-  Future<void> addTrackInPreference(List<TrackModel> trackList);
-  Future<void> addCurrentlyPlayingTrackInPreference(TrackModel trackModel);
-  Future<void> removeCurrentlyPlayingTrackInPreference();
-  Future<TrackModel?> fetchCurrentlyPlayingTrackFromPreference();
-}
-
-class TrackRepositoryImpl extends TrackRepository {
-  final HttpApiService client;
-  final Ref ref;
-
-  TrackRepositoryImpl({required this.ref, required this.client});
-
-  @override
-  Future<TrackModel> fetchTrack(String trackId) async {
-    try {
-      var response =
-          await client.getRequest('${HTTPConstants.tracks}/$trackId');
-      return TrackModel.fromJson(response);
-    } catch (e) {
-      rethrow;
-    }
-  }
-
-  @override
-  Future<List<TrackModel>> fetchTrackFromPreference() async {
-    var downloadedTrackList = <TrackModel>[];
-    var downloadedTrackFromPref = ref
-        .read(sharedPreferencesProvider)
-        .getString(SharedPreferenceConstants.downloads);
-    if (downloadedTrackFromPref != null) {
-      var tempList = [];
-      tempList = json.decode(downloadedTrackFromPref);
-      for (var element in tempList) {
-        downloadedTrackList.add(TrackModel.fromJson(element));
-      }
-    }
-
-    return downloadedTrackList;
-  }
-  
-  // Other methods...
-}
-```
-
-This repository separates data access logic from business logic, providing a clean abstraction over both network and local storage data sources.
-
-### c) Associated Functionalities
-- Fetching track data from network and local storage
-- Managing currently playing track state
-- Storing downloaded tracks
-- Providing a clean API for UI components
-
-### d) Data Persistence Analysis
-- **Persistence Type**: The track data is both persistent (saved preferences) and transient (current playing track)
-- **Storage Location**: Downloaded tracks are stored in private app storage for security and data isolation
-- Locally saved tracks should be persistent to enable offline playback
-- Currently playing track should be persistent to restore playback state after app restarts
-
-## 2. Shared Preferences for Lightweight Storage
-
-The app uses Shared Preferences for storing small key-value pairs.
-
-### a) Memory Mechanism Identification
-Shared Preferences provides lightweight persistent storage for primitive data.
-
-### b) Code Snippets
-
-**Example: Shared Preferences Provider and Usage**
-
-In `lib/providers/shared_preference/shared_preference_provider.dart`:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/shared_preference/shared_preference_provider.dart
-
-```dart
-final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
-  throw UnimplementedError(
-    'Accessing SharedPreferences without initializing the container',
-  );
-});
-
-Future<SharedPreferences> initializeSharedPreferences() async {
-  return await SharedPreferences.getInstance();
-}
-```
-
-This efficiently stores small amounts of structured data without the overhead of a full database.
-
-### c) Associated Functionalities
-- User preferences storage
-- App settings
-- UI customization settings
-- Reminder/notification settings
-- Authentication status flags
-- Home screen widget order
-
-### d) Data Persistence Analysis
-- **Persistence Type**: The data is persistent to maintain user preferences across app restarts
-- **Storage Location**: Stored in private app storage
-- Settings and preferences should be persistent to maintain user's personalized experience
-- Storage is economical as it's limited to small primitive values, not large media files
-
-## 3. Immutable Data Models with Freezed
-
-The app uses the Freezed package for immutable data models, which helps with memory management.
-
-### a) Memory Mechanism Identification
-Immutable data models prevent unexpected state mutations and memory leaks.
-
-### b) Code Snippets
-
-**Example: Freezed Model in PackModel**
-
-In `lib/models/pack/pack_model.dart`:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/models/pack/pack_model.dart
-
-```dart
-@Freezed(makeCollectionsUnmodifiable: false)
-class PackModel with _$PackModel {
-  const factory PackModel({
-    required String id,
-    required String title,
-    String? subtitle,
-    String? coverUrl,
-    String? path,
-    String? description,
-    @Default(false) bool isPublished,
-    @Default(<PackItemsModel>[]) List<PackItemsModel> items,
-  }) = _PackModel;
-
-  factory PackModel.fromJson(Map<String, dynamic> json) =>
-      _$PackModelFromJson(json);
-}
-
-@Freezed(makeCollectionsUnmodifiable: false)
-class PackItemsModel with _$PackItemsModel {
-  const factory PackItemsModel({
-    required String type,
-    required String id,
-    required String title,
-    String? subtitle,
-    String? coverUrl,
-    required String path,
-    bool? isCompleted,
-  }) = _PackItemsModel;
-
-  factory PackItemsModel.fromJson(Map<String, dynamic> json) =>
-      _$PackItemsModelFromJson(json);
-}
-```
-
-These immutable models ensure data consistency and prevent memory issues from unexpected mutations.
-
-### c) Associated Functionalities
-- Data model definitions
-- JSON serialization/deserialization
-- State management
-- API response handling
-- UI data binding
-
-### d) Data Persistence Analysis
-- **Persistence Type**: The models themselves are transient, but they represent data that may be persistent
-- **Storage Location**: In-memory during app execution, may be serialized to persistent storage
-- Immutability ensures data integrity during app lifecycle
-- Making these models immutable prevents accidental modification and related bugs
-
-## 4. Singleton Pattern for Service Classes
-
-The app implements singletons for service classes to prevent multiple instances consuming memory.
-
-### a) Memory Mechanism Identification
-Singletons limit resource usage by ensuring only one instance of a service exists.
-
-### b) Code Snippets
-
-**Example: HTTP API Service Singleton**
-
-In `lib/services/network/http_api_service.dart`:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/services/network/http_api_service.da
-
-```dart
-class HttpApiService {
-  static HttpApiService? _instance;
-  final _client = HttpClient();
-  final _headers = <String, String>{};
-  var _retryCount = 0;
-  final _authService = AuthApiService();
-  static var _instanceCount = 0;
-  final _instanceId = ++_instanceCount;
-
-  // List of callbacks to notify on auth events
-  final List<AuthStateCallback> _authCallbacks = [];
-
-  factory HttpApiService() {
-    _instance ??= HttpApiService._internal();
-    dev.log('[HTTP] Returning singleton instance #${_instance!._instanceId}');
-    return _instance!;
-  }
-
-  HttpApiService._internal() {
-    dev.log('[HTTP] Creating new HttpApiService instance #$_instanceId');
-    _client.connectionTimeout = kTimeoutDuration;
-    _initializeHeaders();
-  }
-  
-  // Rest of class...
-}
-```
-
-This service maintains a single HTTP client instance across the app, conserving resources.
-
-### c) Associated Functionalities
-- Network communication
-- Authentication services
-- Download services
-- Header management
-- API request/response handling
-
-### d) Data Persistence Analysis
-- **Persistence Type**: The service itself is transient, existing only during app execution
-- **Storage Location**: In-memory only
-- Single instances of services reduce memory footprint
-- Centralizes and reuses expensive resources like HTTP clients
-
-## 5. Cached Network Image
-
-The app implements caching for network images to reduce memory and bandwidth usage.
-
-### a) Memory Mechanism Identification
-Network image caching prevents repeated downloads of the same assets.
-
-### b) Code Snippets
-
-**Example: Network Image Widget with Cache**
-
-In `lib/widgets/network_image_widget.dart` (reference from `lib/views/player/widgets/overlay_cover_image_widget.dart`):
-
-https://github.com/meditohq/medito-app/blob/develop/lib/widgets/network_image_widget.dart
-https://github.com/meditohq/medito-app/blob/develop/lib/views/player/widgets/overlay_cover_image_widget.dart
-
-```dart
-class NetworkImageWidget extends StatelessWidget {
-  const NetworkImageWidget({super.key, required this.url, required this.shouldCache});
-
-  final String url;
-  final bool shouldCache;
-
-  @override
-  Widget build(BuildContext context) {
-    return NetworkImageWidget(
-      url: imageUrl,
-      shouldCache: true,
-    );
-  }
-}
-```
-
-This widget includes a cache parameter to enable caching, reducing memory usage and network calls.
-
-### c) Associated Functionalities
-- Track and pack cover images
-- Artist images
-- UI elements and icons
-- Background images
-
-### d) Data Persistence Analysis
-- **Persistence Type**: Images are cached persistently to avoid re-downloading
-- **Storage Location**: Private app cache storage
-- Cached images reduce network usage and improve app performance
-- Cache can be cleared if needed to free up space
-
-## 6. Download Management and File Storage
-
-The app implements a download management system to store media files locally.
-
-### a) Memory Mechanism Identification
-Controlled file storage with progress tracking and file management.
-
-### b) Code Snippets
-
-**Example: Download Repository Implementation**
-
-In `lib/repositories/downloader/downloader_repository.dart`:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/repositories/downloader/downloader_repository.dart
-
-```dart
-class DownloaderRepositoryImpl extends DownloaderRepository {
-  final DownloadService _downloadService;
-  final Ref ref;
-
-  DownloaderRepositoryImpl({required this.ref})
-      : _downloadService = DownloadService();
-
-  @override
-  Future<bool> isFileDownloaded(String name) async {
-    var file = await getApplicationDocumentsDirectory();
-    var savePath = '${file.path}/$name';
-
-    return await File(savePath).exists();
-  }
-
-  @override
-  Future<void> downloadFile(
-    String url, {
-    required String fileName,
-    void Function(int, int)? onReceiveProgress,
-  }) async {
-    var file = await getApplicationDocumentsDirectory();
-    var savePath = '${file.path}/$fileName';
-    var isExists = await File(savePath).exists();
-
-    if (!isExists) {
-      await _downloadService.downloadFile(
-        url,
-        savePath,
-        onProgress: onReceiveProgress,
-      );
-    }
-  }
-
-  @override
-  Future<void> deleteDownloadedFile(String fileName) async {
-    var file = await getApplicationDocumentsDirectory();
-    var savePath = '${file.path}/$fileName';
-    var filePath = File(savePath);
-    var checkIsExists = await filePath.exists();
-    if (checkIsExists) {
-      await filePath.delete();
-    }
-  }
-
-  @override
-  Future<String?> getDownloadedFile(String fileName) async {
-    if (kIsWeb) return null;
-    var file = await getApplicationDocumentsDirectory();
-    var savePath = '${file.path}/$fileName';
-    var filePath = File(savePath);
-
-    return await filePath.exists() ? filePath.path : null;
-  }
-}
-```
-
-This manages downloaded audio files with functions to check, download, retrieve, and delete files.
-
-### c) Associated Functionalities
-- Offline playback
-- Media file management
-- Download progress tracking
-- Storage space management
-
-### d) Data Persistence Analysis
-- **Persistence Type**: Downloaded files are persistent to enable offline use
-- **Storage Location**: Private app document directory for security
-- Downloaded content should be persistent to reduce bandwidth usage
-- Files are managed explicitly with user knowledge and control over the download process
-
-## 7. Secure Storage for Sensitive Data
-
-The app uses secure storage for sensitive information like authentication tokens.
-
-### a) Memory Mechanism Identification
-Encrypted storage for sensitive authentication data.
-
-### b) Code Snippets
-
-**Example: Secure Storage Service**
-
-In `lib/services/secure_storage_service.dart`:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/services/secure_storage_service.dart
-
-```dart
-class SecureStorageService {
-  static const _refreshTokenKey = 'medito_refresh_token';
-  final SecureStorage _storage;
-
-  SecureStorageService({SecureStorage? storage})
-      : _storage = storage ?? SecureStorage();
-
-  Future<void> storeRefreshToken(String token) async {
-    await _retrySecureOperation(() async {
-      await _storage.write(key: _refreshTokenKey, value: token);
-      dev.log('[SECURE_STORAGE] Refresh token stored successfully', error: {
-        'token_length': token.length,
-        'token_prefix': token.substring(0, min(10, token.length)),
-        'timestamp': DateTime.now().toString(),
-      });
-    });
-  }
-
-  Future<String?> getRefreshToken() async {
-    try {
-      return await _retrySecureOperation(() async {
-        final token = await _storage.read(key: _refreshTokenKey);
-        if (token != null) {
-          dev.log('[SECURE_STORAGE] Refresh token found', error: {
-            'token_length': token.length,
-            'token_prefix': token.substring(0, min(10, token.length)),
-            'timestamp': DateTime.now().toString(),
-          });
-        } else {
-          dev.log('[SECURE_STORAGE] Refresh token not found');
-          // Log secure storage diagnostics if possible
-        }
-        return token;
-      });
-    } catch (e) {
-      dev.log('[SECURE_STORAGE] Error retrieving refresh token', error: e);
-      return null;
-    }
-  }
-
-  Future<void> clearRefreshToken() async {
-    try {
-      await _retrySecureOperation(() async {
-        await _storage.delete(key: _refreshTokenKey);
-        var stackTrace = StackTrace.current.toString();
-        var maxLength = stackTrace.length < 500 ? stackTrace.length : 500;
-
-        dev.log('[SECURE_STORAGE] Refresh token cleared', error: {
-          'timestamp': DateTime.now().toString(),
-          'reason': stackTrace.substring(0, maxLength),
-        });
-      });
-    } catch (e) {
-      dev.log('[SECURE_STORAGE] Error clearing refresh token', error: e);
-      // Silently handle the error
-    }
-  }
-  
-  // Rest of class...
-}
-```
-
-This service uses platform-specific secure storage mechanisms to store authentication tokens securely.
-
-### c) Associated Functionalities
-- Authentication token storage
-- Refresh token management
-- Secure credentials storage
-- Session management
-
-### d) Data Persistence Analysis
-- **Persistence Type**: Authentication tokens are persistent to maintain login sessions
-- **Storage Location**: Platform-specific secure storage (Keychain on iOS, encrypted storage on Android)
-- Sensitive authentication data should be persistent to maintain user sessions
-- Security is prioritized by using platform-specific secure storage rather than regular preferences
-
-# Caching Strategies in the Medito App
-
-## 1. Network Image Caching
-
-The app implements caching for network images to improve performance and reduce bandwidth.
-
-### a) Caching Structure Identification
-The app uses a dedicated network image widget with caching capabilities.
-
-### b) Code Snippets
-
-In multiple places (e.g., `lib/views/player/widgets/overlay_cover_image_widget.dart`), the app uses a custom `NetworkImageWidget` that supports caching:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/views/player/widgets/overlay_cover_image_widget.dart
-
-```dart
-class OverlayCoverImageWidget extends StatelessWidget {
-  const OverlayCoverImageWidget({super.key, required this.imageUrl});
-
-  final String imageUrl;
-
-  @override
-  Widget build(BuildContext context) {
-    var size = MediaQuery.of(context).size.width;
-    var dimension = size <= 380 ? size - 128 : size - 64;
-
-    return SizedBox(
-      width: dimension,
-      height: dimension,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(14),
-        child: NetworkImageWidget(
-          url: imageUrl,
-          shouldCache: true, // THIS
-        )...
-```
-
-## 2. Shared Preferences Caching
-
-The app extensively uses SharedPreferences for caching simple data:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/repositories/background_sounds/background_sounds_repository.dart
-
-```dart
-@override
-void saveSelectedBgSoundToSharedPreferences(BackgroundSoundsModel sound) {
-  var bgSoundJson = json.encode(sound.toJson());
-  unawaited(
-    ref.read(sharedPreferencesProvider).setString(
-          SharedPreferenceConstants.bgSound,
-          bgSoundJson,
-        ),
-  );
-}
-```
-
-## 3. Local File Caching for Audio Files
-
-The app implements a download system for audio files to enable offline playback:
-
-File: `lib/providers/player/download/audio_downloader_provider.dart`
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/download/audio_downloader_provider.dart
-
-```dart
-Future<void> downloadTrackAudio(
-  TrackModel trackModel,
-  TrackFilesModel file,
-) async {
-  var fileName =
-      '${trackModel.id}-${file.id}${getAudioFileExtension(file.path)}';
-  try {
-    final downloadAudio = ref.read(downloaderRepositoryProvider);
-    audioDownloadState[fileName] = AudioDownloadState.downloading;
-    await downloadAudio.downloadFile(
-      file.path,
-      fileName: fileName,
-      onReceiveProgress: (received, total) {
-        if (total != -1) {
-          downloadingProgress[fileName] = (received / total * 100);
-          notifyListeners();
-        }
-      },
-    );
-    // Rest of the implementation...
-  }
-}
-```
-
-## 4. Repository Pattern with Data Caching
-
-The app uses repositories to abstract data sources and cache data:
-
-File: `lib/repositories/track/track_repository.dart`
-https://github.com/meditohq/medito-app/blob/develop/lib/repositories/track/track_repository.dart
-
-```dart
-@override
-Future<List<TrackModel>> fetchTrackFromPreference() async {
-  var downloadedTrackList = <TrackModel>[];
-  var downloadedTrackFromPref = ref
-      .read(sharedPreferencesProvider)
-      .getString(SharedPreferenceConstants.downloads);
-  if (downloadedTrackFromPref != null) {
-    var tempList = [];
-    tempList = json.decode(downloadedTrackFromPref);
-    for (var element in tempList) {
-      downloadedTrackList.add(TrackModel.fromJson(element));
-    }
-  }
-
-  return downloadedTrackList;
-}
-```
-
-## 5. Secure Token Caching for Authentication
-
-The app implements secure token caching for authentication:
-
-File: `lib/services/secure_storage_service.dart`
-
-https://github.com/meditohq/medito-app/blob/develop/lib/services/secure_storage_service.dart
-
-```dart
-Future<void> storeRefreshToken(String token) async {
-  await _retrySecureOperation(() async {
-    await _storage.write(key: _refreshTokenKey, value: token);
-    dev.log('[SECURE_STORAGE] Refresh token stored successfully', error: {
-      'token_length': token.length,
-      'token_prefix': token.substring(0, min(10, token.length)),
-      'timestamp': DateTime.now().toString(),
-    });
-  });
-}
-```
-
-## 6. Background Sound Caching
-
-The app caches background sounds to improve playback performance:
-
-File: `lib/providers/background_sounds/background_sounds_notifier.dart` 
-
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/background_sounds/background_sounds_notifier.dart
-
-```dart
-Future<void> _play(String? uri) async {
-  if (uri == null) {
-    debugPrint('❌ BG Sound: URI is null, cannot play');
-    if (Platform.isAndroid) {
-      unawaited(_api.stopBackgroundSound());
-    } else {
-      unawaited(iosBackgroundPlayer.stop());
-    }
-
-    return;
-  }
-
-  // Download and cache background sounds
-  var parsedUri = Uri.parse(uri);
-  var isUrl = ['http', 'https'].contains(parsedUri.scheme);
-  
-  if (isUrl) {
-    // Download and cache if it's a remote URL
-    // Implementation details...
-  } else {
-    // Use cached file directly
-    // Implementation details...
-  }
-}
-```
-
-## 7. Stats Provider with Cache Refresh Logic
-
-The app implements caching with controlled refresh behavior for statistics:
-
-File: `lib/providers/stats_provider.dart]`
-
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/stats_provider.dart
-
-```dart
-@Riverpod(keepAlive: true)
-class StatsNotifier extends AsyncNotifier<LocalAllStats> {
-  static DateTime? _lastRefresh;
-  static const _minRefreshInterval = Duration(seconds: 2);
-
-  @override
-  Future<LocalAllStats> build() async {
-    dev.log('StatsNotifier: Building');
-    return _fetchStats();
-  }
-  
-  Future<void> refresh() async {
-    dev.log('StatsNotifier: Starting refresh');
-    if (_lastRefresh != null) {
-      var timeSinceLastRefresh = DateTime.now().difference(_lastRefresh!);
-      if (timeSinceLastRefresh < _minRefreshInterval) {
-        dev.log('StatsNotifier: Skipping refresh - too soon');
-        return;
-      }
-    }
-
-    _lastRefresh = DateTime.now();
-    state = await AsyncValue.guard(() => _fetchStats());
-    dev.log('StatsNotifier: Refresh completed');
-  }
-  
-  // Rest of implementation...
-}
-```
-
-These caching strategies work together to create a responsive, offline-capable meditation app that minimizes network usage and provides a smooth user experience.
-
-________________________________________________________________________________________________________________________________
-
-
 <div align="center">
   <h1>Medito</h1>
   
@@ -2880,6 +1697,1186 @@ class StatsNotifier extends AsyncNotifier<LocalAllStats> {
 ```
 
 In this snippet, `ref.watch(statsProvider).valueOrNull` allows the app to continuously check on the state of statsProvider, and update any widget it has a binding on automatically if the state of statsProvider changes, and reduces the coupling that would be created were the states being sent between views manually.
+
+# Part 3 (Third App Report)
+# Threading and Concurrency Strategies in the Medito App
+
+## 1. Asynchronous Programming with Future/async-await
+
+The Medito app extensively uses Dart's asynchronous programming model with `Future`, `async`, and `await` to handle operations that might take time to complete, avoiding blocking the main UI thread.
+
+### a) Strategy Identification
+The app extensively uses `async`/`await` and `Future` constructs for non-blocking operations.
+
+### b) Code Snippets
+
+**Example: API Requests in HTTP Service**
+
+In `lib/services/network/http_api_service.dart`, API requests are handled asynchronously:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/services/network/http_api_service.dart
+
+```dart
+Future<Map<String, dynamic>> _handleRequest(
+  Future<HttpClientRequest> Function() requestBuilder, {
+  dynamic body,
+}) async {
+  try {
+    final request = await requestBuilder();
+    _headers.forEach(request.headers.set);
+
+    if (body != null) {
+      final encodedBody = jsonEncode(body);
+      request.write(encodedBody);
+    }
+
+    final response = await request.close().timeout(kTimeoutDuration);
+    final content = await utf8.decodeStream(response);
+    
+    // More processing...
+    
+    return content.isEmpty ? {} : _parseResponseContent(content);
+  } catch (e) {
+    // Error handling...
+  }
+}
+```
+
+This method handles HTTP requests asynchronously, using `await` to wait for request completion, response, and content decoding without blocking the UI thread.
+
+## 2. Event-Driven Programming with Streams
+
+The app uses Dart's Stream API for handling continuous data flows and event-driven programming.
+
+### a) Strategy Identification
+The app employs Streams for continuous data flows, particularly for audio playback state and authentication events.
+
+### b) Code Snippets
+
+**Example 1: Audio State Streaming in IosAudioHandler**
+
+In `lib/providers/player/ios_audio_handler.dart`, streams are used to communicate audio playback state:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+
+```dart
+Stream<IosStateData> get iosStateStream => Rx.combineLatest6<double,
+        PlayerState, Track, Duration, Duration, Duration?, IosStateData>(
+      _player.speedStream,
+      _player.playerStateStream,
+      _trackStateStream,
+      _player.positionStream,
+      _player.bufferedPositionStream,
+      _player.durationStream,
+      (speed, state, track, position, bufferedPosition, duration) {
+        return IosStateData(
+          speed,
+          state,
+          track,
+          position,
+          bufferedPosition,
+          duration ?? Duration.zero,
+        );
+      },
+    );
+```
+
+This combines multiple audio state streams into a single stream for UI updates, providing real-time position, buffering, and playback state information.
+
+**Example 2: Authentication Callbacks in HttpApiService**
+
+In `lib/services/network/http_api_service.dart`, event streams handle authentication events:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/services/network/http_api_service.dart
+
+```dart
+// Event bus or callback type for auth events
+typedef AuthStateCallback = void Function(AuthEvent event);
+
+// Auth events that can be emitted
+enum AuthEvent {
+  forceLogout,
+}
+
+// List of callbacks to notify on auth events
+final List<AuthStateCallback> _authCallbacks = [];
+
+// Register for auth events
+void addAuthCallback(AuthStateCallback callback) {
+  _authCallbacks.add(callback);
+}
+
+// Remove auth callback
+void removeAuthCallback(AuthStateCallback callback) {
+  _authCallbacks.remove(callback);
+}
+
+// Notify listeners of auth events
+void _notifyAuthEvent(AuthEvent event) {
+  for (final callback in _authCallbacks) {
+    callback(event);
+  }
+}
+```
+
+This implements a simple callback-based event system for authentication state changes, allowing components to respond to events like forced logouts.
+
+### c) Associated Functionalities
+- Media playback state monitoring
+- User authentication state management
+- UI updates in response to ongoing operations
+- Background sound processing
+- Interactive player controls
+
+## 3. State Management with Riverpod
+
+The app uses Riverpod for state management, which includes handling of asynchronous state transitions.
+
+### a) Strategy Identification
+Riverpod provides a reactive state management system with built-in concurrency support through state notifiers and async notifiers.
+
+### b) Code Snippets
+
+**Example 1: Stats Provider with AsyncNotifier**
+
+In `lib/providers/stats_provider.dart`, an `AsyncNotifier` manages statistics state:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/stats_provider.dart
+
+```dart
+@Riverpod(keepAlive: true)
+class StatsNotifier extends AsyncNotifier<LocalAllStats> {
+  static DateTime? _lastRefresh;
+  static const _minRefreshInterval = Duration(seconds: 2);
+
+  @override
+  Future<LocalAllStats> build() async {
+    dev.log('StatsNotifier: Building');
+    return _fetchStats();
+  }
+
+  Future<LocalAllStats> _fetchStats() async {
+    var statsManager = ref.read(statsManagerProvider);
+
+    try {
+      var authRepository = ref.read(authRepositorySyncProvider);
+      if (authRepository.currentUser != null) {
+        dev.log('StatsNotifier: Starting fetch');
+        await statsManager.initialize();
+        await statsManager.sync();
+      } else {
+        dev.log('StatsNotifier: User not signed in, skipping stats sync');
+      }
+
+      return await statsManager.localAllStats;
+    } catch (error) {
+      // Error handling...
+    }
+  }
+
+  Future<void> refresh() async {
+    dev.log('StatsNotifier: Starting refresh');
+    if (_lastRefresh != null) {
+      var timeSinceLastRefresh = DateTime.now().difference(_lastRefresh!);
+      if (timeSinceLastRefresh < _minRefreshInterval) {
+        dev.log('StatsNotifier: Skipping refresh - too soon');
+        return;
+      }
+    }
+
+    _lastRefresh = DateTime.now();
+    state = await AsyncValue.guard(() => _fetchStats());
+    dev.log('StatsNotifier: Refresh completed');
+  }
+}
+```
+
+This uses Riverpod's `AsyncNotifier` to manage async state loading, with proper error handling and debouncing of refresh operations.
+
+**Example 2: Favorites Provider with State Management**
+
+In `lib/providers/favorites/favorites_provider.dart`, a `Notifier` handles favorites data:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/favorites/favorites_provider.dart
+
+```dart
+class FavoritesNotifier extends Notifier<AsyncValue<List<FavoriteItem>>> {
+  late final FavoritesRepository _repository;
+
+  @override
+  AsyncValue<List<FavoriteItem>> build() {
+    _repository = ref.read(favoritesRepositoryProvider);
+    _loadInitialFavorites();
+    return const AsyncValue.loading();
+  }
+
+  void _loadInitialFavorites() {
+    Future.microtask(() async {
+      try {
+        final favorites = await _repository.loadFavorites();
+        state = AsyncValue.data(favorites);
+        await loadFavoritesFromServer();
+      } catch (e) {
+        state = AsyncValue.error(e, StackTrace.current);
+      }
+    });
+  }
+
+  Future<void> loadFavoritesFromServer() async {
+    if (state is AsyncLoading) return;
+
+    try {
+      final serverFavorites = await _repository.loadFavoritesFromServer();
+      state = AsyncValue.data(serverFavorites);
+      await _repository.saveFavorites(serverFavorites);
+    } catch (e) {
+      debugPrint('Failed to load favorites from server: $e');
+      // Keep current state if server load fails
+    }
+  }
+  
+  // Other methods...
+}
+```
+
+This notifier handles loading favorites from both local storage and server, managing asynchronous state transitions without blocking the UI.
+
+### c) Associated Functionalities
+- State management across app components
+- User preferences storage and retrieval
+- Media content discovery and browsing
+- Favorites management
+- User authentication state
+- Audio playback state
+
+## 4. Debouncing and Throttling
+
+The app implements debouncing and throttling to limit the frequency of certain operations.
+
+### a) Strategy Identification
+Debouncing is used to prevent too frequent API calls or expensive operations.
+
+### b) Code Snippets
+
+**Example 1: Search Debouncing**
+
+In `lib/views/explore/widgets/explore_view.dart`, debouncing is used for search:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/views/explore/widgets/explore_view.dart
+
+```dart
+void _onSearchChanged(String value) {
+  if (_debounce?.isActive ?? false) _debounce!.cancel();
+  _debounce = Timer(const Duration(milliseconds: 500), () {
+    setState(() {
+      _searchQuery = value;
+      if (_searchQuery.isEmpty) ref.invalidate(explorePacksProvider);
+    });
+  });
+}
+```
+
+This delays executing search until the user stops typing for 500ms, reducing unnecessary API calls.
+
+**Example 2: Stats Refresh Rate Limiting**
+
+In `lib/providers/stats_provider.dart`, rate limiting prevents too frequent refreshes:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/stats_provider.dart
+
+```dart
+Future<void> refresh() async {
+  dev.log('StatsNotifier: Starting refresh');
+  if (_lastRefresh != null) {
+    var timeSinceLastRefresh = DateTime.now().difference(_lastRefresh!);
+    if (timeSinceLastRefresh < _minRefreshInterval) {
+      dev.log('StatsNotifier: Skipping refresh - too soon');
+      return;
+    }
+  }
+
+  _lastRefresh = DateTime.now();
+  state = await AsyncValue.guard(() => _fetchStats());
+  dev.log('StatsNotifier: Refresh completed');
+}
+```
+
+This throttles stats refreshing to no more than once every 2 seconds.
+
+### c) Associated Functionalities
+- Search functionality in the explore section
+- Statistics refresh operations
+- API call rate limiting
+- UI interaction handling (scrolling, tapping)
+
+## 5. Retry Mechanism for Network Requests
+
+The app implements retry mechanisms for handling transient network failures.
+
+### a) Strategy Identification
+Exponential backoff and retry logic are used for critical network operations.
+
+### b) Code Snippets
+
+**Example: Player Audio Retry in PlayerProvider**
+
+In `lib/providers/player/player_provider.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/player_provider.dart
+
+```dart
+// Retry playing audio with exponential backoff
+Future<void> _playAudioWithRetry(String url, Track trackData) async {
+  const maxAttempts = 3;
+  const initialDelayMs = 300;
+
+  for (var attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      debugPrint(
+          '🔊 Calling playAudio with url: $url (attempt ${attempt + 1})');
+
+      await _api.playAudio(
+        AudioData(
+          url: url,
+          track: trackData,
+        ),
+      );
+
+      debugPrint('🔊 playAudio call succeeded');
+      return; // Success
+    } catch (e) {
+      debugPrint('❌ Error playing audio (attempt ${attempt + 1}): $e');
+
+      if (attempt < maxAttempts - 1) {
+        // Calculate backoff delay
+        final delayMs = initialDelayMs * (1 << attempt);
+        debugPrint('🔊 Retrying playAudio in ${delayMs}ms...');
+        await Future.delayed(Duration(milliseconds: delayMs));
+      } else {
+        rethrow; // Rethrow on final attempt
+      }
+    }
+  }
+}
+```
+
+This implements exponential backoff for audio playback, with delays increasing for each retry attempt.
+
+### c) Associated Functionalities
+- Audio playback initialization
+- Authentication token refresh
+- Network API calls
+- File downloads
+
+## 6. Background Processing with Platform Channels
+
+The app uses platform channels for background processing, especially for audio playback.
+
+### a) Strategy Identification
+Platform channels are used to communicate with native Android and iOS code for background tasks.
+
+### b) Code Snippets
+
+**Example: Background Sound Processing in BackgroundSoundsNotifier**
+
+In `lib/providers/background_sounds/background_sounds_notifier.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/background_sounds/background_sounds_notifier.dart
+
+```dart
+final _api = MeditoAudioServiceApi();
+final iosBackgroundPlayer = AudioPlayer()..setLoopMode(LoopMode.all);
+
+Future<void> _play(String? uri) async {
+  if (uri == null) {
+    debugPrint('❌ BG Sound: URI is null, cannot play');
+    if (Platform.isAndroid) {
+      unawaited(_api.stopBackgroundSound());
+    } else {
+      unawaited(iosBackgroundPlayer.stop());
+    }
+
+    return;
+  }
+
+  debugPrint('🔊 BG Sound: Playing sound with URI: $uri');
+  getVolumeFromPref();
+
+  var parsedUri = Uri.parse(uri);
+  var isUrl = ['http', 'https'].contains(parsedUri.scheme);
+  debugPrint('🔊 BG Sound: Is URL: $isUrl');
+
+  if (Platform.isAndroid) {
+    try {
+      // First clear any existing background sound
+      debugPrint('🔊 BG Sound: Clearing previous background sound');
+      await _api.setBackgroundSound(null);
+      await _api.stopBackgroundSound();
+
+      // Set new background sound
+      var formattedUri = isUrl ? uri : 'file://$uri';
+      debugPrint(
+          '🔊 BG Sound: Setting Android background sound: $formattedUri');
+      await _api.setBackgroundSound(formattedUri);
+
+      // Play the background sound
+      debugPrint('🔊 BG Sound: Starting background playback');
+      await _api.playBackgroundSound();
+    } catch (e, s) {
+      debugPrint('❌ BG Sound: Error playing Android background sound: $e');
+      debugPrintStack(stackTrace: s);
+    }
+  } else {
+    // iOS background sound handling...
+  }
+}
+```
+
+This uses platform channels (`MeditoAudioServiceApi`) to communicate with native code for background sound playback, with different implementations for Android and iOS.
+
+### c) Associated Functionalities
+- Background audio playback
+- Media session management
+- Notification controls for audio
+- Do Not Disturb mode management
+- Health data integration
+
+## 7. Unawaited Operations
+
+The app uses the `unawaited` pattern for fire-and-forget operations that don't need to block execution.
+
+### a) Strategy Identification
+`unawaited` is used for non-critical operations that can proceed independently.
+
+### b) Code Snippets
+
+**Example 1: IosAudioHandler Play Method**
+
+In `lib/providers/player/ios_audio_handler.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+
+```dart
+@override
+Future<void> play() async {
+  final session = await AudioSession.instance;
+  await session.setActive(true);
+
+  unawaited(_player.play());
+  unawaited(iosBackgroundPlayer.play());
+}
+```
+
+This starts both main track and background sound playback without waiting for them to complete.
+
+**Example 2: Shared Preferences Storage**
+
+In `lib/repositories/background_sounds/background_sounds_repository.dart`:
+
+```dart
+@override
+void saveSelectedBgSoundToSharedPreferences(BackgroundSoundsModel sound) {
+  var bgSoundJson = json.encode(sound.toJson());
+  unawaited(
+    ref.read(sharedPreferencesProvider).setString(
+          SharedPreferenceConstants.bgSound,
+          bgSoundJson,
+        ),
+  );
+}
+```
+
+This saves background sound preferences without blocking the current operation.
+
+### c) Associated Functionalities
+- Audio playback control
+- User preferences storage
+- Cache management
+- Background task initiation
+- UI state update triggers
+
+# Memory Management Strategies in the Medito App
+
+## 1. Repository Pattern for Data Management
+
+The Medito app implements the Repository pattern to abstract data sources and manage memory usage.
+
+### a) Memory Mechanism Identification
+The Repository pattern centralizes data access logic and provides a clean API for the rest of the application.
+
+### b) Code Snippets
+
+**Example: TrackRepository Implementation**
+
+In `lib/repositories/track/track_repository.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/repositories/track/track_repository.dart
+
+```dart
+abstract class TrackRepository {
+  Future<TrackModel> fetchTrack(String trackId);
+  Future<List<TrackModel>> fetchTrackFromPreference();
+  Future<void> addTrackInPreference(List<TrackModel> trackList);
+  Future<void> addCurrentlyPlayingTrackInPreference(TrackModel trackModel);
+  Future<void> removeCurrentlyPlayingTrackInPreference();
+  Future<TrackModel?> fetchCurrentlyPlayingTrackFromPreference();
+}
+
+class TrackRepositoryImpl extends TrackRepository {
+  final HttpApiService client;
+  final Ref ref;
+
+  TrackRepositoryImpl({required this.ref, required this.client});
+
+  @override
+  Future<TrackModel> fetchTrack(String trackId) async {
+    try {
+      var response =
+          await client.getRequest('${HTTPConstants.tracks}/$trackId');
+      return TrackModel.fromJson(response);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<TrackModel>> fetchTrackFromPreference() async {
+    var downloadedTrackList = <TrackModel>[];
+    var downloadedTrackFromPref = ref
+        .read(sharedPreferencesProvider)
+        .getString(SharedPreferenceConstants.downloads);
+    if (downloadedTrackFromPref != null) {
+      var tempList = [];
+      tempList = json.decode(downloadedTrackFromPref);
+      for (var element in tempList) {
+        downloadedTrackList.add(TrackModel.fromJson(element));
+      }
+    }
+
+    return downloadedTrackList;
+  }
+  
+  // Other methods...
+}
+```
+
+This repository separates data access logic from business logic, providing a clean abstraction over both network and local storage data sources.
+
+### c) Associated Functionalities
+- Fetching track data from network and local storage
+- Managing currently playing track state
+- Storing downloaded tracks
+- Providing a clean API for UI components
+
+### d) Data Persistence Analysis
+- **Persistence Type**: The track data is both persistent (saved preferences) and transient (current playing track)
+- **Storage Location**: Downloaded tracks are stored in private app storage for security and data isolation
+- Locally saved tracks should be persistent to enable offline playback
+- Currently playing track should be persistent to restore playback state after app restarts
+
+## 2. Shared Preferences for Lightweight Storage
+
+The app uses Shared Preferences for storing small key-value pairs.
+
+### a) Memory Mechanism Identification
+Shared Preferences provides lightweight persistent storage for primitive data.
+
+### b) Code Snippets
+
+**Example: Shared Preferences Provider and Usage**
+
+In `lib/providers/shared_preference/shared_preference_provider.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/shared_preference/shared_preference_provider.dart
+
+```dart
+final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
+  throw UnimplementedError(
+    'Accessing SharedPreferences without initializing the container',
+  );
+});
+
+Future<SharedPreferences> initializeSharedPreferences() async {
+  return await SharedPreferences.getInstance();
+}
+```
+
+This efficiently stores small amounts of structured data without the overhead of a full database.
+
+### c) Associated Functionalities
+- User preferences storage
+- App settings
+- UI customization settings
+- Reminder/notification settings
+- Authentication status flags
+- Home screen widget order
+
+### d) Data Persistence Analysis
+- **Persistence Type**: The data is persistent to maintain user preferences across app restarts
+- **Storage Location**: Stored in private app storage
+- Settings and preferences should be persistent to maintain user's personalized experience
+- Storage is economical as it's limited to small primitive values, not large media files
+
+## 3. Immutable Data Models with Freezed
+
+The app uses the Freezed package for immutable data models, which helps with memory management.
+
+### a) Memory Mechanism Identification
+Immutable data models prevent unexpected state mutations and memory leaks.
+
+### b) Code Snippets
+
+**Example: Freezed Model in PackModel**
+
+In `lib/models/pack/pack_model.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/models/pack/pack_model.dart
+
+```dart
+@Freezed(makeCollectionsUnmodifiable: false)
+class PackModel with _$PackModel {
+  const factory PackModel({
+    required String id,
+    required String title,
+    String? subtitle,
+    String? coverUrl,
+    String? path,
+    String? description,
+    @Default(false) bool isPublished,
+    @Default(<PackItemsModel>[]) List<PackItemsModel> items,
+  }) = _PackModel;
+
+  factory PackModel.fromJson(Map<String, dynamic> json) =>
+      _$PackModelFromJson(json);
+}
+
+@Freezed(makeCollectionsUnmodifiable: false)
+class PackItemsModel with _$PackItemsModel {
+  const factory PackItemsModel({
+    required String type,
+    required String id,
+    required String title,
+    String? subtitle,
+    String? coverUrl,
+    required String path,
+    bool? isCompleted,
+  }) = _PackItemsModel;
+
+  factory PackItemsModel.fromJson(Map<String, dynamic> json) =>
+      _$PackItemsModelFromJson(json);
+}
+```
+
+These immutable models ensure data consistency and prevent memory issues from unexpected mutations.
+
+### c) Associated Functionalities
+- Data model definitions
+- JSON serialization/deserialization
+- State management
+- API response handling
+- UI data binding
+
+### d) Data Persistence Analysis
+- **Persistence Type**: The models themselves are transient, but they represent data that may be persistent
+- **Storage Location**: In-memory during app execution, may be serialized to persistent storage
+- Immutability ensures data integrity during app lifecycle
+- Making these models immutable prevents accidental modification and related bugs
+
+## 4. Singleton Pattern for Service Classes
+
+The app implements singletons for service classes to prevent multiple instances consuming memory.
+
+### a) Memory Mechanism Identification
+Singletons limit resource usage by ensuring only one instance of a service exists.
+
+### b) Code Snippets
+
+**Example: HTTP API Service Singleton**
+
+In `lib/services/network/http_api_service.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/services/network/http_api_service.da
+
+```dart
+class HttpApiService {
+  static HttpApiService? _instance;
+  final _client = HttpClient();
+  final _headers = <String, String>{};
+  var _retryCount = 0;
+  final _authService = AuthApiService();
+  static var _instanceCount = 0;
+  final _instanceId = ++_instanceCount;
+
+  // List of callbacks to notify on auth events
+  final List<AuthStateCallback> _authCallbacks = [];
+
+  factory HttpApiService() {
+    _instance ??= HttpApiService._internal();
+    dev.log('[HTTP] Returning singleton instance #${_instance!._instanceId}');
+    return _instance!;
+  }
+
+  HttpApiService._internal() {
+    dev.log('[HTTP] Creating new HttpApiService instance #$_instanceId');
+    _client.connectionTimeout = kTimeoutDuration;
+    _initializeHeaders();
+  }
+  
+  // Rest of class...
+}
+```
+
+This service maintains a single HTTP client instance across the app, conserving resources.
+
+### c) Associated Functionalities
+- Network communication
+- Authentication services
+- Download services
+- Header management
+- API request/response handling
+
+### d) Data Persistence Analysis
+- **Persistence Type**: The service itself is transient, existing only during app execution
+- **Storage Location**: In-memory only
+- Single instances of services reduce memory footprint
+- Centralizes and reuses expensive resources like HTTP clients
+
+## 5. Cached Network Image
+
+The app implements caching for network images to reduce memory and bandwidth usage.
+
+### a) Memory Mechanism Identification
+Network image caching prevents repeated downloads of the same assets.
+
+### b) Code Snippets
+
+**Example: Network Image Widget with Cache**
+
+In `lib/widgets/network_image_widget.dart` (reference from `lib/views/player/widgets/overlay_cover_image_widget.dart`):
+
+https://github.com/meditohq/medito-app/blob/develop/lib/widgets/network_image_widget.dart
+https://github.com/meditohq/medito-app/blob/develop/lib/views/player/widgets/overlay_cover_image_widget.dart
+
+```dart
+class NetworkImageWidget extends StatelessWidget {
+  const NetworkImageWidget({super.key, required this.url, required this.shouldCache});
+
+  final String url;
+  final bool shouldCache;
+
+  @override
+  Widget build(BuildContext context) {
+    return NetworkImageWidget(
+      url: imageUrl,
+      shouldCache: true,
+    );
+  }
+}
+```
+
+This widget includes a cache parameter to enable caching, reducing memory usage and network calls.
+
+### c) Associated Functionalities
+- Track and pack cover images
+- Artist images
+- UI elements and icons
+- Background images
+
+### d) Data Persistence Analysis
+- **Persistence Type**: Images are cached persistently to avoid re-downloading
+- **Storage Location**: Private app cache storage
+- Cached images reduce network usage and improve app performance
+- Cache can be cleared if needed to free up space
+
+## 6. Download Management and File Storage
+
+The app implements a download management system to store media files locally.
+
+### a) Memory Mechanism Identification
+Controlled file storage with progress tracking and file management.
+
+### b) Code Snippets
+
+**Example: Download Repository Implementation**
+
+In `lib/repositories/downloader/downloader_repository.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/repositories/downloader/downloader_repository.dart
+
+```dart
+class DownloaderRepositoryImpl extends DownloaderRepository {
+  final DownloadService _downloadService;
+  final Ref ref;
+
+  DownloaderRepositoryImpl({required this.ref})
+      : _downloadService = DownloadService();
+
+  @override
+  Future<bool> isFileDownloaded(String name) async {
+    var file = await getApplicationDocumentsDirectory();
+    var savePath = '${file.path}/$name';
+
+    return await File(savePath).exists();
+  }
+
+  @override
+  Future<void> downloadFile(
+    String url, {
+    required String fileName,
+    void Function(int, int)? onReceiveProgress,
+  }) async {
+    var file = await getApplicationDocumentsDirectory();
+    var savePath = '${file.path}/$fileName';
+    var isExists = await File(savePath).exists();
+
+    if (!isExists) {
+      await _downloadService.downloadFile(
+        url,
+        savePath,
+        onProgress: onReceiveProgress,
+      );
+    }
+  }
+
+  @override
+  Future<void> deleteDownloadedFile(String fileName) async {
+    var file = await getApplicationDocumentsDirectory();
+    var savePath = '${file.path}/$fileName';
+    var filePath = File(savePath);
+    var checkIsExists = await filePath.exists();
+    if (checkIsExists) {
+      await filePath.delete();
+    }
+  }
+
+  @override
+  Future<String?> getDownloadedFile(String fileName) async {
+    if (kIsWeb) return null;
+    var file = await getApplicationDocumentsDirectory();
+    var savePath = '${file.path}/$fileName';
+    var filePath = File(savePath);
+
+    return await filePath.exists() ? filePath.path : null;
+  }
+}
+```
+
+This manages downloaded audio files with functions to check, download, retrieve, and delete files.
+
+### c) Associated Functionalities
+- Offline playback
+- Media file management
+- Download progress tracking
+- Storage space management
+
+### d) Data Persistence Analysis
+- **Persistence Type**: Downloaded files are persistent to enable offline use
+- **Storage Location**: Private app document directory for security
+- Downloaded content should be persistent to reduce bandwidth usage
+- Files are managed explicitly with user knowledge and control over the download process
+
+## 7. Secure Storage for Sensitive Data
+
+The app uses secure storage for sensitive information like authentication tokens.
+
+### a) Memory Mechanism Identification
+Encrypted storage for sensitive authentication data.
+
+### b) Code Snippets
+
+**Example: Secure Storage Service**
+
+In `lib/services/secure_storage_service.dart`:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/services/secure_storage_service.dart
+
+```dart
+class SecureStorageService {
+  static const _refreshTokenKey = 'medito_refresh_token';
+  final SecureStorage _storage;
+
+  SecureStorageService({SecureStorage? storage})
+      : _storage = storage ?? SecureStorage();
+
+  Future<void> storeRefreshToken(String token) async {
+    await _retrySecureOperation(() async {
+      await _storage.write(key: _refreshTokenKey, value: token);
+      dev.log('[SECURE_STORAGE] Refresh token stored successfully', error: {
+        'token_length': token.length,
+        'token_prefix': token.substring(0, min(10, token.length)),
+        'timestamp': DateTime.now().toString(),
+      });
+    });
+  }
+
+  Future<String?> getRefreshToken() async {
+    try {
+      return await _retrySecureOperation(() async {
+        final token = await _storage.read(key: _refreshTokenKey);
+        if (token != null) {
+          dev.log('[SECURE_STORAGE] Refresh token found', error: {
+            'token_length': token.length,
+            'token_prefix': token.substring(0, min(10, token.length)),
+            'timestamp': DateTime.now().toString(),
+          });
+        } else {
+          dev.log('[SECURE_STORAGE] Refresh token not found');
+          // Log secure storage diagnostics if possible
+        }
+        return token;
+      });
+    } catch (e) {
+      dev.log('[SECURE_STORAGE] Error retrieving refresh token', error: e);
+      return null;
+    }
+  }
+
+  Future<void> clearRefreshToken() async {
+    try {
+      await _retrySecureOperation(() async {
+        await _storage.delete(key: _refreshTokenKey);
+        var stackTrace = StackTrace.current.toString();
+        var maxLength = stackTrace.length < 500 ? stackTrace.length : 500;
+
+        dev.log('[SECURE_STORAGE] Refresh token cleared', error: {
+          'timestamp': DateTime.now().toString(),
+          'reason': stackTrace.substring(0, maxLength),
+        });
+      });
+    } catch (e) {
+      dev.log('[SECURE_STORAGE] Error clearing refresh token', error: e);
+      // Silently handle the error
+    }
+  }
+  
+  // Rest of class...
+}
+```
+
+This service uses platform-specific secure storage mechanisms to store authentication tokens securely.
+
+### c) Associated Functionalities
+- Authentication token storage
+- Refresh token management
+- Secure credentials storage
+- Session management
+
+### d) Data Persistence Analysis
+- **Persistence Type**: Authentication tokens are persistent to maintain login sessions
+- **Storage Location**: Platform-specific secure storage (Keychain on iOS, encrypted storage on Android)
+- Sensitive authentication data should be persistent to maintain user sessions
+- Security is prioritized by using platform-specific secure storage rather than regular preferences
+
+# Caching Strategies in the Medito App
+
+## 1. Network Image Caching
+
+The app implements caching for network images to improve performance and reduce bandwidth.
+
+### a) Caching Structure Identification
+The app uses a dedicated network image widget with caching capabilities.
+
+### b) Code Snippets
+
+In multiple places (e.g., `lib/views/player/widgets/overlay_cover_image_widget.dart`), the app uses a custom `NetworkImageWidget` that supports caching:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/views/player/widgets/overlay_cover_image_widget.dart
+
+```dart
+class OverlayCoverImageWidget extends StatelessWidget {
+  const OverlayCoverImageWidget({super.key, required this.imageUrl});
+
+  final String imageUrl;
+
+  @override
+  Widget build(BuildContext context) {
+    var size = MediaQuery.of(context).size.width;
+    var dimension = size <= 380 ? size - 128 : size - 64;
+
+    return SizedBox(
+      width: dimension,
+      height: dimension,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(14),
+        child: NetworkImageWidget(
+          url: imageUrl,
+          shouldCache: true, // THIS
+        )...
+```
+
+## 2. Shared Preferences Caching
+
+The app extensively uses SharedPreferences for caching simple data:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/repositories/background_sounds/background_sounds_repository.dart
+
+```dart
+@override
+void saveSelectedBgSoundToSharedPreferences(BackgroundSoundsModel sound) {
+  var bgSoundJson = json.encode(sound.toJson());
+  unawaited(
+    ref.read(sharedPreferencesProvider).setString(
+          SharedPreferenceConstants.bgSound,
+          bgSoundJson,
+        ),
+  );
+}
+```
+
+## 3. Local File Caching for Audio Files
+
+The app implements a download system for audio files to enable offline playback:
+
+File: `lib/providers/player/download/audio_downloader_provider.dart`
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/download/audio_downloader_provider.dart
+
+```dart
+Future<void> downloadTrackAudio(
+  TrackModel trackModel,
+  TrackFilesModel file,
+) async {
+  var fileName =
+      '${trackModel.id}-${file.id}${getAudioFileExtension(file.path)}';
+  try {
+    final downloadAudio = ref.read(downloaderRepositoryProvider);
+    audioDownloadState[fileName] = AudioDownloadState.downloading;
+    await downloadAudio.downloadFile(
+      file.path,
+      fileName: fileName,
+      onReceiveProgress: (received, total) {
+        if (total != -1) {
+          downloadingProgress[fileName] = (received / total * 100);
+          notifyListeners();
+        }
+      },
+    );
+    // Rest of the implementation...
+  }
+}
+```
+
+## 4. Repository Pattern with Data Caching
+
+The app uses repositories to abstract data sources and cache data:
+
+File: `lib/repositories/track/track_repository.dart`
+https://github.com/meditohq/medito-app/blob/develop/lib/repositories/track/track_repository.dart
+
+```dart
+@override
+Future<List<TrackModel>> fetchTrackFromPreference() async {
+  var downloadedTrackList = <TrackModel>[];
+  var downloadedTrackFromPref = ref
+      .read(sharedPreferencesProvider)
+      .getString(SharedPreferenceConstants.downloads);
+  if (downloadedTrackFromPref != null) {
+    var tempList = [];
+    tempList = json.decode(downloadedTrackFromPref);
+    for (var element in tempList) {
+      downloadedTrackList.add(TrackModel.fromJson(element));
+    }
+  }
+
+  return downloadedTrackList;
+}
+```
+
+## 5. Secure Token Caching for Authentication
+
+The app implements secure token caching for authentication:
+
+File: `lib/services/secure_storage_service.dart`
+
+https://github.com/meditohq/medito-app/blob/develop/lib/services/secure_storage_service.dart
+
+```dart
+Future<void> storeRefreshToken(String token) async {
+  await _retrySecureOperation(() async {
+    await _storage.write(key: _refreshTokenKey, value: token);
+    dev.log('[SECURE_STORAGE] Refresh token stored successfully', error: {
+      'token_length': token.length,
+      'token_prefix': token.substring(0, min(10, token.length)),
+      'timestamp': DateTime.now().toString(),
+    });
+  });
+}
+```
+
+## 6. Background Sound Caching
+
+The app caches background sounds to improve playback performance:
+
+File: `lib/providers/background_sounds/background_sounds_notifier.dart` 
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/background_sounds/background_sounds_notifier.dart
+
+```dart
+Future<void> _play(String? uri) async {
+  if (uri == null) {
+    debugPrint('❌ BG Sound: URI is null, cannot play');
+    if (Platform.isAndroid) {
+      unawaited(_api.stopBackgroundSound());
+    } else {
+      unawaited(iosBackgroundPlayer.stop());
+    }
+
+    return;
+  }
+
+  // Download and cache background sounds
+  var parsedUri = Uri.parse(uri);
+  var isUrl = ['http', 'https'].contains(parsedUri.scheme);
+  
+  if (isUrl) {
+    // Download and cache if it's a remote URL
+    // Implementation details...
+  } else {
+    // Use cached file directly
+    // Implementation details...
+  }
+}
+```
+
+## 7. Stats Provider with Cache Refresh Logic
+
+The app implements caching with controlled refresh behavior for statistics:
+
+File: `lib/providers/stats_provider.dart]`
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/stats_provider.dart
+
+```dart
+@Riverpod(keepAlive: true)
+class StatsNotifier extends AsyncNotifier<LocalAllStats> {
+  static DateTime? _lastRefresh;
+  static const _minRefreshInterval = Duration(seconds: 2);
+
+  @override
+  Future<LocalAllStats> build() async {
+    dev.log('StatsNotifier: Building');
+    return _fetchStats();
+  }
+  
+  Future<void> refresh() async {
+    dev.log('StatsNotifier: Starting refresh');
+    if (_lastRefresh != null) {
+      var timeSinceLastRefresh = DateTime.now().difference(_lastRefresh!);
+      if (timeSinceLastRefresh < _minRefreshInterval) {
+        dev.log('StatsNotifier: Skipping refresh - too soon');
+        return;
+      }
+    }
+
+    _lastRefresh = DateTime.now();
+    state = await AsyncValue.guard(() => _fetchStats());
+    dev.log('StatsNotifier: Refresh completed');
+  }
+  
+  // Rest of implementation...
+}
+```
+
+These caching strategies work together to create a responsive, offline-capable meditation app that minimizes network usage and provides a smooth user experience.
 
 
 ## Repository Link
