@@ -1,20 +1,17 @@
+<div>
 <div align="center">
   <h1>Medito</h1>
-  
 <div align="center">
-
   <a href="https://github.com/meditohq/medito-app" target="_blank" rel="noreferrer">
     <img src="https://img.shields.io/badge/GitHub%20Repository-black" alt="GitHub Repository" />
   </a>
   <a href="https://apps.apple.com/us/app/medito-meditation-wellness/id1500780518?ls=1" target="_blank" rel="noreferrer">
     <img src="https://img.shields.io/badge/Download%20on%20App%20Store-blue" alt="Download on App Store" />
   </a>
-
   <a href="https://play.google.com/store/apps/details?id=meditofoundation.medito&pli=1" target="_blank" rel="noreferrer">
     <img src="https://img.shields.io/badge/Download%20on%20Google%20Play-green" alt="Download on Google Play" />
   </a>
 </div>
-
   <img src="https://www.calmsage.com/wp-content/uploads/2022/11/Meditation-App-1024x512.jpg" style="width: 70px;">
 </div>
 
