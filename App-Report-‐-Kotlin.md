@@ -2173,12 +2173,69 @@ Using this interface, developers can update the underlying persistent storage me
 
 ## 1. Network Image Caching
 
-The app implements caching for network images to improve performance and reduce bandwidth.
+The app implements caching for network images (e.g., favicons) to improve performance.
+
+###a) Caching Structure Identification
+The app uses Glide with custom disk caching strategies for favicons and app icons.
+
+###b) Code Snippets
+In places like `AppIconPickerAdapter.kt`, image loading with caching logic:
+
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/global/view/FaviconImageView.kt
+
+```kotlin
+
+package com.duckduckgo.app.global.view
+...
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.bumptech.glide.load.resource.bitmap.RoundedCorners
+...
+
+fun ImageView.loadFavicon(
+    file: File,
+    domain: String,
+    placeholder: String? = null,
+) {
+    runCatching {
+        val defaultDrawable = generateDefaultDrawable(this.context, domain, placeholder)
+        Glide.with(context).clear(this@loadFavicon)
+        Glide.with(context)
+            .load(file)
+            .diskCacheStrategy(DiskCacheStrategy.NONE)
+            .skipMemoryCache(true)
+            .transform(RoundedCorners(10))
+            .placeholder(defaultDrawable)
+            .error(defaultDrawable)
+            .into(this)
+    }.onFailure {
+        Timber.e(it, "Error loading favicon")
+    }
+}
+
+fun ImageView.loadFavicon(
+    bitmap: Bitmap?,
+    domain: String,
+    placeholder: String? = null,
+) {
+    runCatching {
+        val defaultDrawable = generateDefaultDrawable(this.context, domain, placeholder)
+        Glide.with(context).clear(this)
+        Glide.with(context)
+            .load(bitmap)
+            .diskCacheStrategy(DiskCacheStrategy.NONE)
+            .skipMemoryCache(true)
+            .transform(RoundedCorners(10))
+            .placeholder(defaultDrawable)
+            .error(defaultDrawable)
+            .into(this)
+    }.onFailure {
+        Timber.e(it, "Error loading favicon")
+    }
+}...
 
 
-
-
-
+```
 
 
 
