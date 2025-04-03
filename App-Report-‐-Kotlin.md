@@ -2179,7 +2179,7 @@ The app implements caching for network images (e.g., favicons) to improve perfor
 The app uses Glide with custom disk caching strategies for favicons and app icons.
 
 ### b) Code Snippets
-In places like `AppIconPickerAdapter.kt`, image loading with caching logic:
+In `FaviconImageView.kt`, The app implements a unique favicon loading system that prioritizes privacy by avoiding traditional caching layers while maintaining performance through optimized placeholders.:
 
 https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/global/view/FaviconImageView.kt
 
@@ -2234,7 +2234,57 @@ fun ImageView.loadFavicon(
     }
 }...
 
+```
 
+## 2. Settings Management via ViewModel
+
+The app manages complex settings flows and feature toggles through a centralized ViewModel, integrating multiple privacy components and platform capabilities.
+
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/settings/LegacySettingsViewModel.kt
+
+```kotlin
+package com.duckduckgo.app.settings
+...
+import com.duckduckgo.autofill.api.AutofillCapabilityChecker
+import com.duckduckgo.autofill.api.email.EmailManager
+...
+) : ViewModel(), DefaultLifecycleObserver {
+
+    data class ViewState(
+        val showDefaultBrowserSetting: Boolean = false,
+        val isAppDefaultBrowser: Boolean = false,
+        val appTrackingProtectionOnboardingShown: Boolean = false,
+        val appTrackingProtectionEnabled: Boolean = false,
+        val emailAddress: String? = null,
+        val showAutofill: Boolean = false,
+        val showSyncSetting: Boolean = false,
+        val isAutoconsentEnabled: Boolean = false,
+        val isPrivacyProEnabled: Boolean = false,
+        val isDuckPlayerEnabled: Boolean = false,
+    )
+...
+
+    @VisibleForTesting
+    internal fun start() {
+        val defaultBrowserAlready = defaultWebBrowserCapability.isDefaultBrowser()
+
+        viewModelScope.launch {
+            viewState.emit(
+                currentViewState().copy(
+                    isAppDefaultBrowser = defaultBrowserAlready,
+                    showDefaultBrowserSetting = defaultWebBrowserCapability.deviceSupportsDefaultBrowserConfiguration(),
+                    appTrackingProtectionOnboardingShown = appTrackingProtection.isOnboarded(),
+                    appTrackingProtectionEnabled = appTrackingProtection.isRunning(),
+                    emailAddress = emailManager.getEmailAddress(),
+                    showAutofill = autofillCapabilityChecker.canAccessCredentialManagementScreen(),
+                    showSyncSetting = deviceSyncState.isFeatureEnabled(),
+                    isAutoconsentEnabled = autoconsent.isSettingEnabled(),
+                    isPrivacyProEnabled = subscriptions.isEligible(),
+                    isDuckPlayerEnabled = duckPlayer.getDuckPlayerState().let { it == ENABLED || it == DISABLED_WIH_HELP_LINK },
+                ),
+            )
+        }
+    }
 ```
 
 
