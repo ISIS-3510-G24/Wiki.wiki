@@ -2166,6 +2166,22 @@ interface SharedPreferencesProvider {
 ```
 Using this interface, developers can update the underlying persistent storage mechanism in one centralized location without affecting the rest of the application, thereby ensuring that the code remains clean, maintainable and secure.
 
+
+# Part 3 (Third App Report)
+
+# Caching Strategies in DuckDuckGo
+
+## 1. Network Image Caching
+
+The app implements caching for network images to improve performance and reduce bandwidth.
+
+
+
+
+
+
+
+
 ## Repository Link
 
 [DuckDuckGo](https://github.com/duckduckgo/Android)
