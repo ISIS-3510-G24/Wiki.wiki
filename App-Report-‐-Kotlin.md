@@ -2175,10 +2175,10 @@ Using this interface, developers can update the underlying persistent storage me
 
 The app implements caching for network images (e.g., favicons) to improve performance.
 
-###a) Caching Structure Identification
+### a) Caching Structure Identification
 The app uses Glide with custom disk caching strategies for favicons and app icons.
 
-###b) Code Snippets
+### b) Code Snippets
 In places like `AppIconPickerAdapter.kt`, image loading with caching logic:
 
 https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/global/view/FaviconImageView.kt
