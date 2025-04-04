@@ -2339,7 +2339,7 @@ fun ImageView.loadFavicon(
 
 ## 2. Settings Management via ViewModel
 
-The app manages complex settings flows and feature toggles through a centralized ViewModel, integrating multiple privacy components and platform capabilities.
+The app manages complex settings flows and feature toggles through a centralized ViewModel, integrating multiple privacy components and platform capabilities and caches feature toggle states in memory for consistent UI behavior:  
 
 https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/settings/LegacySettingsViewModel.kt
 
@@ -2434,7 +2434,7 @@ private fun loadTds() {
 
 ```
 
-## 4. Application State Caching
+## 4. Browser Lifecycle State Caching  
 
 The app caches browser lifecycle states in memory to optimize resource management and observer notifications.
 
@@ -2518,7 +2518,7 @@ class SettingsActivity : DuckDuckGoActivity() {
 
 ## 6. Bookmarks Database Caching
 
-The app implements hierarchical bookmark storage using SQLite with Room for offline access and instant retrieval.
+The app implements hierarchical bookmark storage using SQLite with Room for offline access and instant retrieval, DAO Example
 
 https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/bookmarks/db/BookmarkEntity.kt
 
@@ -2541,21 +2541,71 @@ data class BookmarkEntity(
 
 The app caches frequent search queries locally to provide instant autocomplete suggestions while preserving privacy.
 
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/autocomplete/api/AutoComplete.kt
+
 ```kotlin
-package com.duckduckgo.app.autocomplete
+package com.duckduckgo.app.autocomplete.api
+...
+import com.duckduckgo.app.autocomplete.api.AutoComplete.AutoCompleteSuggestion
+import com.duckduckgo.app.autocomplete.api.AutoComplete.AutoCompleteSuggestion.AutoCompleteDefaultSuggestion
+import com.duckduckgo.app.autocomplete.api.AutoComplete.AutoCompleteSuggestion.AutoCompleteHistoryRelatedSuggestion
+import com.duckduckgo.app.autocomplete.api.AutoComplete.AutoCompleteSuggestion.AutoCompleteHistoryRelatedSuggestion.AutoCompleteHistorySearchSuggestion
+import com.duckduckgo.app.autocomplete.api.AutoComplete.AutoCompleteSuggestion.AutoCompleteHistoryRelatedSuggestion.AutoCompleteHistorySuggestion
+import com.duckduckgo.app.autocomplete.api.AutoComplete.AutoCompleteSuggestion.AutoCompleteHistoryRelatedSuggestion.AutoCompleteInAppMessageSuggestion
+import com.duckduckgo.app.autocomplete.api.AutoComplete.AutoCompleteSuggestion.AutoCompleteSearchSuggestion
+import com.duckduckgo.app.autocomplete.api.AutoComplete.AutoCompleteSuggestion.AutoCompleteUrlSuggestion
+import com.duckduckgo.app.autocomplete.api.AutoComplete.AutoCompleteSuggestion.AutoCompleteUrlSuggestion.AutoCompleteBookmarkSuggestion
+import com.duckduckgo.app.autocomplete.api.AutoComplete.AutoCompleteSuggestion.AutoCompleteUrlSuggestion.AutoCompleteSwitchToTabSuggestion
+...
+sealed class AutoCompleteSuggestion(open val phrase: String) {
+        data class AutoCompleteSearchSuggestion(
+            override val phrase: String,
+            val isUrl: Boolean,
+            val isAllowedInTopHits: Boolean,
+        ) : AutoCompleteSuggestion(phrase)
 
-import com.duckduckgo.anvil.annotations.ContributesRemoteFeature
-import com.duckduckgo.di.scopes.AppScope
-import com.duckduckgo.feature.toggles.api.Toggle
+        data class AutoCompleteDefaultSuggestion(
+            override val phrase: String,
+        ) : AutoCompleteSuggestion(phrase)
 
-@ContributesRemoteFeature(
-    scope = AppScope::class,
-    featureName = "autocompleteTabs",
-)
-interface AutocompleteTabsFeature {
-    @Toggle.DefaultValue(false)
-    fun self(): Toggle
-}
+        sealed class AutoCompleteUrlSuggestion(
+            phrase: String,
+            open val title: String,
+            open val url: String,
+        ) : AutoCompleteSuggestion(phrase) {
+
+            data class AutoCompleteBookmarkSuggestion(
+                override val phrase: String,
+                override val title: String,
+                override val url: String,
+                val isFavorite: Boolean = false,
+            ) : AutoCompleteUrlSuggestion(phrase, title, url)
+
+            data class AutoCompleteSwitchToTabSuggestion(
+                override val phrase: String,
+                override val title: String,
+                override val url: String,
+                val tabId: String,
+            ) : AutoCompleteUrlSuggestion(phrase, title, url)
+        }
+
+        sealed class AutoCompleteHistoryRelatedSuggestion(phrase: String) : AutoCompleteSuggestion(phrase) {
+            data class AutoCompleteHistorySuggestion(
+                override val phrase: String,
+                val title: String,
+                val url: String,
+                val isAllowedInTopHits: Boolean,
+            ) : AutoCompleteHistoryRelatedSuggestion(phrase)
+
+            data class AutoCompleteHistorySearchSuggestion(
+                override val phrase: String,
+                val isAllowedInTopHits: Boolean,
+            ) : AutoCompleteHistoryRelatedSuggestion(phrase)
+
+            data object AutoCompleteInAppMessageSuggestion : AutoCompleteHistoryRelatedSuggestion("")
+        }
+    }
+}...
 ```
 
 # Memory Management Strategies in DuckDuckGo
