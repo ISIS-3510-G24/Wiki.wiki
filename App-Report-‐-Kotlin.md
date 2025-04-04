@@ -2627,6 +2627,8 @@ SecureStorage Interface Implementation
 
 In  `autofill-impl/src/main/java/com/duckduckgo/autofill/impl/securestorage/SecureStorage.kt `:
 
+https://github.com/duckduckgo/Android/blob/develop/autofill/autofill-impl/src/main/java/com/duckduckgo/autofill/impl/securestorage/SecureStorage.kt
+
 ```kotlin
 package com.duckduckgo.autofill.impl.securestorage
 ...
@@ -2675,6 +2677,106 @@ Secure credential storage with multi-layer encryption
 - Credentials stored as WebsiteLoginCredentialsEntity with encrypted fields
 
 This implementation ensures sensitive autofill data remains protected while providing real-time updates to UI components through Flow observables, maintaining strict thread separation for database operations.
+
+1. Lifecycle-Aware WebView Management in BrowserTabFragment
+DuckDuckGo implementa un sistema de gestión de ciclo de vida avanzado para componentes del navegador con control preciso de recursos.
+
+### a) Memory Mechanism Identification
+
+- WebView lifecycle binding to Fragment
+- Explicit callback cleanup on destruction
+- UI state management based on visibility
+- Nested scroll optimization
+- Swipe refresh coordination
+- Activity recreation for configuration changes
+- Resource release in lifecycle methods
+
+### b) Code Snippets
+
+BrowserTabFragment Implementation
+
+In `app/src/main/java/com/duckduckgo/app/browser/BrowserTabFragment.`
+
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/browser/BrowserTabFragment.kt
+
+
+```kotlin
+package com.duckduckgo.app.browser
+...
+import com.duckduckgo.common.ui.experiments.visual.store.VisualDesignExperimentDataStore
+...
+ override fun onDestroyView() {
+        binding.swipeRefreshContainer.removeCanChildScrollUpCallback()
+        webView?.removeEnableSwipeRefreshCallback()
+        webView?.stopNestedScroll()
+        webView?.stopLoading()
+        browserNavigationBarIntegration.onDestroyView()
+        super.onDestroyView()
+    }..
+ override fun onResume() {
+        super.onResume()
+
+        val hasOmnibarPositionChanged = viewModel.hasOmnibarPositionChanged(omnibar.omnibarPosition)
+        val hasOmnibarTypeChanged = omnibar.omnibarType != visualDesignExperimentDataStore.getOmnibarType()
+        if (hasOmnibarPositionChanged || hasOmnibarTypeChanged) {
+            if (swipingTabsFeature.isEnabled && requireActivity() is BrowserActivity) {
+                (requireActivity() as BrowserActivity).clearTabsAndRecreate()
+            } else {
+                requireActivity().recreate()
+            }
+            return
+        }
+
+        omnibar.setExpanded(true)
+
+        viewModel.onViewResumed()
+
+        // onResume can be called for a hidden/backgrounded fragment, ensure this tab is visible.
+        if (fragmentIsVisible()) {
+            viewModel.onViewVisible()
+        }
+
+        resumeWebView()
+    }
+
+    override fun onPause() {
+        dismissDownloadFragment()
+        super.onPause()
+    }
+
+    override fun onStop() {
+        alertDialog?.dismiss()
+        super.onStop()
+    }
+
+    override fun onDestroyView() {
+        binding.swipeRefreshContainer.removeCanChildScrollUpCallback()
+        webView?.removeEnableSwipeRefreshCallback()
+        webView?.stopNestedScroll()
+        webView?.stopLoading()
+        browserNavigationBarIntegration.onDestroyView()
+        super.onDestroyView()
+    }...
+```
+
+### c) Associated Functionalities
+
+- **Swipe refresh coordination:** Scroll callback removal
+- **WebView cleanup:** Loading termination and nested scroll stoppage
+- **UI state persistence:** Omnibar change management
+- **Activity lifecycle sync:** Controlled activity recreation
+- **Dialog management:** Safe dialog dismissal
+- **Navigation bar integration:** Resource cleanup
+- **Feature flag handling:** Visual experiment coordination
+
+### d) Data Persistence Analysis
+
+- **Persistence Type:** Transient UI component tied to fragment/activity lifecycle
+- **Resource Allocation:** Shared resources: Reusable HTTP client pools via global OkHttp instance
+- Single WebView per tab architecture prevents memory duplication
+- Automatic cache trimming via Android system policies
+
+This implementation ensures precise management of critical browser resources, preventing memory leaks through:
 
 ## Repository Link
 
