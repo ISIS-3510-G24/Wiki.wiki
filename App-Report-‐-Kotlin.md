@@ -815,6 +815,107 @@ The **<code>Vpn.kt</code>** file is a critical part of the DuckDuckGo VPN API. I
 # Part 2 (Second App Report)
 
 ## 4. Architecture
+
+### Architecture Pattern Identified
+
+#### Pattern 1: MVVM
+
+The Model-View-ViewModel (MVVM) pattern establishes a clear separation between an application's core business logic, its presentation layer and the user interface. By isolating the business logic from the UI, developers can address various challenges more effectively, leading to enhanced testability, easier maintenance and better scalability. Additionally, this architectural approach promotes greater code reuse and enables seamless collaboration between development and design teams, as each group can focus on their specialized areas.
+
+![Image](https://ramonesteban78.github.io/images/flow-mvvm-2.png)
+
+Credits: https://ramonesteban78.github.io/es/tutorials/mvvm/xamarin-forms-and-mvvm.html
+
+The **MVVM (Model-View-ViewModel)** pattern can be observed in DuckDuckGo’s Android app through the clear separation between data models, state management and the user interface.
+
+**Model**
+
+In DuckDuckGo’s architecture, the **Model** encapsulates raw data. For example, consider a data class representing a search result:
+
+```kotlin
+data class SearchResult(
+    val id: String,
+    val title: String,
+    val snippet: String,
+    val url: String
+)
+```
+
+The `SearchResult` class is a pure data model, containing only properties and constructors, with no methods to modify state or interact with other components.
+
+Another example is a class that encapsulates the state of privacy protection features:
+
+```kotlin
+data class PrivacyProtectionState(
+    val isEnabled: Boolean,
+    val blockedTrackers: List<String>
+)
+```
+
+These models represent the underlying data without any UI logic, fully adhering to MVVM principles.
+
+**ViewModel**
+
+The ViewModel is responsible for managing business logic and state. It processes data before passing it to the View and does not directly interact with UI elements. Instead, it exposes state updates that the View observes.
+
+For example, a ViewModel managing search functionality might look like this:
+
+```kotlin
+@HiltViewModel
+class SearchViewModel @Inject constructor(
+    private val searchUseCase: SearchUseCase
+) : ViewModel() {
+
+    private val _searchResults = MutableStateFlow<List<SearchResult>>(emptyList())
+    val searchResults: StateFlow<List<SearchResult>> = _searchResults
+
+    fun onSearch(query: String) {
+        viewModelScope.launch {
+            val results = searchUseCase.search(query)
+            _searchResults.value = results
+        }
+    }
+}
+```
+
+- **State Management:** StateFlow is used to manage and update state reactively.
+- **Separation of Concerns:** The ViewModel handles data processing and business logic without containing any UI code.
+- **Encapsulation of Business Logic:** Methods like `onSearch()` transform input and update the observable state, notifying the View accordingly.
+
+**View**
+
+The View is responsible for displaying data and handling user interactions. It listens to the ViewModel and updates its display based on state changes.
+
+For example, a composable screen for displaying search results might be implemented as follows:
+
+```kotlin
+@Composable
+fun SearchScreen(viewModel: SearchViewModel = hiltViewModel()) {
+    val results by viewModel.searchResults.collectAsState()
+
+    Column {
+        Text(text = "Search Results", style = MaterialTheme.typography.titleMedium)
+        results.forEach { result ->
+            Text(text = result.title, style = MaterialTheme.typography.bodyLarge)
+            Text(text = result.snippet, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+```
+
+- **UI Reactivity:** The UI uses `collectAsState()` to reactively update when the state in the ViewModel changes.
+- **Separation from Business Logic:** The View does not modify state; it simply displays the data provided by the ViewModel.
+- **Declarative UI:** The user interface updates dynamically based on the current state held in the ViewModel.
+
+**Conclusion:**
+
+This implementation demonstrates a clear MVVM structure in the DuckDuckGo Android app, where:
+
+- **ViewModels** manage state logic and handle business operations.
+- **Views** update based on state changes without directly modifying the underlying data.
+- The use of **StateFlow**, coroutines and Jetpack Compose ensures reactivity and a clear separation of concerns, making the application more scalable, testable and maintainable.
+
+
 ### Design Patterns Identified
 #### Pattern 1: State Pattern
 
