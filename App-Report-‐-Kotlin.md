@@ -2284,10 +2284,71 @@ import com.duckduckgo.autofill.api.email.EmailManager
                 ),
             )
         }
-    }
+    }...
 ```
 
+## 3. Tracker List Caching
 
+Description: The app caches tracker protection lists locally using SQLite to enable real-time privacy filtering without network dependency.
+
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/trackerdetection/TrackerDataLoader.kt
+
+```kotlin
+package com.duckduckgo.app.trackerdetection
+...
+import com.duckduckgo.app.trackerdetection.db.TdsTrackerDao
+..
+private fun loadTds() {
+        val count = tdsTrackerDao.count()
+        if (count == 0) {
+            updateTdsFromFile()
+        }
+        loadTrackers()
+    }
+
+    private fun updateTdsFromFile() {
+        Timber.d("Updating tds from file")
+        runCatching {
+            val adapter = moshi.adapter(TdsJson::class.java)
+            val inputStream = context.resources.openRawResource(R.raw.tds).source()
+
+            val tdsJson = adapter.fromJson(inputStream.buffer())
+            tdsJson?.let {
+                persistTds(DEFAULT_ETAG, it)
+            }
+        }
+    }
+    fun persistTds(
+        eTag: String,
+        tdsJson: TdsJson,
+    ) {
+        appDatabase.runInTransaction {
+            tdsMetadataDao.tdsDownloadSuccessful(TdsMetadata(eTag = eTag))
+            tdsEntityDao.updateAll(tdsJson.jsonToEntities())
+            tdsDomainEntityDao.updateAll(tdsJson.jsonToDomainEntities())
+            tdsTrackerDao.updateAll(tdsJson.jsonToTrackers().values)
+            tdsCnameEntityDao.updateAll(tdsJson.jsonToCnameEntities())
+        }
+    }...
+
+```
+
+## 4. 
+
+
+
+
+## 5. 
+
+
+
+
+## 6. 
+
+
+
+
+## 7. 
 
 ## Repository Link
 
