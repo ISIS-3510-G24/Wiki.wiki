@@ -2678,8 +2678,9 @@ Secure credential storage with multi-layer encryption
 
 This implementation ensures sensitive autofill data remains protected while providing real-time updates to UI components through Flow observables, maintaining strict thread separation for database operations.
 
-1. Lifecycle-Aware WebView Management in BrowserTabFragment
-DuckDuckGo implementa un sistema de gestión de ciclo de vida avanzado para componentes del navegador con control preciso de recursos.
+## 2. Lifecycle-Aware WebView Management in BrowserTabFragment
+
+DuckDuckGo implements an advanced lifecycle management system for browser components with precise resource control.
 
 ### a) Memory Mechanism Identification
 
