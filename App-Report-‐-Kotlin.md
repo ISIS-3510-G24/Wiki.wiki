@@ -2289,7 +2289,7 @@ import com.duckduckgo.autofill.api.email.EmailManager
 
 ## 3. Tracker List Caching
 
-Description: The app caches tracker protection lists locally using SQLite to enable real-time privacy filtering without network dependency.
+The app caches tracker protection lists locally using SQLite to enable real-time privacy filtering without network dependency.
 
 https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/trackerdetection/TrackerDataLoader.kt
 
@@ -2333,9 +2333,49 @@ private fun loadTds() {
 
 ```
 
-## 4. 
+## 4. Application State Caching
 
+The app caches browser lifecycle states in memory to optimize resource management and observer notifications.
 
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/browser/state/BrowserApplicationStateInfo.kt
+
+```kotlin
+package com.duckduckgo.app.browser.state
+...
+import android.app.Activity
+...
+@ContributesMultibinding(AppScope::class)
+@SingleInstanceIn(AppScope::class)
+class BrowserApplicationStateInfo @Inject constructor(
+    private val observers: DaggerSet<BrowserLifecycleObserver>,
+) : ActivityLifecycleCallbacks {
+    private var created = 0
+    private var started = 0
+    private var resumed = 0
+
+    private var isFreshLaunch: Boolean = false
+    private var overrideIsFreshLaunch: Boolean = false
+
+    override fun onActivityCreated(
+        activity: Activity,
+        savedInstanceState: Bundle?,
+    ) {
+        if (created++ == 0 && !overrideIsFreshLaunch) isFreshLaunch = true
+    }
+
+    override fun onActivityStarted(activity: Activity) {
+        if (started++ == 0) {
+            observers.forEach { it.onOpen(isFreshLaunch) }
+            isFreshLaunch = false
+        }
+    }
+
+    override fun onActivityResumed(activity: Activity) {
+        (++resumed)
+        observers.forEach { it.onForeground() }
+    }...
+
+```
 
 
 ## 5. 
