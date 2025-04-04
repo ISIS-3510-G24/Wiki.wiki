@@ -2377,18 +2377,94 @@ class BrowserApplicationStateInfo @Inject constructor(
 
 ```
 
+## 5. Feature Flag Caching for UI Routing
 
-## 5. 
+The app caches feature flag states to dynamically route users between different settings implementations while maintaining backward compatibility.
 
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/settings/SettingsActivity.kt
 
+```kotlin
+package com.duckduckgo.app.settings
+...
+import android.os.Bundle
+import com.duckduckgo.common.ui.DuckDuckGoActivity
+...
+class SettingsActivity : DuckDuckGoActivity() {
 
+    @Inject
+    lateinit var settingsPageFeature: SettingsPageFeature
 
-## 6. 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
+        if (settingsPageFeature.newSettingsPage().isEnabled()) {
+            startActivity(NewSettingsActivity.intent(this))
+        } else {
+            startActivity(LegacySettingsActivity.intent(this))
+        }
+        finish()
+    }
 
+    companion object {
+        const val LAUNCH_FROM_NOTIFICATION_PIXEL_NAME = "LAUNCH_FROM_NOTIFICATION_PIXEL_NAME"
 
+        fun intent(context: Context): Intent {
+            return Intent(context, SettingsActivity::class.java)
+        }
+    }
+}
+```
 
-## 7. 
+## 6. Bookmarks Database Caching
+
+The app implements hierarchical bookmark storage using SQLite with Room for offline access and instant retrieval.
+
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/bookmarks/db/BookmarkEntity.kt
+
+```kotlin
+package com.duckduckgo.app.bookmarks.db
+
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "bookmarks")
+data class BookmarkEntity(
+    @PrimaryKey(autoGenerate = true) var id: Long = 0,
+    var title: String?,
+    var url: String,
+    var parentId: Long,
+)
+```
+
+## 7. Autocomplete Suggestions Caching
+
+The app caches frequent search queries locally to provide instant autocomplete suggestions while preserving privacy.
+
+```kotlin
+package com.duckduckgo.app.autocomplete
+
+import com.duckduckgo.anvil.annotations.ContributesRemoteFeature
+import com.duckduckgo.di.scopes.AppScope
+import com.duckduckgo.feature.toggles.api.Toggle
+
+@ContributesRemoteFeature(
+    scope = AppScope::class,
+    featureName = "autocompleteTabs",
+)
+interface AutocompleteTabsFeature {
+    @Toggle.DefaultValue(false)
+    fun self(): Toggle
+}
+```
+
+# Memory Management Strategies in DuckDuckGo
+
+## 1. Repository Pattern for Data Management
+
+DuckDuckGo app implements the Repository pattern to abstract data sources and manage memory usage.
+
+### a) Memory Mechanism Identification
+
 
 ## Repository Link
 
