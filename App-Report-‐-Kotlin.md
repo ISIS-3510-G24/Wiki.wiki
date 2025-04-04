@@ -2612,10 +2612,69 @@ sealed class AutoCompleteSuggestion(open val phrase: String) {
 
 ## 1. Repository Pattern for Data Management
 
-DuckDuckGo app implements the Repository pattern to abstract data sources and manage memory usage.
+DuckDuckGo implements a secure storage system combining repository pattern with multi-layer encryption for credential management.
 
 ### a) Memory Mechanism Identification
 
+- Repository abstraction over encrypted database operations
+- Layered encryption (L1/L2) for different sensitivity levels
+- Coroutine-based asynchronous operations
+- Flow-based observable data stream
+
+### b) Code Snippets
+
+SecureStorage Interface Implementation
+
+In  `autofill-impl/src/main/java/com/duckduckgo/autofill/impl/securestorage/SecureStorage.kt `:
+
+```kotlin
+package com.duckduckgo.autofill.impl.securestorage
+...
+import com.duckduckgo.securestorage.store.db.WebsiteLoginCredentialsEntity
+...
+@ContributesBinding(AppScope::class)
+@SingleInstanceIn(AppScope::class)
+class RealSecureStorage @Inject constructor(
+    private val secureStorageRepositoryFactory: SecureStorageRepository.Factory,
+    private val dispatchers: DispatcherProvider,
+    private val l2DataTransformer: L2DataTransformer,
+    @AppCoroutineScope private val appCoroutineScope: CoroutineScope,
+) : SecureStorage {
+
+    private val secureStorageRepository: Deferred<SecureStorageRepository?> = appCoroutineScope.async(start = CoroutineStart.LAZY) {
+        secureStorageRepositoryFactory.get()
+    }
+...
+    private fun encryptData(data: String?): EncryptedString? = data?.let { l2DataTransformer.encrypt(it) }
+
+    private fun decryptData(data: String?, iv: String?): String? {
+        return data?.let { _data ->
+            iv?.let { _iv ->
+                l2DataTransformer.decrypt(_data, _iv)
+            }
+        }
+    }
+```
+
+### c) Associated Functionalities
+Secure credential storage with multi-layer encryption
+
+- Never-save list management for domains
+- Observable credential streams using Flow
+- Coroutine-based async operations
+- Transactional database operations
+- Cross-thread safety using Dispatchers.IO
+- Lazy initialization of secure components
+
+### d) Data Persistence Analysis
+
+- **Persistence Type**: Permanent encrypted storage with immediate write-through
+- **Storage Location**: Encrypted SQLite database via SecureStorageRepository
+- L1 Encryption: Basic protection for non-sensitive metadata
+- L2 Encryption: Strong encryption for passwords/notes
+- Credentials stored as WebsiteLoginCredentialsEntity with encrypted fields
+
+This implementation ensures sensitive autofill data remains protected while providing real-time updates to UI components through Flow observables, maintaining strict thread separation for database operations.
 
 ## Repository Link
 
