@@ -2665,8 +2665,6 @@ Secure credential storage with multi-layer encryption
 - Observable credential streams using Flow
 - Coroutine-based async operations
 - Transactional database operations
-- Cross-thread safety using Dispatchers.IO
-- Lazy initialization of secure components
 
 ### d) Data Persistence Analysis
 
@@ -2766,9 +2764,6 @@ import com.duckduckgo.common.ui.experiments.visual.store.VisualDesignExperimentD
 - **WebView cleanup:** Loading termination and nested scroll stoppage
 - **UI state persistence:** Omnibar change management
 - **Activity lifecycle sync:** Controlled activity recreation
-- **Dialog management:** Safe dialog dismissal
-- **Navigation bar integration:** Resource cleanup
-- **Feature flag handling:** Visual experiment coordination
 
 ### d) Data Persistence Analysis
 
@@ -2779,38 +2774,78 @@ import com.duckduckgo.common.ui.experiments.visual.store.VisualDesignExperimentD
 
 This implementation ensures precise management of critical browser resources, preventing memory leaks
 
-## 3. 
+## 3. Centralized Activity Resource Management
+
+DuckDuckGo implements a holistic resource management system at the activity level to optimize memory usage across browser components.
 
 ### a) Memory Mechanism Identification
 
-- 
-- 
-- 
--
+- Fragment backstack pruning for tab state control
+- Glide cache management with memory-tiered clearing
+- Lifecycle-bound WebView pools
+- Intent redirection via `onNewIntent` for instance reuse
 
 ### b) Code Snippets
 
-In `app/`
+BrowserActivity Implementation
+
+In `app/src/main/java/com/duckduckgo/app/browser/BrowserActivity.kt`
 
 https://github.com/duckduckgo/Android/blob/develop/app/
 
 ```kotlin
+package com.duckduckgo.app.browser
+...
+import com.duckduckgo.app.fire.DataClearerForegroundAppRestartPixel
+...
+override fun onCreate(savedInstanceState: Bundle?) {
+        super.daggerInject()
+        intent?.sanitize()
+        Timber.i("onCreate called. freshAppLaunch: ${dataClearer.isFreshAppLaunch}, savedInstanceState: $savedInstanceState")
+        dataClearerForegroundAppRestartPixel.registerIntent(intent)
+        renderer = BrowserStateRenderer()
+        val newInstanceState = if (dataClearer.isFreshAppLaunch) null else savedInstanceState
+        instanceStateBundles = CombinedInstanceState(originalInstanceState = savedInstanceState, newInstanceState = newInstanceState)
 
+        super.onCreate(savedInstanceState = newInstanceState, daggerInject = false)
+
+        bindMockupToolbars()
+
+        setContentView(binding.root)
+
+        initializeTabs()
+...
+override fun onNewIntent(intent: Intent?) {
+        super.onNewIntent(intent)
+        Timber.i("onNewIntent: $intent")
+
+        intent?.sanitize()
+
+        dataClearerForegroundAppRestartPixel.registerIntent(intent)
+
+        if (dataClearer.dataClearerState.value == ApplicationClearDataState.FINISHED) {
+            Timber.i("Automatic data clearer has finished, so processing intent now")
+            launchNewSearchOrQuery(intent)
+        } else {
+            Timber.i("Automatic data clearer not yet finished, so deferring processing of intent")
+            lastIntent = intent
+        }
+    }...
 ```
 
 ### c) Associated Functionalities
 
-- 
-- 
-- 
--
+- Tab state preservation
+- Deep link processing
+- Memory pressure response
+- Lifecycle coordination
 
 ### d) Data Persistence Analysis
 
-- 
-- 
-- 
--
+- **Persistence Type:** Hybrid: Transient UI state
+- **Storage Location:** Disk: Glide cache (LRU-managed)
+- Security with isolated WebView storage per tab
+- Recovery automatic state saving for rotations
 
 ## 4. 
 
