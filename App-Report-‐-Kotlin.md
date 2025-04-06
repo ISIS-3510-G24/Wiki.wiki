@@ -3116,6 +3116,204 @@ class NotificationRegistrar @Inject constructor(
 - Priority channeling
 - Retention in active notifications
 
+# Threading and Concurrency Strategies in DuckDuckGo App
+
+## 1. 
+
+The app 
+
+### a) Strategy Identification
+The app 
+
+### b) Code Snippets
+
+**Example 1: **
+
+In `app/src/main/java/com/duckduckgo/app` info:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+
+```kotlin
+
+```
+
+Text
+
+### c) Associated Functionalities
+- 
+- 
+- 
+- 
+- 
+
+## 2. 
+
+The app 
+
+### a) Strategy Identification
+The app 
+
+### b) Code Snippets
+
+**Example 1: **
+
+In `app/src/main/java/com/duckduckgo/app` info:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+
+```kotlin
+
+```
+
+Text
+
+### c) Associated Functionalities
+- 
+- 
+- 
+- 
+- 
+
+## 3. 
+
+The app 
+
+### a) Strategy Identification
+The app 
+
+### b) Code Snippets
+
+**Example 1: **
+
+In `app/src/main/java/com/duckduckgo/app` info:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+
+```kotlin
+
+```
+
+Text
+
+### c) Associated Functionalities
+- 
+- 
+- 
+- 
+- 
+
+## 4. 
+
+The app 
+
+### a) Strategy Identification
+The app 
+
+### b) Code Snippets
+
+**Example 1: **
+
+In `app/src/main/java/com/duckduckgo/app` info:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+
+```kotlin
+
+```
+
+Text
+
+### c) Associated Functionalities
+- 
+- 
+- 
+- 
+- 
+
+## 5. 
+
+The app 
+
+### a) Strategy Identification
+The app 
+
+### b) Code Snippets
+
+**Example 1: **
+
+In `app/src/main/java/com/duckduckgo/app` info:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+
+```kotlin
+
+```
+
+Text
+
+### c) Associated Functionalities
+- 
+- 
+- 
+- 
+- 
+
+## 6. 
+
+The app 
+
+### a) Strategy Identification
+The app 
+
+### b) Code Snippets
+
+**Example 1: **
+
+In `app/src/main/java/com/duckduckgo/app` info:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+
+```kotlin
+
+```
+
+Text
+
+### c) Associated Functionalities
+- 
+- 
+- 
+- 
+- 
+
+## 7. 
+
+The app 
+
+### a) Strategy Identification
+The app 
+
+### b) Code Snippets
+
+**Example 1: **
+
+In `app/src/main/java/com/duckduckgo/app` info:
+
+https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+
+```kotlin
+
+```
+
+Text
+
+### c) Associated Functionalities
+- 
+- 
+- 
+- 
+- 
+
 ## Repository Link
 
 [DuckDuckGo](https://github.com/duckduckgo/Android)
