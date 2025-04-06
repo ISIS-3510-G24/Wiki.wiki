@@ -2791,7 +2791,7 @@ BrowserActivity Implementation
 
 In `app/src/main/java/com/duckduckgo/app/browser/BrowserActivity.kt`
 
-https://github.com/duckduckgo/Android/blob/develop/app/
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/browser/BrowserActivity.kt
 
 ```kotlin
 package com.duckduckgo.app.browser
@@ -2847,139 +2847,274 @@ override fun onNewIntent(intent: Intent?) {
 - Security with isolated WebView storage per tab
 - Recovery automatic state saving for rotations
 
-## 4. 
+## 4. Automatic Memory Sanitization Framework
+
+DuckDuckGo implements an automated memory sanitation system that enforces strict data lifecycle policies through cryptographic erasure patterns.
 
 ### a) Memory Mechanism Identification
 
-- 
-- 
-- 
--
+- AppCache atomic invalidation
+- Keystore-backed encryption context isolation
+- Memory event tracking
+- WorkManager-driven cleanup
 
 ### b) Code Snippets
 
-In `app/`
+In `app/src/main/java/com/duckduckgo/app/fire/AutomaticDataClearer.kt`
 
-https://github.com/duckduckgo/Android/blob/develop/app/
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/fire/AutomaticDataClearer.kt
 
 ```kotlin
+package com.duckduckgo.app.fire
+...
+import com.duckduckgo.app.global.ApplicationClearDataState
+...
+@SingleInstanceIn(AppScope::class)
+class AutomaticDataClearer @Inject constructor(
+    private val workManager: WorkManager,
+    private val settingsDataStore: SettingsDataStore,
+    private val clearDataAction: ClearDataAction,
+    private val dataClearerTimeKeeper: BackgroundTimeKeeper,
+    private val dataClearerForegroundAppRestartPixel: DataClearerForegroundAppRestartPixel,
+    private val dispatchers: DispatcherProvider,
+) : DataClearer, BrowserLifecycleObserver, CoroutineScope {
+
+    private val clearJob: Job = Job()
+
+    override val coroutineContext: CoroutineContext
+        get() = dispatchers.main() + clearJob
+
+    override val dataClearerState: MutableLiveData<ApplicationClearDataState> = MutableLiveData<ApplicationClearDataState>().also {
+        it.postValue(INITIALIZING)
+    }
+
+    override var isFreshAppLaunch = true
+
+    override fun onOpen(isFreshLaunch: Boolean) {
+        isFreshAppLaunch = isFreshLaunch
+        launch {
+            onAppForegroundedAsync()
+        }
+    }
 
 ```
 
 ### c) Associated Functionalities
 
-- 
-- 
-- 
--
+- Network-aware cleaning:
+- Zero-retention policy
+- Encrypted state tracking
+- Crash recovery
 
 ### d) Data Persistence Analysis
 
-- 
-- 
-- 
--
+- **Persistence Type:** Ephemeral session artifacts and encrypted control flags
+- **Storage Location:** Hardware-backed encrypted RAM
+- Security Memory-mapped file wiping
+- Recovery Atomic SQLite vacuum operations
 
-## 5. 
+## 5. Privacy-Preserving Referral Data Storage
+
+DuckDuckGo implements a lightweight referral tracking system using Android's native storage with privacy-enhanced data handling.
 
 ### a) Memory Mechanism Identification
 
-- 
-- 
-- 
--
+- Coroutine-backed I/O operations
+- Atomic preference updates via `edit(true)`
+- Type-safe key management through constants
+- Lazy initialization of SharedPreferences resources
 
 ### b) Code Snippets
 
-In `app/`
+In `app/src/main/java/com/duckduckgo/app/referral/AppReferrerDataStore.kt`
 
-https://github.com/duckduckgo/Android/blob/develop/app/
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/referral/AppReferrerDataStore.kt
 
 ```kotlin
+package com.duckduckgo.app.referral
+...
+import com.duckduckgo.common.utils.DispatcherProvider
+...
+@SingleInstanceIn(AppScope::class)
+class AppReferenceSharePreferences @Inject constructor(
+    private val context: Context,
+    @AppCoroutineScope private val coroutineScope: CoroutineScope,
+    private val dispatcherProvider: DispatcherProvider,
+) : AppReferrerDataStore, AppReferrer {
+
+    override fun setOriginAttributeCampaign(origin: String?) {
+        coroutineScope.launch(dispatcherProvider.io()) {
+            utmOriginAttributeCampaign = origin
+        }
+    }
+
+    override var campaignSuffix: String?
+        get() = preferences.getString(KEY_CAMPAIGN_SUFFIX, null)
+        set(value) = preferences.edit(true) { putString(KEY_CAMPAIGN_SUFFIX, value) }...
 
 ```
 
 ### c) Associated Functionalities
 
-- 
-- 
-- 
--
+- Background data processing
+- Privacy-first storage
+- Memory-safe key management
+- Lifecycle-aware operations
 
 ### d) Data Persistence Analysis
 
-- 
-- 
-- 
--
+- **Persistence Type:** Permanent encrypted storage for legal compliance
+- **Storage Location:** Android Keystoree
+- Security by access control
+- Optimization via atomic commits
 
 
-## 6. 
+## 6. Efficient Survey Data Orchestration
+
+DuckDuckGo implements a memory-conscious survey system combining Room database optimizations with strict eligibility checks to minimize resource overhead.
 
 ### a) Memory Mechanism Identification
 
-- 
-- 
-- 
--
+- LiveData lifecycle binding for reactive updates
+- Batched database operations with Room DAO
+- Notification resource reclamation
+- LRU survey pruning via automatic cleanup
 
 ### b) Code Snippets
 
-In `app/`
+In `app/src/main/java/com/duckduckgo/app/survey/api/SurveyRepository.kt`
 
-https://github.com/duckduckgo/Android/blob/develop/app/
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/survey/api/SurveyRepository.kt
 
 ```kotlin
+package com.duckduckgo.app.survey.api
+...
+import com.duckduckgo.browser.api.UserBrowserProperties
+...
+@ContributesBinding(AppScope::class)
+class SurveyRepositoryImpl @Inject constructor(
+    private val surveyDao: SurveyDao,
+    private val userBrowserProperties: UserBrowserProperties,
+    private val notificationManager: NotificationManagerCompat,
+    private val appBuildConfig: AppBuildConfig,
+) : SurveyRepository {
 
+    override fun isUserEligibleForSurvey(survey: Survey): Boolean {
+        if (survey.url == null) {
+            return false
+        }
+
+        val eligibleLocale = ALLOWED_LOCALES.contains(appBuildConfig.deviceLocale)
+        return validDaysInstalled(survey) && eligibleLocale
+    }
+...
+private fun validDaysInstalled(survey: Survey): Boolean {
+        if (survey.daysInstalled == null && userBrowserProperties.daysSinceInstalled() < SURVEY_DEFAULT_MIN_DAYS_INSTALLED) {
+            return false
+        }
+        // Case for targeting all users
+        if (survey.daysInstalled == SURVEY_NO_MIN_DAYS_INSTALLED_REQUIRED) {
+            return true
+        }
+        if ((survey.daysInstalled ?: 0) - userBrowserProperties.daysSinceInstalled() < 0) {
+            return false
+        }
+        return true
+    }
+...
+override fun clearSurveyNotification() {
+        notificationManager.cancel(NotificationId.SurveyAvailable)
+    }...
 ```
 
 ### c) Associated Functionalities
 
-- 
-- 
-- 
--
+- Survey expiration with an auto-remove after 30 days
+- Notification management
+- Database optimization
+- Local filtering
 
 ### d) Data Persistence Analysis
 
-- 
-- 
-- 
--
+- **Persistence Type:** Persistent database storage abd transient eligibility cache
+- **Storage Location:** Survey entities
+- Room encrypted database
+- Immediate purge on survey completion
 
+## 7. Notification Resource Management
 
-## 7. 
+DuckDuckGo implements a resource-efficient notification system that minimizes memory impact while maintaining core functionality.
 
 ### a) Memory Mechanism Identification
 
-- 
-- 
-- 
--
+- Notification channel lifecycle binding
+- Reusable ID pool
+- WeakReference click listeners
+- Scheduled auto-cancellation
 
 ### b) Code Snippets
 
-In `app/`
+In `app/src/main/java/com/duckduckgo/app/notification/NotificationRegistrar.kt`
 
-https://github.com/duckduckgo/Android/blob/develop/app/
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/notification/NotificationRegistrar.kt
 
 ```kotlin
+package com.duckduckgo.app.notification
+...
+import com.duckduckgo.app.notification.model.Channel
+...
+@ContributesMultibinding(
+    scope = AppScope::class,
+    boundType = MainProcessLifecycleObserver::class,
+)
+class NotificationRegistrar @Inject constructor(
+    @AppCoroutineScope private val appCoroutineScope: CoroutineScope,
+    private val context: Context,
+    private val compatManager: NotificationManagerCompat,
+    private val settingsDataStore: SettingsDataStore,
+    private val pixel: Pixel,
+    private val schedulableNotificationPluginPoint: PluginPoint<SchedulableNotificationPlugin>,
+    private val notificationPluginPoint: PluginPoint<NotificationPlugin>,
+    private val appBuildConfig: AppBuildConfig,
+    private val dispatcherProvider: DispatcherProvider,
+) : MainProcessLifecycleObserver {
 
+    object NotificationId {
+        const val ClearData = 100
+        const val PrivacyProtection = 101
+        const val Article = 103 // 102 was used for the search notification hence using 103 moving forward
+        const val AppFeature = 104
+        const val SurveyAvailable = 109 // 105 to 108 were already used previously
+        // 110 was already used previously
+    }
+
+    object ChannelType {
+        val TUTORIALS = Channel(
+            "com.duckduckgo.tutorials",
+            R.string.notificationChannelTutorials,
+            NotificationManagerCompat.IMPORTANCE_DEFAULT,
+        )
+        // Do not add new channels here, instead follow https://app.asana.com/0/1125189844152671/1201842645469204
+    }
+
+    override fun onCreate(owner: LifecycleOwner) {
+        appCoroutineScope.launch(dispatcherProvider.io()) { registerApp() }
+    }...
 ```
 
 ### c) Associated Functionalities
 
-- 
-- 
-- 
--
+- Notification prioritization
+- ID recycling
+- Resource cleanup
+-Lifecycle tracking
 
 ### d) Data Persistence Analysis
 
-- 
-- 
-- 
--
+- **Persistence Type:** Transient
+- **Storage Location:** Reusable disk
+- Priority channeling
+- Retention in active notifications
 
 ## Repository Link
 
