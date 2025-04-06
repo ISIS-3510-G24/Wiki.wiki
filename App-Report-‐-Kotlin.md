@@ -3118,33 +3118,43 @@ class NotificationRegistrar @Inject constructor(
 
 # Threading and Concurrency Strategies in DuckDuckGo App
 
-## 1. 
+## 1. Lifecycle-Aware Background Loading
 
-The app 
+The app manages asynchronous favicon loading in RecyclerView items using coroutines tied to UI lifecycle.
 
 ### a) Strategy Identification
-The app 
+The app leverages `lifecycleScope` with coroutines to handle I/O-bound favicon loading while maintaining UI responsiveness and automatic task cancellation when the view is destroyed.
 
 ### b) Code Snippets
 
-**Example 1: **
+**Example 1: ** Favicon Loading in RecyclerView
 
-In `app/src/main/java/com/duckduckgo/app` info:
+In `app/src/main/java/com/duckduckgo/app/privacy/ui/WebsitesAdapter.kt` info:
 
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/privacy/ui/WebsitesAdapter.kt
 
 ```kotlin
-
+package com.duckduckgo.app.privacy.ui
+...
+import androidx.lifecycle.lifecycleScope
+...
+ private fun loadFavicon(
+            url: String,
+            leadingIcon: ImageView,
+        ) {
+            lifecycleOwner.lifecycleScope.launch {
+                faviconManager.loadToViewFromLocalWithPlaceholder(url = url, view = leadingIcon)
+            }
+        }
 ```
 
-Text
+This implementes a link execution to the component's lifecycle and has access to local storage
 
 ### c) Associated Functionalities
-- 
-- 
-- 
-- 
-- 
+- Asynchronous favicon fetching for list items
+- Non-blocking UI during I/O operatio
+- Automatic cancellation when fragment/activity stops
+- Lifecycle-aware resource management
 
 ## 2. 
 
