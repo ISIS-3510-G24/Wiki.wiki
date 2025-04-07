@@ -3148,7 +3148,7 @@ import androidx.lifecycle.lifecycleScope
         }
 ```
 
-This implementes a link execution to the component's lifecycle and has access to local storage
+This implements a lifecycle aware system for asynchronous favicon loading, ensuring background execution of storage operations
 
 ### c) Associated Functionalities
 - Asynchronous favicon fetching for list items
@@ -3156,61 +3156,118 @@ This implementes a link execution to the component's lifecycle and has access to
 - Automatic cancellation when fragment/activity stops
 - Lifecycle-aware resource management
 
-## 2. 
+## 2. Synchronous Feature Flag Resolution with Coroutine Bridging
 
-The app 
+The app handles feature flag evaluation for tracker blocklist requests using coroutine bridging in network interceptors.
 
 ### a) Strategy Identification
-The app 
+The app implements blocking coroutine execution via `runBlocking` for suspend functions
 
 ### b) Code Snippets
 
-**Example 1: **
+**Example 2: ** locklist Experiment Resolution
 
-In `app/src/main/java/com/duckduckgo/app` info:
+In `app/src/main/java/com/duckduckgo/app/trackerdetection/blocklist/BlockListInterceptorApiPlugin.kt`:
 
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/trackerdetection/blocklist/BlockListInterceptorApiPlugin.kt
 
 ```kotlin
+package com.duckduckgo.app.trackerdetection.blocklist
+...
+import kotlinx.coroutines.runBlocking
+...
+override fun intercept(chain: Chain): Response {
+        val request = chain.request().newBuilder()
 
+        val tdsRequired = chain.request().tag(Invocation::class.java)
+            ?.method()
+            ?.isAnnotationPresent(TdsRequired::class.java) == true
+
+        return if (tdsRequired) {
+            val activeExperiment = runBlocking {
+                inventory.activeTdsFlag()
+            }
+
+            activeExperiment?.let {
+                val config = activeExperiment.getSettings()?.let {
+                    runCatching {
+                        jsonAdapter.fromJson(it)
+                    }.getOrDefault(emptyMap())
+                } ?: emptyMap()
+                val path = when {
+                    activeExperiment.isEnabled(TREATMENT) -> config["treatmentUrl"]
+                    activeExperiment.isEnabled(CONTROL) -> config["controlUrl"]
+                    else -> config["nextUrl"]
+                } ?: return chain.proceed(request.build())
+                chain.proceed(request.url("$TDS_BASE_URL$path").build()).also { response ->
+                    if (!response.isSuccessful) {
+                        pixel.fire(BLOCKLIST_TDS_FAILURE, mapOf("code" to response.code.toString()))
+                    }
+                }
+            } ?: chain.proceed(request.build())
+        } else {
+            chain.proceed(request.build())
+        }
+    }...
 ```
 
-Text
+This implements synchronous feature flag resolution for critical privacy configurations, ensuring blocklist version selection completes before network request execution
 
 ### c) Associated Functionalities
-- 
-- 
-- 
-- 
-- 
 
-## 3. 
+- Atomic feature flag evaluation per request
+- Immediate blocklist path resolution
+- Failure tracking for blocklist updates
+- Thread-safe experiment configuration access
 
-The app 
+## 3. Deferred Pixel Reporting with WorkManager
+
+The app handles batched analytics event delivery using Android WorkManager's periodic tasks with coroutine integration.
 
 ### a) Strategy Identification
-The app 
+The app implements Periodic background execution with backpressure management via persistent storage
 
 ### b) Code Snippets
 
-**Example 1: **
+**Example 3: ** Batched Pixel Delivery
 
-In `app/src/main/java/com/duckduckgo/app` info:
+In `app/src/main/java/com/duckduckgo/app/pixels/EnqueuedPixelWorker.kt`:
 
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/pixels/EnqueuedPixelWorker.kt
 
 ```kotlin
+package com.duckduckgo.app.pixels
+...
+import com.duckduckgo.app.statistics.pixels.Pixel
+...
+@ContributesWorker(AppScope::class)
+class RealEnqueuedPixelWorker(
+    val context: Context,
+    parameters: WorkerParameters,
+) : CoroutineWorker(context, parameters) {
+    @Inject
+    lateinit var pixel: Pixel
 
+    @Inject
+    lateinit var enqueuedPixelWorker: EnqueuedPixelWorker
+
+    override suspend fun doWork(): Result {
+        Timber.v("Sending enqueued pixels")
+
+        enqueuedPixelWorker.submitUnsentFirePixels()
+
+        return Result.success()
+    }
+}
 ```
-
-Text
+This implements a resilient analytics delivery system that survives app restart with pixels and respecting each device constraints
 
 ### c) Associated Functionalities
-- 
-- 
-- 
-- 
-- 
+
+- Guaranteed event delivery
+- Battery-efficient scheduling
+- Automatic retry mechanism
+- Persistent event storage
 
 ## 4. 
 
