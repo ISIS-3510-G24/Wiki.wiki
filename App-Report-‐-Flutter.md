@@ -1697,6 +1697,25 @@ In this snippet, `ref.watch(statsProvider).valueOrNull` allows the app to contin
 
 # Part 3 (Third App Report)
 
+# Good eventual connectivity (ECn) strategies 
+
+## 1. Voice Selection While Offline
+
+The Medito app allows users to change the narrator’s voice (e.g., from Sarah to William) even when there is no internet connection. This change is stored locally on the device, and once connectivity is restored, the selected voice persists and is correctly applied. This behavior reflects a good implementation of Eventual Connectivity (ECn), as it allows users to interact with the app without interruption, error messages, or loss of preferences. The system respects the user’s intent and synchronizes changes automatically once the network becomes available again. This strategy prevents user frustration and ensures a smooth, consistent experience across connectivity scenarios
+
+[insertaré video luego)
+
+## 2. Playback of Downloaded Content While Offline
+
+When the user loses internet connectivity, the app immediately displays a persistent message across all sections: "No connection. Go to downloads." This message appears as soon as the connection is lost, regardless of where the user is in the app. It informs the user about the connectivity issue and suggests accessing the “Downloads” section, where they can play previously downloaded audio files without the need for an internet connection. This approach demonstrates a thoughtful Eventual Connectivity (ECn) strategy. By clearly and promptly notifying users of the connection loss and suggesting an alternative (offline) way to continue using the app, it ensures that the user experience remains functional and uninterrupted. This design is a proactive way to handle connectivity issues, maintaining app functionality and offering a seamless experience in low or no-connectivity scenarios. This can be seen in the following screenshoot:
+
+![image](https://github.com/user-attachments/assets/ee719d85-5e00-461c-b2ab-04d017aa42cc)
+
+
+#  ECn anti-patterns/issues identified
+
+
+
 # Caching Strategies in the Medito App
 
 ## 1. Network Image Caching
