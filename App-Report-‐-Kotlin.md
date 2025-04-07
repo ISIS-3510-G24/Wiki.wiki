@@ -3351,7 +3351,7 @@ The app atomic database transactions for data consistency and Thread-confined re
 
 ### b) Code Snippets
 
-**Example 5: **
+**Example 5: ** Transactional Tracker Data Loading
 
 In `app/src/main/java/com/duckduckgo/app/trackerdetection/TrackerDataLoader.kt`:
 
@@ -3409,7 +3409,7 @@ class TrackerDataLoader @Inject constructor(
     }
 ```
 
-Text
+This implements crash-resistant tracker database initialization QITH privacy filter consistency even during interrupted app starts.
 
 ### c) Associated Functionalities
 - Atomic tracker list updates
