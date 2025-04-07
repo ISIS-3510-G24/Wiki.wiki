@@ -3129,7 +3129,7 @@ The app leverages `lifecycleScope` with coroutines to handle I/O-bound favicon l
 
 **Example 1: ** Favicon Loading in RecyclerView
 
-In `app/src/main/java/com/duckduckgo/app/privacy/ui/WebsitesAdapter.kt` info:
+In `app/src/main/java/com/duckduckgo/app/privacy/ui/WebsitesAdapter.kt`:
 
 https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/privacy/ui/WebsitesAdapter.kt
 
@@ -3269,61 +3269,153 @@ This implements a resilient analytics delivery system that survives app restart 
 - Automatic retry mechanism
 - Persistent event storage
 
-## 4. 
+## 4. Thread-Safe Tab Data Access with Coroutine Mutex
 
-The app 
+The app manages concurrent tab data operations using coroutine mutexes and Room Database integration.
 
 ### a) Strategy Identification
-The app 
+The app atomic database transactions via `Mutex` locking and thread confinement for cache consistency
 
 ### b) Code Snippets
 
-**Example 1: **
+**Example 4: **
 
-In `app/src/main/java/com/duckduckgo/app` info:
+In `app/src/main/java/com/duckduckgo/app/tabs/model/TabDataRepository.kt`:
 
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/tabs/model/TabDataRepository.kt
 
 ```kotlin
+package com.duckduckgo.app.tabs.model
+...
+import com.duckduckgo.app.tabs.TabManagerFeatureFlags
+import com.duckduckgo.app.tabs.db.TabsDao
+import com.duckduckgo.app.tabs.model.TabSwitcherData.LayoutType
+import com.duckduckgo.app.tabs.model.TabSwitcherData.UserState
+import com.duckduckgo.app.tabs.store.TabSwitcherDataStore
+...
+@SingleInstanceIn(AppScope::class)
+class TabDataRepository @Inject constructor(
+    private val tabsDao: TabsDao,
+    private val siteFactory: SiteFactory,
+    private val webViewPreviewPersister: WebViewPreviewPersister,
+    private val faviconManager: FaviconManager,
+    private val tabSwitcherDataStore: TabSwitcherDataStore,
+    private val timeProvider: CurrentTimeProvider,
+    @AppCoroutineScope private val appCoroutineScope: CoroutineScope,
+    private val dispatchers: DispatcherProvider,
+    private val adClickManager: AdClickManager,
+    private val webViewSessionStorage: WebViewSessionStorage,
+    private val tabManagerFeatureFlags: TabManagerFeatureFlags,
+) : TabRepository {
 
+    override val liveTabs: LiveData<List<TabEntity>> = tabsDao.liveTabs().distinctUntilChanged()
+
+    override val flowTabs: Flow<List<TabEntity>> = tabsDao.flowTabs().distinctUntilChanged()
+
+    private val childTabClosedSharedFlow = MutableSharedFlow<String>()
+
+    override val childClosedTabs = childTabClosedSharedFlow.asSharedFlow()
+
+    // We only want the new emissions when subscribing, however Room does not honour that contract so we
+    // need to drop the first emission always (this is equivalent to the Observable semantics)
+    override val flowDeletableTabs: Flow<List<TabEntity>> = tabsDao.flowDeletableTabs()
+        .drop(1)
+        .distinctUntilChanged()
+
+    override val liveSelectedTab: LiveData<TabEntity> = tabsDao.liveSelectedTab()
+
+    override val flowSelectedTab: Flow<TabEntity?> = tabsDao.flowSelectedTab().distinctUntilChanged()
+
+    override val tabSwitcherData: Flow<TabSwitcherData> = tabSwitcherDataStore.data
+
+    private val siteData: LinkedHashMap<String, MutableLiveData<Site>> = LinkedHashMap()
+
+    private var purgeDeletableTabsJob = ConflatedJob()
+...
+```
+
+This implements a thread-confined tab cache system that guarantees consistency between persistent storage and memory state
+
+### c) Associated Functionalities
+- Real-time tab position synchronization
+- Cache-first read optimization
+- Prevention of race conditions in UI updates
+- Transactional database writes
+
+## 5. Atomic Tracker Database Initialization
+
+The app handles privacy-critical tracker data loading using transactional database operations and coroutine-powered background initialization. 
+
+### a) Strategy Identification
+The app atomic database transactions for data consistency and Thread-confined resource access via `Dispatchers.IO`
+
+### b) Code Snippets
+
+**Example 5: **
+
+In `app/src/main/java/com/duckduckgo/app/trackerdetection/TrackerDataLoader.kt`:
+
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/trackerdetection/TrackerDataLoader.kt
+
+```kotlin
+package com.duckduckgo.app.trackerdetection
+...
+import androidx.lifecycle.LifecycleOwner
+...
+class TrackerDataLoader @Inject constructor(
+    @AppCoroutineScope private val appCoroutineScope: CoroutineScope,
+    private val trackerDetector: TrackerDetector,
+    private val tdsTrackerDao: TdsTrackerDao,
+    private val tdsEntityDao: TdsEntityDao,
+    private val tdsDomainEntityDao: TdsDomainEntityDao,
+    private val tdsCnameEntityDao: TdsCnameEntityDao,
+    private val tdsMetadataDao: TdsMetadataDao,
+    private val context: Context,
+    private val appDatabase: AppDatabase,
+    private val moshi: Moshi,
+    private val urlToTypeMapper: UrlToTypeMapper,
+    private val dispatcherProvider: DispatcherProvider,
+    private val optimizeTrackerEvaluationRCWrapper: OptimizeTrackerEvaluationRCWrapper,
+) : MainProcessLifecycleObserver {
+
+    override fun onCreate(owner: LifecycleOwner) {
+        appCoroutineScope.launch(dispatcherProvider.io()) { loadData() }
+    }
+
+    private fun loadData() {
+        Timber.d("Loading tracker data")
+        loadTds()
+    }
+
+    private fun loadTds() {
+        val count = tdsTrackerDao.count()
+        if (count == 0) {
+            updateTdsFromFile()
+        }
+        loadTrackers()
+    }
+
+    private fun updateTdsFromFile() {
+        Timber.d("Updating tds from file")
+        runCatching {
+            val adapter = moshi.adapter(TdsJson::class.java)
+            val inputStream = context.resources.openRawResource(R.raw.tds).source()
+
+            val tdsJson = adapter.fromJson(inputStream.buffer())
+            tdsJson?.let {
+                persistTds(DEFAULT_ETAG, it)
+            }
+        }
+    }
 ```
 
 Text
 
 ### c) Associated Functionalities
-- 
-- 
-- 
-- 
-- 
-
-## 5. 
-
-The app 
-
-### a) Strategy Identification
-The app 
-
-### b) Code Snippets
-
-**Example 1: **
-
-In `app/src/main/java/com/duckduckgo/app` info:
-
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
-
-```kotlin
-
-```
-
-Text
-
-### c) Associated Functionalities
-- 
-- 
-- 
-- 
-- 
+- Atomic tracker list updates
+- Non-blocking app startup
+- Bulk dataset persistence
+- Transactional data integrity
 
 ## 6. 
 
