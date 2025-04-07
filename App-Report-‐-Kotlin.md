@@ -3127,7 +3127,7 @@ The app leverages `lifecycleScope` with coroutines to handle I/O-bound favicon l
 
 ### b) Code Snippets
 
-**Example 1: ** Favicon Loading in RecyclerView
+**Example 1: Favicon Loading in RecyclerView**
 
 In `app/src/main/java/com/duckduckgo/app/privacy/ui/WebsitesAdapter.kt`:
 
@@ -3165,7 +3165,7 @@ The app implements blocking coroutine execution via `runBlocking` for suspend fu
 
 ### b) Code Snippets
 
-**Example 2: ** locklist Experiment Resolution
+**Example 2: locklist Experiment Resolution**
 
 In `app/src/main/java/com/duckduckgo/app/trackerdetection/blocklist/BlockListInterceptorApiPlugin.kt`:
 
@@ -3229,7 +3229,7 @@ The app implements Periodic background execution with backpressure management vi
 
 ### b) Code Snippets
 
-**Example 3: ** Batched Pixel Delivery
+**Example 3: Batched Pixel Delivery**
 
 In `app/src/main/java/com/duckduckgo/app/pixels/EnqueuedPixelWorker.kt`:
 
@@ -3278,7 +3278,7 @@ The app atomic database transactions via `Mutex` locking and thread confinement 
 
 ### b) Code Snippets
 
-**Example 4: **
+**Example 4: Synchronized Tab Updates**
 
 In `app/src/main/java/com/duckduckgo/app/tabs/model/TabDataRepository.kt`:
 
@@ -3351,7 +3351,7 @@ The app atomic database transactions for data consistency and Thread-confined re
 
 ### b) Code Snippets
 
-**Example 5: ** Transactional Tracker Data Loading
+**Example 5: Transactional Tracker Data Loading**
 
 In `app/src/main/java/com/duckduckgo/app/trackerdetection/TrackerDataLoader.kt`:
 
@@ -3427,7 +3427,7 @@ The app ensures that background tasks are tied to the ViewModel's lifecycle, pre
 
 ### b) Code Snippets
 
-**Example 6: ** Data Fetching in ViewModel
+**Example 6: Data Fetching in ViewModel**
 
 In `app/src/main/java/com/duckduckgo/app/browser/BrowserTabViewModel.kt`:
 
@@ -3500,7 +3500,7 @@ The app ensures that background tasks are tied to the ViewModel's lifecycle, pre
 
 ### b) Code Snippets
 
-**Example 7: ** Background Work in CTA ViewModel
+**Example 7: Background Work in CTA ViewModel**
 
 In `app/src/main/java/com/duckduckgo/app/cta/ui/CtaViewModel.kt`:
 
