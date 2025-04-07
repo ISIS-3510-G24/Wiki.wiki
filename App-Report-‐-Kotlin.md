@@ -3417,61 +3417,145 @@ This implements crash-resistant tracker database initialization QITH privacy fil
 - Bulk dataset persistence
 - Transactional data integrity
 
-## 6. 
+## 6. ViewModel Scope for Background Tasks
 
-The app 
+The app implements `viewModelScope` to perform background tasks, ensuring that coroutines are canceled when the ViewModel is cleared.
 
 ### a) Strategy Identification
-The app 
+
+The app ensures that background tasks are tied to the ViewModel's lifecycle, preventing memory leaks and unnecessary operations when the ViewModel is no longer in use.
 
 ### b) Code Snippets
 
-**Example 1: **
+**Example 6: ** Data Fetching in ViewModel
 
-In `app/src/main/java/com/duckduckgo/app` info:
+In `app/src/main/java/com/duckduckgo/app/browser/BrowserTabViewModel.kt`:
 
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/browser/BrowserTabViewModel.kt
 
 ```kotlin
+package com.duckduckgo.app.browser
+...
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
+...
+private fun registerAndScheduleDismissAction() {
+        viewModelScope.launch(dispatchers.io()) {
+            val fireButtonHighlightedEvent = userEventsStore.getUserEvent(UserEventKey.FIRE_BUTTON_HIGHLIGHTED)
+            if (fireButtonHighlightedEvent == null) {
+                userEventsStore.registerUserEvent(UserEventKey.FIRE_BUTTON_HIGHLIGHTED)
+            }
+            val pulseElapsedTime = System.currentTimeMillis() - (fireButtonHighlightedEvent?.timestamp ?: System.currentTimeMillis())
+            val pulsePendingTime = ONE_HOUR_IN_MS - pulseElapsedTime
+            delay(pulsePendingTime)
+            ctaViewModel.dismissPulseAnimation()
+        }
+    }
 
+    private val loginDetectionObserver = Observer<LoginDetected> { loginEvent ->
+        Timber.i("LoginDetection for $loginEvent")
+        viewModelScope.launch(dispatchers.io()) {
+            val canPromptAboutFireproofing = !autofillFireproofDialogSuppressor.isAutofillPreventingFireproofPrompts()
+
+            if (!isFireproofWebsite(loginEvent.forwardedToDomain)) {
+                withContext(dispatchers.main()) {
+                    val showAutomaticFireproofDialog =
+                        settingsDataStore.automaticFireproofSetting == ASK_EVERY_TIME && settingsDataStore.showAutomaticFireproofDialog
+                    when {
+                        showAutomaticFireproofDialog -> {
+                            if (canPromptAboutFireproofing) {
+                                command.value = AskToAutomateFireproofWebsite(FireproofWebsiteEntity(loginEvent.forwardedToDomain))
+                            }
+                        }
+
+                        settingsDataStore.automaticFireproofSetting == ALWAYS ->
+                            fireproofDialogsEventHandler.onUserConfirmedFireproofDialog(loginEvent.forwardedToDomain)
+
+                        else -> {
+                            if (canPromptAboutFireproofing) {
+                                command.value = AskToFireproofWebsite(FireproofWebsiteEntity(loginEvent.forwardedToDomain))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 ```
-
-Text
+With this code `Dispatchers.IO` is used to perform an I/O-bound operation on a background thread, ensuring the main thread remains unblocked.
 
 ### c) Associated Functionalities
-- 
-- 
-- 
-- 
-- 
+- Safe execution of background tasks
+- Automatic cancellation of coroutines when ViewModel is cleared
+- Prevention of memory leaks
+- Background execution
 
-## 7. 
+## 7. ViewModel Scope for Background Tasks
 
-The app 
+The app implements `viewModelScope` to perform background tasks, ensuring that coroutines are canceled when the ViewModel is cleared.
 
 ### a) Strategy Identification
-The app 
+The app ensures that background tasks are tied to the ViewModel's lifecycle, preventing memory leaks and unnecessary operations when the ViewModel is no longer in use.
 
 ### b) Code Snippets
 
-**Example 1: **
+**Example 7: ** Background Work in CTA ViewModel
 
-In `app/src/main/java/com/duckduckgo/app` info:
+In `app/src/main/java/com/duckduckgo/app/cta/ui/CtaViewModel.kt`:
 
-https://github.com/meditohq/medito-app/blob/develop/lib/providers/player/ios_audio_handler.dart
+https://github.com/duckduckgo/Android/blob/develop/app/src/main/java/com/duckduckgo/app/cta/ui/CtaViewModel.kt
 
 ```kotlin
+package com.duckduckgo.app.cta.ui
+...
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.launch
+...
+private suspend fun getHomeCta(): Cta? {
+        return when {
+            canShowDaxIntroCta() && extendedOnboardingFeatureToggles.noBrowserCtas().isEnabled() -> {
+                settingsDataStore.hideTips = true
+                userStageStore.stageCompleted(AppStage.DAX_ONBOARDING)
+                null
+            }
 
+            canShowDaxIntroCta() && !extendedOnboardingFeatureToggles.noBrowserCtas().isEnabled() -> {
+                DaxBubbleCta.DaxIntroSearchOptionsCta(onboardingStore, appInstallStore)
+            }
+
+            canShowDaxIntroVisitSiteCta() && !extendedOnboardingFeatureToggles.noBrowserCtas().isEnabled() -> {
+                DaxBubbleCta.DaxIntroVisitSiteOptionsCta(onboardingStore, appInstallStore)
+            }
+
+            canShowDaxCtaEndOfJourney() && !extendedOnboardingFeatureToggles.noBrowserCtas().isEnabled() -> {
+                DaxBubbleCta.DaxEndCta(onboardingStore, appInstallStore)
+            }
+
+            canShowPrivacyProCta() -> {
+                val titleRes: Int = R.string.onboardingPrivacyProDaxDialogTitle
+                val descriptionRes: Int = R.string.onboardingPrivacyProDaxDialogDescription
+
+                DaxBubbleCta.DaxPrivacyProCta(onboardingStore, appInstallStore, titleRes, descriptionRes)
+            }
+
+            canShowWidgetCta() -> {
+                if (widgetCapabilities.supportsAutomaticWidgetAdd) AddWidgetAuto else AddWidgetInstructions
+            }
+
+            else -> null
+        }
+    }
 ```
 
-Text
+This code implements `getHomeCta()`, a suspend function that selects the appropriate home screen CTA based on user stage and feature flags.
 
 ### c) Associated Functionalities
-- 
-- 
-- 
-- 
-- 
+- Lifecycle-aware background execution
+- Automatic coroutine cancellation when the ViewModel is cleared
+- Safe and structured concurrency via viewModelScope
+- UI state update based on refreshed CTA data`
 
 ## Repository Link
 
