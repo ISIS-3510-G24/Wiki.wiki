@@ -1711,8 +1711,19 @@ When the user loses internet connectivity, the app immediately displays a persis
 
 ![image](https://github.com/user-attachments/assets/ee719d85-5e00-461c-b2ab-04d017aa42cc)
 
-
 #  ECn anti-patterns/issues identified
+
+## 1. App Freezes on Launch Without Real Internet Access 
+
+In a situation where the phone was connected to a Wi-Fi network that had no actual internet access (due to an unpaid service bill), opening the Medito app resulted in an endless loading state. The app displayed only a spinning loading icon for an extended period of time, without providing any explanation or feedback. No message appeared to indicate that there was no internet connection, and the user had to manually close the app since it never progressed beyond the loading screen.
+
+This is a clear example of an ECn anti-pattern, as the app fails to detect the absence of real internet connectivity despite being connected to a local network (LAN). Instead of informing the user or offering offline options (such as navigating directly to the Downloads section), the app enters a non-responsive state. This can lead to user frustration and disengagement.
+
+To reproduce this issue, connect the device to a Wi-Fi network without internet access (e.g., by turning off internet on the router or simulating a captive portal), and launch the app.
+
+To improve this, the app should implement proper connectivity checks—such as attempting to reach a reliable external server to verify internet access. If no connection is detected, the app should display an informative message and offer offline options like going to the Downloads section. Additionally, as a fallback, the app could automatically return the user to the home screen or show an error message after a maximum of 5 seconds, preventing indefinite loading states. This would align with good ECn practices by ensuring a responsive and transparent user experience.
+
+
 
 ## 1. Non-informative message and Lost content when trying to sign up without connectivity
 
