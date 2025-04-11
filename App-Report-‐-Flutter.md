@@ -1713,18 +1713,6 @@ When the user loses internet connectivity, the app immediately displays a persis
 
 #  ECn anti-patterns/issues identified
 
-## 1. App Freezes on Launch Without Real Internet Access 
-
-In a situation where the phone was connected to a Wi-Fi network that had no actual internet access (due to an unpaid service bill), opening the Medito app resulted in an endless loading state. The app displayed only a spinning loading icon for an extended period of time, without providing any explanation or feedback. No message appeared to indicate that there was no internet connection, and the user had to manually close the app since it never progressed beyond the loading screen.
-
-This is a clear example of an ECn anti-pattern, as the app fails to detect the absence of real internet connectivity despite being connected to a local network (LAN). Instead of informing the user or offering offline options (such as navigating directly to the Downloads section), the app enters a non-responsive state. This can lead to user frustration and disengagement.
-
-To reproduce this issue, connect the device to a Wi-Fi network without internet access (e.g., by turning off internet on the router or simulating a captive portal), and launch the app.
-
-To improve this, the app should implement proper connectivity checks—such as attempting to reach a reliable external server to verify internet access. If no connection is detected, the app should display an informative message and offer offline options like going to the Downloads section. Additionally, as a fallback, the app could automatically return the user to the home screen or show an error message after a maximum of 5 seconds, preventing indefinite loading states. This would align with good ECn practices by ensuring a responsive and transparent user experience.
-
-
-
 ## 1. Non-informative message and Lost content when trying to sign up without connectivity
 
 MeditoApp does not need its users to sign up, but it has the option for them to sign up if they want to. This option presents the antipattern #3.1 (Generic message), as it only says 'Server Error' and leaves the user without any details on what is wrong with the app's flow. 
@@ -1767,6 +1755,32 @@ catch (e) {
     }
 ```
 **How to fix it**: The simplest way to fix this is to expand the catch block to take into account different errors that can be thrown by the method and write more detailed error messages for each one of them, so that the user has access to a more detailed description of what is going on, and, in this case, gets to know that it is not just a 'Server Error' but instead a connectivity issue.
+
+## 2. App Freezes on Launch Without Real Internet Access 
+
+In a situation where the phone was connected to a Wi-Fi network that had no actual internet access (due to an unpaid service bill), opening the Medito app resulted in an endless loading state. The app displayed only a spinning loading icon for an extended period of time, without providing any explanation or feedback. No message appeared to indicate that there was no internet connection, and the user had to manually close the app since it never progressed beyond the loading screen.
+
+This is a clear example of an ECn anti-pattern, as the app fails to detect the absence of real internet connectivity despite being connected to a local network (LAN). Instead of informing the user or offering offline options (such as navigating directly to the Downloads section), the app enters a non-responsive state. This can lead to user frustration and disengagement.
+
+To reproduce this issue, connect the device to a Wi-Fi network without internet access (e.g., by turning off internet on the router or simulating a captive portal), and launch the app.
+
+To improve this, the app should implement proper connectivity checks—such as attempting to reach a reliable external server to verify internet access. If no connection is detected, the app should display an informative message and offer offline options like going to the Downloads section. Additionally, as a fallback, the app could automatically return the user to the home screen or show an error message after a maximum of 5 seconds, preventing indefinite loading states. This would align with good ECn practices by ensuring a responsive and transparent user experience.
+
+[ insertaré video ]
+
+## 3. Lack of Response After Connectivity-Based Action – ANTI-PATTERN #5: Non-Existent Result Notification
+
+In a scenario where the mobile device was connected to a Wi-Fi network without actual internet access (e.g., due to an unpaid service bill), a user attempted to interact with the Medito app. Specifically, the user tapped on a button that, under normal conditions, navigates to a screen where meditation audios can be streamed or downloaded. However, under the given network conditions, tapping the button resulted in no response from the app—no loading, no redirection, and most importantly, no feedback or error message.
+
+This is a clear instance of ANTI-PATTERN #5: NON-EXISTENT RESULT NOTIFICATION. The event involves invoking an action tied to a connectivity process (attempting to open a view that relies on internet access). The app’s response, however, provides no indication as to whether the action was completed, failed, or is pending. There is no notification or explanation—just silence. As a result, the user repeatedly tapped the button, unaware of the underlying connectivity issue, and with no guidance on how to proceed.
+
+To reproduce this anti-pattern, connect a device to a local Wi-Fi network with no internet access, open the Medito app, and attempt to navigate to the audio playback/download screen. The button will appear non-functional, and no message will clarify the situation.
+
+To improve this, the app should implement proper connectivity detection and user feedback. If a connection is unavailable when an action is attempted, the app should immediately inform the user with a message such as “Unable to load content. Please check your internet connection.” This would eliminate confusion and ensure a smoother, more transparent user experience—aligning with good ECn practices
+
+[ insertaré video ]
+
+
 
 # Caching Strategies in the Medito App
 
