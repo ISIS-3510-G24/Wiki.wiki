@@ -1714,7 +1714,48 @@ When the user loses internet connectivity, the app immediately displays a persis
 
 #  ECn anti-patterns/issues identified
 
+## 1. Non-informative message and Lost content when trying to sign up without connectivity
 
+MeditoApp does not need its users to sign up, but it has the option for them to sign up if they want to. This option presents the antipattern #3.1 (Generic message), as it only says 'Server Error' and leaves the user without any details on what is wrong with the app's flow. 
+**How to replicate**
+This error message can be obtained by going to Settings -> Sign in/Sign up -> typing an e-mail into the text field and selecting 'Continue' while being disconnected from the internet. 
+![image](https://github.com/user-attachments/assets/f33d7f2b-3840-4f45-bc97-64d921b67d98) <br>
+![Imagen2](https://github.com/user-attachments/assets/1b0b01e2-8be5-427f-b46a-68a85282fc2a) <br>
+![Image13_0a0e1ab8](https://github.com/user-attachments/assets/27f58591-5a10-4b01-9c8d-88368782309d)
+
+Besides from the problem with this generic message, there is another issue with how the app handles this signing up process, as it presents the antipattern #4.6 (Lost User Content). If the signup text field is filled and the 'Continue' button is pressed, the App attempts to send it to its backend. If it fails due to a connectivity issue, this e-mail is not stored locally to attempt to re-send it once the connection to the network is back up, but instead this is lost and the user has to manually enter their e-mail manually once they reconnect to the internet.
+
+```dart
+    try {
+      await ref
+          .read(authRepositorySyncProvider)
+          .requestOtp(_emailController.text.trim());
+      setState(() {
+        _hasRequestedOtp = true;
+      });
+    } on RateLimitError catch (e) {
+      showSnackBar(context, e.message);
+      setState(() {
+        _isRateLimited = true;
+        _retryAfterSeconds = e.tryAfterSeconds ?? 60;
+      });
+      _startRetryTimer();
+    } catch (e) {
+      showSnackBar(context, 'Error: ${e.toString()}');
+    } finally {
+      setState(() {
+        _isLoading = false;
+      });
+    }
+  }
+```
+In this code snippet found on `lib/views/settings/sign_up_log_in_screen.dart` (found [here](https://github.com/meditohq/medito-app/blob/develop/lib/views/settings/settings_screen.dart)), it can be seen that this signup functionality depends solely on a try/catch strategy, and there is only one catch block in the method, so that when an error occurs, the SnackBar prints the generic error name. 
+```dart
+catch (e) {
+      showSnackBar(context, 'Error: ${e.toString()}');
+    }
+```
+**How to fix it**: The simplest way to fix this is to expand the catch block to take into account different errors that can be thrown by the method and write more detailed error messages for each one of them, so that the user has access to a more detailed description of what is going on, and, in this case, gets to know that it is not just a 'Server Error' but instead a connectivity issue.
 
 # Caching Strategies in the Medito App
 
