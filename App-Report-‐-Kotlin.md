@@ -1659,7 +1659,7 @@ This banner remains visible across all saved‑site fragments and reminds the us
 
 By proactively notifying the user of offline status and directing them to a fully functional offline feature, DuckDuckGo prevents confusion and maintains a seamless reading experience even when network access is intermittent or unavailable.
 
-https://github.com/user-attachments/assets/e68e8106-8bee-4e6a-9e07-5f4e3cd05d46
+https://github.com/user-attachments/assets/af6d272e-6b2d-4c03-8c9c-0cc97a823fb9
 
 #  ECn anti-patterns/issues identified
 
@@ -1671,7 +1671,7 @@ https://github.com/user-attachments/assets/6c7ae156-848f-41d7-9756-5fcc018ae759
 
 # 2. Silent Failure on “Open in New Tab” When Offline
 
-When offline, tapping the “Open in new tab” button on a link yields no response—no error, no toast, no UI change. This is ECn anti‑pattern: Non‑Existent Result Notification. The action is invoked but there is no visible feedback, leaving users to repeatedly tap in confusion. open a blank tab with an offline notice, so users know the action was received but can’t be completed until connectivity returns.
+When offline, tapping the “Open in new tab” button on a link shows no response and no error, no toast, no UI change. This is ECn anti‑pattern: Non‑Existent Result Notification. The action is invoked but there is no visible feedback, leaving users to repeatedly tap in confusion. open a blank tab with an offline notice, so users know the action was received but can’t be completed until connectivity returns.
 
 https://github.com/user-attachments/assets/18a862ba-f5e9-45bd-87a1-919a37e530fc
 
