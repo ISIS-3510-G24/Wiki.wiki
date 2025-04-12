@@ -1781,7 +1781,53 @@ To improve this, the app should implement proper connectivity detection and user
 [ insertaré video ]
 
 
+## 4. Redirection to browser without checking for connectivity
 
+Another anti-pattern found within the app is the anti-pattern number 6.1 (Redirection to a web page without connectivity check). This can be replicated by being offline, accessing the app, going into Settings and then clicking into either 'Donate', 'Shop', or 'Join our Telegram'. What happens is that the app instantly redirects the user to their web browser to try and reach the destination URL, but instantly gets a "Your device is not connected to the web" error. The video showing how to replicate the antipattern can be found [here.](https://uniandes-my.sharepoint.com/:v:/r/personal/m_lopez112_uniandes_edu_co/Documents/Flutter%20App%20Report%20recordings/webpage%20redirection%20antipattern.mp4?csf=1&web=1&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=Lzf1HM)
+This anti-pattern, albeit not that harmful to the user, still impacts the User Experience while using the app, as it shows an unnecesary error by not handling connectivity issues as common as not being connected to the web.
+
+In the code, this antipattern can be seen here, with the [link to the file in the repository](https://github.com/meditohq/medito-app/blob/develop/lib/views/settings/settings_screen.dart):
+```dart
+final List<SettingsItem> settingsItems = [
+      SettingsItem(
+        section: StringConstants.helpLegal,
+        type: TypeConstants.route,
+        title: StringConstants.helpTitle,
+        icon: HugeIcon(
+            icon: HugeIcons.solidRoundedHelpCircle,
+            color: ColorConstants.white),
+        path: RouteConstants.help,
+      ),
+      SettingsItem(
+        section: StringConstants.account,
+        type: TypeConstants.account,
+        title: user?.email != null && user?.email != ''
+            ? StringConstants.accountTitle
+            : 'Sign in/Sign up',
+        icon: HugeIcon(
+            icon: HugeIcons.solidRoundedUserAccount,
+            color: ColorConstants.white),
+        path: 'account',
+      ),
+      SettingsItem(
+        section: StringConstants.supportCommunity,
+        type: TypeConstants.route,
+        title: StringConstants.donateTitle,
+        icon: HugeIcon(
+            icon: HugeIcons.solidSharpFavourite, color: ColorConstants.white),
+        path: RouteConstants.donation,
+      ),
+      SettingsItem(
+        section: StringConstants.supportCommunity,
+        type: TypeConstants.url,
+        title: StringConstants.shopTitle,
+        icon: HugeIcon(
+            icon: HugeIcons.solidRoundedShoppingBag01,
+            color: ColorConstants.white),
+        path: 'https://shop.medito.app',
+      ),
+```
+The most important part of this code snippet is each SettingsItem, where the path is simply a URL. To fix this anti-pattern, the app should check first if the device is connected to the internet, and if it isn't, should show a pop-up, snack bar, or other method of showing the user that they are not connected to the internet and should attempt to reconnect before trying to be redirected to an external website.
 # Caching Strategies in the Medito App
 
 ## 1. Network Image Caching
