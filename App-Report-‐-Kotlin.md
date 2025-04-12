@@ -974,70 +974,24 @@ interface Vpn {
 This code fragment defines the VpnFeaturesRegistry interface, which is responsible for managing VPN-dependent features. It ensures that when a feature is registered, the VPN is enabled and when it is unregistered the VPN is disabled. This reactive management ensures that any state changes in feature registration automatically affect the VPN’s operation.
 
 ```kotlin
-/*
- * Copyright (c) 2022 DuckDuckGo
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *     http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-
 package com.duckduckgo.mobile.android.vpn
 
-/**
- * Use this class to register features that require VPN access.
- *
- * Registering a feature will cause the VPN to be enabled.
- * Unregistering a feature will cause the VPN to be disabled if no other feature is registered.
- */
 interface VpnFeaturesRegistry {
 
-    /**
-     * Registers a feature that requires VPN access. If the VPN is not enabled, it will be started.
-     */
     suspend fun registerFeature(feature: VpnFeature)
 
-    /**
-     * Unregisters a feature that requires VPN access. The VPN will be disabled if this is the last registered feature.
-     */
     suspend fun unregisterFeature(feature: VpnFeature)
 
-    /**
-     * @return `true` if this feature is registered and the VPN is running, `false` otherwise.
-     */
     suspend fun isFeatureRunning(feature: VpnFeature): Boolean
 
-    /**
-     * @return `true` if this feature is registered, `false` otherwise.
-     */
     suspend fun isFeatureRegistered(feature: VpnFeature): Boolean
 
-    /**
-     * @return `true` if any feature is using the VPN and the VPN is running, `false` otherwise.
-     */
     suspend fun isAnyFeatureRunning(): Boolean
 
-    /**
-     * @return `true` if any feature is currently registered, `false` otherwise.
-     */
     suspend fun isAnyFeatureRegistered(): Boolean
 
-    /**
-     * Refreshes the given feature, causing the VPN to be restarted if it is already enabled.
-     */
     suspend fun refreshFeature(feature: VpnFeature)
 
-    /**
-     * @return a list of all currently registered VPN features.
-     */
     suspend fun getRegisteredFeatures(): List<VpnFeature>
 }
 ```
