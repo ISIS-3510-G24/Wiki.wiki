@@ -1643,6 +1643,38 @@ Using this interface, developers can update the underlying persistent storage me
 
 # Part 3 (Third App Report)
 
+# Good eventual connectivity (ECn) strategies 
+
+## 1. Bookmark Creation While Offline
+
+DuckDuckGo lets users add new bookmarks even when they have no network access. Tapping the bookmark icon in the omnibar immediately persists the entry in the local Room database and the UI updates to show the new bookmark in the list. Once connectivity is restored, those locally queued changes can be synchronized to the user’s DuckDuckGo Sync account without any further input.
+
+By decoupling the bookmark action from the network layer and writing directly to the local database, the app respects the user’s intent offline, avoids any error dialogs and guarantees that no data is lost. This is a textbook ECn strategy: users continue working uninterrupted and the system transparently reconciles state when the network returns.
+
+https://github.com/user-attachments/assets/1a6b805f-744f-475a-b0a6-67e2be531a88
+
+## 2. Viewing Saved Pages While Offline
+
+This banner remains visible across all saved‑site fragments and reminds the user that only previously saved content is available. Behind the scenes, each saved page is loaded from the local SavedSiteEntity Room table, ensuring that the user can continue reading without an internet connection.
+
+By proactively notifying the user of offline status and directing them to a fully functional offline feature, DuckDuckGo prevents confusion and maintains a seamless reading experience even when network access is intermittent or unavailable.
+
+https://github.com/user-attachments/assets/e68e8106-8bee-4e6a-9e07-5f4e3cd05d46
+
+#  ECn anti-patterns/issues identified
+
+## 1. Generic “Something went wrong” on Search Without Connectivity
+
+When the user attempts a web search while offline, the app displays a generic error toast: “Something went wrong” 
+
+https://github.com/user-attachments/assets/6c7ae156-848f-41d7-9756-5fcc018ae759
+
+# 2. Silent Failure on “Open in New Tab” When Offline
+
+When offline, tapping the “Open in new tab” button on a link yields no response—no error, no toast, no UI change. This is ECn anti‑pattern: Non‑Existent Result Notification. The action is invoked but there is no visible feedback, leaving users to repeatedly tap in confusion. open a blank tab with an offline notice, so users know the action was received but can’t be completed until connectivity returns.
+
+https://github.com/user-attachments/assets/18a862ba-f5e9-45bd-87a1-919a37e530fc
+
 # Caching Strategies in DuckDuckGo
 
 ## 1. Network Image Caching
