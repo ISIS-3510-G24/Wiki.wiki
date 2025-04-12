@@ -1707,9 +1707,16 @@ The Medito app allows users to change the narrator’s voice (e.g., from Sarah t
 
 ## 2. Playback of Downloaded Content While Offline
 
-When the user loses internet connectivity, the app immediately displays a persistent message across all sections: "No connection. Go to downloads." This message appears as soon as the connection is lost, regardless of where the user is in the app. It informs the user about the connectivity issue and suggests accessing the “Downloads” section, where they can play previously downloaded audio files without the need for an internet connection. This approach demonstrates a thoughtful Eventual Connectivity (ECn) strategy. By clearly and promptly notifying users of the connection loss and suggesting an alternative (offline) way to continue using the app, it ensures that the user experience remains functional and uninterrupted. This design is a proactive way to handle connectivity issues, maintaining app functionality and offering a seamless experience in low or no-connectivity scenarios. This can be seen in the following screenshoot:
+When the user loses internet connectivity, the app immediately displays a persistent message across all sections: "No connection. Go to downloads." This message appears as soon as the connection is lost, regardless of where the user is in the app. It informs the user about the connectivity issue and suggests accessing the “Downloads” section, where they can play previously downloaded audio files without the need for an internet connection. This approach demonstrates a thoughtful Eventual Connectivity (ECn) strategy. By clearly and promptly notifying users of the connection loss and suggesting an alternative (offline) way to continue using the app, it ensures that the user experience remains functional and uninterrupted. This design is a proactive way to handle connectivity issues, maintaining app functionality and offering a seamless experience in low or no-connectivity scenarios. This can be seen in the following screenshoots:
 
 ![image](https://github.com/user-attachments/assets/ee719d85-5e00-461c-b2ab-04d017aa42cc)
+
+![image](https://github.com/user-attachments/assets/c6bb999b-408b-496a-be16-9ffac6600dc7)
+
+
+---
+
+These behaviors represent strong examples of good practices in handling connectivity within the Medito app. In typical offline scenarios—such as when the user turns off Wi-Fi, moves out of signal range, or loses connection entirely—the app promptly detects the lack of connectivity and responds appropriately, either by allowing offline interactions (like voice selection) or by displaying informative messages (such as directing users to downloaded content). However, it is important to note that there is a specific edge case where the app's current handling falls short: when the device is connected to a Wi-Fi network that does not have actual internet access (for instance, due to unpaid service). In such situations, the app incorrectly assumes connectivity is available, leading to issues such as non-functional buttons and missing feedback. This particular breakdown is discussed in detail in the following section on anti-patterns.
 
 #  ECn anti-patterns/issues identified
 
@@ -1764,11 +1771,33 @@ This is a clear example of an ECn anti-pattern, as the app fails to detect the a
 
 To reproduce this issue, connect the device to a Wi-Fi network without internet access (e.g., by turning off internet on the router or simulating a captive portal), and launch the app.
 
-To improve this, the app should implement proper connectivity checks—such as attempting to reach a reliable external server to verify internet access. If no connection is detected, the app should display an informative message and offer offline options like going to the Downloads section. Additionally, as a fallback, the app could automatically return the user to the home screen or show an error message after a maximum of 5 seconds, preventing indefinite loading states. This would align with good ECn practices by ensuring a responsive and transparent user experience.
+The problem is that the app keeps showing the loading circle indefinitely when there is no internet connection or when the app mistakenly thinks it has an internet connection, but it doesn't. This occurs because the MeditoErrorWidget handles the error messages correctly, but it doesn't manage the loading state properly. When the app is waiting for a network response that never arrives, the loading circle keeps spinning. The issue is that the widget doesn't change the loading state (isLoading = false) when a NoInternetError or TimeoutError occurs. To fix this, the widget should be updated to stop the loading spinner and display an error message as soon as the app detects a network issue or timeout. The widget should check for such errors and immediately change the loading state to false, showing the appropriate error message instead of continuing to load.
 
-[ insertaré video ]
+Here’s the code snippet that illustrates how this issue is handled and where the changes should be made:
 
-## 3. Lack of Response After Connectivity-Based Action – ANTI-PATTERN #5: Non-Existent Result Notification
+```dart
+
+String _getErrorMessage() {
+  return switch (error) {
+    NoInternetError() => StringConstants.errorNoInternetMessage,
+    TimeoutError() => StringConstants.errorTimeoutMessage,
+    UnauthorizedError() => StringConstants.errorUnauthorizedMessage,
+    NotFoundError() => StringConstants.errorNotFoundMessage,
+    ServerError() => StringConstants.errorServerMessage,
+    UnknownError() => StringConstants.errorUnknownMessage,
+    RefreshTokenError() => StringConstants.errorUnauthorizedMessage,
+    _ => StringConstants.errorUnknownMessage,
+  };
+}
+
+```
+In this block, errors are handled appropriately. However, the issue lies in the fact that the widget doesn't stop the loading state when it encounters a NoInternetError or TimeoutError. To fix this, the widget needs to ensure that when such errors are detected, the loading state is explicitly set to false and the error message is displayed immediately.
+
+Also, to improve this, the app should implement proper connectivity checks—such as attempting to reach a reliable external server to verify internet access. If no connection is detected, the app should display an informative message and offer offline options like going to the Downloads section. Additionally, as a fallback, the app could automatically return the user to the home screen or show an error message after a maximum of 5 seconds, preventing indefinite loading states. This would align with good ECn practices by ensuring a responsive and transparent user experience.
+
+Video of this can be found [here.](https://uniandes-my.sharepoint.com/:v:/r/personal/m_lopez112_uniandes_edu_co/Documents/Flutter%20App%20Report%20recordings/App%20Freezes%20on%20Launch%20Without%20Real%20Internet%20Access%20video.mp4?csf=1&web=1&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=NC4dyj)
+
+## 3. Lack of Response After Connectivity-Based Action 
 
 In a scenario where the mobile device was connected to a Wi-Fi network without actual internet access (e.g., due to an unpaid service bill), a user attempted to interact with the Medito app. Specifically, the user tapped on a button that, under normal conditions, navigates to a screen where meditation audios can be streamed or downloaded. However, under the given network conditions, tapping the button resulted in no response from the app—no loading, no redirection, and most importantly, no feedback or error message.
 
@@ -1776,10 +1805,32 @@ This is a clear instance of ANTI-PATTERN #5: NON-EXISTENT RESULT NOTIFICATION. T
 
 To reproduce this anti-pattern, connect a device to a local Wi-Fi network with no internet access, open the Medito app, and attempt to navigate to the audio playback/download screen. The button will appear non-functional, and no message will clarify the situation.
 
-To improve this, the app should implement proper connectivity detection and user feedback. If a connection is unavailable when an action is attempted, the app should immediately inform the user with a message such as “Unable to load content. Please check your internet connection.” This would eliminate confusion and ensure a smoother, more transparent user experience—aligning with good ECn practices
+In summary, the app mistakenly assumes that a valid connection exists and proceeds as if it can reach the server. However, no data is loaded, and the UI does not react—no screen transition occurs, no loading spinner appears, and critically, no error message is shown. The user continues tapping the button, receiving no feedback and no indication of what is happening, which creates confusion and frustration.
 
-[ insertaré video ]
+Although the MeditoErrorWidget includes logic for displaying specific error messages, such as this snippet:
 
+```dart
+
+String _getErrorMessage() {
+  return switch (error) {
+    NoInternetError() => 'Unable to load content. Please check your internet connection.',
+    TimeoutError() => StringConstants.errorTimeoutMessage,
+    UnauthorizedError() => StringConstants.errorUnauthorizedMessage,
+    NotFoundError() => StringConstants.errorNotFoundMessage,
+    ServerError() => StringConstants.errorServerMessage,
+    UnknownError() => StringConstants.errorUnknownMessage,
+    RefreshTokenError() => StringConstants.errorUnauthorizedMessage,
+    _ => StringConstants.errorUnknownMessage,
+  };
+}
+
+```
+
+This logic is never invoked in the aforementioned case because the connectivity failure is not detected or propagated correctly. The app does not recognize that, despite being connected to a Wi-Fi network, there is no actual internet access. As a result, no error state is triggered, and the _getErrorMessage() function is never called.
+
+To resolve this, the code handling the tap action should include a reliable internet availability check—not just for Wi-Fi presence but for real internet reachability (e.g., by pinging a known endpoint or using a connectivity plugin). If the connection is invalid, the app should immediately show the appropriate message using the MeditoErrorWidget, thereby informing the user and avoiding silent failures.
+
+Video of this can be found [here.](https://uniandes-my.sharepoint.com/:v:/r/personal/m_lopez112_uniandes_edu_co/Documents/Flutter%20App%20Report%20recordings/Lack%20of%20Response%20After%20Connectivity-Based%20Action.mp4?csf=1&web=1&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=bJ3INY)
 
 ## 4. Redirection to browser without checking for connectivity
 
