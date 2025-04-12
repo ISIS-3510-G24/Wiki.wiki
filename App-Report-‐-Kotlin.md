@@ -1605,7 +1605,7 @@ DuckDuckGo lets users add new bookmarks even when they have no network access. T
 
 By decoupling the bookmark action from the network layer and writing directly to the local database, the app respects the user’s intent offline, avoids any error dialogs and guarantees that no data is lost. This is a textbook ECn strategy: users continue working uninterrupted and the system transparently reconciles state when the network returns.
 
-https://github.com/user-attachments/assets/1a6b805f-744f-475a-b0a6-67e2be531a88
+Video of this can be found [here.](https://uniandes-my.sharepoint.com/:v:/g/personal/jm_ramirezt1_uniandes_edu_co/Ec2Sx-dVJIZIqtx3t4zFNpwB-N4G_tuQLlHmAGyjy1_kbw?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=EruwQG)
 
 ## 2. Viewing Saved Pages While Offline
 
@@ -1613,7 +1613,7 @@ This banner remains visible across all saved‑site fragments and reminds the us
 
 By proactively notifying the user of offline status and directing them to a fully functional offline feature, DuckDuckGo prevents confusion and maintains a seamless reading experience even when network access is intermittent or unavailable.
 
-https://github.com/user-attachments/assets/af6d272e-6b2d-4c03-8c9c-0cc97a823fb9
+Video of this can be found [here.](https://uniandes-my.sharepoint.com/:v:/g/personal/jm_ramirezt1_uniandes_edu_co/EYP3lm2D7PxKmh1FUXCuiyIB2UHuRthi_e-tyXTBbKPdOQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=Vue7E1)
 
 #  ECn anti-patterns/issues identified
 
@@ -1621,13 +1621,13 @@ https://github.com/user-attachments/assets/af6d272e-6b2d-4c03-8c9c-0cc97a823fb9
 
 When the user attempts a web search while offline, the app displays a generic error toast: “Something went wrong” 
 
-https://github.com/user-attachments/assets/6c7ae156-848f-41d7-9756-5fcc018ae759
+Video of this can be found [here.](https://uniandes-my.sharepoint.com/:v:/g/personal/jm_ramirezt1_uniandes_edu_co/EWm6MExWZfpAmbryxrRLig8BzLbt8KMcqnkWe8ekQksQDg?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=3jtt1N)
 
 # 2. Silent Failure on “Open in New Tab” When Offline
 
 When offline, tapping the “Open in new tab” button on a link shows no response and no error, no toast, no UI change. This is ECn anti‑pattern: Non‑Existent Result Notification. The action is invoked but there is no visible feedback, leaving users to repeatedly tap in confusion. open a blank tab with an offline notice, so users know the action was received but can’t be completed until connectivity returns.
 
-https://github.com/user-attachments/assets/18a862ba-f5e9-45bd-87a1-919a37e530fc
+Video of this can be found [here.](https://uniandes-my.sharepoint.com/:v:/g/personal/jm_ramirezt1_uniandes_edu_co/EdPLecwcR-BCgk5mRS0NqG0BkE5h-k18xloVHAqPyV3kug?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=3n5p1G)
 
 # Caching Strategies in DuckDuckGo
 
