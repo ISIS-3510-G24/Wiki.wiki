@@ -1767,11 +1767,11 @@ catch (e) {
 
 In a situation where the phone was connected to a Wi-Fi network that had no actual internet access (due to an unpaid service bill), opening the Medito app resulted in an endless loading state. The app displayed only a spinning loading icon for an extended period of time, without providing any explanation or feedback. No message appeared to indicate that there was no internet connection, and the user had to manually close the app since it never progressed beyond the loading screen.
 
-This is a clear example of an ECn anti-pattern, as the app fails to detect the absence of real internet connectivity despite being connected to a local network (LAN). Instead of informing the user or offering offline options (such as navigating directly to the Downloads section), the app enters a non-responsive state. This can lead to user frustration and disengagement.
+This is a clear example of an ECn anti-pattern, as the app fails to detect the absence of real internet connectivity despite being connected to a local network (LAN). Instead of informing the user or offering offline options (such as navigating directly to the Downloads section), the app enters a non-responsive state. This can lead to user frustration and disengagement. Specifically, this case corresponds to Anti-pattern #1: Blocked App because the Medito app gets stuck in an infinite loading state when the device is connected to a Wi-Fi network without internet access. The app fails to properly detect the lack of real connectivity and does not handle expected exceptions, such as a network error or timeout. Since it does not update the loading state or display an error message, the app becomes functionally blocked, preventing the user from continuing or understanding what is happening, leading to a poor user experience.
 
 To reproduce this issue, connect the device to a Wi-Fi network without internet access (e.g., by turning off internet on the router or simulating a captive portal), and launch the app.
 
-The problem is that the app keeps showing the loading circle indefinitely when there is no internet connection or when the app mistakenly thinks it has an internet connection, but it doesn't. This occurs because the MeditoErrorWidget handles the error messages correctly, but it doesn't manage the loading state properly. When the app is waiting for a network response that never arrives, the loading circle keeps spinning. The issue is that the widget doesn't change the loading state (isLoading = false) when a NoInternetError or TimeoutError occurs. To fix this, the widget should be updated to stop the loading spinner and display an error message as soon as the app detects a network issue or timeout. The widget should check for such errors and immediately change the loading state to false, showing the appropriate error message instead of continuing to load.
+In summary, the problem is that the app keeps showing the loading circle indefinitely when there is no internet connection or when the app mistakenly thinks it has an internet connection, but it doesn't. This occurs because the MeditoErrorWidget handles the error messages correctly, but it doesn't manage the loading state properly. When the app is waiting for a network response that never arrives, the loading circle keeps spinning. The issue is that the widget doesn't change the loading state (isLoading = false) when a NoInternetError or TimeoutError occurs. To fix this, the widget should be updated to stop the loading spinner and display an error message as soon as the app detects a network issue or timeout. The widget should check for such errors and immediately change the loading state to false, showing the appropriate error message instead of continuing to load.
 
 Here’s the code snippet that illustrates how this issue is handled and where the changes should be made:
 
@@ -1791,6 +1791,9 @@ String _getErrorMessage() {
 }
 
 ```
+
+[link to the file in the repository](https://github.com/meditohq/medito-app/blob/37aa4f59983943911ea5de816ab7365f200f08f4/lib/widgets/errors/medito_error_widget.dart#L15)
+
 In this block, errors are handled appropriately. However, the issue lies in the fact that the widget doesn't stop the loading state when it encounters a NoInternetError or TimeoutError. To fix this, the widget needs to ensure that when such errors are detected, the loading state is explicitly set to false and the error message is displayed immediately.
 
 Also, to improve this, the app should implement proper connectivity checks—such as attempting to reach a reliable external server to verify internet access. If no connection is detected, the app should display an informative message and offer offline options like going to the Downloads section. Additionally, as a fallback, the app could automatically return the user to the home screen or show an error message after a maximum of 5 seconds, preventing indefinite loading states. This would align with good ECn practices by ensuring a responsive and transparent user experience.
@@ -1807,7 +1810,7 @@ To reproduce this anti-pattern, connect a device to a local Wi-Fi network with n
 
 In summary, the app mistakenly assumes that a valid connection exists and proceeds as if it can reach the server. However, no data is loaded, and the UI does not react—no screen transition occurs, no loading spinner appears, and critically, no error message is shown. The user continues tapping the button, receiving no feedback and no indication of what is happening, which creates confusion and frustration.
 
-Although the MeditoErrorWidget includes logic for displaying specific error messages, such as this snippet:
+Although the MeditoErrorWidget includes logic for displaying specific error messages, such as this snippet:  
 
 ```dart
 
@@ -1825,6 +1828,7 @@ String _getErrorMessage() {
 }
 
 ```
+[link to the file in the repository](https://github.com/meditohq/medito-app/blob/37aa4f59983943911ea5de816ab7365f200f08f4/lib/widgets/errors/medito_error_widget.dart#L15)
 
 This logic is never invoked in the aforementioned case because the connectivity failure is not detected or propagated correctly. The app does not recognize that, despite being connected to a Wi-Fi network, there is no actual internet access. As a result, no error state is triggered, and the _getErrorMessage() function is never called.
 
