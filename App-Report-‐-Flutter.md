@@ -1703,7 +1703,9 @@ In this snippet, `ref.watch(statsProvider).valueOrNull` allows the app to contin
 
 The Medito app allows users to change the narrator’s voice (e.g., from Sarah to William) even when there is no internet connection. This change is stored locally on the device, and once connectivity is restored, the selected voice persists and is correctly applied. This behavior reflects a good implementation of Eventual Connectivity (ECn), as it allows users to interact with the app without interruption, error messages, or loss of preferences. The system respects the user’s intent and synchronizes changes automatically once the network becomes available again. This strategy prevents user frustration and ensures a smooth, consistent experience across connectivity scenarios
 
-[insertaré video luego)
+In the attached video, after turning off Wi-Fi and mobile data, the narrator's voice was changed from "William" to "Sarah." Then, a "No Internet Connection" message appeared. Once Wi-Fi was turned back on, the selected voice "Sarah" remained active, even though it was chosen while the device was offline.
+
+Video of this can be found [here.](https://uniandes-my.sharepoint.com/personal/m_lopez112_uniandes_edu_co/_layouts/15/stream.aspx?id=%2Fpersonal%2Fm%5Flopez112%5Funiandes%5Fedu%5Fco%2FDocuments%2FFlutter%20App%20Report%20recordings%2Fgoodpracticenumber1%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ed9194e8b%2D193d%2D4d54%2D863c%2Dd427f4acda4a)
 
 ## 2. Playback of Downloaded Content While Offline
 
