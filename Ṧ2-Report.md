@@ -938,21 +938,22 @@ https://github.com/user-attachments/assets/d3de6123-f192-401b-8ac5-f0f657484920
 
 ### **2. Type 2 Related Feature:** 
 
-Users can add products into their wishlist in Find and Offer feature where the app makes filters to each user's interests and ensure all the products are shown according to that criteria, improving general user experience even in the main menu.
+Users can importe their exploring experiences with recommendations where the app makes filters to each user's interests like their major and ensure all the products are shown according to that criteria, improving general user experience even in the main menu.
 
-https://github.com/user-attachments/assets/d2522410-c941-43a2-94c7-bdeb698c8640
+<img src="https://github.com/user-attachments/assets/0d696309-66aa-4f1b-a0fc-a8cfa07a9254" width="400" height="auto">
 
 ### **3. Context-Aware Feature:** 
 
-The app keeps track of the time of the device where the app is located in order to make announcements and notifications based on the time so that the user is aware of the app.
-
-https://github.com/user-attachments/assets/89b40c08-c02c-4bf8-bb82-2d764f598f6e
+The app 
 
 ### **4. Smart Feature:** 
 
-When the user enters a screen, they will see an important announcement regarding what has happened to their desired products. For example, this will notify the user that one of the items on their wish list has been offered to another user.
+When the user enters a screen, they will see an important announcement regarding what has happened to their desired products. For example, this will notify the user that one of the items on their wish list is not available anymore
 
-https://github.com/user-attachments/assets/00c59df0-7a99-4004-a046-c69d9f724b03
+https://github.com/user-attachments/assets/d5c8ceea-98dd-4f59-978c-7fff47a1b279
+
+<img src="https://github.com/user-attachments/assets/884c10d9-f372-451b-a1ed-6aac8a8ad8a4" width="400" height="auto">
+
 
 ### **5. Authentication Feature:** 
 
