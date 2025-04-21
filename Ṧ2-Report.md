@@ -152,6 +152,28 @@ flowchart LR
     K[Navigation Events] -.->|Tracking| B
 ```
 
+```mermaid
+flowchart LR
+    %% User Interaction
+    User[User] -->|Interaction| App[Mobile App]
+
+    %% Data Collection Firebase
+    App -->|Events & Metrics| Analytics[Firebase Analytics]
+    App -->|Crashes & Errors| Crashlytics[Firebase Crashlytics]
+    App -->|Performance Metrics| Performance[Firebase Performance]
+
+    %% Raw Data Export to BigQuery
+    Analytics -->|Raw Data Export| BigQuery[Google BigQuery]
+    Crashlytics -->|Raw Data Export| BigQuery
+    Performance -->|Raw Data Export| BigQuery
+
+    %% ETL Process
+    BigQuery -->|ETL| ETL[Data Processing & Transformation]
+
+    %% Visualization
+    ETL -->|Processed Data| LookerStudio[Looker Studio Dashboard]
+```
+
 ### Phase 1 (Current Sprint)
 - **Data Collection**: We capture data directly from the mobile app, including:
   - User interactions (clicks, navigation, session time)
