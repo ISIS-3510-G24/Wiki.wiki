@@ -935,7 +935,7 @@ https://github.com/user-attachments/assets/d3de6123-f192-401b-8ac5-f0f657484920
 
 Users can importe their exploring experiences with recommendations where the app makes filters to each user's interests like their major and ensure all the products are shown according to that criteria, improving general user experience even in the main menu.
 
-<img src="https://github.com/user-attachments/assets/0d696309-66aa-4f1b-a0fc-a8cfa07a9254" width="400" height="auto">
+<img src="https://github.com/user-attachments/assets/b2d2984e-99f5-404f-a713-d8e82a38ac3d" width="400" height="auto">
 
 ### **3. Context-Aware Feature:** 
 
