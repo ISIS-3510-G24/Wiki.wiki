@@ -939,7 +939,15 @@ Users can importe their exploring experiences with recommendations where the app
 
 ### **3. Context-Aware Feature:** 
 
-The app 
+The app provides the possibility of a seller using a QR code and the buyer can scan that of a specific product and it will scan it
+
+#### Validate delivery (Seller)
+
+https://github.com/user-attachments/assets/544bcac8-2d3f-43b6-8caf-7f7403d73636
+
+#### Receive & Validate (Buyer)
+
+
 
 ### **4. Smart Feature:** 
 
@@ -948,7 +956,6 @@ When the user enters a screen, they will see an important announcement regarding
 https://github.com/user-attachments/assets/d5c8ceea-98dd-4f59-978c-7fff47a1b279
 
 <img src="https://github.com/user-attachments/assets/884c10d9-f372-451b-a1ed-6aac8a8ad8a4" width="400" height="auto">
-
 
 ### **5. Authentication Feature:** 
 
