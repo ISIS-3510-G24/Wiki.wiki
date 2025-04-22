@@ -947,7 +947,7 @@ https://github.com/user-attachments/assets/544bcac8-2d3f-43b6-8caf-7f7403d73636
 
 #### Receive & Validate (Buyer)
 
-
+https://github.com/user-attachments/assets/3967cde5-5887-4c08-8835-c20ec0feb08c
 
 ### **4. Smart Feature:** 
 
