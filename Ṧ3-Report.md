@@ -18,23 +18,55 @@
 ---
 
 **Scenarios Covered:**
-- User is offline (e.g., airplane mode)
-- Weak or intermittent network connection
-- Automatic reconnection after a network drop
+- **Cold-start offline**  
+  First launch (or after kill) with no network.  
+- **View/navigation offline**  
+  User switches screens when connectivity is lost; no new data.  
+- **Action-requires-online**  
+  Login, registration, loading products, publishing, profile updates.  
+- **Background sync retry**  
+  Queued operations (publish, profile saves, auth) resume when network returns.
 
 **Design Justification:**
-- UniMarket needs to remain functional even without a connection, especially for wishlist, product browsing, and publishing.
-- Firestore provides native offline support but was complemented with Room for finer control.
+- **Connectivity checks** via `ConnectivityManager` before each network call prevents silent failures.  
+- **Firestore offline persistence** ensures data reads/writes cache locally :contentReference[oaicite:0]{index=0}&#8203;:contentReference[oaicite:1]{index=1}.  
+- **Immediate user feedback**: “Offline” banner + Snackbars, per Do’s/Don’ts :contentReference[oaicite:2]{index=2}&#8203;:contentReference[oaicite:3]{index=3}.  
+- **WorkManager** for critical write operations ensures automatic retry on reconnect :contentReference[oaicite:4]{index=4}&#8203;:contentReference[oaicite:5]{index=5}.  
+- **Consistent UX**: Avoid blank screens or infinite spinners; always inform via messages.
 
 **App Behavior:**
-- Browsing products, viewing wishlist and profile, and reading orders works offline via local cache.
-- Actions like publishing, editing profile, or order validation are queued and automatically synced upon reconnection.
+| Scenario                   | User Feedback                   | Behavior                                                                                   |
+|----------------------------|---------------------------------|--------------------------------------------------------------------------------------------|
+| Cold-start offline         | “You’re offline” banner         | Show cached Explore/Product lists; disable online-only buttons.                            |
+| View/navigation offline    | Snackbar “No connection”        | Display last-cached UI immediately; hide loading indicators.                              |
+| Login/Register offline     | Dialog “Will complete later”    | Queue auth request via WorkManager; persist form inputs in DataStore.                     |
+| Publish while offline      | Snackbar “Queued—will publish”  | Enqueue WorkManager job; show product in “Pending” state in UI.                           |
+| Network returns            | Snackbar “Back online—retrying” | WorkManager retries jobs; hide offline banner.                                            |
 
 **Implementation:**
-- Firestore with `setPersistenceEnabled(true)` for native caching.
-- Room database with entities (e.g., `ProductEntity`, `WishlistEntity`) and a `synced` flag.
-- `WorkManager` for background sync jobs.
-- Network state monitored via `ConnectivityManager`.
+```kotlin
+// 1) Check connectivity
+fun Context.isOnline(): Boolean {
+  val cm = getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+  return cm.activeNetworkInfo?.isConnected == true
+}
+
+// 2) Enable Firestore offline persistence
+FirebaseFirestore.getInstance().firestoreSettings =
+  FirebaseFirestoreSettings.Builder()
+    .setPersistenceEnabled(true)
+    .build()
+
+// 3) Enqueue publish with WorkManager
+fun enqueuePublish(context: Context, productJson: String) {
+  val data = workDataOf("product" to productJson)
+  val req = OneTimeWorkRequestBuilder<PublishWorker>()
+    .setInputData(data)
+    .build()
+  WorkManager.getInstance(context)
+    .enqueueUniqueWork("publish", ExistingWorkPolicy.REPLACE, req)
+}
+```
 
 ---
 
