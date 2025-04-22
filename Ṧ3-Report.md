@@ -13,6 +13,31 @@
 - Explanation of app behavior under each scenario
 - Implementation details
 
+### Kotlin
+
+---
+
+**Scenarios Covered:**
+- User is offline (e.g., airplane mode)
+- Weak or intermittent network connection
+- Automatic reconnection after a network drop
+
+**Design Justification:**
+- UniMarket needs to remain functional even without a connection, especially for wishlist, product browsing, and publishing.
+- Firestore provides native offline support but was complemented with Room for finer control.
+
+**App Behavior:**
+- Browsing products, viewing wishlist and profile, and reading orders works offline via local cache.
+- Actions like publishing, editing profile, or order validation are queued and automatically synced upon reconnection.
+
+**Implementation:**
+- Firestore with `setPersistenceEnabled(true)` for native caching.
+- Room database with entities (e.g., `ProductEntity`, `WishlistEntity`) and a `synced` flag.
+- `WorkManager` for background sync jobs.
+- Network state monitored via `ConnectivityManager`.
+
+---
+
 ## 3. Business Questions (BQs)
 
 - List of all BQs implemented for Sprint 3 (one per team member)
@@ -20,12 +45,56 @@
 - Implementation approach
 - How these differ from Sprint 2 BQs
 
+### Kotlin
+
+---
+
+**Type 2 BQ – Improving User Experience:**
+> What products should be recommended to users based on their wishlist and detail view interactions?
+
+**Implementation Approach:**
+- Firebase Analytics custom events:
+  - `add_to_wishlist`
+  - `view_product_detail`
+- Exported to BigQuery for pattern analysis.
+- SQL query to identify user interest by frequency and tags/majors.
+- Recommendations shown in “Explore → Recommended for you”
+- New: Push notification sent when a matching product is published.
+
+**Difference from Sprint 2 BQs:**
+- Sprint 2 focused on performance and login success (Type 1).
+- Sprint 3 BQ focuses on improving engagement based on user behavior.
+
+---
 ## 4. Multi-threading/Concurrency Strategy
 
 - Description of implementation
 - Justification of approach
 - Code examples
 - New functionality implemented (if Sprint 2 features didn't require this)
+
+### Kotlin
+
+---
+
+**Implementation:**
+- Using **Kotlin Coroutines** with `viewModelScope.launch(Dispatchers.IO)`
+- All heavy tasks (Firestore reads/writes, image uploads) handled in background threads.
+
+**Justification:**
+- Prevents UI from freezing
+- Enables concurrent execution of long-running tasks
+
+**Code Example:**
+```kotlin
+viewModelScope.launch(Dispatchers.IO) {
+    val result = FirebaseFirestore.getInstance()
+        .collection("Product")
+        .get()
+        .await()
+    _products.value = result.map { it.toObject(Product::class.java) }
+}
+```
 
 ## 5. Local Storage Strategy
 
@@ -34,11 +103,57 @@
 - Code examples
 - New functionality implemented (if Sprint 2 features didn't require this)
 
+### Kotlin
+
+---
+
+**Implementation:**
+- **Room** database to persist products, wishlist, and orders.
+- **DataStore** for lightweight preferences (onboarding state, filters).
+
+**Justification:**
+- Room allows offline access and synchronization logic.
+- DataStore is ideal for simple flags or user settings.
+
+**Code Example (Room Entity):**
+```kotlin
+@Entity
+data class WishlistEntity(
+    @PrimaryKey val productId: String,
+    val userId: String,
+    val addedAt: Long,
+    val synced: Boolean = false
+)
+```
+
 ## 6. Eventual Connectivity Implementation
 
 - Description of how each functionality handles connectivity issues
 - Implementation details
 - New functionality implemented (if Sprint 2 features didn't require this)
+
+### Kotlin
+
+---
+
+**Connectivity Handling per Screen:**
+
+| Screen/Feature           | Offline Behavior                    | Reconnection Behavior                    |
+|--------------------------|--------------------------------------|------------------------------------------|
+| ExploreScreen            | Loads cached products from Room      | Refreshes products from Firestore        |
+| ProductDetailScreen      | Displays cached product              | Wishlist updates sync on reconnect       |
+| WishlistScreen           | Shows locally stored wishlist items  | Changes are queued and synced later      |
+| Profile / EditProfile    | Updates stored locally               | Worker syncs Firestore updates           |
+| PublishProductScreen     | Temporarily stores data in Room      | Image and Firestore syncs on reconnect   |
+| ValidateDeliveryScreen   | QR generation works offline          | Syncs order/product status on reconnect  |
+
+**Tech Used:**
+- Firestore native persistence
+- Room + synced flag
+- WorkManager for retry jobs
+- Network reconnection listener via `ConnectivityManager`
+
+---
 
 ## 7. Caching Strategy
 
@@ -46,3 +161,31 @@
 - Justification of approach
 - Code examples
 - New functionality implemented (if Sprint 2 features didn't require this)
+
+### Kotlin
+
+---
+
+**Implementation:**
+- Data caching:
+  - Room DB for structured content (products, wishlist, profile)
+  - StateFlow in ViewModels to retain in-memory state
+- Image caching:
+  - Coil automatically caches downloaded images on disk
+
+**Justification:**
+- Reduces unnecessary API calls and enhances perceived speed
+- Ensures continuity of experience without network
+
+**Memory Caching Example:**
+```kotlin
+val _products = MutableStateFlow<List<Product>>(emptyList())
+```
+
+**Image Caching Example (Coil):**
+```kotlin
+Image(
+    painter = rememberAsyncImagePainter(product.imageUrls.firstOrNull()),
+    contentDescription = "Product image"
+)
+```
