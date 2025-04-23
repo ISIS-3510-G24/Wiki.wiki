@@ -31,7 +31,7 @@
 - **Connectivity checks** via `ConnectivityManager` before each network call prevents silent failures.  
 - **Firestore offline persistence** ensures data reads/writes cache locally.  
 - **Immediate user feedback**: “Offline” banner + Snackbars, per Do’s/Don’ts.  
-- **WorkManager** for critical write operations ensures automatic retry on reconnect{index=4}&#8203;:contentReference[oaicite:5]{index=5}.  
+- **WorkManager** for critical write operations ensures automatic retry on reconnect.  
 - **Consistent UX**: Avoid blank screens or infinite spinners; always inform via messages.
 
 **App Behavior:**
