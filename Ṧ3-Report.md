@@ -109,7 +109,12 @@ fun enqueuePublish(context: Context, productJson: String) {
 
 **Design Justification:**
 
-For this specific feature, it is reasonable to have a need for the user to fetch successfully the 
+For this specific feature, it is reasonable to have a need for the user to fetch successfully the data regarding the purchased orders they can deliver at least once, and after that, they can access that same list of orders and their respective QR values without internet. 
+
+**Strategy Design:**
+![image](https://github.com/user-attachments/assets/06e02c95-46c4-4538-b350-34a50ea143d8)
+
+
 
 **Implementation:**
 
