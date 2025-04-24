@@ -202,6 +202,50 @@ class _QrGenerateState extends State<QrGenerate> {
   </tr>
 </table>
 
+
+**Design Justification:**
+
+For this specific authentication feature, it is reasonable to use the tools by the Apple Development Team regarding storing securely credentials and other senses of sensitive data, which is the Keychain tool. With this, the Unimarket development team thinks it is a great idea to develop an EC strategy that allows the app to securely store the sent credentials so that the user can log in again (using either Biometrics or the same credentials as before) without the need of connection to the internet.
+
+**Strategy Design:**
+![image](https://github.com/user-attachments/assets/06e02c95-46c4-4538-b350-34a50ea143d8)
+
+
+
+**Implementation:**
+
+```dart
+
+  Future<void> _attemptLogin(String email, String password) async {
+  // First validate inputs
+  if (email.isEmpty || password.isEmpty) {
+    _showLoginError('Please enter both email and password');
+    return;
+  }
+
+  try {
+    // Try online login first with timeout
+    final success = await _firebaseDAO.signIn(email, password)
+      .timeout(const Duration(seconds: 10));
+    
+    if (success && mounted) {
+      debugPrint('Online login successful');
+      await BiometricAuthService.saveCredentials(email, password);
+      Navigator.pushReplacementNamed(context, '/home');
+      return;
+    }
+    //if it didn't get a return == true, attempt again using offline functionality
+    _checkOfflineCredentials(email, password);
+}
+
+
+```
+**App Behavior:**
+
+![Imagen de WhatsApp 2025-04-23 a las 11 56 22_56adfade](https://github.com/user-attachments/assets/f4f24e5d-b1c9-4526-af5f-3cf8fd88e6e6)
+
+
+
 #### Eventual connectivity scenario 3
 <table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
   <tr>
