@@ -69,6 +69,79 @@ fun enqueuePublish(context: Context, productJson: String) {
 ```
 
 ---
+### Flutter
+
+#### Eventual connectivity scenario 1
+<table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
+  <tr>
+    <td bgcolor="#4a86e8" style="color: white; padding: 10px; border: 1px solid #ccc;"><b>Id connectivity scenario</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">1</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>Event description</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">A client has recently purchased a product and is currently on their way to meet the seller to receive the purchased product. The seller is trying to create the QR code for the delivery validation, but they did not pay for their monthly data plan, and their phone has no connectivity.</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>System response</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">If the seller has previously checked the “Validate a product delivery (Seller)” menu, the data needed to generate a QR code is saved locally on the device’s cache, so that it can generate the validation QR without connection to the remote database. It stores everything needed for the “GENERATE QR CODE” screen to work as normally.</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Possible Antipatterns</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">2, 3, 7</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Caching + Retrieving strategy</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">4. Cached on network response</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Storage Type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;"> 3.b - Flutter Cache Manager</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Stored data type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">JSON file managed by the package flutter_cache_manager, which includes the information needed to load the HashMap containing the information regarding the products that can be delivered.  </td>
+  </tr>
+</table>
+
+#### Eventual connectivity scenario 2
+<table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
+  <tr>
+    <td bgcolor="#4a86e8" style="color: white; padding: 10px; border: 1px solid #ccc;"><b>Id connectivity scenario</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">2</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>Event description</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">A client is currently trying to log into the app’s authentication system, but their device is currently offline.</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>System response</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">If the user has logged in previously, their login credentials are stored securely by the package secure_storage (which uses Keychain for iOS). Because of this, if the device detects that it is not connected to the internet, it will attempt to login using the locally stored credentials, and, if the login is successful, it will warn the user that they can use the app while offline, but some features may be limited.</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Possible Antipatterns</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">3, 7, 8</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Caching + Retrieving strategy</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">3.Network falling back to cache</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Storage Type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;"> 3.c – iOS Keychain</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Stored data type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">Key-value &lt;string, string&gt, which stores the user’s email and password.  </td>
+  </tr>
+</table>
 
 ## 3. Business Questions (BQs)
 
