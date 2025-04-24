@@ -143,6 +143,80 @@ fun enqueuePublish(context: Context, productJson: String) {
   </tr>
 </table>
 
+#### Eventual connectivity scenario 3
+<table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
+  <tr>
+    <td bgcolor="#4a86e8" style="color: white; padding: 10px; border: 1px solid #ccc;"><b>Id connectivity scenario</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">3</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>Event description</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">A client is currently trying to register a new user, but the device is currently offline.</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>System response</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">When the user taps on the “Create Account” button and the device detects itself being online, it shows the user a pop-up message that asks them to attempt to first reconnect to the internet and then try again. The user’s data on the text fields is not deleted, so when the device is back online, the user has an easy way to register and access the app’s functionalities.</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Possible Antipatterns</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">1,2,3, 7, 8</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Caching + Retrieving strategy</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">6.Generic fallback</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Storage Type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;"> None</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Stored data type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">None  </td>
+  </tr>
+</table>
+
+#### Eventual connectivity scenario 4
+<table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
+  <tr>
+    <td bgcolor="#4a86e8" style="color: white; padding: 10px; border: 1px solid #ccc;"><b>Id connectivity scenario</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">4</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>Event description</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"A product buyer is currently in the process of receiving a product from the seller, and the seller is already on the QR screen. Before the buyer can scan the QR, it’s device loses connectivity.</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>System response</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">When the device’s camera scans the QR code and detects it is offline, it will queue into Hive’s local storage a request to the database to update the order status to delivered. When the device goes back online, it will attempt to empty the queue by fulfilling all of the locally stored requests.</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Possible Antipatterns</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">2, 8, 9</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Caching + Retrieving strategy</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">5. Cache then network</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Storage Type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;"> 3.c – Hive </td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Stored data type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">Key-value &lt;string, string&gt, which stores the order’s ID and confirmation hash to be able to update the database’s order status once back online</td>
+  </tr>
+</table>
+
+
+
 ## 3. Business Questions (BQs)
 
 - List of all BQs implemented for Sprint 3 (one per team member)
