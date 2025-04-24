@@ -107,6 +107,60 @@ fun enqueuePublish(context: Context, productJson: String) {
   </tr>
 </table>
 
+**Design Justification:**
+
+For this specific feature, it is reasonable to have a need for the user to fetch successfully the 
+
+**Implementation:**
+
+```dart
+class _QrGenerateState extends State<QrGenerate> {
+  //Cache Manager class to be able to store the data needed to generate the QRs
+  final cache = DefaultCacheManager();
+ 
+  Map<String, Map<String, dynamic>>? _productsWithHashes;
+
+  ...
+  
+  //Method to map in cache the data fetched (it needs to fetch the data at least once)
+  Future<void> _storeInCache(String key, Map<String, dynamic> data) async {
+    try {
+      final jsonString = json.encode(data);
+      final bytes = Uint8List.fromList(utf8.encode(jsonString));
+      await cache.putFile(key, bytes);
+    } catch (e) {
+      debugPrint("Error storing in cache: $e");
+      throw e; // Re-throw to trigger fallback
+    }
+  }
+
+  ...
+
+  // Eventual connectivity method to fallback to cache if it isn't able to fetch from firestore
+  Future<void> _handleFetchError(String cacheKey) async {
+    try {
+      debugPrint("Attempting to load from cache...");
+      final fileInfo = await cache.getFileFromCache(cacheKey);
+      
+      if (fileInfo != null ) {
+        final jsonStr = await fileInfo.file.readAsString();
+        final decoded = json.decode(jsonStr) as Map<String, dynamic>;
+
+        if (mounted) {
+          setState(() {
+            _productsWithHashes = decoded.cast<String, Map<String, dynamic>>();
+            _isLoading = false;
+          });
+        }
+        debugPrint("Loaded products from cache");
+        return;
+      }
+    } catch (cacheError) {
+      debugPrint("Cache read error: $cacheError");
+    }
+}
+```
+
 #### Eventual connectivity scenario 2
 <table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
   <tr>
