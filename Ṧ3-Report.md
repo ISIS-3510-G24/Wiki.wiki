@@ -10,6 +10,10 @@
 
 ---
 
+### Kotlin
+
+---
+
 ### **1. Sensor Feature:** 
 
 Users can refresh products with the tip which is about shaking their devices and the refresh feature completes.
@@ -93,14 +97,6 @@ This screen allows users to quickly find for products they want or offer product
 https://github.com/user-attachments/assets/7e0738f7-6de2-412b-b0e1-9de75d70e481
 
 - Updates or improvements: This feature had improvements in terms of navigation and add a "new find" with a correct integration on firebase
-
-
-### Kotlin
-
----
-
-
-
 
 
 ## 2. Eventual Connectivity Strategy
