@@ -618,6 +618,7 @@ Future<void> _processPendingUpdates() async {
 - Whenever a user completes a purchase, the device uses an isolated process to run a query on the database to check if the purchased product had been wishlisted by the purchasing user before the purchase. If it was, it adds 1 to a counter called `purchase_wishlist` on the remote database. If it had not been wishlisted before, it adds 1 to the counter `purchased_unwwishlisted`.
 - Exported to BigQuery for pattern analysis.
 - On the analytics dashboard a comparison (Pie chart) can be used to compare how many users have benefitted from the wishlist feature.
+![image](https://github.com/user-attachments/assets/1d877ea9-b60b-4a9d-af43-0d3e7687c793)
 
 **Difference from Sprint 2 BQs:**
 - Sprint 2's type 3 business questions did not use the analytics pipeline.
