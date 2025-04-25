@@ -6,6 +6,98 @@
 - List of all features implemented in Sprint 2
 - Updates or improvements made based on oral exam feedback
 
+### Flutter
+
+---
+
+### Kotlin
+
+---
+
+### **1. Sensor Feature:** 
+
+Users can refresh products with the tip which is about shaking their devices and the refresh feature completes.
+
+https://github.com/user-attachments/assets/d3de6123-f192-401b-8ac5-f0f657484920
+
+- Updates or improvements: This feature did not had improvements, it was correctly implemented
+
+### **2. Type 2 Related Feature:** 
+
+Users can importe their exploring experiences with recommendations where the app makes filters to each user's interests like their major and ensure all the products are shown according to that criteria, improving general user experience even in the main menu.
+
+<img src="https://github.com/user-attachments/assets/b2d2984e-99f5-404f-a713-d8e82a38ac3d" width="400" height="auto">
+
+- Updates or improvements: Implementing the filters based on the major of each student on the Explore Screen
+
+### **3. Context-Aware Feature:** 
+
+The app provides the possibility of a seller using a QR code and the buyer can scan that of a specific product and it will scan it
+
+#### Validate delivery (Seller)
+
+https://github.com/user-attachments/assets/544bcac8-2d3f-43b6-8caf-7f7403d73636
+
+#### Receive & Validate (Buyer)
+
+https://github.com/user-attachments/assets/3967cde5-5887-4c08-8835-c20ec0feb08c
+
+- Updates or improvements: Implementing an actual context-aware feature which focuses on the state of the context of the orders
+
+### **4. Smart Feature:** 
+
+When the user enters a screen, they will see an important announcement regarding what has happened to their desired products. For example, this will notify the user that one of the items on their wish list is not available anymore
+
+https://github.com/user-attachments/assets/7b305e89-771c-4726-8cb0-3e71460a5989
+
+<img src="https://github.com/user-attachments/assets/0ad40c9c-6512-4f05-ae6b-dd9c567e1bb3" width="400" height="auto">
+
+- Updates or improvements: Implementing an actual smart feature which notifies an user when a product is not available anymore based on the status of each product in firebase
+
+### **5. Authentication Feature:** 
+
+This feature gives the option of registration and login into the app
+
+- Updates or improvements: This feature did not had improvements, it was correctly implemented
+
+- Registration Process
+
+https://github.com/user-attachments/assets/d4e60dcd-f000-4300-9e0c-638a02ec78cd
+
+- Updates or improvements: This feature did not had improvements, it was correctly implemented
+
+- Login Process
+
+https://github.com/user-attachments/assets/ecb4aaeb-ebe2-44e2-a566-fe0eda8d3ee4
+
+- Updates or improvements: This feature did not had improvements, it was correctly implemented
+
+### **6. External Services Feature:** 
+
+The app integrates Firebase In-App Messaging, enabling intelligent communication through campaigns. 
+
+This feature has access into other applications like the gallery of the device and when the product is created a banner appears
+
+https://github.com/user-attachments/assets/cff8399f-5793-479f-8d9c-6e816ce79c8a
+
+- Updates or improvements: This feature did not had improvements, it was correctly implemented
+
+### **7. Onboarding Screen:** 
+
+This screen welcomes the users on the App with the possibility of skipping or not the intro
+
+https://github.com/user-attachments/assets/e1a4e1a4-a204-48cd-b86c-d25cc78a8aef
+
+- Updates or improvements: This feature did not had improvements, it was correctly implemented
+
+### **8. Find And Offer Screen:** 
+
+This screen allows users to quickly find for products they want or offer products they no longer need, offering greater exploration, accessibility and options to UniMarket users.
+
+https://github.com/user-attachments/assets/29deb90a-2635-4a1c-b0d6-299181dfbfbe
+
+- Updates or improvements: This feature had improvements in terms of navigation and add a "new find" with a correct integration on firebase
+
 ## 2. Eventual Connectivity Strategy
 
 - Description of eventual connectivity scenarios
