@@ -611,7 +611,7 @@ Future<void> _processPendingUpdates() async {
 
 ### Flutter
 ---
-**Type 3 BQ – Reviewing the wishlist feature's relevance:**
+- **Type 3 BQ – Reviewing the wishlist feature's relevance:**
 > What percentage of products that were liked/wishlisted were actually purchased by the same customer?
 
 **Implementation Approach:**
