@@ -656,53 +656,57 @@ Future<void> _processPendingUpdates() async {
 - Code examples
 - New functionality implemented (if Sprint 2 features didn't require this)
 
-### Kotlin
+### Flutter
 
 ---
 
-**Implementation** 
+**Implementation**
 
-- Se utilizó la función compute para implementar isolates en dos partes clave del código. Estas implementaciones están diseñadas para realizar tareas intensivas en CPU, como el procesamiento de datos relacionados con etiquetas y órdenes, sin bloquear el hilo principal:
+- The `compute` function was used to implement isolates in two key parts of the code. These implementations are designed to perform CPU-intensive tasks, such as processing data related to labels and orders, without blocking the main thread:
 
-1. Uso de compute en la función generateRecommendations
+---
 
-- Ubicación:
+1. **Use of `compute` in the `generateRecommendations` function**
 
-La función generateRecommendations utiliza compute para delegar el procesamiento de órdenes a un isolate. Esto se encuentra en la siguiente parte del código:
+**Location:**
 
-``` dart
+The `generateRecommendations` function uses `compute` to delegate order processing to an isolate. This is found in the following part of the code:
 
+```dart
 Future<List<String>> generateRecommendations(List<Map<String, dynamic>> orders) async {
   final result = await compute(_processOrders, orders);
   return result;
 }
-
 ```
-- Descripción
 
-compute ejecuta la función _processOrders en un isolate separado. La función _processOrders toma como entrada una lista de órdenes (orders) y realiza un análisis para contar la frecuencia de etiquetas asociadas a estas órdenes.
+**Description:**
 
-** Justificación **
+`compute` runs the `_processOrders` function in a separate isolate. The `_processOrders` function takes a list of orders as input and performs an analysis to count the frequency of labels associated with these orders.
 
-El procesamiento de etiquetas puede ser intensivo en CPU, especialmente si la lista de órdenes es grande. Al mover esta tarea a un isolate, se evita bloquear el hilo principal, lo que garantiza que la interfaz de usuario siga siendo fluida y receptiva.
+**Justification:**
 
-2. Uso de compute en la función extractUniqueLabels
+Label processing can be CPU-intensive, especially if the order list is large. By moving this task to an isolate, the main thread remains unblocked, ensuring a smooth and responsive user interface.
 
-La función extractUniqueLabels también utiliza compute para delegar el procesamiento de etiquetas únicas a un isolate. Esto se encuentra en la siguiente parte del código:
+---
 
-``` dart
+2. **Use of `compute` in the `extractUniqueLabels` function**
 
+The `extractUniqueLabels` function also uses `compute` to delegate the processing of unique labels to an isolate. This is found in the following part of the code:
+
+```dart
 Future<List<String>> extractUniqueLabels(List<Map<String, dynamic>> recentOrders) async {
   return await compute(_extractLabelsFromRecentOrders, recentOrders);
 }
-
 ```
-- Descripción: compute ejecuta la función _extractLabelsFromRecentOrders en un isolate separado.
-La función _extractLabelsFromRecentOrders toma como entrada una lista de órdenes recientes (recentOrders) y extrae todas las etiquetas únicas.
 
-** Justificación **
+**Description:**
 
-Extraer etiquetas únicas de una lista de órdenes puede implicar iterar sobre una gran cantidad de datos. Al mover esta tarea a un isolate, se mejora el rendimiento de la aplicación al evitar que el hilo principal se bloquee.
+`compute` runs the `_extractLabelsFromRecentOrders` function in a separate isolate. The `_extractLabelsFromRecentOrders` function takes a list of recent orders as input and extracts all the unique labels.
+
+**Justification:**
+
+Extracting unique labels from a list of orders may involve iterating through a large amount of data. By moving this task to an isolate, the app’s performance is enhanced by preventing the main thread from being blocked.
+
 
 
 ### Kotlin
