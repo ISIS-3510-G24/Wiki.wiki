@@ -220,8 +220,8 @@ https://github.com/user-attachments/assets/4358ace8-8db5-48de-bf58-7d2d67e13749
 For this specific authentication feature, it is reasonable to use the tools by the Apple Development Team regarding storing securely credentials and other senses of sensitive data, which is the Keychain tool. With this, the Unimarket development team thinks it is a great idea to develop an EC strategy that allows the app to securely store the sent credentials so that the user can log in again (using either Biometrics or the same credentials as before) without the need of connection to the internet.
 
 **Strategy Design:**
-CAMBIARLA
-![image](https://github.com/user-attachments/assets/06e02c95-46c4-4538-b350-34a50ea143d8)
+
+![image](https://github.com/user-attachments/assets/7eded875-df1a-4c0a-9124-9718ea9d20be)
 
 
 
