@@ -634,7 +634,8 @@ Future<void> _processPendingUpdates() async {
 - These records represent orders placed by all users. By aggregating this data and calculating the average frequency of orders per hour, the system identifies peak browsing and purchasing times.
 - During these peak hours, a pop-up is shown to active users, encouraging them to complete their orders before stock runs out due to high traffic.
 
-![image](https://github.com/user-attachments/assets/0c1a6c24-5559-411e-8294-fde98f304290)
+<img src="https://github.com/user-attachments/assets/0c1a6c24-5559-411e-8294-fde98f304290" width="200"/>
+
 
 **Context:**
 - This is a Type 2 business question because identifying peak user activity times helps the platform optimize the user experience.
