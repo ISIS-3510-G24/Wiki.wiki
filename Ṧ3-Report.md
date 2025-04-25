@@ -640,6 +640,10 @@ Future<void> _processPendingUpdates() async {
 - This is a Type 2 business question because identifying peak user activity times helps the platform optimize the user experience.
 - For example, if most users are active in the evening creating orders , sending reminders or targeted promotions at that time can increase engagement and conversions.
 
+**Difference from Sprint 2 BQs:**
+- In Sprint 2, Type 2 business questions did not involve calculations to estimate values based on data.
+- For this question, however, the calculation of the average order creation times was crucial for identifying peak hours. This data-driven approach is used to optimize user engagement by targeting promotions and reminders during those peak times.
+
 
 
 
