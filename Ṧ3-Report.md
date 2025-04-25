@@ -294,6 +294,25 @@ For this specific authentication feature, it is reasonable to use the tools by t
   </tr>
 </table>
 
+
+**Design Justification:**
+
+For this specific authentication feature, there are not many other alternatives that could have been taken in regards to having a workaround for no internet connection when registering a new user. Since it is most likely a cold start (the device's first time on the app), there is not much that the app could have fetched already in order to have it saved up on local stroage or cache, so it is more reasonable to deny the user registry until the device is back online.
+
+**Strategy Design:**
+
+
+
+
+
+**Implementation:**
+
+```dart
+
+
+
+```
+
 **App Behavior:**
 
 <img src="https://github.com/user-attachments/assets/e419ca40-da41-4d8d-9117-88c91b1aa5bf" width=25% height=25%>
