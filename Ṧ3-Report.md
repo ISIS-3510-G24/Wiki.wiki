@@ -624,6 +624,21 @@ Future<void> _processPendingUpdates() async {
 - Sprint 2's type 3 business questions did not use the analytics pipeline.
 - Sprint 3's business question uses the analytics pipeline to its fullest to be able to show graphs on the analytics dashboard, which allow the app's data analysts to check the feature's relevance.
 
+---
+
+- **Type 2 BQ – Identifying peak hours for user activity:**
+> Which are the times when users create or purchase orders with most frequency?
+
+**Implementation Approach:**
+- Data was gathered from the `orders` collection in the database, where each document contains timestamps of order creation.
+- These records represent orders placed by all users. By aggregating this data and calculating the average frequency of orders per hour, the system identifies peak browsing and purchasing times.
+- During these peak hours, a pop-up is shown to active users, encouraging them to complete their orders before stock runs out due to high traffic.
+
+![image](https://github.com/user-attachments/assets/0c1a6c24-5559-411e-8294-fde98f304290)
+
+**Context:**
+- This is a Type 2 business question because identifying peak user activity times helps the platform optimize the user experience.
+- For example, if most users are active in the evening creating orders , sending reminders or targeted promotions at that time can increase engagement and conversions.
 
 
 
