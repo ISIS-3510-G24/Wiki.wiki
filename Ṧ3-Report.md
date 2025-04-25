@@ -382,7 +382,7 @@ Future<bool> _checkInternetConnection() async {
     <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>Event description</b></td>
   </tr>
   <tr>
-    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"A product buyer is currently in the process of receiving a product from the seller, and the seller is already on the QR screen. Before the buyer can scan the QR, it’s device loses connectivity.</td>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"A product buyer is currently in the process of receiving a product from the seller, and the seller is already on the QR screen. Before the buyer can scan the QR, its device loses connectivity.</td>
   </tr>
   <tr>
     <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>System response</b></td>
@@ -407,6 +407,106 @@ Future<bool> _checkInternetConnection() async {
     <td style="padding: 10px; border: 1px solid #ccc;">Key-value &lt;string, string&gt, which stores the order’s ID and confirmation hash to be able to update the database’s order status once back online</td>
   </tr>
 </table>
+
+
+
+**Design Justification:**
+
+For this QR scan feature that involves updating an order document on the remote database, it was imperative for the user to be able to complete its purchase order without the need of connectivity. Because of this, it makes sense to load the request information (the order ID) somewhere locally, so it was chosen to pick Hive for this role, as there really is not much data that needs to be saved up to be able to complete the query, so Hive is perfect for this role. It was decided to design this strategy so that as soon as the device notices it is back online, it checks all of the unsent order updates stored on Hive and sends the request for each one of them without the user needing to do anything else.
+
+**Strategy Design:**
+
+![image](https://github.com/user-attachments/assets/2c7b7b8c-0a46-4e86-a3ef-e6be99e66c72)
+
+
+
+**Implementation:**
+
+```dart
+
+@override
+Widget build(BuildContext context) {
+  return CupertinoPageScaffold(
+    navigationBar: CupertinoNavigationBar(
+      middle: const Text("Scan the QR code on the seller's phone"),
+    ),
+    child: MobileScanner(
+      controller: MobileScannerController(
+        detectionSpeed: DetectionSpeed.noDuplicates,
+        returnImage: true,
+      ),
+      onDetect: (capture) async {
+        final List<Barcode> barcodes = capture.barcodes;
+
+        for (final barcode in barcodes) {
+          final hashConfirm = barcode.rawValue;
+          if (hashConfirm != null && _hashAndOrders!.containsKey(hashConfirm)) {
+            final orderId = _hashAndOrders![hashConfirm];
+            
+            if (orderId != null) {
+              try {
+		//THE RELEVANT PART
+                // Try online update first
+                await _firebaseDAO.updateOrderStatusDelivered(orderId, hashConfirm);
+                _showSuccessDialog();
+              } catch (e) {
+                // If offline, save to Hive queue
+                await OfflineQueueService.addOrderUpdate(
+                  orderId: orderId,
+                  hashConfirm: hashConfirm,
+                );
+                _showOfflineSuccessDialog();
+              }
+            }
+          } else {
+            _showErrorDialog("The QR code is invalid, try again.");
+          }
+        }
+      },
+    ),
+  );
+}
+
+...
+(on the main.dart file)
+
+  // Start listening for connectivity changes to process queue
+  connectivityService.onRestoredConnection(() {
+    _processPendingUpdates();
+  });
+
+  void onRestoredConnection(Function callback) {
+    _connectivity.onConnectivityChanged.listen((results) {
+      final isConnected = results.any((r) => r != ConnectivityResult.none);
+      if (isConnected && !_hasConnection) {
+        callback();
+      }
+      _updateConnectionStatus(results);
+    });
+  }
+//If the connection is back on, the device will reattempt to update all of the orders it previously couldn't
+Future<void> _processPendingUpdates() async {
+  final updates = await OfflineQueueService.getPendingOrderUpdates();
+  final dao = FirebaseDAO();
+  
+  for (final update in updates) {
+    try {
+      await dao.updateOrderStatusDelivered(
+        update['orderId'] as String,
+        update['hashConfirm'] as String,
+      );
+      print('Processed queued updates successfully');
+      await OfflineQueueService.removeOrderUpdate(updates.indexOf(update));
+    } catch (e) {
+      print('Failed to process queued update: $e');
+      break;
+    }
+  }
+}
+
+```
+
+**App Behavior:**
 
 
 
