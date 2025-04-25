@@ -160,6 +160,9 @@ fun enqueuePublish(context: Context, productJson: String) {
     .enqueueUniqueWork("publish", ExistingWorkPolicy.REPLACE, req)
 }
 ```
+App Behavior:
+
+https://github.com/user-attachments/assets/68bab7ba-b746-437c-a4da-ae9711ab3581
 
 ---
 ### Flutter
