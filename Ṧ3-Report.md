@@ -686,6 +686,17 @@ viewModelScope.launch(Dispatchers.IO) {
 - Code examples
 - New functionality implemented (if Sprint 2 features didn't require this)
 
+### Flutter
+
+---
+
+**Implementation:**
+
+- Use of iOS's **Keychain** tool, which can store information locally in a secure fashion, denying access to that data to other Apps.
+- Keychain stores the user's sent **login credentials**, so that, in case there is no way to access Firebase Auth, the user can still log in by using those same credentials, where the device checks that those match the ones in Keychain.
+**Justification:**
+- 
+
 ### Kotlin
 
 ---
