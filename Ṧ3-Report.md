@@ -660,6 +660,55 @@ Future<void> _processPendingUpdates() async {
 
 ---
 
+**Implementation** 
+
+- Se utilizó la función compute para implementar isolates en dos partes clave del código. Estas implementaciones están diseñadas para realizar tareas intensivas en CPU, como el procesamiento de datos relacionados con etiquetas y órdenes, sin bloquear el hilo principal:
+
+1. Uso de compute en la función generateRecommendations
+
+- Ubicación:
+
+La función generateRecommendations utiliza compute para delegar el procesamiento de órdenes a un isolate. Esto se encuentra en la siguiente parte del código:
+
+``` dart
+
+Future<List<String>> generateRecommendations(List<Map<String, dynamic>> orders) async {
+  final result = await compute(_processOrders, orders);
+  return result;
+}
+
+```
+- Descripción
+
+compute ejecuta la función _processOrders en un isolate separado. La función _processOrders toma como entrada una lista de órdenes (orders) y realiza un análisis para contar la frecuencia de etiquetas asociadas a estas órdenes.
+
+** Justificación **
+
+El procesamiento de etiquetas puede ser intensivo en CPU, especialmente si la lista de órdenes es grande. Al mover esta tarea a un isolate, se evita bloquear el hilo principal, lo que garantiza que la interfaz de usuario siga siendo fluida y receptiva.
+
+2. Uso de compute en la función extractUniqueLabels
+
+La función extractUniqueLabels también utiliza compute para delegar el procesamiento de etiquetas únicas a un isolate. Esto se encuentra en la siguiente parte del código:
+
+``` dart
+
+Future<List<String>> extractUniqueLabels(List<Map<String, dynamic>> recentOrders) async {
+  return await compute(_extractLabelsFromRecentOrders, recentOrders);
+}
+
+```
+- Descripción: compute ejecuta la función _extractLabelsFromRecentOrders en un isolate separado.
+La función _extractLabelsFromRecentOrders toma como entrada una lista de órdenes recientes (recentOrders) y extrae todas las etiquetas únicas.
+
+** Justificación **
+
+Extraer etiquetas únicas de una lista de órdenes puede implicar iterar sobre una gran cantidad de datos. Al mover esta tarea a un isolate, se mejora el rendimiento de la aplicación al evitar que el hilo principal se bloquee.
+
+
+### Kotlin
+
+---
+
 **Implementation:**
 - Using **Kotlin Coroutines** with `viewModelScope.launch(Dispatchers.IO)`
 - All heavy tasks (Firestore reads/writes, image uploads) handled in background threads.
@@ -678,6 +727,8 @@ viewModelScope.launch(Dispatchers.IO) {
     _products.value = result.map { it.toObject(Product::class.java) }
 }
 ```
+
+
 
 ## 5. Local Storage Strategy
 
