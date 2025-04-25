@@ -694,8 +694,84 @@ viewModelScope.launch(Dispatchers.IO) {
 
 - Use of iOS's **Keychain** tool, which can store information locally in a secure fashion, denying access to that data to other Apps.
 - Keychain stores the user's sent **login credentials**, so that, in case there is no way to access Firebase Auth, the user can still log in by using those same credentials, where the device checks that those match the ones in Keychain.
+
 **Justification:**
-- 
+
+- User credentials are extremely sensitive data, so, it is imperative for our strategy to save them locally to be as secure as possible.  This Keychain tool assures that type of security, just like the remote credential storage, which is firebase Auth. 
+- Since it is unlikely for a user to attempt logging in with multiple user accounts, only the latest credential information used successfully to log in gets stored.
+
+**Code Example:**
+
+```dart
+
+  Future<void> _attemptLogin(String email, String password) async {
+  // First validate inputs
+  if (email.isEmpty || password.isEmpty) {
+    _showLoginError('Please enter both email and password');
+    return;
+  }
+
+  try {
+    // Try online login first with timeout
+    final success = await _firebaseDAO.signIn(email, password)
+      .timeout(const Duration(seconds: 10));
+    
+    if (success && mounted) {
+      debugPrint('Online login successful');
+      await BiometricAuthService.saveCredentials(email, password);
+      Navigator.pushReplacementNamed(context, '/home');
+      return;
+    }
+    //if it didn't get a return == true, attempt again using offline functionality
+    _checkOfflineCredentials(email, password);
+}
+
+
+
+Future<void> _checkOfflineCredentials(String email, String password) async {
+  try {
+    debugPrint('Checking saved credentials for offline login');
+    final savedCreds = await BiometricAuthService.getSavedCredentials();
+    if (savedCreds['email'] == email && savedCreds['password'] == password) {
+      if (mounted) {
+        debugPrint('Offline login successful');
+        Navigator.pushReplacementNamed(context, '/home');
+        _showOfflineWarning();
+      }
+    } else {
+      debugPrint('Offline login failed - credentials mismatch');
+      _showLoginError('No internet connection and no matching saved credentials');
+    }
+  } catch (e) {
+    debugPrint('Offline check error: $e');
+    _showLoginError('Could not verify credentials offline');
+  }
+}
+//Methods on the BiometricAuthService class
+
+//getSavedCredentials returns a dictionary with only the key values of 'email' and 'password'
+static Future<Map<String, String?>> getSavedCredentials() async {
+    try {
+      final email = await _secureStorage.read(key: _emailKey);
+      final password = await _secureStorage.read(key: _passwordKey);
+      return {'email': email, 'password': password};
+    } catch (e) {
+      print('Error reading credentials: $e');
+      return {'email': null, 'password': null};
+    }
+  }
+
+  static Future<void> saveCredentials(String email, String password) async {
+    try {
+      await _secureStorage.write(key: _emailKey, value: email);
+      await _secureStorage.write(key: _passwordKey, value: password);
+      print('Credentials saved successfully');
+    } catch (e) {
+      print('Error saving credentials: $e');
+    }
+  }
+
+```
 
 ### Kotlin
 
