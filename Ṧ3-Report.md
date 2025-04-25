@@ -301,15 +301,69 @@ For this specific authentication feature, there are not many other alternatives 
 
 **Strategy Design:**
 
-
-
+![image](https://github.com/user-attachments/assets/9a9a7a7e-2c39-4a12-93e8-67340b75f595)
 
 
 **Implementation:**
 
 ```dart
 
+Future<bool> _signUp() async {
+  
+  ...
 
+  ...
+  try {
+    // Check internet connection first
+    final hasConnection = await _checkInternetConnection();
+    //If there is none, show the user a banner that alerts them of the lack of connectivity
+    if (!hasConnection) {
+      _showNoInternetPopup();
+      return false;
+    }
+
+    await _firebaseDAO.createUser(
+      email, 
+      password, 
+      bio, 
+      displayName, 
+      selectedMajor!
+    );
+    await BiometricAuthService.saveCredentials(email, password);
+    return true;
+  } on FirebaseAuthException catch (e) {
+    _handleFirebaseAuthError(e);
+    return false;
+  } on SocketException catch (_) {
+    _showNoInternetPopup();
+    return false;
+  } catch (e) {
+    debugPrint("Signup error: $e");
+    _showErrorAlert('An unexpected error occurred. Please try again.');
+    return false;
+  }
+}
+
+
+Future<bool> _checkInternetConnection() async {
+  try {
+    final result = await InternetAddress.lookup('google.com');
+    final isConnected = result.isNotEmpty && result[0].rawAddress.isNotEmpty;
+    if (mounted) {
+      setState(() {
+        _isConnected = isConnected;
+      });
+    }
+    return isConnected;
+  } on SocketException catch (_) {
+    if (mounted) {
+      setState(() {
+        _isConnected = false;
+      });
+    }
+    return false;
+  }
+}
 
 ```
 
