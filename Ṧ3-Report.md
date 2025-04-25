@@ -48,11 +48,11 @@ https://github.com/user-attachments/assets/3967cde5-5887-4c08-8835-c20ec0feb08c
 
 When the user enters a screen, they will see an important announcement regarding what has happened to their desired products. For example, this will notify the user that one of the items on their wish list is not available anymore
 
-https://github.com/user-attachments/assets/d5c8ceea-98dd-4f59-978c-7fff47a1b279
+https://github.com/user-attachments/assets/7b305e89-771c-4726-8cb0-3e71460a5989
+
+<img src="https://github.com/user-attachments/assets/0ad40c9c-6512-4f05-ae6b-dd9c567e1bb3" width="400" height="auto">
 
 - Updates or improvements: Implementing an actual smart feature which notifies an user when a product is not available anymore based on the status of each product in firebase
-
-<img src="https://github.com/user-attachments/assets/884c10d9-f372-451b-a1ed-6aac8a8ad8a4" width="400" height="auto">
 
 ### **5. Authentication Feature:** 
 
@@ -94,7 +94,7 @@ https://github.com/user-attachments/assets/e1a4e1a4-a204-48cd-b86c-d25cc78a8aef
 
 This screen allows users to quickly find for products they want or offer products they no longer need, offering greater exploration, accessibility and options to UniMarket users.
 
-https://github.com/user-attachments/assets/7e0738f7-6de2-412b-b0e1-9de75d70e481
+https://github.com/user-attachments/assets/29deb90a-2635-4a1c-b0d6-299181dfbfbe
 
 - Updates or improvements: This feature had improvements in terms of navigation and add a "new find" with a correct integration on firebase
 
