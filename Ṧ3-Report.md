@@ -166,6 +166,13 @@ class _QrGenerateState extends State<QrGenerate> {
 }
 ```
 
+**App Behavior:**
+
+
+https://github.com/user-attachments/assets/4358ace8-8db5-48de-bf58-7d2d67e13749
+
+
+
 #### Eventual connectivity scenario 2
 <table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
   <tr>
@@ -208,6 +215,7 @@ class _QrGenerateState extends State<QrGenerate> {
 For this specific authentication feature, it is reasonable to use the tools by the Apple Development Team regarding storing securely credentials and other senses of sensitive data, which is the Keychain tool. With this, the Unimarket development team thinks it is a great idea to develop an EC strategy that allows the app to securely store the sent credentials so that the user can log in again (using either Biometrics or the same credentials as before) without the need of connection to the internet.
 
 **Strategy Design:**
+CAMBIARLA
 ![image](https://github.com/user-attachments/assets/06e02c95-46c4-4538-b350-34a50ea143d8)
 
 
@@ -242,8 +250,7 @@ For this specific authentication feature, it is reasonable to use the tools by t
 ```
 **App Behavior:**
 
-![Imagen de WhatsApp 2025-04-23 a las 11 56 22_56adfade](https://github.com/user-attachments/assets/f4f24e5d-b1c9-4526-af5f-3cf8fd88e6e6)
-
+<img src="https://github.com/user-attachments/assets/f4f24e5d-b1c9-4526-af5f-3cf8fd88e6e6" width=25% height=25%>
 
 
 #### Eventual connectivity scenario 3
@@ -281,6 +288,11 @@ For this specific authentication feature, it is reasonable to use the tools by t
     <td style="padding: 10px; border: 1px solid #ccc;">None  </td>
   </tr>
 </table>
+
+**App Behavior:**
+
+<img src="https://github.com/user-attachments/assets/e419ca40-da41-4d8d-9117-88c91b1aa5bf" width=25% height=25%>
+
 
 #### Eventual connectivity scenario 4
 <table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
