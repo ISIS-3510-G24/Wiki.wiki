@@ -1,7 +1,7 @@
 
 # Sprint 3 - App Implementation and Definition
 
-## 1. Sprint 2 Features
+## 1. Sprint 2 Featuressc
 scn
 - List of all features implemented in Sprint 2
 - Updates or improvements made based on oral exam feedback
@@ -1152,6 +1152,9 @@ This way, the system ensures that:
 - The cache is updated daily or upon manual refresh from the ExploreScreen.
 
 **App Behavior:**  
+
+https://github.com/user-attachments/assets/f213aacd-5fb7-448c-a6ba-c0b5d2444563
+
 
 
 ## 3. Business Questions (BQs)
