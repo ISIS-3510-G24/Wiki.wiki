@@ -2,7 +2,7 @@
 # Sprint 3 - App Implementation and Definition
 
 ## 1. Sprint 2 Features
-
+scn
 - List of all features implemented in Sprint 2
 - Updates or improvements made based on oral exam feedback
 
@@ -603,7 +603,7 @@ Future<void> _processPendingUpdates() async {
 
 **App Behavior:**
 
-# Eventual Connectivity Scenario 5
+## Eventual Connectivity Scenario 5
 <table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
   <tr>
     <td bgcolor="#4a86e8" style="color: white; padding: 10px; border: 1px solid #ccc;"><b>Id connectivity scenario</b></td>
@@ -763,7 +763,7 @@ https://github.com/user-attachments/assets/47ea3108-281f-4ba1-81de-76d2491e2904
 
 ---
 
-# Eventual Connectivity Scenario 6
+## Eventual Connectivity Scenario 6
 <table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
   <tr>
     <td bgcolor="#4a86e8" style="color: white; padding: 10px; border: 1px solid #ccc;"><b>Id connectivity scenario</b></td>
@@ -804,47 +804,29 @@ https://github.com/user-attachments/assets/47ea3108-281f-4ba1-81de-76d2491e2904
 ```mermaid
 sequenceDiagram
     participant User as User
-    participant App as App (Flutter)
-    participant Hive as Local Storage
-    participant Firestore as Firestore
+    participant App as ChatScreen (Flutter)
+    participant ChatService as ChatService
+    participant Hive as Hive (Local Storage)
+    participant Firestore as Firestore (optional)
     
-    User->>App: Open chat
-    App->>Hive: Search for messages in cache
+    User->>App: Open ChatScreen
+    App->>ChatService: Request chats
+    ChatService->>Hive: Load chats from local storage
     
-    alt Messages found in cache
-        Hive-->>App: Return stored messages
-        App-->>User: Display cached messages
-        
-        Note over App,Firestore: Background verification
-        App->>Firestore: Check for new messages
-        Firestore-->>App: New messages (if they exist)
-        App->>Hive: Update cache
-        App-->>User: Update view (if there are changes)
-    else No cache or empty cache
-        Hive-->>App: No data available
-        App->>Firestore: Request messages
-        Firestore-->>App: Send messages
-        App->>Hive: Save to cache
-        App-->>User: Display messages
+    alt Chats found in local storage
+        Hive-->>ChatService: Return locally stored chats
+        ChatService-->>App: Display stored chats
+    else No chats found
+        Hive-->>ChatService: No local data
+        ChatService-->>App: Show empty state
     end
-    
-    User->>App: Send new message
-    
-    alt Online
-        App->>Firestore: Send message
-        Firestore-->>App: Confirmation
-        App->>Hive: Save message to cache
-        App-->>User: Update view
-    else Offline
-        App->>Hive: Save message as pending
-        App-->>User: Show message as pending
-        
-        Note over App,Firestore: When connection returns
-        App->>Firestore: Synchronize pending messages
-        Firestore-->>App: Confirmation
-        App->>Hive: Update message status
-        App-->>User: Update view
-    end
+
+    Note over ChatService,Firestore: Background sync if connected
+    ChatService->>Firestore: Fetch updated chats (if online)
+    Firestore-->>ChatService: Return updated chats
+    ChatService->>Hive: Update local storage
+    ChatService-->>App: Refresh displayed chats
+
 ```
 
 **Design Justification:**  
@@ -853,7 +835,113 @@ This feature ensures a seamless messaging experience even with intermittent or u
 
 **Implementation:**  
 
+### 1. Loading chat conversations from local storage first
+
+**(Located in `ChatService.dart`)**
+
+When the user opens the ChatScreen, the app **first attempts to retrieve conversations stored in Hive**, calling this function in the chat service:
+
+```dart
+Future<List<ChatModel>> _loadCachedChats() async {
+  final cachedChats = await _storage.getAllChats(); // Hive
+  cachedChats.sort((a, b) => b.lastMessageTime!.compareTo(a.lastMessageTime!));
+  return cachedChats;
+}
+```
+
+- This method reads all previously persisted chats using `HiveChatStorage`.
+- Conversations are sorted by the most recent `lastMessageTime`.
+- The UI immediately displays locally stored conversations, even when offline.
+
+---
+
+### 2. Checking network connection and syncing with Firestore
+
+**(Located in `ChatService.dart`)**
+
+After loading local chats, the system verifies internet connectivity and optionally fetches fresh chats from Firestore:
+
+```dart
+_connectivityService.checkConnectivity().then((isConnected) {
+  if (isConnected) {
+    _firestore.collection('chats')
+      .where('participants', arrayContains: currentUserId)
+      .get(GetOptions(source: Source.server))
+      .then((snapshot) async {
+        final List<ChatModel> chats = await _processChatsSnapshot(snapshot);
+        controller.add(chats);
+        _setupChatRealTimeListener(controller, chats);
+      });
+  } else {
+    controller.add(cachedChats); // Fallback to offline mode
+  }
+});
+```
+
+- If online, Firestore updates are fetched and later persisted into local storage.
+- If offline, the app safely continues displaying the previously loaded chats.
+
+---
+
+### 3. Persisting updated chat data into Hive
+
+**(Located in `HiveChatStorage.dart`)**
+
+Every time new chat data is retrieved, it is serialized and stored persistently:
+
+```dart
+Future<bool> saveChat(ChatModel chat) async {
+  final box = await _chatBox;
+  await box.put(chat.id, jsonEncode(chat.toMap()));
+  await _addChatToList(chat.id);
+  return true;
+}
+```
+
+- Chats are saved as JSON strings into Hive storage.
+- `_addChatToList(chat.id)` ensures the list of available chats remains consistent.
+
+---
+
+### 4. Live synchronization using Streams
+
+**(Located in `ChatScreen.dart`)**
+
+The user interface automatically reacts to incoming updates through streams:
+
+```dart
+_chatSubscription = _chatService.getUserChats().listen((chats) {
+  setState(() {
+    _chats = chats;  // Flutter UI re-renders
+  });
+});
+```
+
+- Updates pushed through `StreamController<List<ChatModel>>` reflect immediately in the UI.
+- This ensures both offline and online data are rendered with minimal delay.
+
+---
+
+### 5. Fallback when Firestore is unavailable
+
+**(Located in `ChatService.dart`)**
+
+When Firestore cannot be reached, the system cleanly falls back to the locally stored data:
+
+```dart
+if (!isConnected) {
+  controller.add(cachedChats);  // Use local storage without errors
+}
+```
+
+- This mechanism guarantees the chat feature remains fully operational offline.
+- Users are never blocked from viewing previous conversations, maintaining a reliable user experience.
+
+
+
 **App Behavior:**  
+
+
 
 ---
 
