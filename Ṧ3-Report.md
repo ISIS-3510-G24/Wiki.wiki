@@ -28,6 +28,37 @@ https://github.com/user-attachments/assets/206c183c-ccb7-4dec-b647-c12791a151cd
 - **Updates or Improvements:**  
   This feature was correctly implemented and has not required any updates since its integration.
 
+## Business Question Type 2 (BQ2)
+
+### How can we help sellers avoid losing potential buyers due to unanswered messages?
+
+When sellers don’t respond to buyer messages promptly, it can lead to missed opportunities and abandoned transactions. Especially in a marketplace where responsiveness can directly impact sales, it’s essential to support sellers in maintaining timely communication.
+
+---
+
+![Simulator Screenshot - iPhone 16 Pro - 2025-04-25 at 23 02 49](https://github.com/user-attachments/assets/b38ba862-da99-4f8c-a747-ed1af27a7fe1)
+
+
+- **What it does:**  
+  This feature visually highlights messages that have gone unanswered for more than a specific time threshold (depending on how long ago it shows a different color). If a buyer message is pending beyond that period, a red warning appears saying:  
+  > “Waiting for 13 days – This message requires your urgent attention.”
+
+- **User benefit:**  
+  It prompts sellers to act quickly and re-engage with interested buyers, increasing the chances of closing a sale and improving platform responsiveness.
+
+- **Why it matters:**  
+  Sellers are often busy or overlook older messages. This subtle but powerful nudge helps prioritize leads that may still be hot and prevents users from missing key opportunities.
+
+- **Flow:**  
+  - Triggered automatically when a buyer's message is unanswered past the set limit.  
+  - Displays on the message preview in the chat inbox.  
+  - Tapping on it takes the seller directly to the conversation for quick follow-up.
+
+- **Impact:**  
+  Increases seller responsiveness, builds buyer trust, and directly supports more successful transactions.
+
+
+
 ## Old features (The sames that are described in the sprint 2 wiki deliverable)
 
 ### **1. Sensor: QR Camera**  
