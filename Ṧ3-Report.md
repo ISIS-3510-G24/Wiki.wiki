@@ -6,11 +6,38 @@
 - List of all features implemented in Sprint 2
 - Updates or improvements made based on oral exam feedback
 
-### Flutter
+## Flutter
+
+### Context aware features
+Got it! Here's your feature description in English, following the same structure as the example, and labeled as feature 1:
 
 ---
 
-### Kotlin
+## Context Aware Features
+
+### 1. LiDAR-Based Measurement Mode  
+Allows users to take precise product measurements using the device’s built-in LiDAR sensor before uploading product data.
+
+
+https://github.com/user-attachments/assets/206c183c-ccb7-4dec-b647-c12791a151cd
+
+
+- **Mode:** Measurement  
+- **Technology:** LiDAR (Light Detection and Ranging)  
+- **Functionality:**  
+  When the measurement mode is activated, users can select specific points on the product to obtain real-time dimensions with high accuracy. In the screenshot example, the following measurements were captured:
+  - **Top width:** 4.38 cm  
+  - **Height:** 22.11 cm  
+  - **Bottom width:** 6.00 cm
+
+- **Follow-up Flow:**  
+  After capturing the measurements, the system automatically transitions to the **Upload Product** screen. The measured dimensions are then pre-filled into the product upload form, reducing manual input and increasing data accuracy.
+
+- **Updates or Improvements:**  
+  This feature was correctly implemented and has not required any updates since its integration.
+
+
+## Kotlin
 
 ---
 
