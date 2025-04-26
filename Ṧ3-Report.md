@@ -1627,6 +1627,87 @@ Image(
 )
 ```
 
+### Flutter
+
+---
+
+**Implementation:**
+- Data caching:
+  - Already paid orders that can already be delivered via the QR scanning functionality are cached to allow for the product delivery workflow to work offline
+  - Cached the most recent chat conversations on the Chat Detail Screen
+- Image caching:
+  - Used Cached_network_image to store the images of offered products in the Find & Offer screen, reducing the amount of online queries to get the images from their respective URLs.
+
+**Justification:**
+- Reduces unnecessary API calls and enhances perceived speed
+- Ensures continuity of experience without network
+
+**Memory Caching Example:**
+```kotlin
+class _QrGenerateState extends State<QrGenerate> {
+  final cache = DefaultCacheManager();
+
+// Auxiliary method to store data in cache
+Future<void> _storeInCache(String key, Map<String, dynamic> data) async {
+  try {
+    final jsonString = json.encode(data);
+    final bytes = Uint8List.fromList(utf8.encode(jsonString));
+    await cache.putFile(key, bytes);
+  } catch (e) {
+    debugPrint("Error storing in cache: $e");
+    throw e; 
+  }
+}
+
+// Helper method to handle errors and fallback to cache
+Future<void> _handleFetchError(String cacheKey) async {
+  try {
+    debugPrint("Attempting to load from cache...");
+    final fileInfo = await cache.getFileFromCache(cacheKey);
+    
+    if (fileInfo != null ) {
+      final jsonStr = await fileInfo.file.readAsString();
+      final decoded = json.decode(jsonStr) as Map<String, dynamic>;
+
+      if (mounted) {
+        setState(() {
+          _productsWithHashes = decoded.cast<String, Map<String, dynamic>>();
+          _isLoading = false;
+        });
+      }
+      debugPrint("Loaded products from cache");
+      return;
+    }
+  ...
+  }
+}
+
+```
+
+**Image Caching Example (CachedNetworkImage):**
+| Example of the use of the CachedNetworkImage wrapper that allows the visualization of images while offline on the Find & Offers screen
+```dart
+child: SizedBox(
+                    height: 120,
+                    width: double.infinity,
+                    child: CachedNetworkImage(
+                      imageUrl: offer.image, // URL de la imagen
+                      placeholder: (context, url) => const Center(
+                        child: CupertinoActivityIndicator(),
+                      ), // Indicador de carga
+                      errorWidget: (context, url, error) => const Center(
+                        child: Icon(
+                          CupertinoIcons.photo,
+                          size: 40,
+                          color: CupertinoColors.systemGrey,
+                        ),
+                      ), // Icono en caso de error
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+```
+
 ### Ethics Video
 
 https://youtu.be/XCGes46x94o
