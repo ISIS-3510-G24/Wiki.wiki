@@ -69,7 +69,7 @@ When sellers don’t respond to buyer messages promptly, it can lead to missed o
   Products are **indexed into Algolia** via their API. Each time a new product is added or updated in the app’s backend, it’s synced to Algolia’s database using a custom service. On the frontend, as users enter search terms, Algolia’s instant search API returns results with ranking, typo tolerance, and contextual relevance.
 
 
-<img width="1106" alt="Captura de pantalla 2025-04-25 a la(s) 11 08 32 p m" src="https://github.com/user-attachments/assets/a8f5d9c5-9d05-457c-a59e-7bf7992a700a" />
+<img width="350" alt="Captura de pantalla 2025-04-25 a la(s) 11 08 32 p m" src="https://github.com/user-attachments/assets/a8f5d9c5-9d05-457c-a59e-7bf7992a700a" />
 
 - **Benefits:**  
   - Lightning-fast search with no backend query delays  
@@ -82,6 +82,31 @@ When sellers don’t respond to buyer messages promptly, it can lead to missed o
 
 - **Impact:**  
   This feature enhances product discoverability and increases conversion by helping users find exactly what they need — faster and smarter.
+
+### Location based "finds" recommendations
+
+- **What it does:**
+This feature recommends relevant "Finds" based on the user's current location within the university campus. Depending on the closest building detected, the system suggests finds associated with typical categories from that area. For example, if the user is near the Mario Laserna building, it recommends finds related to technology and engineering items.
+
+- **User benefit:**
+It personalizes the shopping experience, making it faster and more intuitive for users to discover items that match their current academic or professional environment.
+
+- **Why it matters:**
+Students and staff often look for items relevant to their field of study or work. By tailoring recommendations based on physical location, it increases engagement, satisfaction, and the chances of faster item turnover.
+
+- **Flow:**
+
+Triggered automatically when a user enters the "Find & Offer" section.
+
+Displays a special section titled “Finds Nearby (e.g., ML Building)” depending on the user's detected location.
+
+Clicking on any suggested find leads directly to the item’s detail page for easy viewing and action.
+
+- **Impact:**
+Boosts discoverability of relevant items, encourages more dynamic interactions within the marketplace, and creates a more connected campus community around the Unimarket.
+
+<img width="320" alt="Captura de pantalla 2025-04-26 a la(s) 1 54 28 a  m" src="https://github.com/user-attachments/assets/721c2233-746e-4213-a73b-425129416863" />
+
 
 
 ## Old features (The sames that are described in the sprint 2 wiki deliverable)
