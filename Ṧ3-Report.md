@@ -1574,6 +1574,39 @@ Future<List<String>> generateRecommendations(List<Map<String, dynamic>> orders) 
 
 Label processing can be CPU-intensive, especially if the order list is large. By moving this task to an isolate, the main thread remains unblocked, ensuring a smooth and responsive user interface.
 
+**Details of functions that use isolates**
+
+1. **_processOrders**
+
+- **What it does:**  
+  - Counts the frequency of each tag in the orders.  
+  - Sorts the tags by frequency in descending order.  
+
+```dart
+
+List<String> _processOrders(List<Map<String, dynamic>> orders) {
+  final Map<String, int> labelCounts = {};
+
+  for (var order in orders) {
+    final labels = order['tags'] as List<dynamic>;
+    for (var label in labels) {
+      labelCounts[label] = (labelCounts[label] ?? 0) + 1;
+    }
+  }
+
+  final sortedLabels = labelCounts.entries.toList()
+    ..sort((a, b) => b.value.compareTo(a.value));
+
+  return sortedLabels.map((entry) => entry.key).toList(); 
+}
+
+
+```
+
+- **Why it uses an isolate:**  
+  - If the list of orders is large, this processing can be CPU-intensive.  
+  - Offloading it to an isolate improves the app's performance.
+
 ---
 
 2. **Use of `compute` in the `extractUniqueLabels` function**
@@ -1581,6 +1614,7 @@ Label processing can be CPU-intensive, especially if the order list is large. By
 The `extractUniqueLabels` function also uses `compute` to delegate the processing of unique labels to an isolate. This is found in the following part of the code:
 
 ```dart
+
 Future<List<String>> extractUniqueLabels(List<Map<String, dynamic>> recentOrders) async {
   return await compute(_extractLabelsFromRecentOrders, recentOrders);
 }
@@ -1594,7 +1628,36 @@ Future<List<String>> extractUniqueLabels(List<Map<String, dynamic>> recentOrders
 
 Extracting unique labels from a list of orders may involve iterating through a large amount of data. By moving this task to an isolate, the app’s performance is enhanced by preventing the main thread from being blocked.
 
+2. **_extractLabelsFromRecentOrders**
 
+- **What it does:**
+
+  - Extracts all tags from recent orders.
+
+  - Removes duplicates using a Set.
+
+  - Returns a list of unique tags.
+
+```dart
+
+List<String> _extractLabelsFromRecentOrders(List<Map<String, dynamic>> orders) {
+  final List<String> labels = [];
+  for (var order in orders) {
+    final rawTags = order['tags'];
+    if (rawTags is List) {
+      labels.addAll(List<String>.from(rawTags));
+    }
+  }
+  return labels.toSet().toList();
+}
+
+```
+
+- **Why it uses an isolate:**
+
+  - If the list of recent orders is large, iterating through all the tags can be intensive.
+
+  - Moving this task to an isolate prevents blocking the main thread.
 
 ### Kotlin
 
