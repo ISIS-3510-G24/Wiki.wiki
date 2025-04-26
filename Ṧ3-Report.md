@@ -710,8 +710,10 @@ Future<void> _processPendingUpdates() async {
 
 **App Behavior:**
 
+https://github.com/user-attachments/assets/8a826004-373a-4989-b153-62f3ddef7f09
 
-**App Behavior:**
+
+
 
 ## Eventual Connectivity Scenario 5
 <table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
