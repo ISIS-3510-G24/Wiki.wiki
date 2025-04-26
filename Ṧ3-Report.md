@@ -387,6 +387,38 @@ https://github.com/user-attachments/assets/29deb90a-2635-4a1c-b0d6-299181dfbfbe
 
 - Updates or improvements: This feature had improvements in terms of navigation and add a "new find" with a correct integration on firebase
 
+**General architecture**
+
+UI (Jetpack Compose)
+
+Dropdown state, form fields, image picker.
+
+Collects events from the ViewModel via StateFlow / SharedFlow.
+
+ViewModel (ExploreViewModel)
+
+Exposes flows for products, loading state, and image uploads.
+
+Orchestrates the publishing process:
+
+Calls repo.uploadImage(uri) → inserts PENDING into image_cache.
+
+Upon receiving SUCCESS, builds a Product and calls publishProduct().
+
+Sends UIEvents for snackbars and navigation.
+
+Repository (UniMarketRepository)
+Responsible for:
+
+Interacting with Firestore/Storage.
+
+Managing Room (DAOs).
+
+Inserting operations into pending_op or image_cache.
+
+WorkManager (SyncWorker)
+Consumes pending_op to synchronize in the background.
+
 ## 2. Eventual Connectivity Strategy
 
 - Description of eventual connectivity scenarios
@@ -1839,6 +1871,33 @@ data class WishlistEntity(
 )
 ```
 
+**Local image upload cache with image_cache**
+
+image_cache table
+Each time you initiate an upload (ref.putFile(uri)), you insert a record into this table with status "PENDING." When the upload finishes:
+
+Update that record to "SUCCESS" (and save the download URL).
+
+Or update it to "FAILED" if something went wrong.
+
+State flow in the ViewModel
+Your ExploreViewModel observes (repo.observeImageCacheEntries()) this table and emits an ImageUploadState when it detects a status change:
+
+Pending → show "loading"
+
+Success → build and publish the Product with the definitive URL
+
+Failed → show an error message
+
+Record cleanup
+To prevent the table from growing indefinitely, after processing each SUCCESS or FAILED, you should delete the corresponding row by calling something like:
+
+kotlin```
+repo.clearImageCacheEntry(entry)
+```
+
+
+
 ## 6. Eventual Connectivity Implementation
 
 - Description of how each functionality handles connectivity issues
@@ -1865,6 +1924,25 @@ data class WishlistEntity(
 - Room + synced flag
 - WorkManager for retry jobs
 - Network reconnection listener via `ConnectivityManager`
+
+**Offline synchronization with pending_op**
+
+pending_op table
+Serves as a queue of pending operations (add to wishlist, mark product, create order, upload image). Each time the user performs an action, instead of sending it immediately to the network, you insert a row into pending_op with:
+
+A type (WISHLIST, MARK_UNAVAILABLE, CREATE_ORDER, UPLOAD_IMAGE…)
+
+A JSON payload containing the necessary data.
+
+The creation date.
+
+Periodic Worker (SyncWorker)
+A CoroutineWorker from WorkManager reads all rows from pending_op, executes them against Firestore/Storage, and if successful, deletes the row. If it fails, it leaves the row to retry later.
+
+Advantage:
+The user can make changes offline and the system will push them when the network is back, without duplicating or losing operations.
+
+
 
 ---
 
@@ -1926,6 +2004,21 @@ Image(
     contentDescription = "Product image"
 )
 ```
+
+**Product listing loading and caching**
+
+Room + DAO
+You save products locally (ProductEntity) with a fetchedAt timestamp.
+
+Cache TTL rule
+When fetching products:
+
+If the cache is “fresh” (last fetch < TTL, e.g., 1 hour), use it.
+
+Otherwise, fetch from Firestore, save into Room, and return it.
+
+Additional LruCache
+For faster access to a specific product without hitting the local database every time.
 
 ### Flutter
 
