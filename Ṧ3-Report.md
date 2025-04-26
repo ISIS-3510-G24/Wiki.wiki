@@ -2,7 +2,7 @@
 # Sprint 3 - App Implementation and Definition
 
 ## 1. Sprint 2 Features
-scn
+
 - List of all features implemented in Sprint 2
 - Updates or improvements made based on oral exam feedback
 
