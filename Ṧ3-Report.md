@@ -1570,7 +1570,7 @@ On the analytics dashboard, a time series chart is used to visualize the number 
 - New: Push notification sent when a matching product is published.
 
 **Difference from Sprint 2 BQs:**
-- Sprint 2 Finds and Offer didn't had labels to identify filters
+- Sprint 2 Find and Offer didn't had labels to identify filters
 - Sprint 3 BQ focuses on identifying product characteristics like the labels and majors that improve engagement between users.
 
 ---
