@@ -282,6 +282,24 @@ Allows users to publish a new request about finding something a student needs
 
 https://github.com/user-attachments/assets/5341b2dd-878b-45e2-afe9-25f1fd8c50d3
 
+### **2. Publish new product Feature:** 
+
+This feature allows to each user to publish a product to the app
+
+https://github.com/user-attachments/assets/9707e68c-0daa-4c15-b38e-a28fedba8666
+
+### **3. Verify Delivery:** 
+
+This feature allows the user to confirm if the transaction is succesful after buying a product
+
+### **4. List Products:** 
+
+This feature organizes the products based on the interests of each user apliccating criteria like de major or labels
+
+### **5. List Finds and Offers**
+
+This feature filters the finds depending on the major of each student
+
 
 Old features done/improved during Sprint 2
 
@@ -353,15 +371,7 @@ https://github.com/user-attachments/assets/cff8399f-5793-479f-8d9c-6e816ce79c8a
 
 - Updates or improvements: This feature did not had improvements, it was correctly implemented
 
-### **7. Publish new product Feature:** 
-
-This feature allows to each user to publish a product to the app
-
-https://github.com/user-attachments/assets/9707e68c-0daa-4c15-b38e-a28fedba8666
-
-- Updates or improvements: This feature did not had improvements, it was correctly implemented
-
-### **8. Onboarding Screen:** 
+### **7. Onboarding Screen:** 
 
 This screen welcomes the users on the App with the possibility of skipping or not the intro
 
@@ -369,7 +379,7 @@ https://github.com/user-attachments/assets/e1a4e1a4-a204-48cd-b86c-d25cc78a8aef
 
 - Updates or improvements: This feature did not had improvements, it was correctly implemented
 
-### **9. Find And Offer Screen:** 
+### **8. Find And Offer Screen:** 
 
 This screen allows users to quickly find for products they want or offer products they no longer need, offering greater exploration, accessibility and options to UniMarket users.
 
@@ -1543,6 +1553,25 @@ On the analytics dashboard, a time series chart is used to visualize the number 
 **Difference from Sprint 2 BQs:**
 - Sprint 2 focused on performance and login success (Type 1).
 - Sprint 3 BQ focuses on improving engagement based on user behavior.
+
+
+
+**Type 2 BQ – Improving User Experience:**
+> Which are the reasons why a product listed on Find by one user might increase the chances of another user offering it?
+
+**Implementation Approach:**
+- Firebase Analytics custom events:
+  - `new_find`
+  - `labels`
+  - `majors`
+- Exported to BigQuery for pattern analysis.
+- SQL query to identify which attributes influx on increase or decrease the probabilies of a find being offered by someone else.
+- Filters shown in “FindAndOffer → From your mayor” to focus on each student's career and improve the search experience
+- New: Push notification sent when a matching product is published.
+
+**Difference from Sprint 2 BQs:**
+- Sprint 2 Finds and Offer didn't had labels to identify filters
+- Sprint 3 BQ focuses on identifying product characteristics like the labels and majors that improve engagement between users.
 
 ---
 ## 4. Multi-threading/Concurrency Strategy
