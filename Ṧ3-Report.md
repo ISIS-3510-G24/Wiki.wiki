@@ -1383,6 +1383,9 @@ https://github.com/user-attachments/assets/f213aacd-5fb7-448c-a6ba-c0b5d2444563
   - **99th percentile**, indicating the worst-case performance for nearly all users
 - This allowed us to detect if performance degraded during high traffic.
 
+<img width="1033" alt="Captura de pantalla 2025-04-25 a la(s) 9 00 59 p m" src="https://github.com/user-attachments/assets/c82bac80-f1f4-4606-a4ed-df638a458bd9" />
+
+
 ---
 
 **Context:**
