@@ -1892,10 +1892,10 @@ Failed → show an error message
 Record cleanup
 To prevent the table from growing indefinitely, after processing each SUCCESS or FAILED, you should delete the corresponding row by calling something like:
 
-kotlin```
+
+```kotlin
 repo.clearImageCacheEntry(entry)
 ```
-
 
 
 ## 6. Eventual Connectivity Implementation
@@ -1993,7 +1993,8 @@ The user can make changes offline and the system will push them when the network
 - Ensures continuity of experience without network
 
 **Memory Caching Example:**
-```kotlin
+
+
 val _products = MutableStateFlow<List<Product>>(emptyList())
 ```
 
