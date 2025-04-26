@@ -262,7 +262,7 @@ https://github.com/user-attachments/assets/cff8399f-5793-479f-8d9c-6e816ce79c8a
 
 This feature allows to each user to publish a product to the app
 
-https://github.com/user-attachments/assets/3af38cc9-be70-40c5-b27a-ba11ba53f0cf
+https://github.com/user-attachments/assets/9707e68c-0daa-4c15-b38e-a28fedba8666
 
 - Updates or improvements: This feature did not had improvements, it was correctly implemented
 
