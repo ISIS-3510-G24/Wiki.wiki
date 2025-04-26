@@ -601,6 +601,162 @@ Future<void> _processPendingUpdates() async {
 **App Behavior:**
 
 
+## Eventual Connectivity Scenario 5
+<table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
+  <tr>
+    <td bgcolor="#4a86e8" style="color: white; padding: 10px; border: 1px solid #ccc;"><b>Id connectivity scenario</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">5</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>Event description</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">The user is going to query the same search he has done before</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>System response</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">Since the system has stored the last 5 queries in cache, we don't have to call the cloud function again, just bring the query from the cache and render those products again</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Possible Antipatterns</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">2, 4, 9</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Caching + Retrieving strategy</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">1, 4</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Storage Type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;"> Local Storage</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Stored data type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">Key-value &lt;string, string&gt;</td>
+  </tr>
+</table>
+
+## Eventual Connectivity Diagram 5
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant App as App (Flutter)
+    participant Cache as Local Cache
+    participant Algolia as Algolia Service
+    
+    User->>App: Enter search query
+    App->>Cache: Check if query exists in cache
+    
+    alt Query found in cache
+        Cache-->>App: Return cached search results
+        App-->>User: Display cached results immediately
+        
+        Note over App,Algolia: Optional background verification
+        App->>Algolia: Check for updated results (optional)
+        Algolia-->>App: Return latest results (if different)
+        App->>Cache: Update cache if needed
+        App-->>User: Update display if necessary
+    else Query not in cache
+        Cache-->>App: No cached results available
+        App->>Algolia: Perform search query
+        Algolia-->>App: Return search results
+        App->>Cache: Store results in cache
+        App-->>User: Display search results
+    end
+    
+    User->>App: Same search query later
+    App->>Cache: Find query in cache
+    Cache-->>App: Return cached results
+    App-->>User: Display results without network request
+```
+
+
+## Eventual Connectivity Scenario 6
+<table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
+  <tr>
+    <td bgcolor="#4a86e8" style="color: white; padding: 10px; border: 1px solid #ccc;"><b>Id connectivity scenario</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">6</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>Event description</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">The user loads or queries messages from a chat they have previously viewed</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>System response</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">Messages are first loaded from local storage (Hive), providing an immediate response to the user, while in the background the system checks if there are new messages on the server (Firestore)</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Possible Antipatterns</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">1, 4, 9</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Caching + Retrieving strategy</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">5, 3</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Storage Type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;"> Local storage (Hive)</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Stored data type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">JSON documents serialized as key-value</td>
+  </tr>
+</table>
+
+## Eventual Connectivity Diagram 6
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant App as App (Flutter)
+    participant Hive as Local Storage
+    participant Firestore as Firestore
+    
+    User->>App: Open chat
+    App->>Hive: Search for messages in cache
+    
+    alt Messages found in cache
+        Hive-->>App: Return stored messages
+        App-->>User: Display cached messages
+        
+        Note over App,Firestore: Background verification
+        App->>Firestore: Check for new messages
+        Firestore-->>App: New messages (if they exist)
+        App->>Hive: Update cache
+        App-->>User: Update view (if there are changes)
+    else No cache or empty cache
+        Hive-->>App: No data available
+        App->>Firestore: Request messages
+        Firestore-->>App: Send messages
+        App->>Hive: Save to cache
+        App-->>User: Display messages
+    end
+    
+    User->>App: Send new message
+    
+    alt Online
+        App->>Firestore: Send message
+        Firestore-->>App: Confirmation
+        App->>Hive: Save message to cache
+        App-->>User: Update view
+    else Offline
+        App->>Hive: Save message as pending
+        App-->>User: Show message as pending
+        
+        Note over App,Firestore: When connection returns
+        App->>Firestore: Synchronize pending messages
+        Firestore-->>App: Confirmation
+        App->>Hive: Update message status
+        App-->>User: Update view
+    end
+```
+
 
 ## 3. Business Questions (BQs)
 
