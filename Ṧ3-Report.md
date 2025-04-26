@@ -1462,24 +1462,39 @@ https://github.com/user-attachments/assets/f213aacd-5fb7-448c-a6ba-c0b5d2444563
 
 ---
 
-- **Type 2 BQ – Identifying peak hours for user activity:**
-> Which are the times when users create or purchase orders with most frequency?
+**Type 2 BQ – Identifying peak hours for user activity:**
+
+> Which are the times when users purchase orders with the most frequency?
 
 **Implementation Approach:**
-- Data was gathered from the `orders` collection in the database, where each document contains timestamps of order creation.
-- These records represent orders placed by all users. By aggregating this data and calculating the average frequency of orders per hour, the system identifies peak browsing and purchasing times.
-- During these peak hours, a pop-up is shown to active users, encouraging them to complete their orders before stock runs out due to high traffic.
 
-<img src="https://github.com/user-attachments/assets/0c1a6c24-5559-411e-8294-fde98f304290" width="200"/>
+- Data was gathered from the `orders` collection in the database, where each document contains timestamps of order purchasing.
+- These records represent orders placed by all users. A calculation was performed to identify the hour with the highest number of orders by counting orders for each hour of the day and then selecting the maximum.
+- During these peak hours, a pop-up is shown to active users, encouraging them to complete orders before stock runs out due to high traffic. 
+
+This approach identifies the peak times directly by determining the hour with the most orders, improving the chances of engaging users at the right moment.
+
+<img src="https://github.com/user-attachments/assets/0c1a6c24-5559-411e-8294-fde98f304290" width="270"/>
+
+Specifically, to enhance the user experience, a reminder pop-up is displayed during the estimated peak hour to encourage users to finalize their orders before products sell out. To analyze the peak hours more concretely, order data is exported to BigQuery. In BigQuery, the timestamp is processed to separate the hour from the date. Then, the system counts how many orders are completed for each hour of the day. By analyzing this distribution, the hours with the highest number of completed orders are identified. 
+
+On the analytics dashboard, a time series chart is used to visualize the number of completed orders per hour, helping identify peak activity periods throughout the day:
+
+<img width="645" alt="Captura de pantalla 2025-04-26 a la(s) 2 55 05 a  m" src="https://github.com/user-attachments/assets/0ff3621e-3903-4050-a85e-2e62b97dd2b1" />
+/>
 
 
 **Context:**
-- This is a Type 2 business question because identifying peak user activity times helps the platform optimize the user experience.
-- For example, if most users are active in the evening creating orders , sending reminders or targeted promotions at that time can increase engagement and conversions.
+- This is a Type 2 business question because identifying peak user activity times (in this case peak times related to complete orders) helps the platform optimize the user experience.
+- For example, if most users are active in the evening completing orders , sending reminders at that time can increase engagement and conversions.
 
 **Difference from Sprint 2 BQs:**
-- In Sprint 2, Type 2 business questions did not involve calculations to estimate values based on data.
-- For this question, however, the calculation of the average order creation times was crucial for identifying peak hours. This data-driven approach is used to optimize user engagement by targeting promotions and reminders during those peak times.
+
+- In Sprint 2, Type 2 business questions did not involve any process to extract and observe specific insights like the hour from the order timestamps.
+
+- For this question, however, a process was applied to extract the hour from each order's timestamp and count how many orders were created at each hour. This data-driven approach was crucial for identifying peak hours and is used to optimize user engagement by targeting reminders during those peak times.
+
+---
 
 - **Type 1 BQ – Measuring search performance:**
 
