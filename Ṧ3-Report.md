@@ -180,6 +180,16 @@ https://github.com/user-attachments/assets/f01b4dbe-edd2-4e64-a52a-50951fb533d2
 
 ---
 
+## New features for the Viva Voce re-defense
+
+### 1. Publish New Find 
+Allows users to publish a new request about finding something a student needs
+
+https://github.com/user-attachments/assets/5341b2dd-878b-45e2-afe9-25f1fd8c50d3
+
+
+Old features done/improved during Sprint 2
+
 ### **1. Sensor Feature:** 
 
 Users can refresh products with the tip which is about shaking their devices and the refresh feature completes.
@@ -248,7 +258,15 @@ https://github.com/user-attachments/assets/cff8399f-5793-479f-8d9c-6e816ce79c8a
 
 - Updates or improvements: This feature did not had improvements, it was correctly implemented
 
-### **7. Onboarding Screen:** 
+### **7. Publish new product Feature:** 
+
+This feature allows to each user to publish a product to the app
+
+https://github.com/user-attachments/assets/3af38cc9-be70-40c5-b27a-ba11ba53f0cf
+
+- Updates or improvements: This feature did not had improvements, it was correctly implemented
+
+### **8. Onboarding Screen:** 
 
 This screen welcomes the users on the App with the possibility of skipping or not the intro
 
@@ -256,7 +274,7 @@ https://github.com/user-attachments/assets/e1a4e1a4-a204-48cd-b86c-d25cc78a8aef
 
 - Updates or improvements: This feature did not had improvements, it was correctly implemented
 
-### **8. Find And Offer Screen:** 
+### **9. Find And Offer Screen:** 
 
 This screen allows users to quickly find for products they want or offer products they no longer need, offering greater exploration, accessibility and options to UniMarket users.
 
