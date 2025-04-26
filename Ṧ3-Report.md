@@ -1455,6 +1455,30 @@ data class WishlistEntity(
 
 ---
 
+### Flutter
+
+---
+
+**Connectivity Handling per Screen:**
+
+| Screen/Feature           | Offline Behavior                    | Reconnection Behavior                    |
+|--------------------------|--------------------------------------|------------------------------------------|
+| Authentication Screen    | Compares entered credentials with the ones in Keychain, can log in if they match      | User can log in with different credentials, Keychain data gets updated |
+| QR Scan Screen           | Stores locally on Hive the information regarding the delivered order | As soon as the device reconnects, it attempts to send an update request to the remote database to mark the orders on Hive as completed |
+| QR Gen Screen            | Shows paid orders and the respective QR codes stored in cache  | Updates the cache with new, up-to-date order information |
+| User Registry Screen     | Prevents the user from registering with a generic fallback.| Allows the user to attempt registry, having saved the registry data from the user |
+| Explore Screen           | Shows the 'Recommended for You' products, which are stored in cache      | Updates the 'Recommended for You' and updates the cache   |
+| Chat Detail Screen       | Latest messages are stored locally and shown to the user           | Allows older chats to be fetched, updates the local storage|
+
+**Tech Used:**
+- Hive key-value Database for local storage
+- Keychain SQLite Database for local storage
+- 'DefaultCacheManager' and 'shared_preferences' package for cache functionalities
+- 'cached_network_image' package for image cache
+- Network reconnection listener via `ConnectivityPlus` package
+
+---
+
 ## 7. Caching Strategy
 
 - Description of implementation
