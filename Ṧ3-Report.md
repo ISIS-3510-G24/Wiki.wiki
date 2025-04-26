@@ -143,11 +143,46 @@ Accelerates find creation, improves accessibility, encourages more active postin
 <img width="272" alt="Captura de pantalla 2025-04-26 a la(s) 2 05 03 a  m" src="https://github.com/user-attachments/assets/505940a4-5297-42c1-a34e-84e7da2b8ba2" />
 
 
+### Gallery upload for "offer" creation
+
+- **What it does:**  
+
+This feature allows users to upload images directly from their phone’s gallery when creating an offer. Upon tapping the “Offer” button and selecting the image upload option, users can choose one or more photos from their device to visually showcase the item they’re offering.
+
+- **User benefit:**  
+
+Adding images makes offers more attractive and trustworthy, helping users better present their items and increasing the likelihood of faster and successful exchanges.
+
+- **Why it matters:**  
+
+Speed is essential when posting offers, especially in time-sensitive situations. This feature eliminates unnecessary steps and encourages quick, high-quality postings. Visual context also boosts trust and engagement, as items with photos attract more attention and feel more reliable.
+
+- **Flow:**
+
+User goes to the "Find & Offer" section.
+
+Taps the "Offer" button to create a new offer.
+
+Selects the option to upload an image.
+
+Chooses one or more pictures from their device’s gallery, which are then attached to the offer automatically.
+
+- **Impact:**  
+
+Enhances the visual appeal and credibility of offers, streamlines the posting experience, and boosts user engagement—ultimately increasing the chances of successful item exchanges within the Unimarket. By making the process faster and more intuitive, it also encourages more users to participate actively in the platform.
+
+<img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 14 43 a  m" src="https://github.com/user-attachments/assets/339837b3-a861-42b6-a60b-5515025e3b89" />
+
+<img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 16 16 a  m" src="https://github.com/user-attachments/assets/13a94aff-f866-45b6-b70f-61b236359bd3" />
+
+<img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 16 41 a  m" src="https://github.com/user-attachments/assets/9dcd94d2-d4db-4b15-9626-6b4e73651dfa" />
+
 
 ## Old features (The sames that are described in the sprint 2 wiki deliverable)
 
 ### **1. Sensor: QR Camera**  
 The application integrates a **QR code scanner** using the device's camera. This feature enables quick access to product details, allowing users to scan QR codes instead of manually searching for items. (More on that ahead). 
+
 <img src="https://github.com/user-attachments/assets/eeb63781-6d33-4d65-abf2-40e072e2eca1" alt="QR Camera Scanner Screenshot" width="300" height="auto">
 
 ### **2. Type 2 Question related Feature: Product Preferences in Home Screen**  
