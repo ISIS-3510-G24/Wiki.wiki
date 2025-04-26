@@ -977,6 +977,9 @@ This way, the system ensures that:
 
 **App Behavior:**  
 
+https://github.com/user-attachments/assets/6f7bc0ec-b542-4d3c-b3db-a7771bb62355
+
+
 
 ## 3. Business Questions (BQs)
 
