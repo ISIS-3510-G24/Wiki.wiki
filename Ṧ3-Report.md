@@ -422,13 +422,7 @@ fun Context.isOnline(): Boolean {
   return cm.activeNetworkInfo?.isConnected == true
 }
 
-// 2) Enable Firestore offline persistence
-FirebaseFirestore.getInstance().firestoreSettings =
-  FirebaseFirestoreSettings.Builder()
-    .setPersistenceEnabled(true)
-    .build()
-
-// 3) Enqueue publish with WorkManager
+// 2) Enqueue publish with WorkManager
 fun enqueuePublish(context: Context, productJson: String) {
   val data = workDataOf("product" to productJson)
   val req = OneTimeWorkRequestBuilder<PublishWorker>()
