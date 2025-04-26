@@ -36,7 +36,8 @@ When sellers don’t respond to buyer messages promptly, it can lead to missed o
 
 ---
 
-![Simulator Screenshot - iPhone 16 Pro - 2025-04-25 at 23 02 49](https://github.com/user-attachments/assets/b38ba862-da99-4f8c-a747-ed1af27a7fe1)
+
+<img src="https://github.com/user-attachments/assets/b38ba862-da99-4f8c-a747-ed1af27a7fe1" alt="Simulator Screenshot" width="300"/>
 
 
 - **What it does:**  
@@ -69,7 +70,7 @@ When sellers don’t respond to buyer messages promptly, it can lead to missed o
   Products are **indexed into Algolia** via their API. Each time a new product is added or updated in the app’s backend, it’s synced to Algolia’s database using a custom service. On the frontend, as users enter search terms, Algolia’s instant search API returns results with ranking, typo tolerance, and contextual relevance.
 
 
-<img width="350" alt="Captura de pantalla 2025-04-25 a la(s) 11 08 32 p m" src="https://github.com/user-attachments/assets/a8f5d9c5-9d05-457c-a59e-7bf7992a700a" />
+<img width="600" alt="Captura de pantalla 2025-04-25 a la(s) 11 08 32 p m" src="https://github.com/user-attachments/assets/a8f5d9c5-9d05-457c-a59e-7bf7992a700a" />
 
 - **Benefits:**  
   - Lightning-fast search with no backend query delays  
@@ -105,7 +106,41 @@ Clicking on any suggested find leads directly to the item’s detail page for ea
 - **Impact:**
 Boosts discoverability of relevant items, encourages more dynamic interactions within the marketplace, and creates a more connected campus community around the Unimarket.
 
-<img width="320" alt="Captura de pantalla 2025-04-26 a la(s) 1 54 28 a  m" src="https://github.com/user-attachments/assets/721c2233-746e-4213-a73b-425129416863" />
+<img width="323" alt="Captura de pantalla 2025-04-26 a la(s) 1 58 36 a  m" src="https://github.com/user-attachments/assets/77ddc457-2805-4292-920d-c0fa88ab0072" />
+
+### Voice-powered "Finds" creation
+
+- **What it does:**  
+
+This feature allows users to create a "Find" by simply speaking, without needing to type. Through voice-to-text conversion, the spoken information is automatically transcribed and filled into the relevant fields of the offer, enabling faster and more convenient posting, especially for urgent needs.
+
+- **User benefit:**  
+
+It dramatically reduces the time and effort needed to post a find, especially when the user is in a hurry or on the go. It also makes the platform more accessible and fluid by removing the need to manually open the keyboard.
+
+- **Why it matters:**  
+
+Users may urgently need an item and delays in posting can cost them valuable time. By streamlining the process with voice input, the marketplace becomes more agile and user-friendly, encouraging more real-time interactions.
+
+- **Flow:**
+
+User navigates to the "Find & Offer" section.  
+
+Taps the "New Find" button to create a new find.  
+
+Uses the microphone button to dictate the find details directly.  
+
+The system transcribes the audio to text and automatically fills the fields — no keyboard interaction required.
+
+- **Impact:**  
+
+Accelerates find creation, improves accessibility, encourages more active posting, and supports urgent needs in a fast-paced campus environment.
+
+<img width="272" alt="Captura de pantalla 2025-04-26 a la(s) 2 03 58 a  m" src="https://github.com/user-attachments/assets/f96124f4-7a03-426d-b1a6-574ef805a0bc" />
+
+<img width="272" alt="Captura de pantalla 2025-04-26 a la(s) 2 04 29 a  m" src="https://github.com/user-attachments/assets/9bff96ec-92fa-4fa9-9d36-fceade86fde0" />
+
+<img width="272" alt="Captura de pantalla 2025-04-26 a la(s) 2 05 03 a  m" src="https://github.com/user-attachments/assets/505940a4-5297-42c1-a34e-84e7da2b8ba2" />
 
 
 
