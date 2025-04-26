@@ -940,7 +940,15 @@ if (!isConnected) {
 
 
 **App Behavior:**  
+<img width="420" alt="Captura de pantalla 2025-04-25 a la(s) 9 53 44 p m" src="https://github.com/user-attachments/assets/da88b6ae-a324-46cf-a36a-e10afc81815d" />
 
+It's not easy to show the difference between when it's connected and not, since we are loading every chat in local storage like Whatsapp does, and since whatsapp doesn't show any message saying that there is no internet (in the main screen) we decided also not to. But if a message is sent without wifi this will apear.
+
+<img width="414" alt="Captura de pantalla 2025-04-25 a la(s) 9 57 58 p m" src="https://github.com/user-attachments/assets/752cbd7f-f814-4987-b647-92016d125e59" />
+
+Then after the connection comes back it will be sent
+
+<img width="454" alt="Captura de pantalla 2025-04-25 a la(s) 9 58 07 p m" src="https://github.com/user-attachments/assets/310e5f1d-794c-44fa-a009-2cfed907e99c" />
 
 
 ---
