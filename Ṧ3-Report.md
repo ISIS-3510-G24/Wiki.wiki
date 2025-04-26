@@ -57,6 +57,31 @@ When sellers don’t respond to buyer messages promptly, it can lead to missed o
 - **Impact:**  
   Increases seller responsiveness, builds buyer trust, and directly supports more successful transactions.
 
+### Smart feature: AI-Powered Product Search with Algolia
+
+<img width="425" alt="Captura de pantalla 2025-04-25 a la(s) 11 06 33 p m" src="https://github.com/user-attachments/assets/4781e778-02fe-442a-825b-4d0629ba41fa" />
+
+
+- **What it does:**  
+  Enables users to perform **instant, intelligent search** for products using Algolia’s AI Search engine. This allows highly responsive and relevant product discovery as users type.
+
+- **Implementation:**  
+  Products are **indexed into Algolia** via their API. Each time a new product is added or updated in the app’s backend, it’s synced to Algolia’s database using a custom service. On the frontend, as users enter search terms, Algolia’s instant search API returns results with ranking, typo tolerance, and contextual relevance.
+
+
+<img width="1106" alt="Captura de pantalla 2025-04-25 a la(s) 11 08 32 p m" src="https://github.com/user-attachments/assets/a8f5d9c5-9d05-457c-a59e-7bf7992a700a" />
+
+- **Benefits:**  
+  - Lightning-fast search with no backend query delays  
+  - More relevant results thanks to Algolia’s built-in ranking and AI  
+  - Improved user experience, especially in large catalogs
+
+- **Technical Notes:**  
+  - Indexed fields include title, category, price, description, and image URL  
+  - Local caching is implemented to reduce repeated API calls (more on that later)
+
+- **Impact:**  
+  This feature enhances product discoverability and increases conversion by helping users find exactly what they need — faster and smarter.
 
 
 ## Old features (The sames that are described in the sprint 2 wiki deliverable)
