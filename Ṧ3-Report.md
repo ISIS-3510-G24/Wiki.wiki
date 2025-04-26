@@ -1565,7 +1565,7 @@ On the analytics dashboard, a time series chart is used to visualize the number 
   - `labels`
   - `majors`
 - Exported to BigQuery for pattern analysis.
-- SQL query to identify which attributes influx on increase or decrease the probabilies of a find being offered by someone else.
+- SQL query to identify which attributes influx on increase the probabilies of a find being offered by someone else.
 - Filters shown in “FindAndOffer → From your mayor” to focus on each student's career and improve the search experience
 - New: Push notification sent when a matching product is published.
 
