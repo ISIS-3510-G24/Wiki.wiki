@@ -8,11 +8,6 @@
 
 ## Flutter
 
-### Context aware features
-Got it! Here's your feature description in English, following the same structure as the example, and labeled as feature 1:
-
----
-
 ## Context Aware Features
 
 ### 1. LiDAR-Based Measurement Mode  
