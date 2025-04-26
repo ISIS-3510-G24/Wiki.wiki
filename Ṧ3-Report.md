@@ -601,9 +601,7 @@ Future<void> _processPendingUpdates() async {
 **App Behavior:**
 
 
-https://github.com/user-attachments/assets/23ade9f1-f2be-435c-b5f4-df5f24e65a57
-
-
+**App Behavior:**
 
 # Eventual Connectivity Scenario 5
 <table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
@@ -681,7 +679,87 @@ For this specific feature, it is important to ensure that users experience immed
 
 **Implementation:**  
 
+To avoid repeated calls to Algolia for the same search query, we implement a **simple in-memory cache** using a `Map<String, List<ProductModel>>`.  
+This improves performance and reduces unnecessary network traffic when users search for the same terms multiple times in a session.
+
+```dart
+// algolia_service.dart
+
+// In-memory search result cache: maps query strings to product lists
+final Map<String, List<ProductModel>> _searchCache = {};
+```
+
+Before performing a network request, we check if the query already exists in the cache.  
+If so, we return the cached results directly without hitting the API.
+
+```dart
+Future<List<ProductModel>> searchProducts(String query) async {
+  // Return cached results if available
+  if (_searchCache.containsKey(query)) {
+    print('Using cached results for query: $query');
+    return _searchCache[query]!;
+  }
+
+  // Otherwise, fetch from Algolia
+  ...
+```
+
+If the query is not cached, we execute the search using the Algolia SDK,  
+parse the result into `ProductModel`s, and store them in the cache for future reuse.
+
+```dart
+  try {
+    AlgoliaQuery algoliaQuery = _algolia.instance.index('product')
+        .query(query)
+        .setHitsPerPage(50);
+
+    AlgoliaQuerySnapshot snapshot = await algoliaQuery.getObjects();
+
+    List<ProductModel> products = snapshot.hits.map((hit) {
+      return AlgoliaAdapter.convertToProductModel(hit.data);
+    }).toList();
+
+    // Store the result in the in-memory cache
+    _searchCache[query] = products;
+
+    // Also persist the query to the search history
+    await _addToSearchHistory(query);
+
+    return products;
+  } catch (e) {
+    print('Error searching in Algolia: $e');
+    return [];
+  }
+}
+```
+
+This strategy works well for **fast, repeated searches during the same session**,  
+but does **not persist between app launches** since it lives only in memory.
+
+You may also clear the cache if needed:
+
+```dart
+void clearCache({String? query}) {
+  if (query != null) {
+    _searchCache.remove(query);
+  } else {
+    _searchCache.clear();
+  }
+}
+```
+
+This caching approach to solve eventual connectivity issues:
+
+- **Improves search performance** by avoiding duplicate network requests.
+- **Reduces API usage** and speeds up UI updates for repeated queries.
+- Is **simple and session-scoped** (not persisted on disk).
+- Can be upgraded with a **custom LRU implementation** if memory management becomes a concern.
+
 **App Behavior:**  
+
+https://github.com/user-attachments/assets/47ea3108-281f-4ba1-81de-76d2491e2904
+
+
 
 ---
 
@@ -978,9 +1056,6 @@ This way, the system ensures that:
 - The cache is updated daily or upon manual refresh from the ExploreScreen.
 
 **App Behavior:**  
-
-https://github.com/user-attachments/assets/6f7bc0ec-b542-4d3c-b3db-a7771bb62355
-
 
 
 ## 3. Business Questions (BQs)
