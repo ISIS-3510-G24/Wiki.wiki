@@ -934,3 +934,7 @@ Image(
     contentDescription = "Product image"
 )
 ```
+
+### Ethics Video
+
+https://youtu.be/XCGes46x94o
