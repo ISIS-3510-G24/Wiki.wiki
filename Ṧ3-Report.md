@@ -639,6 +639,7 @@ Future<void> _processPendingUpdates() async {
   </tr>
 </table>
 
+**Strategy Design:**  
 ```mermaid
 sequenceDiagram
     participant User as User
@@ -675,14 +676,10 @@ sequenceDiagram
 **Design Justification:**  
 For this specific feature, it is important to ensure that users experience immediate response times when searching for products they have previously queried. By caching the last 5 searches, we reduce unnecessary network calls, improve performance, and allow users to retrieve relevant results even under poor connectivity conditions.
 
-**Strategy Design:**  
-(Already shown above)
 
 **Implementation:**  
-(Leave space here for your Dart code)
 
 **App Behavior:**  
-(Leave space here for screenshots or description)
 
 ---
 
@@ -721,6 +718,8 @@ For this specific feature, it is important to ensure that users experience immed
     <td style="padding: 10px; border: 1px solid #ccc;">JSON documents serialized as key-value</td>
   </tr>
 </table>
+
+**Strategy Design:**  
 
 ```mermaid
 sequenceDiagram
@@ -771,14 +770,10 @@ sequenceDiagram
 **Design Justification:**  
 This feature ensures a seamless messaging experience even with intermittent or unavailable network connections. By initially loading chat messages from the local cache and then checking for updates in the background, the system guarantees instant display of messages while maintaining data consistency when the connection is restored.
 
-**Strategy Design:**  
-(Already shown above)
 
 **Implementation:**  
-(Leave space here for your Dart code)
 
 **App Behavior:**  
-(Leave space here for screenshots or description)
 
 ---
 
@@ -981,7 +976,6 @@ This way, the system ensures that:
 - The cache is updated daily or upon manual refresh from the ExploreScreen.
 
 **App Behavior:**  
-(Leave space here for screenshots or description)
 
 
 ## 3. Business Questions (BQs)
