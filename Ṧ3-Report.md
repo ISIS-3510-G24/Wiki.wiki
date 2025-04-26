@@ -601,7 +601,9 @@ Future<void> _processPendingUpdates() async {
 **App Behavior:**
 
 
-## Eventual Connectivity Scenario 5
+**App Behavior:**
+
+# Eventual Connectivity Scenario 5
 <table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
   <tr>
     <td bgcolor="#4a86e8" style="color: white; padding: 10px; border: 1px solid #ccc;"><b>Id connectivity scenario</b></td>
@@ -629,15 +631,13 @@ Future<void> _processPendingUpdates() async {
   </tr>
   <tr>
     <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Storage Type</b></td>
-    <td style="padding: 10px; border: 1px solid #ccc;"> Local Storage</td>
+    <td style="padding: 10px; border: 1px solid #ccc;">Local Storage</td>
   </tr>
   <tr>
     <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Stored data type</b></td>
     <td style="padding: 10px; border: 1px solid #ccc;">Key-value &lt;string, string&gt;</td>
   </tr>
 </table>
-
-## Eventual Connectivity Diagram 5
 
 ```mermaid
 sequenceDiagram
@@ -672,8 +672,21 @@ sequenceDiagram
     App-->>User: Display results without network request
 ```
 
+**Design Justification:**  
+For this specific feature, it is important to ensure that users experience immediate response times when searching for products they have previously queried. By caching the last 5 searches, we reduce unnecessary network calls, improve performance, and allow users to retrieve relevant results even under poor connectivity conditions.
 
-## Eventual Connectivity Scenario 6
+**Strategy Design:**  
+(Already shown above)
+
+**Implementation:**  
+(Leave space here for your Dart code)
+
+**App Behavior:**  
+(Leave space here for screenshots or description)
+
+---
+
+# Eventual Connectivity Scenario 6
 <table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
   <tr>
     <td bgcolor="#4a86e8" style="color: white; padding: 10px; border: 1px solid #ccc;"><b>Id connectivity scenario</b></td>
@@ -701,15 +714,13 @@ sequenceDiagram
   </tr>
   <tr>
     <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Storage Type</b></td>
-    <td style="padding: 10px; border: 1px solid #ccc;"> Local storage (Hive)</td>
+    <td style="padding: 10px; border: 1px solid #ccc;">Local storage (Hive)</td>
   </tr>
   <tr>
     <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Stored data type</b></td>
     <td style="padding: 10px; border: 1px solid #ccc;">JSON documents serialized as key-value</td>
   </tr>
 </table>
-
-## Eventual Connectivity Diagram 6
 
 ```mermaid
 sequenceDiagram
@@ -756,6 +767,221 @@ sequenceDiagram
         App-->>User: Update view
     end
 ```
+
+**Design Justification:**  
+This feature ensures a seamless messaging experience even with intermittent or unavailable network connections. By initially loading chat messages from the local cache and then checking for updates in the background, the system guarantees instant display of messages while maintaining data consistency when the connection is restored.
+
+**Strategy Design:**  
+(Already shown above)
+
+**Implementation:**  
+(Leave space here for your Dart code)
+
+**App Behavior:**  
+(Leave space here for screenshots or description)
+
+---
+
+# Eventual Connectivity Scenario 7
+<table style="border-collapse: collapse; width: 100%; border: 1px solid #ccc;">
+  <tr>
+    <td bgcolor="#4a86e8" style="color: white; padding: 10px; border: 1px solid #ccc;"><b>Id caching scenario</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">7</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>Event description</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">The user loads the product listings screen (ExploreScreen)</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;"><b>System response</b></td>
+  </tr>
+  <tr>
+    <td colspan="2" style="text-align: center; padding: 10px; border: 1px solid #ccc;">The system immediately loads products from local storage cache first, displaying them to the user, while simultaneously checking for updated data from the server in the background</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Avoided Antipatterns</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">2 (Always Online), 4 (Lost Updates), 9 (No Caching)</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Caching + Retrieving strategy</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">Cache Then Falling Back To Network</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Storage Type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">3.b - Cache</td>
+  </tr>
+  <tr>
+    <td bgcolor="#cfe2f3" style="padding: 10px; border: 1px solid #ccc;"><b>Stored data type</b></td>
+    <td style="padding: 10px; border: 1px solid #ccc;">JSON documents with product data and locally cached images</td>
+  </tr>
+</table>
+
+**Strategy Design:**  
+
+```mermaid
+sequenceDiagram
+    participant User as User
+    participant UI as UI (ExploreScreen)
+    participant CacheService as ProductCacheService
+    participant NetworkService as ProductService
+    participant Storage as Local Storage
+    participant Server as Firestore
+    
+    Note over UI,Storage: Cache-Aside Strategy
+    
+    User->>UI: Open ExploreScreen
+    activate UI
+    
+    UI->>CacheService: loadFilteredProductsFromCache()
+    activate CacheService
+    CacheService->>Storage: Read cached products
+    activate Storage
+    Storage-->>CacheService: Return cached products (if any)
+    deactivate Storage
+    CacheService-->>UI: Return cached products
+    deactivate CacheService
+    
+    UI-->>User: Display cached products immediately
+    
+    Note over UI,Server: Read-Through Strategy
+    
+    alt No cached products OR refresh requested
+        UI->>NetworkService: fetchProductsByMajor()
+        activate NetworkService
+        NetworkService->>Server: Request filtered products
+        activate Server
+        Server-->>NetworkService: Return products
+        deactivate Server
+        NetworkService-->>UI: Return products
+        deactivate NetworkService
+        
+        UI->>CacheService: saveFilteredProductsToCache(products)
+        activate CacheService
+        CacheService->>Storage: Write products to cache
+        activate Storage
+        Storage-->>CacheService: Cache write complete
+        deactivate Storage
+        
+        Note over CacheService: Precache Images
+        CacheService->>CacheService: precacheProductImage() for each product
+        
+        CacheService-->>UI: Cache save complete
+        deactivate CacheService
+        
+        UI-->>User: Update UI with fresh data
+    end
+    
+    deactivate UI
+```
+
+**Design Justification:**  
+Providing a responsive and engaging browsing experience for users even without stable connectivity is essential. By loading products first from the local cache and updating them asynchronously in the background, the system minimizes perceived latency and guarantees that users always see relevant content while preserving bandwidth.
+
+**Implementation:**  
+
+First, inside the `ExploreScreen`, we attempt to **load personalized products from local cache**. If the cache is empty and the device is connected to the internet, we **refresh the data from the network**.
+
+```dart
+// explore_screen.dart
+
+Future<void> _loadFilteredProductsFromCache() async {
+  setState(() {
+    _isLoadingFiltered = true; // Start loading state
+  });
+
+  // Attempt to load cached products from local storage
+  final cachedProducts = await _cacheService.loadFilteredProducts();
+  
+  if (mounted) {
+    setState(() {
+      _filteredProducts = cachedProducts; // Immediately show cached products
+      _isLoadingFiltered = false;
+    });
+  }
+  
+  // If no cached products and connected, refresh from server
+  if (cachedProducts.isEmpty && _isConnected) {
+    _refreshFilteredProducts(); // Background network refresh
+  }
+}
+```
+
+Then, if a network connection is available, we **refresh personalized products** by fetching from Firestore, **save them to cache**, and **update the UI** accordingly.
+
+```dart
+// explore_screen.dart
+
+Future<void> _refreshFilteredProducts() async {
+  if (_isLoadingFiltered || !_isConnected) return; // Avoid unnecessary calls
+
+  setState(() {
+    _isLoadingFiltered = true;
+  });
+
+  // Fetch latest personalized products from server
+  final filteredProducts = await _productService.fetchProductsByMajor();
+  
+  // Save new data to local cache
+  await _cacheService.saveFilteredProducts(filteredProducts);
+  
+  if (mounted) {
+    setState(() {
+      _filteredProducts = filteredProducts; // Update UI with fresh products
+      _isLoadingFiltered = false;
+    });
+  }
+}
+```
+
+Inside the `ProductCacheService`, we handle **storing** the list of personalized products **as JSON** into local cache, and we also **precache the main product images** to ensure a smooth experience when reopening the app offline.
+
+```dart
+// product_cache_service.dart
+
+Future<void> saveFilteredProducts(List<ProductModel> products) async {
+  final jsonList = products.map((p) => p.toJson()).toList();
+  final jsonString = jsonEncode(jsonList);
+
+  // Save JSON list into the local cache using CacheManager
+  await _jsonCache.putFile(
+    'filtered_products',
+    utf8.encode(jsonString),
+    fileExtension: 'json',
+  );
+
+  // Precache main images associated with each product
+  await Future.wait(products.map((p) => _cacheImage(p.imageUrls.first)));
+}
+```
+
+We also provide a method to **load the cached list of products**, by reading and decoding the locally stored JSON file.
+
+```dart
+// product_cache_service.dart
+
+Future<List<ProductModel>> loadFilteredProducts() async {
+  final fileInfo = await _jsonCache.getFileFromCache('filtered_products');
+
+  if (fileInfo != null && await fileInfo.file.exists()) {
+    final jsonString = await fileInfo.file.readAsString();
+    final List<dynamic> list = jsonDecode(jsonString);
+    return list.map((e) => ProductModel.fromJson(e)).toList(); // Return parsed product models
+  }
+
+  return [];
+}
+```
+
+This way, the system ensures that:
+- Users immediately see cached product data even without a network connection.
+- Cached data is updated whenever connectivity is available.
+- Images are precached to improve UX in offline mode.
+- The cache is updated daily or upon manual refresh from the ExploreScreen.
+
+**App Behavior:**  
+(Leave space here for screenshots or description)
 
 
 ## 3. Business Questions (BQs)
