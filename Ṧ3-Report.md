@@ -1368,6 +1368,34 @@ https://github.com/user-attachments/assets/f213aacd-5fb7-448c-a6ba-c0b5d2444563
 - In Sprint 2, Type 2 business questions did not involve calculations to estimate values based on data.
 - For this question, however, the calculation of the average order creation times was crucial for identifying peak hours. This data-driven approach is used to optimize user engagement by targeting promotions and reminders during those peak times.
 
+- **Type 1 BQ – Measuring search performance:**
+
+> **What is the response time for search queries and how can we ensure consistent performance during peak usage?**
+
+
+**Implementation Approach:**
+
+- The AI-powered product search was implemented using **Algolia’s Search API**, which indexes all products in real-time.
+- To monitor its performance, we accessed Algolia’s analytics dashboard and collected data on **search response times** from **March 26th to April 25th, 2025**.
+- The metrics tracked include:
+  - **Average response time** across all queries
+  - **90th percentile**, showing the time below which 90% of responses fall
+  - **99th percentile**, indicating the worst-case performance for nearly all users
+- This allowed us to detect if performance degraded during high traffic.
+
+---
+
+**Context:**
+
+- This is a **Type 1 Business Question** because it helps evaluate the **system performance** of a critical functionality: the search engine.
+- By answering this, we ensure that **technical performance meets user expectations**, especially during times of high activity, like before class deadlines or student exam periods.
+- In the image below, the system demonstrates excellent response times:
+  - **1ms average** and **max of 2ms** even during peak days like **April 4–5**.
+  - This confirms that the AI search remains stable under load, ensuring uninterrupted discovery for users seeking academic or creative products.
+
+**Difference from Type 2 Business Questions in Sprint 2:**
+
+- During Sprint 2, **search functionality was not implemented**, so no performance analysis was possible.
 
 
 
