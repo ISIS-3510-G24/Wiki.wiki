@@ -427,7 +427,7 @@ Enhances the visual appeal and credibility of offers, streamlines the posting ex
 
 <img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 16 41 a  m" src="https://github.com/user-attachments/assets/9dcd94d2-d4db-4b15-9626-6b4e73651dfa" />
 
-## Kotlin
+### Kotlin
 
 #### **1. Publish New Find**
 Allows users to publish a new request about finding something a student needs
