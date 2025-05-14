@@ -70,23 +70,11 @@ UniMarket delivers exceptional value to university students by solving real prob
 
 The data collected through our analytics pipeline validates our approach and guides continuous improvement of our value proposition to university students.
 
-# Sprint 4 Conclusion: Our UniMarket Journey
+# Sprint 4 Conclusion
 
 ## Final Reflections
 
 As we conclude Sprint 4 and with it, our development journey for UniMarket, we look back with pride at what we've accomplished together. This final sprint represented the culmination of our collective vision—a community-driven platform that revolutionizes campus commerce while upholding the highest ethical standards.
-
-## Key Achievements of Sprint 4
-
-In this final iteration, we focused on reinforcing UniMarket's foundation through:
-
-1. **Enhanced Analytics Implementation**: We optimized our analytics pipeline to deliver meaningful insights while maintaining our commitment to performance excellence, as evidenced by our "1ms average" response times even during peak usage periods.
-
-2. **Comprehensive Micro-optimizations**: We meticulously refined our codebase and user interface elements, ensuring that every interaction with UniMarket feels responsive and intuitive. These small but significant improvements collectively transform the user experience.
-
-3. **Robust Eventual Connectivity Strategies**: Understanding the critical importance of accessibility in university environments, we expanded our EC strategies to ensure core functionalities remain available regardless of connectivity challenges. Particular attention was paid to sensitive processes like payments and order validation.
-
-4. **Security Enhancements**: We implemented additional security layers throughout the platform, with special focus on our QR-based transaction system and user authentication processes, ensuring that user trust is never compromised.
 
 ## UniMarket's Legacy
 
