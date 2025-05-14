@@ -1,4 +1,4 @@
-# UniMarket's Value Proposition
+# 1. UniMarket's Value Proposition
 
 ## Core Value Proposition
 
@@ -69,3 +69,5 @@ UniMarket delivers exceptional value to university students by solving real prob
 - **Sustainable**: Creating revenue that ensures long-term platform viability
 
 The data collected through our analytics pipeline validates our approach and guides continuous improvement of our value proposition to university students.
+
+# 1. UniMarket's Value Proposition
