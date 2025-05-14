@@ -452,12 +452,13 @@ This feature organizes the products based on the interests of each user apliccat
 
 This feature filters the finds depending on the major of each student
 
+## Sprint 4
 
 # 4. Implemented BQs
 
-## Sprint 1
-
 ## Sprint 2
+
+## Sprint 3
 
 ## Business Question Type 2 (BQ2)
 
@@ -487,7 +488,7 @@ When sellers don’t respond to buyer messages promptly, it can lead to missed o
 - **Impact:**  
   Increases seller responsiveness, builds buyer trust, and directly supports more successful transactions.
 
-## Sprint 3
+## Sprint 4
 
 # 5. EC Strategies
 
