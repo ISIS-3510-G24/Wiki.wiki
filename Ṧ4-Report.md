@@ -62,10 +62,10 @@ Our value proposition is strengthened by robust eventual connectivity strategies
 
 UniMarket delivers exceptional value to university students by solving real problems in academic commerce. Our implemented features, guided by data-driven business questions and supported by robust technical solutions, create a platform that is:
 
-✅ **Cost-Effective**: Reducing academic expenses through peer-to-peer transactions  
-✅ **Time-Saving**: Using AI and location-based features to streamline discovery  
-✅ **Secure & Trustworthy**: Leveraging technology to build a reliable marketplace  
-✅ **Resilient**: Working even in challenging connectivity environments  
-✅ **Sustainable**: Creating revenue that ensures long-term platform viability
+- **Cost-Effective**: Reducing academic expenses through peer-to-peer transactions  
+- **Time-Saving**: Using AI and location-based features to streamline discovery  
+- **Secure & Trustworthy**: Leveraging technology to build a reliable marketplace  
+- **Resilient**: Working even in challenging connectivity environments  
+- **Sustainable**: Creating revenue that ensures long-term platform viability
 
 The data collected through our analytics pipeline validates our approach and guides continuous improvement of our value proposition to university students.
