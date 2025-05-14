@@ -70,7 +70,21 @@ UniMarket delivers exceptional value to university students by solving real prob
 
 The data collected through our analytics pipeline validates our approach and guides continuous improvement of our value proposition to university students.
 
-# Sprint 4 Conclusion
+# 2. Micro-Optimization Strategies
+
+# 3. Implemented Views & Features 
+
+# 4. Implemented BQs
+
+# 5. EC Strategies
+
+# 6. Local Storage Strategies
+
+# 7. Multi-Threading Strategies
+
+# 8. Caching Strategies
+
+# 9. Sprint 4 Conclusion and Ethics Video
 
 ## Final Reflections
 
