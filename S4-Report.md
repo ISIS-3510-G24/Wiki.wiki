@@ -309,35 +309,9 @@ Enhances the visual appeal and credibility of offers, streamlines the posting ex
 https://github.com/user-attachments/assets/f01b4dbe-edd2-4e64-a52a-50951fb533d2
 
 
-## Kotlin
+### Kotlin
 
-### 1. Publish New Find 
-Allows users to publish a new request about finding something a student needs
-
-https://github.com/user-attachments/assets/5341b2dd-878b-45e2-afe9-25f1fd8c50d3
-
-### **2. Publish new product Feature:** 
-
-This feature allows to each user to publish a product to the app
-
-https://github.com/user-attachments/assets/9707e68c-0daa-4c15-b38e-a28fedba8666
-
-### **3. Verify Delivery:** 
-
-This feature allows the user to confirm if the transaction is succesful after buying a product
-
-### **4. List Products:** 
-
-This feature organizes the products based on the interests of each user apliccating criteria like de major or labels
-
-### **5. List Finds and Offers**
-
-This feature filters the finds depending on the major of each student
-
-
-Old features done/improved during Sprint 2
-
-### **1. Sensor Feature:** 
+#### **1. Sensor Feature:** 
 
 Users can refresh products with the tip which is about shaking their devices and the refresh feature completes.
 
@@ -345,7 +319,7 @@ https://github.com/user-attachments/assets/d3de6123-f192-401b-8ac5-f0f657484920
 
 - Updates or improvements: This feature did not had improvements, it was correctly implemented
 
-### **2. Type 2 Related Feature:** 
+#### **2. Type 2 Related Feature:** 
 
 Users can importe their exploring experiences with recommendations where the app makes filters to each user's interests like their major and ensure all the products are shown according to that criteria, improving general user experience even in the main menu.
 
@@ -353,21 +327,21 @@ Users can importe their exploring experiences with recommendations where the app
 
 - Updates or improvements: Implementing the filters based on the major of each student on the Explore Screen
 
-### **3. Context-Aware Feature:** 
+#### **3. Context-Aware Feature:** 
 
 The app provides the possibility of a seller using a QR code and the buyer can scan that of a specific product and it will scan it
 
-#### Validate delivery (Seller)
+##### Validate delivery (Seller)
 
 https://github.com/user-attachments/assets/544bcac8-2d3f-43b6-8caf-7f7403d73636
 
-#### Receive & Validate (Buyer)
+##### Receive & Validate (Buyer)
 
 https://github.com/user-attachments/assets/3967cde5-5887-4c08-8835-c20ec0feb08c
 
 - Updates or improvements: Implementing an actual context-aware feature which focuses on the state of the context of the orders
 
-### **4. Smart Feature:** 
+#### **4. Smart Feature:** 
 
 When the user enters a screen, they will see an important announcement regarding what has happened to their desired products. For example, this will notify the user that one of the items on their wish list is not available anymore
 
@@ -377,7 +351,7 @@ https://github.com/user-attachments/assets/7b305e89-771c-4726-8cb0-3e71460a5989
 
 - Updates or improvements: Implementing an actual smart feature which notifies an user when a product is not available anymore based on the status of each product in firebase
 
-### **5. Authentication Feature:** 
+#### **5. Authentication Feature:** 
 
 This feature gives the option of registration and login into the app
 
@@ -395,7 +369,7 @@ https://github.com/user-attachments/assets/ecb4aaeb-ebe2-44e2-a566-fe0eda8d3ee4
 
 - Updates or improvements: This feature did not had improvements, it was correctly implemented
 
-### **6. External Services Feature:** 
+#### **6. External Services Feature:** 
 
 The app integrates Firebase In-App Messaging, enabling intelligent communication through campaigns. 
 
@@ -405,7 +379,7 @@ https://github.com/user-attachments/assets/cff8399f-5793-479f-8d9c-6e816ce79c8a
 
 - Updates or improvements: This feature did not had improvements, it was correctly implemented
 
-### **7. Onboarding Screen:** 
+#### **7. Onboarding Screen:** 
 
 This screen welcomes the users on the App with the possibility of skipping or not the intro
 
@@ -413,7 +387,7 @@ https://github.com/user-attachments/assets/e1a4e1a4-a204-48cd-b86c-d25cc78a8aef
 
 - Updates or improvements: This feature did not had improvements, it was correctly implemented
 
-### **8. Find And Offer Screen:** 
+#### **8. Find And Offer Screen:** 
 
 This screen allows users to quickly find for products they want or offer products they no longer need, offering greater exploration, accessibility and options to UniMarket users.
 
@@ -453,6 +427,28 @@ Inserting operations into pending_op or image_cache.
 WorkManager (SyncWorker)
 Consumes pending_op to synchronize in the background.
 
+#### 9. Publish New Find 
+Allows users to publish a new request about finding something a student needs
+
+https://github.com/user-attachments/assets/5341b2dd-878b-45e2-afe9-25f1fd8c50d3
+
+#### **10. Publish new product Feature:** 
+
+This feature allows to each user to publish a product to the app
+
+https://github.com/user-attachments/assets/9707e68c-0daa-4c15-b38e-a28fedba8666
+
+#### **11. Verify Delivery:** 
+
+This feature allows the user to confirm if the transaction is succesful after buying a product
+
+#### **12. List Products:** 
+
+This feature organizes the products based on the interests of each user apliccating criteria like de major or labels
+
+#### **13. List Finds and Offers**
+
+This feature filters the finds depending on the major of each student
 
 # 4. Implemented BQs
 
