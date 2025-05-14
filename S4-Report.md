@@ -78,145 +78,6 @@ The data collected through our analytics pipeline validates our approach and gui
 
 ### Flutter
 
-#### 1. LiDAR-Based Measurement Mode  
-Allows users to take precise product measurements using the device’s built-in LiDAR sensor before uploading product data.
-
-
-https://github.com/user-attachments/assets/206c183c-ccb7-4dec-b647-c12791a151cd
-
-
-- **Mode:** Measurement  
-- **Technology:** LiDAR (Light Detection and Ranging)  
-- **Functionality:**  
-  When the measurement mode is activated, users can select specific points on the product to obtain real-time dimensions with high accuracy. In the screenshot example, the following measurements were captured:
-  - **Top width:** 4.38 cm  
-  - **Height:** 22.11 cm  
-  - **Bottom width:** 6.00 cm
-
-- **Follow-up Flow:**  
-  After capturing the measurements, the system automatically transitions to the **Upload Product** screen. The measured dimensions are then pre-filled into the product upload form, reducing manual input and increasing data accuracy.
-
-- **Updates or Improvements:**  
-  This feature was correctly implemented and has not required any updates since its integration.
-
-#### Smart feature: AI-Powered Product Search with Algolia
-
-<img width="425" alt="Captura de pantalla 2025-04-25 a la(s) 11 06 33 p m" src="https://github.com/user-attachments/assets/4781e778-02fe-442a-825b-4d0629ba41fa" />
-
-
-- **What it does:**  
-  Enables users to perform **instant, intelligent search** for products using Algolia’s AI Search engine. This allows highly responsive and relevant product discovery as users type.
-
-- **Implementation:**  
-  Products are **indexed into Algolia** via their API. Each time a new product is added or updated in the app’s backend, it’s synced to Algolia’s database using a custom service. On the frontend, as users enter search terms, Algolia’s instant search API returns results with ranking, typo tolerance, and contextual relevance.
-
-
-<img width="600" alt="Captura de pantalla 2025-04-25 a la(s) 11 08 32 p m" src="https://github.com/user-attachments/assets/a8f5d9c5-9d05-457c-a59e-7bf7992a700a" />
-
-- **Benefits:**  
-  - Lightning-fast search with no backend query delays  
-  - More relevant results thanks to Algolia’s built-in ranking and AI  
-  - Improved user experience, especially in large catalogs
-
-- **Technical Notes:**  
-  - Indexed fields include title, category, price, description, and image URL  
-  - Local caching is implemented to reduce repeated API calls (more on that later)
-
-- **Impact:**  
-  This feature enhances product discoverability and increases conversion by helping users find exactly what they need — faster and smarter.
-
-#### Location based "finds" recommendations
-
-- **What it does:**
-This feature recommends relevant "Finds" based on the user's current location within the university campus. Depending on the closest building detected, the system suggests finds associated with typical categories from that area. For example, if the user is near the Mario Laserna building, it recommends finds related to technology and engineering items.
-
-- **User benefit:**
-It personalizes the shopping experience, making it faster and more intuitive for users to discover items that match their current academic or professional environment.
-
-- **Why it matters:**
-Students and staff often look for items relevant to their field of study or work. By tailoring recommendations based on physical location, it increases engagement, satisfaction, and the chances of faster item turnover.
-
-- **Flow:**
-
-Triggered automatically when a user enters the "Find & Offer" section.
-
-Displays a special section titled “Finds Nearby (e.g., ML Building)” depending on the user's detected location.
-
-Clicking on any suggested find leads directly to the item’s detail page for easy viewing and action.
-
-- **Impact:**
-Boosts discoverability of relevant items, encourages more dynamic interactions within the marketplace, and creates a more connected campus community around the Unimarket.
-
-<img width="323" alt="Captura de pantalla 2025-04-26 a la(s) 1 58 36 a  m" src="https://github.com/user-attachments/assets/77ddc457-2805-4292-920d-c0fa88ab0072" />
-
-#### Voice-powered "Finds" creation
-
-- **What it does:**  
-
-This feature allows users to create a "Find" by simply speaking, without needing to type. Through voice-to-text conversion, the spoken information is automatically transcribed and filled into the relevant fields of the offer, enabling faster and more convenient posting, especially for urgent needs.
-
-- **User benefit:**  
-
-It dramatically reduces the time and effort needed to post a find, especially when the user is in a hurry or on the go. It also makes the platform more accessible and fluid by removing the need to manually open the keyboard.
-
-- **Why it matters:**  
-
-Users may urgently need an item and delays in posting can cost them valuable time. By streamlining the process with voice input, the marketplace becomes more agile and user-friendly, encouraging more real-time interactions.
-
-- **Flow:**
-
-User navigates to the "Find & Offer" section.  
-
-Taps the "New Find" button to create a new find.  
-
-Uses the microphone button to dictate the find details directly.  
-
-The system transcribes the audio to text and automatically fills the fields — no keyboard interaction required.
-
-- **Impact:**  
-
-Accelerates find creation, improves accessibility, encourages more active posting, and supports urgent needs in a fast-paced campus environment.
-
-<img width="272" alt="Captura de pantalla 2025-04-26 a la(s) 2 03 58 a  m" src="https://github.com/user-attachments/assets/f96124f4-7a03-426d-b1a6-574ef805a0bc" />
-
-<img width="272" alt="Captura de pantalla 2025-04-26 a la(s) 2 04 29 a  m" src="https://github.com/user-attachments/assets/9bff96ec-92fa-4fa9-9d36-fceade86fde0" />
-
-<img width="272" alt="Captura de pantalla 2025-04-26 a la(s) 2 05 03 a  m" src="https://github.com/user-attachments/assets/505940a4-5297-42c1-a34e-84e7da2b8ba2" />
-
-#### Gallery upload for "offer" creation
-
-- **What it does:**  
-
-This feature allows users to upload images directly from their phone’s gallery when creating an offer. Upon tapping the “Offer” button and selecting the image upload option, users can choose one or more photos from their device to visually showcase the item they’re offering.
-
-- **User benefit:**  
-
-Adding images makes offers more attractive and trustworthy, helping users better present their items and increasing the likelihood of faster and successful exchanges.
-
-- **Why it matters:**  
-
-Speed is essential when posting offers, especially in time-sensitive situations. This feature eliminates unnecessary steps and encourages quick, high-quality postings. Visual context also boosts trust and engagement, as items with photos attract more attention and feel more reliable.
-
-- **Flow:**
-
-User goes to the "Find & Offer" section.
-
-Taps the "Offer" button to create a new offer.
-
-Selects the option to upload an image.
-
-Chooses one or more pictures from their device’s gallery, which are then attached to the offer automatically.
-
-- **Impact:**  
-
-Enhances the visual appeal and credibility of offers, streamlines the posting experience, and boosts user engagement—ultimately increasing the chances of successful item exchanges within the Unimarket. By making the process faster and more intuitive, it also encourages more users to participate actively in the platform.
-
-<img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 14 43 a  m" src="https://github.com/user-attachments/assets/339837b3-a861-42b6-a60b-5515025e3b89" />
-
-<img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 16 16 a  m" src="https://github.com/user-attachments/assets/13a94aff-f866-45b6-b70f-61b236359bd3" />
-
-<img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 16 41 a  m" src="https://github.com/user-attachments/assets/9dcd94d2-d4db-4b15-9626-6b4e73651dfa" />
-
 #### **1. Sensor: QR Camera**  
 The application integrates a **QR code scanner** using the device's camera. This feature enables quick access to product details, allowing users to scan QR codes instead of manually searching for items. (More on that ahead). 
 
@@ -303,7 +164,147 @@ https://github.com/user-attachments/assets/d8136678-d43c-4ea1-8d0b-00a0a7965712
 Users can edit their profile
 ![Simulator Screenshot - iPhone 16 Pro - 2025-03-19 at 16 34 47](https://github.com/user-attachments/assets/78f56961-e224-4b99-b93b-50294f847faf)
 
-#### **DEMO**
+#### 14. LiDAR-Based Measurement Mode  
+Allows users to take precise product measurements using the device’s built-in LiDAR sensor before uploading product data.
+
+
+https://github.com/user-attachments/assets/206c183c-ccb7-4dec-b647-c12791a151cd
+
+
+- **Mode:** Measurement  
+- **Technology:** LiDAR (Light Detection and Ranging)  
+- **Functionality:**  
+  When the measurement mode is activated, users can select specific points on the product to obtain real-time dimensions with high accuracy. In the screenshot example, the following measurements were captured:
+  - **Top width:** 4.38 cm  
+  - **Height:** 22.11 cm  
+  - **Bottom width:** 6.00 cm
+
+- **Follow-up Flow:**  
+  After capturing the measurements, the system automatically transitions to the **Upload Product** screen. The measured dimensions are then pre-filled into the product upload form, reducing manual input and increasing data accuracy.
+
+- **Updates or Improvements:**  
+  This feature was correctly implemented and has not required any updates since its integration.
+
+#### 15. Smart feature: AI-Powered Product Search with Algolia
+
+<img width="425" alt="Captura de pantalla 2025-04-25 a la(s) 11 06 33 p m" src="https://github.com/user-attachments/assets/4781e778-02fe-442a-825b-4d0629ba41fa" />
+
+
+- **What it does:**  
+  Enables users to perform **instant, intelligent search** for products using Algolia’s AI Search engine. This allows highly responsive and relevant product discovery as users type.
+
+- **Implementation:**  
+  Products are **indexed into Algolia** via their API. Each time a new product is added or updated in the app’s backend, it’s synced to Algolia’s database using a custom service. On the frontend, as users enter search terms, Algolia’s instant search API returns results with ranking, typo tolerance, and contextual relevance.
+
+
+<img width="600" alt="Captura de pantalla 2025-04-25 a la(s) 11 08 32 p m" src="https://github.com/user-attachments/assets/a8f5d9c5-9d05-457c-a59e-7bf7992a700a" />
+
+- **Benefits:**  
+  - Lightning-fast search with no backend query delays  
+  - More relevant results thanks to Algolia’s built-in ranking and AI  
+  - Improved user experience, especially in large catalogs
+
+- **Technical Notes:**  
+  - Indexed fields include title, category, price, description, and image URL  
+  - Local caching is implemented to reduce repeated API calls (more on that later)
+
+- **Impact:**  
+  This feature enhances product discoverability and increases conversion by helping users find exactly what they need — faster and smarter.
+
+#### 16. Location based "finds" recommendations
+
+- **What it does:**
+This feature recommends relevant "Finds" based on the user's current location within the university campus. Depending on the closest building detected, the system suggests finds associated with typical categories from that area. For example, if the user is near the Mario Laserna building, it recommends finds related to technology and engineering items.
+
+- **User benefit:**
+It personalizes the shopping experience, making it faster and more intuitive for users to discover items that match their current academic or professional environment.
+
+- **Why it matters:**
+Students and staff often look for items relevant to their field of study or work. By tailoring recommendations based on physical location, it increases engagement, satisfaction, and the chances of faster item turnover.
+
+- **Flow:**
+
+Triggered automatically when a user enters the "Find & Offer" section.
+
+Displays a special section titled “Finds Nearby (e.g., ML Building)” depending on the user's detected location.
+
+Clicking on any suggested find leads directly to the item’s detail page for easy viewing and action.
+
+- **Impact:**
+Boosts discoverability of relevant items, encourages more dynamic interactions within the marketplace, and creates a more connected campus community around the Unimarket.
+
+<img width="323" alt="Captura de pantalla 2025-04-26 a la(s) 1 58 36 a  m" src="https://github.com/user-attachments/assets/77ddc457-2805-4292-920d-c0fa88ab0072" />
+
+#### 17. Voice-powered "Finds" creation
+
+- **What it does:**  
+
+This feature allows users to create a "Find" by simply speaking, without needing to type. Through voice-to-text conversion, the spoken information is automatically transcribed and filled into the relevant fields of the offer, enabling faster and more convenient posting, especially for urgent needs.
+
+- **User benefit:**  
+
+It dramatically reduces the time and effort needed to post a find, especially when the user is in a hurry or on the go. It also makes the platform more accessible and fluid by removing the need to manually open the keyboard.
+
+- **Why it matters:**  
+
+Users may urgently need an item and delays in posting can cost them valuable time. By streamlining the process with voice input, the marketplace becomes more agile and user-friendly, encouraging more real-time interactions.
+
+- **Flow:**
+
+User navigates to the "Find & Offer" section.  
+
+Taps the "New Find" button to create a new find.  
+
+Uses the microphone button to dictate the find details directly.  
+
+The system transcribes the audio to text and automatically fills the fields — no keyboard interaction required.
+
+- **Impact:**  
+
+Accelerates find creation, improves accessibility, encourages more active posting, and supports urgent needs in a fast-paced campus environment.
+
+<img width="272" alt="Captura de pantalla 2025-04-26 a la(s) 2 03 58 a  m" src="https://github.com/user-attachments/assets/f96124f4-7a03-426d-b1a6-574ef805a0bc" />
+
+<img width="272" alt="Captura de pantalla 2025-04-26 a la(s) 2 04 29 a  m" src="https://github.com/user-attachments/assets/9bff96ec-92fa-4fa9-9d36-fceade86fde0" />
+
+<img width="272" alt="Captura de pantalla 2025-04-26 a la(s) 2 05 03 a  m" src="https://github.com/user-attachments/assets/505940a4-5297-42c1-a34e-84e7da2b8ba2" />
+
+####. 18 Gallery upload for "offer" creation
+
+- **What it does:**  
+
+This feature allows users to upload images directly from their phone’s gallery when creating an offer. Upon tapping the “Offer” button and selecting the image upload option, users can choose one or more photos from their device to visually showcase the item they’re offering.
+
+- **User benefit:**  
+
+Adding images makes offers more attractive and trustworthy, helping users better present their items and increasing the likelihood of faster and successful exchanges.
+
+- **Why it matters:**  
+
+Speed is essential when posting offers, especially in time-sensitive situations. This feature eliminates unnecessary steps and encourages quick, high-quality postings. Visual context also boosts trust and engagement, as items with photos attract more attention and feel more reliable.
+
+- **Flow:**
+
+User goes to the "Find & Offer" section.
+
+Taps the "Offer" button to create a new offer.
+
+Selects the option to upload an image.
+
+Chooses one or more pictures from their device’s gallery, which are then attached to the offer automatically.
+
+- **Impact:**  
+
+Enhances the visual appeal and credibility of offers, streamlines the posting experience, and boosts user engagement—ultimately increasing the chances of successful item exchanges within the Unimarket. By making the process faster and more intuitive, it also encourages more users to participate actively in the platform.
+
+<img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 14 43 a  m" src="https://github.com/user-attachments/assets/339837b3-a861-42b6-a60b-5515025e3b89" />
+
+<img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 16 16 a  m" src="https://github.com/user-attachments/assets/13a94aff-f866-45b6-b70f-61b236359bd3" />
+
+<img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 16 41 a  m" src="https://github.com/user-attachments/assets/9dcd94d2-d4db-4b15-9626-6b4e73651dfa" />
+
+
+#### 19. **DEMO**
 
 https://github.com/user-attachments/assets/f01b4dbe-edd2-4e64-a52a-50951fb533d2
 
