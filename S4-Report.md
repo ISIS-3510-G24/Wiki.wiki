@@ -217,7 +217,7 @@ Enhances the visual appeal and credibility of offers, streamlines the posting ex
 
 <img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 16 41 a  m" src="https://github.com/user-attachments/assets/9dcd94d2-d4db-4b15-9626-6b4e73651dfa" />
 
-### **1. Sensor: QR Camera**  
+#### **1. Sensor: QR Camera**  
 The application integrates a **QR code scanner** using the device's camera. This feature enables quick access to product details, allowing users to scan QR codes instead of manually searching for items. (More on that ahead). 
 
 <img src="https://github.com/user-attachments/assets/eeb63781-6d33-4d65-abf2-40e072e2eca1" alt="QR Camera Scanner Screenshot" width="300" height="auto">
@@ -227,44 +227,44 @@ Users can refine their browsing experience with **custom recommendations** based
 
 <img src="https://github.com/user-attachments/assets/fa8997c6-3ec5-4666-95a7-17c7ec191ea6" alt="Product Preferences Screenshot" width="300" height="auto">
 
-### **3. Context-Aware Feature: Bluetooth Proximity**  
+#### **3. Context-Aware Feature: Bluetooth Proximity**  
 The app leverages **Bluetooth connectivity** to detect nearby users to securely complete transactions with the QR only if the users are in proximity.
 
 https://github.com/user-attachments/assets/953733e9-074d-4268-a94a-3bc1c9a414a2
 
-### **4. Smart Feature: Wishlist Activity Notifications**  
+#### **4. Smart Feature: Wishlist Activity Notifications**  
 Users receive **notifications** when items in their wishlist are not available. This helps them stay informed about demand changes, ensuring they don’t miss out on popular products.  
 
 <img src="https://github.com/user-attachments/assets/f1c6731d-179e-4248-aa5d-9e6039b6b870" width="400" height="auto">
 
-### **5. Authentication**  
+#### **5. Authentication**  
 A secure authentication system is already implemented, allowing users to **sign in, register, and manage their accounts** within the platform.  
 
 <img width="350" alt="Captura de pantalla 2025-03-19 a la(s) 4 23 02 p m" src="https://github.com/user-attachments/assets/dd0bcd23-6311-411c-9058-0be310e3ed66" />
 
 
-### **6. External Services: In-App Messaging**  
+#### **6. External Services: In-App Messaging**  
 The app integrates **Firebase In-App Messaging**, enabling intelligent communication through campaigns. This answers a Type 2 question about reviews.
 
 <img width="390" alt="Captura de pantalla 2025-03-19 a la(s) 4 20 39 p m" src="https://github.com/user-attachments/assets/8181f0dd-df3b-490f-b203-9178bda79e62" />
 
 
-### **7. Mini Feature: Fake Payment System**  
+#### **7. Mini Feature: Fake Payment System**  
 A simulated **payment system** allows users to complete transactions within the app **without real monetary transactions**. This is useful for testing, UI demonstration, and non-monetary exchanges.
 
 <img width="496" alt="Captura de pantalla 2025-03-19 a la(s) 4 28 19 p m" src="https://github.com/user-attachments/assets/06c6da6b-68ea-4db4-8637-5810207c5b52" />
 
-### **8. Onboarding Screen**  
+#### **8. Onboarding Screen**  
 The **onboarding screen** introduces new users to the core functionalities of UniMarket. It provides an overview of how to **search, offer, and purchase** items, ensuring a smooth first-time experience.  
 
 https://github.com/user-attachments/assets/88b81ab8-88db-4c82-991a-abc78d50208f
 
-## **9. Extra: Splash Screen**  
+#### **9. Extra: Splash Screen**  
 A **splash screen** enhances the app’s branding while **loading essential resources** before the main interface appears. It ensures a polished and professional user experience.  
 
 https://github.com/user-attachments/assets/7f9e316f-bb1a-4e2f-932a-52370724fe78
 
-## **10. Find and Offer Screen**  
+#### **10. Find and Offer Screen**  
 This screen allows users to either **search for products** (Find) or **list items for sale or exchange** (Offer). It serves as the core interface for browsing and offering items within UniMarket.  
 
 <img width="375" alt="Image" src="https://github.com/user-attachments/assets/fb2e8176-4d06-4785-afc8-a9e2679dd9cd" />
@@ -281,7 +281,7 @@ This screen allows users to either **search for products** (Find) or **list item
 
 <img width="398" alt="Image" src="https://github.com/user-attachments/assets/18d82562-e276-4ed8-8884-0e152978b40d" />
 
-## **11. Order Tracking Screen**  
+#### **11. Order Tracking Screen**  
 Users can **track the status of their orders** in real-time, ensuring they stay informed about purchases and deliveries.  
 
 **For the buyer:**
@@ -294,16 +294,16 @@ Users can **track the status of their orders** in real-time, ensuring they stay 
 
 <img width="359" alt="Image" src="https://github.com/user-attachments/assets/c64bd1a7-1290-4e8f-838b-b5fde28b2855" />
 
-## **12. Upload Product**
+#### **12. Upload Product**
 Users can upload a product with smart fetching of the majors and classes.
 
 https://github.com/user-attachments/assets/d8136678-d43c-4ea1-8d0b-00a0a7965712
 
-## **13. Edit user profile** 
+#### **13. Edit user profile** 
 Users can edit their profile
 ![Simulator Screenshot - iPhone 16 Pro - 2025-03-19 at 16 34 47](https://github.com/user-attachments/assets/78f56961-e224-4b99-b93b-50294f847faf)
 
-## **DEMO**
+#### **DEMO**
 
 https://github.com/user-attachments/assets/f01b4dbe-edd2-4e64-a52a-50951fb533d2
 
