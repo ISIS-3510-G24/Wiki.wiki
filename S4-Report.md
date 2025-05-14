@@ -72,15 +72,13 @@ The data collected through our analytics pipeline validates our approach and gui
 
 # 2. Micro-Optimization Strategies
 
-# 3. Implemented Views & Features 
+# 3. Implemented Views & Features
 
-## 1. Listing of all Features
+## Sprint 2
 
-## Flutter
+### Flutter
 
-## New features for the Viva Voce re-defense
-
-### 1. LiDAR-Based Measurement Mode  
+#### 1. LiDAR-Based Measurement Mode  
 Allows users to take precise product measurements using the device’s built-in LiDAR sensor before uploading product data.
 
 
@@ -101,7 +99,7 @@ https://github.com/user-attachments/assets/206c183c-ccb7-4dec-b647-c12791a151cd
 - **Updates or Improvements:**  
   This feature was correctly implemented and has not required any updates since its integration.
 
-### Smart feature: AI-Powered Product Search with Algolia
+#### Smart feature: AI-Powered Product Search with Algolia
 
 <img width="425" alt="Captura de pantalla 2025-04-25 a la(s) 11 06 33 p m" src="https://github.com/user-attachments/assets/4781e778-02fe-442a-825b-4d0629ba41fa" />
 
@@ -127,7 +125,7 @@ https://github.com/user-attachments/assets/206c183c-ccb7-4dec-b647-c12791a151cd
 - **Impact:**  
   This feature enhances product discoverability and increases conversion by helping users find exactly what they need — faster and smarter.
 
-### Location based "finds" recommendations
+#### Location based "finds" recommendations
 
 - **What it does:**
 This feature recommends relevant "Finds" based on the user's current location within the university campus. Depending on the closest building detected, the system suggests finds associated with typical categories from that area. For example, if the user is near the Mario Laserna building, it recommends finds related to technology and engineering items.
@@ -151,7 +149,7 @@ Boosts discoverability of relevant items, encourages more dynamic interactions w
 
 <img width="323" alt="Captura de pantalla 2025-04-26 a la(s) 1 58 36 a  m" src="https://github.com/user-attachments/assets/77ddc457-2805-4292-920d-c0fa88ab0072" />
 
-### Voice-powered "Finds" creation
+#### Voice-powered "Finds" creation
 
 - **What it does:**  
 
@@ -185,8 +183,7 @@ Accelerates find creation, improves accessibility, encourages more active postin
 
 <img width="272" alt="Captura de pantalla 2025-04-26 a la(s) 2 05 03 a  m" src="https://github.com/user-attachments/assets/505940a4-5297-42c1-a34e-84e7da2b8ba2" />
 
-
-### Gallery upload for "offer" creation
+#### Gallery upload for "offer" creation
 
 - **What it does:**  
 
@@ -219,9 +216,6 @@ Enhances the visual appeal and credibility of offers, streamlines the posting ex
 <img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 16 16 a  m" src="https://github.com/user-attachments/assets/13a94aff-f866-45b6-b70f-61b236359bd3" />
 
 <img width="276" alt="Captura de pantalla 2025-04-26 a la(s) 2 16 41 a  m" src="https://github.com/user-attachments/assets/9dcd94d2-d4db-4b15-9626-6b4e73651dfa" />
-
-
-## Old features (The sames that are described in the sprint 2 wiki deliverable)
 
 ### **1. Sensor: QR Camera**  
 The application integrates a **QR code scanner** using the device's camera. This feature enables quick access to product details, allowing users to scan QR codes instead of manually searching for items. (More on that ahead). 
@@ -315,10 +309,6 @@ https://github.com/user-attachments/assets/f01b4dbe-edd2-4e64-a52a-50951fb533d2
 
 
 ## Kotlin
-
----
-
-## New features for the Viva Voce re-defense
 
 ### 1. Publish New Find 
 Allows users to publish a new request about finding something a student needs
