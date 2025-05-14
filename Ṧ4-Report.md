@@ -101,36 +101,6 @@ https://github.com/user-attachments/assets/206c183c-ccb7-4dec-b647-c12791a151cd
 - **Updates or Improvements:**  
   This feature was correctly implemented and has not required any updates since its integration.
 
-## Business Question Type 2 (BQ2)
-
-### How can we help sellers avoid losing potential buyers due to unanswered messages?
-
-When sellers don’t respond to buyer messages promptly, it can lead to missed opportunities and abandoned transactions. Especially in a marketplace where responsiveness can directly impact sales, it’s essential to support sellers in maintaining timely communication.
-
----
-
-
-<img src="https://github.com/user-attachments/assets/b38ba862-da99-4f8c-a747-ed1af27a7fe1" alt="Simulator Screenshot" width="300"/>
-
-
-- **What it does:**  
-  This feature visually highlights messages that have gone unanswered for more than a specific time threshold (depending on how long ago it shows a different color). If a buyer message is pending beyond that period, a red warning appears saying:  
-  > “Waiting for 13 days – This message requires your urgent attention.”
-
-- **User benefit:**  
-  It prompts sellers to act quickly and re-engage with interested buyers, increasing the chances of closing a sale and improving platform responsiveness.
-
-- **Why it matters:**  
-  Sellers are often busy or overlook older messages. This subtle but powerful nudge helps prioritize leads that may still be hot and prevents users from missing key opportunities.
-
-- **Flow:**  
-  - Triggered automatically when a buyer's message is unanswered past the set limit.  
-  - Displays on the message preview in the chat inbox.  
-  - Tapping on it takes the seller directly to the conversation for quick follow-up.
-
-- **Impact:**  
-  Increases seller responsiveness, builds buyer trust, and directly supports more successful transactions.
-
 ### Smart feature: AI-Powered Product Search with Algolia
 
 <img width="425" alt="Captura de pantalla 2025-04-25 a la(s) 11 06 33 p m" src="https://github.com/user-attachments/assets/4781e778-02fe-442a-825b-4d0629ba41fa" />
@@ -494,6 +464,40 @@ Consumes pending_op to synchronize in the background.
 
 
 # 4. Implemented BQs
+
+## Sprint 1
+
+## Sprint 2
+
+## Business Question Type 2 (BQ2)
+
+### How can we help sellers avoid losing potential buyers due to unanswered messages?
+
+When sellers don’t respond to buyer messages promptly, it can lead to missed opportunities and abandoned transactions. Especially in a marketplace where responsiveness can directly impact sales, it’s essential to support sellers in maintaining timely communication.
+
+---
+
+<img src="https://github.com/user-attachments/assets/b38ba862-da99-4f8c-a747-ed1af27a7fe1" alt="Simulator Screenshot" width="300"/>
+
+- **What it does:**  
+  This feature visually highlights messages that have gone unanswered for more than a specific time threshold (depending on how long ago it shows a different color). If a buyer message is pending beyond that period, a red warning appears saying:  
+  > “Waiting for 13 days – This message requires your urgent attention.”
+
+- **User benefit:**  
+  It prompts sellers to act quickly and re-engage with interested buyers, increasing the chances of closing a sale and improving platform responsiveness.
+
+- **Why it matters:**  
+  Sellers are often busy or overlook older messages. This subtle but powerful nudge helps prioritize leads that may still be hot and prevents users from missing key opportunities.
+
+- **Flow:**  
+  - Triggered automatically when a buyer's message is unanswered past the set limit.  
+  - Displays on the message preview in the chat inbox.  
+  - Tapping on it takes the seller directly to the conversation for quick follow-up.
+
+- **Impact:**  
+  Increases seller responsiveness, builds buyer trust, and directly supports more successful transactions.
+
+## Sprint 3
 
 # 5. EC Strategies
 
