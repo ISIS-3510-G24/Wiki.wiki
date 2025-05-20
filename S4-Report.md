@@ -391,7 +391,8 @@ Accelerates find creation, improves accessibility, encourages more active postin
 
 <img width="272" alt="Captura de pantalla 2025-04-26 a la(s) 2 05 03 a  m" src="https://github.com/user-attachments/assets/505940a4-5297-42c1-a34e-84e7da2b8ba2" />
 
-####. 5 Gallery upload for "offer" creation
+
+#### 5 Gallery upload for "offer" creation
 
 - **What it does:**  
 
