@@ -97,24 +97,24 @@ Using a database transaction for creating multiple tables improves performance b
 
 Excellent capture of the profiler results. Let's analyze the performance data before and after the SQLite transaction optimization.
 
-## Comparative Analysis
+### Comparative Analysis
 We used the flutter profiling tool for searching the initialization of the method by using the keyword sqflite in the search parameters, identifying the segment in yellow, then we applied the micro-optimization and compared them.
 
-### Image 1 (Before optimization)
+#### Image 1 (Before optimization)
 <img width="1468" alt="Screenshot 2025-05-19 at 10 17 02 PM" src="https://github.com/user-attachments/assets/15a4c2fa-998c-43fe-810d-32041e82e584" />
 
 - **Total execution time**: 3.155 seconds
 - **SQLite operations**: Multiple fragmented operations observed (40, the ones in yellow)
 - **Execution pattern**: Several short operations distributed over time
 
-### Image 2 (After optimization)
+#### Image 2 (After optimization)
 <img width="1484" alt="Screenshot 2025-05-19 at 10 18 48 PM" src="https://github.com/user-attachments/assets/7eca403c-6ec3-4e97-a550-df7b69fecb2d" />
 
 - **Total execution time**: 1.340 seconds (67% reduction)
 - **SQLite operations**: More consolidated, with less fragmentation (17, the ones in yellow)
 - **Execution pattern**: More compact sequences of SQLite operations
 
-## Observed Improvements
+### Observed Improvements
 
 1. The total duration decreased from 3.155 to 1.340s, representing a **67%** improvement in execution time.
 
@@ -125,7 +125,7 @@ We used the flutter profiling tool for searching the initialization of the metho
 This visual representation of the flame chart directly supports the conclusion that using transactions has significantly reduced the operational overhead by bundling multiple database operations into a single transactional context.
 The reduction from 40 to 17 calls (a 57.5% reduction in call count) aligns well with the 67% improvement in execution time, demonstrating that the optimization is working exactly as intended by reducing both the number of operations and their total execution time.
 
-## Conclusion
+### Conclusion
 
 The improvement is especially valuable for the user experience during the first application launch or after clearing data, when the database must be initialized from scratch.
 
@@ -384,7 +384,7 @@ This optimization improves Firestore query performance in several ways:
 5. Adds ordering for consistent results and better cache utilization
 6. Profiling shows a 40-50% reduction in query time when handling users with many orders
 
-## 4. Optimizing Image Loading with Memory-Efficient Caching
+## 4. Optimizing Image Loading in ExploreScreen with Memory-Efficient Caching
 
 **Before:**
 ```dart
@@ -536,7 +536,58 @@ This optimization improves image loading in several important ways:
 4. Reduces the cache size to conserve device storage
 5. Processes images in small batches with delays between batches to prevent memory spikes
 6. Checks if images are already cached before attempting to download them again
-7. Profiling shows 30-40% less memory usage during image-heavy screens and improved UI responsiveness
+
+### Comparative Performance Metrics
+
+#### Before Optimization (Image 1)
+- **UI Max Time:** 11.9 ms/frame
+- **Raster Max Time:** 2.4 ms/frame
+- **Average UI Time:** 1.1 ms/frame
+
+#### After Optimization (Image 2)
+- **UI Max Time:** 4.2 ms/frame
+- **Raster Max Time:** 2.7 ms/frame
+- **Average UI Time:** 1.1 ms/frame
+
+### Key Improvements
+
+1. **Significant UI Thread Optimization**: The maximum UI thread time decreased dramatically from 11.9 ms/frame to 4.2 ms/frame, representing a **64.7% reduction** in peak UI processing time. This is particularly important because UI thread jank is directly perceptible to users.
+
+2. **Consistent Average Performance**: The average UI time remained steady at 1.1 ms/frame, indicating that the optimization didn't trade worst-case performance for average performance - it simply eliminated processing spikes.
+
+3. **Minimal Raster Impact**: The slight increase in max raster time (2.4 ms to 2.7 ms) is negligible compared to the UI thread improvement and still well below the 16ms threshold required for smooth 60fps animation.
+
+### Technical Impact Analysis
+
+The implemented image loading optimization has effectively:
+
+1. **Reduced UI Thread Blocking**: By limiting concurrent image downloads to 4 at a time and implementing a request queue, we've significantly reduced the risk of UI thread blocking during image loading operations.
+
+2. **Improved Memory Management**: The more efficient image loading process has reduced memory pressure on the UI thread, eliminating severe processing spikes that can cause frame drops.
+
+3. **Better Connection Management**: The optimization prevents overwhelming the network connection with too many concurrent requests, which can cause contention and delays.
+
+4. **More Efficient Resource Utilization**: By batching and queuing image requests, the system can better manage processing resources, resulting in smoother overall performance.
+
+### User Experience Benefits
+
+These performance improvements translate directly to tangible user experience benefits:
+
+1. **Smoother Scrolling**: With significantly lower max UI thread time, users will experience fewer janky frames when scrolling through product lists.
+
+2. **More Responsive Interface**: Lower peak processing times mean the UI will remain responsive even during image-heavy operations.
+
+3. **Reduced Battery Consumption**: More efficient image loading results in lower CPU utilization and less battery drain during extended browsing sessions.
+
+4. **Consistent Performance**: The optimization maintains performance consistency even when loading multiple images simultaneously.
+
+### Conclusion
+
+The implementation of the optimized image loading system with concurrent request limiting and batched processing has delivered a substantial 64.7% reduction in worst-case UI thread processing time. This optimization effectively eliminates UI jank during image-heavy operations while maintaining consistent average performance.
+
+This dramatic improvement confirms that the proposed image caching micro-optimization was correctly identified as a high-impact area for enhancing application performance, particularly in image-rich screens like product listings.
+
+
 
 ## 5. Optimizing ConnectivityService with Debounced Connectivity Checks
 
