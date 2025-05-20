@@ -70,9 +70,7 @@ UniMarket delivers exceptional value to university students by solving real prob
 
 The data collected through our analytics pipeline validates our approach and guides continuous improvement of our value proposition to university students.
 
-# 2. Micro-Optimization Strategies
-
-# 3. Implemented Views & Features
+# 2. Implemented Views & Features
 
 ## Sprint 2
 
@@ -453,6 +451,8 @@ This feature organizes the products based on the interests of each user apliccat
 This feature filters the finds depending on the major of each student
 
 ## Sprint 4
+
+# 3. Micro-Optimization Strategies
 
 # 4. Implemented BQs
 
