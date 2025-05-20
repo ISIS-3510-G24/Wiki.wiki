@@ -1,7 +1,5 @@
 # Micro-Optimization Strategies for UniMarket App
 
-After profiling the UniMarket app codebase, I've identified five strategic micro-optimizations that can improve performance in different areas of the application. Below are my proposed optimizations with before and after code snippets along with detailed justifications.
-
 ## 1. Optimizing SQLite Initialization with Database Transactions
 
 **Before:**
