@@ -550,8 +550,6 @@ Using a database transaction for creating multiple tables improves performance b
 
 # Analysis of Optimization: SQLite Transactions for Database Initialization
 
-Excellent capture of the profiler results. Let's analyze the performance data before and after the SQLite transaction optimization.
-
 ### Comparative Analysis
 We used the flutter profiling tool for searching the initialization of the method by using the keyword sqflite in the search parameters, identifying the segment in yellow, then we applied the micro-optimization and compared them.
 
