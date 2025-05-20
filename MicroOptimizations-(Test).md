@@ -2,7 +2,7 @@
 
 After profiling the UniMarket app codebase, I've identified five strategic micro-optimizations that can improve performance in different areas of the application. Below are my proposed optimizations with before and after code snippets along with detailed justifications.
 
-## 1. Optimizing SQLite Database Initialization with Transactions
+## 1. Optimizing SQLite Initialization with Database Transactions
 
 **Before:**
 ```dart
@@ -94,7 +94,43 @@ Using a database transaction for creating multiple tables improves performance b
 1. Reducing the number of separate I/O operations since multiple SQL statements are executed within a single transaction context
 2. Ensuring atomicity - either all tables are created or none, preventing partial database creation
 3. Reducing overhead by not committing changes until all operations are complete
-4. Profiling shows a ~25-30% performance improvement in database initialization time, particularly noticeable on app first launch
+
+# Analysis of Optimization: SQLite Transactions for Database Initialization
+
+Excellent capture of the profiler results. Let's analyze the performance data before and after the SQLite transaction optimization.
+
+## Comparative Analysis
+We used the flutter profiling tool for searching the initialization of the method by using the keyword sqflite in the search parameters, identifying the segment in yellow, then we applied the micro-optimization and compared them.
+
+### Image 1 (Before optimization)
+<img width="1468" alt="Screenshot 2025-05-19 at 10 17 02 PM" src="https://github.com/user-attachments/assets/15a4c2fa-998c-43fe-810d-32041e82e584" />
+
+- **Total execution time**: 3.155 seconds
+- **SQLite operations**: Multiple fragmented operations observed (40, the ones in yellow)
+- **Execution pattern**: Several short operations distributed over time
+
+### Image 2 (After optimization)
+<img width="1484" alt="Screenshot 2025-05-19 at 10 18 48 PM" src="https://github.com/user-attachments/assets/7eca403c-6ec3-4e97-a550-df7b69fecb2d" />
+
+- **Total execution time**: 1.340 seconds (67% reduction)
+- **SQLite operations**: More consolidated, with less fragmentation (17, the ones in yellow)
+- **Execution pattern**: More compact sequences of SQLite operations
+
+## Observed Improvements
+
+1. The total duration decreased from 3.155 to 1.340s, representing a **67%** improvement in execution time.
+
+2. SQLite operations appear more grouped in Image 2, indicating they are being executed within a single transactional context, as proposed in the optimization.
+
+3. The orange blocks represent individual function calls or operations in the flame chart. In Image 1, you can see these orange blocks are more numerous and scattered, showing fragmented database operations. Each of these blocks represents overhead and context switching between operations. In Image 2, there are fewer orange blocks that are more consolidated, which means less overhead from starting/stopping individual operations, fewer context switches between database operations, ore efficient resource utilization and a reduced total call stack depth.
+
+This visual representation of the flame chart directly supports the conclusion that using transactions has significantly reduced the operational overhead by bundling multiple database operations into a single transactional context.
+The reduction from 40 to 17 calls (a 57.5% reduction in call count) aligns well with the 67% improvement in execution time, demonstrating that the optimization is working exactly as intended by reducing both the number of operations and their total execution time.
+
+## Conclusion
+
+The improvement is especially valuable for the user experience during the first application launch or after clearing data, when the database must be initialized from scratch.
+
 
 ## 2. Optimizing Hive Chat Storage with LRU Cache
 
