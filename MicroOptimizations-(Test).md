@@ -540,11 +540,15 @@ This optimization improves image loading in several important ways:
 ### Comparative Performance Metrics
 
 #### Before Optimization (Image 1)
+![IMG_3524](https://github.com/user-attachments/assets/7a7629a4-2cd3-4bba-8f0b-6ba3d427bc1c)
+
 - **UI Max Time:** 11.9 ms/frame
 - **Raster Max Time:** 2.4 ms/frame
 - **Average UI Time:** 1.1 ms/frame
 
 #### After Optimization (Image 2)
+![IMG_3525](https://github.com/user-attachments/assets/4195385e-cdb1-43d1-9123-b63ea189e88b)
+
 - **UI Max Time:** 4.2 ms/frame
 - **Raster Max Time:** 2.7 ms/frame
 - **Average UI Time:** 1.1 ms/frame
