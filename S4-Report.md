@@ -774,6 +774,149 @@ The most significant improvement is the reduction in maximum UI thread time from
 
 The optimization was tested by profiling the ExploreScreen during rapid scrolling through product listings before and after implementation. The UI thread utilization patterns clearly show the elimination of processing spikes after the optimization, confirming the effectiveness of the approach.
 
+## 3.3 Optimizing widget rebuilds in Order screen
+
+The following micro-optimizations were implemented to enhance performance and minimize unnecessary widget rebuilds. These improvements focused on the use of const, the optimization of FutureBuilder, reducing rebuilds in CupertinoSegmentedControl, and reviewing the price formatting logic.
+
+### Technical Explanation
+
+**1. Use of const**
+
+- Before:
+
+```dart
+
+Text(
+  "Orders",
+  style: TextStyle(fontWeight: FontWeight.bold),
+),
+
+```
+
+Widgets like Text were not declared as const, leading to unnecessary rebuilds.
+
+- After
+
+```dart
+
+const Text(
+  "Orders",
+  style: TextStyle(fontWeight: FontWeight.bold),
+),
+
+```
+Added const to static widgets such as Text.
+This prevents unnecessary widget rebuilds and improves performance.
+
+**2. FutureBuilder Optimization:**
+
+- Before:
+
+```dart
+
+FutureBuilder<File?>(
+  future: _loadCachedImage(product["image"]),
+  builder: (context, snapshot) {
+    if (snapshot.connectionState == ConnectionState.waiting) {
+      return CupertinoActivityIndicator();
+    } else if (snapshot.hasError || snapshot.data == null) {
+      return SvgPicture.asset(
+        "assets/svgs/ImagePlaceHolder.svg",
+        width: 100,
+        height: 100,
+        fit: BoxFit.cover,
+      );
+    } else {
+      return Image.file(
+        snapshot.data!,
+        width: 100,
+        height: 100,
+        fit: BoxFit.cover,
+      );
+    }
+  },
+),
+
+```
+
+- After:
+
+```dart
+FutureBuilder<File?>(
+  future: _loadCachedImage(product["image"]),
+  builder: (context, snapshot) {
+    if (snapshot.connectionState == ConnectionState.waiting) {
+      return const CupertinoActivityIndicator();
+    } else if (snapshot.hasError || snapshot.data == null) {
+      return const SvgPicture.asset(
+        "assets/svgs/ImagePlaceHolder.svg",
+        width: 100,
+        height: 100,
+        fit: BoxFit.cover,
+      );
+    } else {
+      return Image.file(
+        snapshot.data!,
+        width: 100,
+        height: 100,
+        fit: BoxFit.cover,
+      );
+    }
+  },
+),
+
+```
+
+
+Static widgets like CupertinoActivityIndicator and SvgPicture.asset were not declared as const. const was added to these widgets. This reduced unnecessary rebuilds within the FutureBuilder.
+
+**3. Reduction of Rebuilds**
+
+- Before:
+
+```dart
+
+CupertinoSegmentedControl<int>(
+  groupValue: _selectedTab,
+  onValueChanged: (int newIndex) {
+    setState(() {
+      _selectedTab = newIndex;
+    });
+  },
+  children: {
+    0: Text("History"),
+    1: Text("Buying"),
+    2: Text("Selling"),
+  },
+),
+
+```
+
+- After:
+
+```dart
+
+CupertinoSegmentedControl<int>(
+  groupValue: _selectedTab,
+  onValueChanged: (int newIndex) {
+    setState(() {
+      _selectedTab = newIndex;
+    });
+  },
+  children: {
+    0: const Text("History"),
+    1: const Text("Buying"),
+    2: const Text("Selling"),
+  },
+),
+
+```
+
+Added const to text widgets within the CupertinoSegmentedControl. Avoids unnecessary rebuilds of the segmented control’s content.
+
+### Impact of the Optimizations
+These changes significantly reduce unnecessary widget rebuilds, resulting in improved screen performance. The outcome is a smoother and more efficient user experience, particularly beneficial on devices with limited resources.
+
 # 4. Implemented BQs
 
 ## Sprint 2
