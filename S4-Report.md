@@ -914,8 +914,85 @@ CupertinoSegmentedControl<int>(
 
 Added const to text widgets within the CupertinoSegmentedControl. Avoids unnecessary rebuilds of the segmented control’s content.
 
-### Impact of the Optimizations
-These changes significantly reduce unnecessary widget rebuilds, resulting in improved screen performance. The outcome is a smoother and more efficient user experience, particularly beneficial on devices with limited resources.
+
+### 1. Observed Changes in Widget Rebuilds
+
+The widget rebuild behavior was evaluated using **Flutter DevTools**, both before and after applying the micro-optimizations. The following changes were observed:
+
+### Before Optimizations
+- **Text:** Frequent rebuilds detected across multiple lines, such as `orders_screen.dart:411`, with a total of 692 rebuilds.
+- **CupertinoSegmentedControl:** Rebuilt 190 times, often due to `setState` calls.
+- **FutureBuilder:** Triggered numerous rebuilds, primarily related to image loading logic.
+
+
+In the following images, the performance analysis of the OrdersScreen widget rendering is displayed using Flutter DevTools. Key observations include:
+
+- Widget Rebuilds: The table shows the count of widget rebuilds for each frame.
+
+- Performance Metrics: The flame chart at the top highlights the frame times for UI and raster layers. Most frames are rendered within acceptable limits, but there are occasional spikes (e.g., at frame 2530), indicating potential performance bottlenecks.
+
+**Results before optimization:**
+
+![image](https://github.com/user-attachments/assets/4c2bdffe-ed61-4ef2-b69e-4811018c071c)
+
+![image](https://github.com/user-attachments/assets/ce9e0f0e-c70d-448b-b8a9-c830cef90183)
+
+![image](https://github.com/user-attachments/assets/26122343-cdfc-42a0-9324-00ae16ceed30)
+
+
+### After Optimizations
+- **Text:** Rebuilds decreased significantly in specific lines like `orders_screen.dart:409`, `orders_screen.dart:404`, and others, with fewer redundant updates.
+- **CupertinoSegmentedControl:** Now rebuilt 155 times, indicating a reduction compared to the previous 190.
+- **FutureBuilder:** The number of rebuilds related to image loading also dropped, reflecting improvements in state handling and widget reuse.
+
+In the following images, the performance analysis of the OrdersScreen widget rendering is displayed using Flutter DevTools. Key observations include:
+
+- Widget Rebuilds: The table shows the count of widget rebuilds for each frame.
+
+- Performance Metrics: The flame chart at the top highlights the frame times for UI and raster layers. Most frames are rendered within acceptable limits, but there are occasional spikes (e.g., at frame 2530), indicating potential performance bottlenecks.
+
+**Results after optimization:**
+
+![image](https://github.com/user-attachments/assets/52b42fe9-2f5c-42d8-8265-e0aad6f2d1a0)
+
+![image](https://github.com/user-attachments/assets/0184f595-90c2-4c30-b515-343ee899d21f)
+
+![image](https://github.com/user-attachments/assets/972fc60c-b8aa-438d-8fab-85ccb7449a3a)
+
+
+2. Indicators of Improvement
+
+- **Reduced Total Rebuilds:**  
+  Core widgets such as `Text` and `CupertinoSegmentedControl` showed a clear reduction in total rebuilds after introducing optimizations like `const` declarations.
+
+- **Improved Rebuild Distribution:**  
+  Rebuilds are now more evenly distributed across the widget tree, suggesting a better-structured and more maintainable UI.
+
+- **More Efficient Image Loading:**  
+  Optimizations to caching mechanisms and widget immutability have minimized unnecessary rebuilds in `FutureBuilder`.
+
+
+3. Data Analysis
+
+**Text:**  
+- Before: High rebuild frequency across many lines.  
+- After: More localized and infrequent rebuilds due to the consistent use of `const`.
+
+**CupertinoSegmentedControl:**  
+- Before: 190 rebuilds.  
+- After: 155 rebuilds.  
+- Observation: The use of `const` for internal labels helped reduce rebuild triggers from state updates.
+
+**FutureBuilder:**  
+- Before: Frequent rebuilds during image fetch operations.  
+- After: Fewer rebuilds due to improved caching logic and widget stability.
+
+
+4. Conclusion
+
+Performance analysis conducted with **Flutter DevTools** confirms that the applied micro-optimizations contributed to a more efficient widget tree. Reducing unnecessary rebuilds especially in `Text`, `CupertinoSegmentedControl`, and `FutureBuilder`—led to a more responsive and smoother user experience, particularly when interacting with the orders screen and navigating to order detail views.
+
+
 
 # 4. Implemented BQs
 
