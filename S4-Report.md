@@ -453,6 +453,10 @@ This feature filters the finds depending on the major of each student
 
 ## Sprint 4
 
+### Flutter
+
+### Kotlin
+
 # 3. Micro-Optimization Strategies
 
 ## 3.1 Optimizing SQLite Initialization with Database Transactions
