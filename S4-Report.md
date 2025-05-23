@@ -1073,7 +1073,7 @@ When sellers don’t respond to buyer messages promptly, it can lead to missed o
 
 ## Sprint 4
 
-**BQ Type 3: Which "Finds" have the most offers, and how does this impact their visibility?
+**BQ Type 3: Which "Finds" have the most offers, and how does this impact their visibility?**
 
 Context:
 
