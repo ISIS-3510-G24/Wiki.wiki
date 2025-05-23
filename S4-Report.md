@@ -1316,13 +1316,14 @@ Context:
 
 This is a Type 3 question because it provides valuable insights into the relationship between the number of offers associated with a "Find" and its visibility. By identifying which "Finds" have the most offers and which have very few, the platform can assess whether additional offers improve engagement and sales. This analysis can guide strategic decisions, such as promoting "Finds" with fewer offers to increase their visibility or adjusting the platform's algorithm to prioritize underperforming "Finds." Understanding this dynamic can help optimize the marketplace and improve overall user satisfaction.
 
-### BQ Type 3: What is the peak hour of realization of orders?
+### BQ Type 3: What is the peak hour of realization of offers?
 
 Context:
 
-This is a Type 3 question because it focuses on analyzing user behavior to identify patterns that can inform the introduction of new features or updates to existing ones. Specifically, this question helps uncover when users are most active in completing orders, which can guide strategic decisions to optimize the platform's functionality and engagement during those peak hours.
+This is a Type 3 question because it focuses on analyzing user behavior to identify patterns that can inform the introduction of new features or updates to existing ones. Specifically, this question helps uncover when users are most active in offering products, which can guide strategic decisions to optimize the platform's functionality and engagement during those peak hours.
 
-<img width="730" alt="Captura de pantalla 2025-05-23 a la(s) 5 24 58 p  m" src="https://github.com/user-attachments/assets/540d9fd9-05b8-4abd-84c2-207432dd660b" />
+<img width="734" alt="Captura de pantalla 2025-05-23 a la(s) 6 21 10 p  m" src="https://github.com/user-attachments/assets/e18c26fc-b020-4d9d-8ab9-fa4fe5faf398" />
+
 
 
 # 5. EC Strategies
