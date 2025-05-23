@@ -1327,18 +1327,155 @@ This is a Type 3 question because it focuses on analyzing user behavior to ident
 
 # 5. EC Strategies
 
-The eventual connectivity strategy leverages a ConnectivityService to monitor the device's internet connection in real-time. This service emits updates through a Stream whenever the connectivity status changes. The _setupConnectivityListener method listens to this stream and updates the _isConnected and _isCheckingConnectivity variables accordingly. When the device goes offline, the app displays a yellow banner at the top of the screen, informing the user that some features may not work. When the device reconnects to the internet, the banner disappears, and the app resumes normal functionality. This dynamic feedback ensures that users are always aware of their connectivity status. Additionally, the app adapts its behavior based on the connectivity state. If the device is online, the app, for example,  fetches offer details from the server and saves them in SharedPreferences. If the device is offline, the app retrieves the last saved offer details from SharedPreferences. This seamless integration of connectivity monitoring and local storage ensures that users can continue to interact with the app without interruptions, regardless of their network status.
+**Flutter**
+
+1. The eventual connectivity strategy leverages a ConnectivityService to monitor the device's internet connection in real-time. This service emits updates through a Stream whenever the connectivity status changes. The _setupConnectivityListener method listens to this stream and updates the _isConnected and _isCheckingConnectivity variables accordingly. When the device goes offline, the app displays a yellow banner at the top of the screen, informing the user that some features may not work. When the device reconnects to the internet, the banner disappears, and the app resumes normal functionality. This dynamic feedback ensures that users are always aware of their connectivity status. Additionally, the app adapts its behavior based on the connectivity state. If the device is online, the app, for example,  fetches offer details from the server and saves them in SharedPreferences. If the device is offline, the app retrieves the last saved offer details from SharedPreferences. This seamless integration of connectivity monitoring and local storage ensures that users can continue to interact with the app without interruptions, regardless of their network status.
 
 # 6. Local Storage Strategies
 
-**Shared Preferences**
+**Flutter**
+
+1. **Shared Preferences**
 
 A local storage strategy uses SharedPreferences to store and retrieve the details of the last selected offer. When a user selects an offer, its details are serialized into a JSON object using jsonEncode. This JSON object includes all relevant fields of the offer, such as its id, price, description, image, userName, timestamp, status, and userId. The serialized JSON is then saved in SharedPreferences under the key "selected_offer". This ensures that the data persists across app sessions and can be accessed later, even when the device is offline. When the user attempts to view an offer while offline, the app retrieves the JSON string from SharedPreferences using the same key. The JSON string is deserialized using jsonDecode to reconstruct the offer details into an OfferModel object. If no data is available in SharedPreferences, the app gracefully handles the situation by displaying an error message to the user, indicating that the details cannot be loaded offline. This strategy ensures minimal storage overhead by only saving the most recently selected offer, while also providing offline access to critical data.
 
 
 # 7. Multi-Threading Strategies
 
+**Flutter**
+
+- Multithreading Strategy Used: Isolates with compute()
+
+The compute function is used as the multithreading strategy in this code to offload the parsing of university building data to a separate isolate. This ensures that the app remains responsive while handling potentially expensive computations. By leveraging isolates, the app can efficiently process large datasets without impacting the user experience.
+
+```dart
+
+class UniversityBuildingController {
+  final FirebaseDAO _firebaseDAO = FirebaseDAO();
+
+  Future<List<UniversityBuilding>> fetchUniversityBuildings() async {
+    try {
+      final List<Map<String, dynamic>> buildingMaps = await _firebaseDAO.getUniversityBuildings();
+
+    
+      final buildings = await compute(_parseBuildings, buildingMaps);
+
+      print("Fetched ${buildings.length} university buildings.");
+      return buildings;
+    } catch (e) {
+      print("Error in UniversityBuildingController: $e");
+      return [];
+    }
+  }
+}
+
+```
+
 # 8. Caching Strategies
+
+**Flutter**
+
+- **flutter_cache_manager**
+
+The OrdersScreen implements a caching strategy using the flutter_cache_manager library to efficiently handle image loading and improve performance. This strategy ensures that images are stored locally on the device, reducing the need for repeated network requests and enabling offline access to previously loaded images.
+
+The caching is handled in the _loadCachedImage method, which uses the DefaultCacheManager provided by the flutter_cache_manager library. When an image URL is passed to this method, it first checks if the image is already cached locally. If the image exists in the cache, it is loaded directly from the local storage, avoiding a network request. If the image is not found in the cache, it is downloaded from the provided URL and then stored in the cache for future use. This process ensures that images are efficiently managed, even in scenarios where the user is offline.
+
+```dart
+
+Future<File?> _loadCachedImage(String? imageUrl) async {
+  if (imageUrl == null || imageUrl.isEmpty) {
+    print("No image URL provided.");
+    return null;
+  }
+
+  try {
+    // Attempt to load the image from the cache
+    final file = await DefaultCacheManager().getSingleFile(imageUrl);
+
+    if (file.existsSync()) {
+      // If the image exists in the cache, load it
+      if (_isConnected) {
+        print("Image downloaded and cached successfully: $imageUrl");
+      } else {
+        print("Offline: Loaded image from cache: $imageUrl");
+      }
+      return file;
+    } else {
+      // If the image is not in the cache, download and cache it
+      print("Image not found in cache, downloading: $imageUrl");
+      final downloadedFile = await DefaultCacheManager().getSingleFile(imageUrl);
+      print("Image downloaded and cached: $imageUrl");
+      return downloadedFile;
+    }
+  } catch (e) {
+    print("Error loading or caching image: $imageUrl. Error: $e");
+    return null;
+  }
+}
+
+```
+
+This method is used in the _buildProductItem widget to load and display product images. The FutureBuilder widget is utilized to handle the asynchronous nature of the _loadCachedImage method, ensuring that the UI updates dynamically based on the image's loading state. If the image is still loading, a CupertinoActivityIndicator is displayed. If the image fails to load or is unavailable, a placeholder SVG image is shown.
+
+```dart
+
+FutureBuilder<File?>(
+  future: _loadCachedImage(product["image"]),
+  builder: (context, snapshot) {
+    if (snapshot.connectionState == ConnectionState.waiting) {
+      return const CupertinoActivityIndicator();
+    } else if (snapshot.hasError || snapshot.data == null) {
+      return SvgPicture.asset(
+        "assets/svgs/ImagePlaceHolder.svg",
+        width: 100,
+        height: 100,
+        fit: BoxFit.cover,
+      );
+    } else {
+      return Image.file(
+        snapshot.data!,
+        width: 100,
+        height: 100,
+        fit: BoxFit.cover,
+      );
+    }
+  },
+)
+
+```
+
+- **network_cache_image**
+
+The FindAndOfferScreen uses the cached_network_image package as a caching strategy to efficiently load and display images for "Finds" and related items. This strategy ensures that images are downloaded and stored locally on the device, reducing repeated network requests and improving performance. Once an image is cached, it can be retrieved and displayed even when the user is offline, enhancing the user experience by providing seamless access to previously viewed content. Additionally, the package handles placeholder and error states, ensuring that the UI remains consistent even if an image fails to load.
+
+A snippet of the implementation can be seen here:
+
+```dart
+
+child: find.image.isNotEmpty
+    ? ClipRRect(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(12)),
+        child: CachedNetworkImage(
+          imageUrl: find.image,
+          placeholder: (context, url) => const Center(
+            child: CupertinoActivityIndicator(),
+          ),
+          errorWidget: (context, url, error) => const Icon(
+            CupertinoIcons.photo,
+            size: 40,
+            color: CupertinoColors.systemGrey,
+          ),
+          fit: BoxFit.cover,
+        ),
+      )
+    : const Icon(
+        CupertinoIcons.photo,
+        size: 40,
+        color: CupertinoColors.systemGrey,
+      ),
+
+```
 
 # 9. Sprint 4 Conclusion and Ethics Video
 
