@@ -455,6 +455,41 @@ This feature filters the finds depending on the major of each student
 
 ## Sprint 4
 
+#### **1. New Feature with local storage strategy | Show Offer detail:** 
+
+- **What it does:**
+
+This feature allows users to view the details of an offer and ensures that the offer's information is saved locally using SharedPreferences. When a user selects an offer, the app navigates to the OfferDetailsScreen to display the offer's details. If the user is offline, the app retrieves the last selected offer's details from local storage and displays them.
+
+- **User benefit:**
+
+Users can access offer details even when they are offline, ensuring a seamless experience regardless of connectivity. This is particularly useful in areas with poor internet access or when users want to revisit previously viewed offers.
+
+- **Why it matters:**
+
+Offline functionality is critical for maintaining a reliable and user-friendly experience. By saving offer details locally, users can continue to interact with the app without interruptions, increasing trust and satisfaction with the platform.
+
+- **Flow:**
+
+1. User navigates to the "Find & Offer" section and views a list of offers.
+2. Taps on an offer to view its details.
+3. If the device is online:
+4. The app saves the offer details in SharedPreferences.
+5. The app navigates to the OfferDetailsScreen with real-time data.
+6. If the device is offline:
+7. The app retrieves the last saved offer details from SharedPreferences.
+8. If data is available, the app navigates to the OfferDetailsScreen with cached data.
+9. If no data is available, the app displays an error message indicating that the details cannot be loaded offline.
+
+-**Impact:**
+
+This feature enhances the app's reliability and usability by providing offline access to offer details. It ensures that users can continue to interact with the app even without an internet connection, improving user retention and satisfaction. By saving offer details locally, the app also reduces dependency on real-time data fetching, making it more efficient and responsive.
+
+<img width="250" alt="Captura de pantalla 2025-05-23 a la(s) 11 42 39 a  m" src="https://github.com/user-attachments/assets/ad5c517d-3a74-4910-be2f-ea89ab8caa59" />
+
+<img width="250" alt="Captura de pantalla 2025-05-23 a la(s) 11 43 15 a  m" src="https://github.com/user-attachments/assets/a6d3e67c-f1c6-4e18-b774-e91b69529fcd" />
+
+
 ### Flutter
 
 ### Kotlin
