@@ -9,7 +9,7 @@ UniMarket is a **community-driven platform** that revolutionizes campus commerce
 </p>
 
 ## Value Proposition Elements Based on Implemented Features
-
+spri
 ### 1. Intuitive Academic Commerce
 Our implemented features like the **Explore Screen**, **Find & Offer functionality**, and **QR-based transactions** create a seamless marketplace experience tailored specifically for university students. The LiDAR measurement tool allows precise product measurements, enhancing trust in listings.
 
@@ -1296,7 +1296,22 @@ When sellers don’t respond to buyer messages promptly, it can lead to missed o
 
 ## Sprint 4
 
-**BQ Type 3: Which "Finds" have the most offers, and how does this impact their visibility?**
+### **BQ Type 3: Which app screens generate the highest user engagement, and how does interaction frequency correlate with session duration?**
+
+<img width="1154" alt="Screenshot 2025-05-23 at 3 38 28 PM" src="https://github.com/user-attachments/assets/bc5bb73f-1a07-468b-9aa6-db639d0c493e" />
+
+Context:
+This is a Type 3 question because it provides strategic insights into user behavior patterns across different app features. By analyzing the relationship between screen interactions and time spent, the product team can identify which features are most valuable to users and which might need optimization. The data reveals that `explore_metrics` dominates both interaction count (1K) and session duration (~1000 minutes), while `chat_metrics` and `find_metrics` show similar interaction patterns but different engagement depths. This analysis guides critical product decisions such as:
+
+- **Feature Prioritization**: Should development resources focus on enhancing the high-performing explore feature or improving the underperforming chat/find features?
+- **User Experience Optimization**: Why do users spend significantly more time in explore compared to other screens with similar interaction counts?
+- **Product Strategy**: Is the current feature balance meeting user needs, or should the platform restructure navigation to drive more engagement across all features?
+- **Performance Benchmarking**: Which engagement metrics indicate feature success, and how can underperforming screens be improved?
+
+Understanding these engagement dynamics helps optimize the user journey, improve feature adoption rates, and ultimately drive better user retention and satisfaction across the mobile platform.
+
+
+### BQ Type 3: Which "Finds" have the most offers, and how does this impact their visibility?
 
 Context:
 
