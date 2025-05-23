@@ -1073,7 +1073,14 @@ When sellers don’t respond to buyer messages promptly, it can lead to missed o
 
 # 5. EC Strategies
 
+The eventual connectivity strategy leverages a ConnectivityService to monitor the device's internet connection in real-time. This service emits updates through a Stream whenever the connectivity status changes. The _setupConnectivityListener method listens to this stream and updates the _isConnected and _isCheckingConnectivity variables accordingly. When the device goes offline, the app displays a yellow banner at the top of the screen, informing the user that some features may not work. When the device reconnects to the internet, the banner disappears, and the app resumes normal functionality. This dynamic feedback ensures that users are always aware of their connectivity status. Additionally, the app adapts its behavior based on the connectivity state. If the device is online, the app, for example,  fetches offer details from the server and saves them in SharedPreferences. If the device is offline, the app retrieves the last saved offer details from SharedPreferences. This seamless integration of connectivity monitoring and local storage ensures that users can continue to interact with the app without interruptions, regardless of their network status.
+
 # 6. Local Storage Strategies
+
+**Shared Preferences**
+
+A local storage strategy uses SharedPreferences to store and retrieve the details of the last selected offer. When a user selects an offer, its details are serialized into a JSON object using jsonEncode. This JSON object includes all relevant fields of the offer, such as its id, price, description, image, userName, timestamp, status, and userId. The serialized JSON is then saved in SharedPreferences under the key "selected_offer". This ensures that the data persists across app sessions and can be accessed later, even when the device is offline. When the user attempts to view an offer while offline, the app retrieves the JSON string from SharedPreferences using the same key. The JSON string is deserialized using jsonDecode to reconstruct the offer details into an OfferModel object. If no data is available in SharedPreferences, the app gracefully handles the situation by displaying an error message to the user, indicating that the details cannot be loaded offline. This strategy ensures minimal storage overhead by only saving the most recently selected offer, while also providing offline access to critical data.
+
 
 # 7. Multi-Threading Strategies
 
