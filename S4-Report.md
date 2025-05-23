@@ -1073,6 +1073,12 @@ When sellers don’t respond to buyer messages promptly, it can lead to missed o
 
 ## Sprint 4
 
+**BQ Type 3: Which "Finds" have the most offers, and how does this impact their visibility?
+
+Context:
+
+This is a Type 3 question because it provides valuable insights into the relationship between the number of offers associated with a "Find" and its visibility. By identifying which "Finds" have the most offers and which have very few, the platform can assess whether additional offers improve engagement and sales. This analysis can guide strategic decisions, such as promoting "Finds" with fewer offers to increase their visibility or adjusting the platform's algorithm to prioritize underperforming "Finds." Understanding this dynamic can help optimize the marketplace and improve overall user satisfaction.
+
 # 5. EC Strategies
 
 The eventual connectivity strategy leverages a ConnectivityService to monitor the device's internet connection in real-time. This service emits updates through a Stream whenever the connectivity status changes. The _setupConnectivityListener method listens to this stream and updates the _isConnected and _isCheckingConnectivity variables accordingly. When the device goes offline, the app displays a yellow banner at the top of the screen, informing the user that some features may not work. When the device reconnects to the internet, the banner disappears, and the app resumes normal functionality. This dynamic feedback ensures that users are always aware of their connectivity status. Additionally, the app adapts its behavior based on the connectivity state. If the device is online, the app, for example,  fetches offer details from the server and saves them in SharedPreferences. If the device is offline, the app retrieves the last saved offer details from SharedPreferences. This seamless integration of connectivity monitoring and local storage ensures that users can continue to interact with the app without interruptions, regardless of their network status.
