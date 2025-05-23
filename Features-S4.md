@@ -6,7 +6,8 @@
 
 #### 1. Offline Queue Service
 
-![IMG_3759](https://github.com/user-attachments/assets/69a0e3fb-d61b-4677-8f7b-9c1a0ac11dbe)
+
+https://github.com/user-attachments/assets/f79363a7-6ddc-4034-8633-fd78e19ff1ca
 
 
 ### Overview
@@ -221,3 +222,6 @@ class OfflineQueueService {
 6. **Platform Agnostic**: Works identically on iOS and Android
 
 This implementation represents a production-ready solution that addresses all critical aspects of offline-capable mobile applications while maintaining optimal performance and user experience.
+
+### Image
+![IMG_3759](https://github.com/user-attachments/assets/69a0e3fb-d61b-4677-8f7b-9c1a0ac11dbe)
