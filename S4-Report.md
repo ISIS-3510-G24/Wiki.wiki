@@ -455,6 +455,8 @@ This feature filters the finds depending on the major of each student
 
 ## Sprint 4
 
+### Flutter
+
 #### **1. New Feature with local storage strategy | Show Offer detail:** 
 
 - **What it does:**
@@ -490,7 +492,7 @@ This feature enhances the app's reliability and usability by providing offline a
 <img width="250" alt="Captura de pantalla 2025-05-23 a la(s) 11 43 15 a  m" src="https://github.com/user-attachments/assets/a6d3e67c-f1c6-4e18-b774-e91b69529fcd" />
 
 
-### Flutter
+
 
 ### Kotlin
 
