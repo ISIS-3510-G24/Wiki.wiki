@@ -1393,36 +1393,36 @@ This view presented 156 threads in total.
 
 #### Performance running bars before optimization:
 
-<img src="https://github.com/user-attachments/assets/7c175d6b-9df2-4974-bca0-d9787729d507" width="500"/>
+<img src="https://github.com/user-attachments/assets/300f09e9-48d5-44c3-923e-f210b95973a9" width="500"/>
 
 When the is rendering view is activated in this view, a bar is shown with a very high spike in a very specific moment, the red areas in the bars which indicate overload remain constant during the entry of this view except at some point where the read area had a massive increase as shown in the photo.
 
 
 #### Memory Use before optimization:
 
-<img src="https://github.com/user-attachments/assets/4696ac71-7997-40d6-8526-bf41c3581e66" width="1500"/>
+<img src="https://github.com/user-attachments/assets/a7d40b7c-8d7c-4201-a620-49e2542e9bcc" width="1500"/>
 
-The total use of memory remains stable with an approximate of 203,8 MB, as shown in thegraph of four colors.
+The total use of memory remains stable with an approximate of 270 MB, as shown in thegraph of four colors.
 
 The graph is generally flat without steep spikes with drops or lifts with only small spikes at some points, indicating an efficient and stable memory use during this specific screen, the use of memory in general is:
 
-- Others: 28,5 MB
-- Code: 35,4 MB
-- Stack: 4,7 MB
-- Graphics: 74,8 MB
-- Native: 36,6 MB
-- Java: 23,7 MB
-- Total: 203,8 MB
+- Others: 40,6 MB
+- Code: 108,1 MB
+- Stack: 5,3 MB
+- Graphics: 60,1 MB
+- Native: 28,4 MB
+- Java: 27,6 MB
+- Total: 270 MB
 
 Meanwhile, the moment with most memory use presented this memory use:
 
-- Others: 28,7 MB
-- Code: 35,3 MB
-- Stack: 4,7 MB
-- Graphics: 73,6 MB
-- Native: 61,3 MB
-- Java: 28,5 MB
-- Total: 269,8 MB
+- Others: 41,2 MB
+- Code: 108,1 MB
+- Stack: 5,3 MB
+- Graphics: 58,9 MB
+- Native: 47,6 MB
+- Java: 29,6 MB
+- Total: 290,7 MB
 
 #### Overdrawing before optimization:
 
@@ -1444,36 +1444,36 @@ This view presented 135 threads in total.
 
 #### Performance running bars before optimization:
 
-<img src="https://github.com/user-attachments/assets/f2a4058d-298c-4aa6-949a-9ec11b707578" width="1500"/>
+<img src="https://github.com/user-attachments/assets/f2a4058d-298c-4aa6-949a-9ec11b707578" width="500"/>
 
 When the is rendering view is activated in this view, some bars are shown with a very high spikes in a specific time interval in the end, the red areas in the bars which indicate overload remain constant during the entry of this view except at some point where the read area had a massive increase as shown in the photo.
 
 
 #### Memory Use before optimization:
 
-<img src="https://github.com/user-attachments/assets/efe59d90-976a-40eb-83c6-4786f855359b" width="1500"/>
+<img src="https://github.com/user-attachments/assets/17229522-df0a-4b8c-adf0-9bf92ad4f1d8" width="1500"/>
 
-The total use of memory remains stable with an approximate of 214,3 MB, as shown in thegraph of four colors.
+The total use of memory remains stable with an approximate of 260,7 MB, as shown in thegraph of four colors.
 
 The graph is generally flat at the end without steep spikes with drops or lifts with only small spikes at some points and at the beginning, indicating an efficient and stable memory use during this specific screen, the use of memory in general is:
 
-- Others: 26,6 MB
-- Code: 41,9 MB
-- Stack: 5,1 MB
-- Graphics: 74,5 MB
-- Native: 36,6 MB
-- Java: 23,7 MB
-- Total: 214,3 MB
+- Others: 42,6 MB
+- Code: 109,7 MB
+- Stack: 4,8 MB
+- Graphics: 55,8 MB
+- Native: 27,7 MB
+- Java: 20,1 MB
+- Total: 260,7 MB
 
 Meanwhile, the moment with most memory use presented this memory use:
 
-- Others: 29,6 MB
-- Code: 41,6 MB
-- Stack: 5,1 MB
-- Graphics: 74,6 MB
-- Native: 38,3 MB
-- Java: 31,7 MB
-- Total: 221,1 MB
+- Others: 41,6 MB
+- Code: 109,6 MB
+- Stack: 4,8 MB
+- Graphics: 55,8 MB
+- Native: 31,1 MB
+- Java: 28,7 MB
+- Total: 271,5 MB
 
 #### Overdrawing before optimization:
 
@@ -1487,7 +1487,7 @@ This screen presents alarming levels of overdrawing before the optimization, sho
 
 #### Performance before optimization:
 
-<img src="https://github.com/user-attachments/assets/f19adf87-328a-4190-81df-5441171e2756" width="1500"/>
+<img src="https://github.com/user-attachments/assets/7b5678f6-a7cb-477f-a1bf-f68393bafefa" width="1500"/>
 
 Here is the result of the performance of Profile Screen with some interactions like entering into the en exploring sections like entering into the "Wishlist", "Edit Profile", "Validate delivery" and "Receive and validate" menus The GPU use is located approximately at 90% according to the dashed line shown in the photo and not steep spikes were presented, only small spikes next to each other in the middle of the running
 
@@ -1537,6 +1537,210 @@ This screen presents alarming levels of overdrawing before the optimization, sho
 ## 3.2: Detailed profiler, memory and overdrawing information of the screens after micro-optimizations
 
 Here, we will show the four main screens of Kotlin app and its performance
+
+---
+
+### Orders Screen
+
+#### Performance after optimization:
+
+<img src="https://github.com/user-attachments/assets/f84470c0-23ea-41cf-84a9-9f549eca676c" width="1500"/>
+
+Here is the result of the performance of Orders Screen with some interactions like refreshing the view, entering into OrderDetail en exploring the sections between "History", "Buying" and "Selling". The GPU use is located approximately at 75% according to the dashed line shown in the photo, many small spikes appeared in some sections, with less spike height than before the optimization.
+
+This view presented 120 threads in total after the micro-optimization 21 less threads.
+
+#### Performance running bars before optimization:
+
+<img src="https://github.com/user-attachments/assets/6cc10987-580e-4455-ade2-1ec5a6fda8e5" width="500"/>
+
+When the is rendering view is activated in this view, there are not high bars like before the micro-optimization, the red areas in the bars which indicate overload remain constant during the entry of this view.
+
+
+#### Memory Use after optimization:
+
+<img src="https://github.com/user-attachments/assets/0ff827f6-042f-4331-8519-bde3af659573" width="1500"/>
+
+The total use of memory remains stable with an approximate of 250,8 MB, as shown in thegraph of four colors.
+
+The graph is generally flat without steep spikes with drops or lifts, indicating an efficient and stable memory use during this specific screen and small improvements in memore than before, the use of memory in general is:
+
+- Others: 50,5 MB
+- Code: 93,5 MB
+- Stack: 4,9 MB
+- Graphics: 54,6 MB
+- Native: 25,2 MB
+- Java: 22,1 MB
+- Total: 250,8 MB
+
+Meanwhile, the moment with most memory use presented this memory use:
+
+- Others: 50,3 MB
+- Code: 93,5 MB
+- Stack: 4,9 MB
+- Graphics: 55,2 MB
+- Native: 25,5 MB
+- Java: 28,5 MB
+- Total: 260,3 MB
+
+#### Overdrawing after optimization:
+
+<img src="https://github.com/user-attachments/assets/1b9c1c94-11f8-49cc-81ff-259e0ac9f0c1" width="500"/>
+
+This screen presents significant improvements overdrawing after the micro-optimization, the navigation bar has much less overdrawing and the background could decrease in that, only the refresh button and the orders cards present a red overdrawing.
+
+---
+
+### Find And Offer Screen
+
+#### Performance after optimization:
+
+<img src="https://github.com/user-attachments/assets/fcd4b986-f424-43a8-a42c-5c6c02f90a9a" width="1500"/>
+
+Here is the result of the performance of Find And Offer Screen with some interactions like refreshing the view, entering into sections like "Find detail", the "Offer detail" and entering to "New find" located at the top of the screen. The GPU use is located approximately at 50% according to the dashed line shown in the photo showint much less GPu USE than before.
+
+This view presented 127 threads in total after the micro-optimization - 29 less than before
+
+#### Performance running bars after optimization:
+
+<img src="https://github.com/user-attachments/assets/ab02b4a4-80be-4c25-80ef-183d541d64a1" width="500"/>
+
+When the is rendering view is activated in this view and there are no high bars after the micro-optimication the red areas in the bars which indicate overload remain constant during as shown in the photo.
+
+
+#### Memory Use after optimization:
+
+<img src="https://github.com/user-attachments/assets/4696ac71-7997-40d6-8526-bf41c3581e66" width="1500"/>
+
+The total use of memory remains stable with an approximate of 203,8 MB, as shown in thegraph of four colors.
+
+The graph is generally flat without steep spikes with drops or lifts with only small spikes at some points, indicating an efficient and stable memory use during this specific screen and small improvements in comparison than before, the use of memory in general is:
+
+- Others: 28,5 MB
+- Code: 35,4 MB
+- Stack: 4,7 MB
+- Graphics: 74,8 MB
+- Native: 36,6 MB
+- Java: 23,7 MB
+- Total: 203,8 MB
+
+Meanwhile, the moment with most memory use presented this memory use:
+
+- Others: 28,7 MB
+- Code: 35,3 MB
+- Stack: 4,7 MB
+- Graphics: 73,6 MB
+- Native: 61,3 MB
+- Java: 28,5 MB
+- Total: 269,8 MB
+
+#### Overdrawing after optimization:
+
+<img src="https://github.com/user-attachments/assets/292d3d8e-53e7-4aa1-bbae-e11207ade4a4" width="500"/>
+
+This screen presents improvements in terms of overdrawing after the micro-optimization, showing the only red areas the cards of the "finds" and the search and refresh buttons, the background had a decline in overdrawing and the bottom navigation bar had a steep decline in overdrawing
+
+---
+
+### Explore Screen
+
+#### Performance after optimization:
+
+<img src="https://github.com/user-attachments/assets/c95ee49b-c5b8-4e86-9563-41c72f4f0451" width="1500"/>
+
+Here is the result of the performance of Explore Screen with some interactions like entering into the en exploring sections like scrolling and entering into "Product detail" and entering to "Publish new products" located at the bottom right of the screen. The GPU use is located approximately at 80% according to the dashed line shown in the photo and not steep spikes were presented, no steep spikes were shown.
+
+This view presented 125 threads in total, 10 less than before the micro-optimization
+
+#### Performance running bars after optimization:
+
+<img src="https://github.com/user-attachments/assets/9518c6b8-4985-46e0-b395-23d0aa01579d" width="500"/>
+
+When the is rendering view is activated in this view, all bars are in a low level, the red areas in the bars which indicate overload remain constant during the entry of this view, showing an improvement in comparison than before the micro-optimization.
+
+
+#### Memory Use after optimization:
+
+<img src="https://github.com/user-attachments/assets/efe59d90-976a-40eb-83c6-4786f855359b" width="1500"/>
+
+The total use of memory remains stable with an approximate of 214,3 MB, as shown in thegraph of four colors.
+
+The graph is generally flat at the end without steep spikes with drops or lifts with only small spikes at some points and at the beginning, indicating an efficient and stable memory use during this specific screen and small improvements in memory use tan before, the use of memory in general is:
+
+- Others: 26,6 MB
+- Code: 41,9 MB
+- Stack: 5,1 MB
+- Graphics: 74,5 MB
+- Native: 36,6 MB
+- Java: 23,7 MB
+- Total: 214,3 MB
+
+Meanwhile, the moment with most memory use presented this memory use:
+
+- Others: 29,6 MB
+- Code: 41,6 MB
+- Stack: 5,1 MB
+- Graphics: 74,6 MB
+- Native: 38,3 MB
+- Java: 31,7 MB
+- Total: 221,1 MB
+
+#### Overdrawing before optimization:
+
+<img src="https://github.com/user-attachments/assets/807b2e6f-1eeb-4b3e-abe7-e490dcd7e45f" width="500"/>
+
+This screen presents huge levels of improvments in terms in overdrawing after the optimization, showing a steep decline in overdrawing in the background and the bottom navigation bar in color blue, the cards also had a decline in green, the only red areas the hearts located in the top right area of each product card and the button of publish product and sorroundings.
+
+---
+
+### Profile Screen
+
+#### Performance after optimization:
+
+<img src="https://github.com/user-attachments/assets/360346fa-66ca-4c25-b93b-c53426828254" width="1500"/>
+
+Here is the result of the performance of Profile Screen with some interactions like entering into the en exploring sections like entering into the "Wishlist", "Edit Profile", "Validate delivery" and "Receive and validate" menus The GPU use is located approximately at 50% according to the dashed line shown in the photo and not steep spikes were presented, only small spikes in some areas.
+
+This view presented 153 threads in total, 10 less than before
+
+#### Performance running bars after optimization:
+
+<img src="https://github.com/user-attachments/assets/6444ba3a-81ea-49b6-98ad-8432e649cb61" width="500"/>
+
+When the is rendering view is activated in this view, all the bars are in a low level, the red areas in the bars which indicate overload remain constant during the entry of this view as shown in the photo, showing an improvement in comparison than before the micro-optimization.
+
+
+#### Memory Use after optimization:
+
+<img src="https://github.com/user-attachments/assets/b33a2fe9-c494-4d1f-bda9-4ef199e13aa4" width="1500"/>
+
+The total use of memory remains stable with an approximate of 249,3 MB, as shown in thegraph of four colors.
+
+The graph is almost flat at the end without steep spikes with drops or lifts with only small spikes and then the running is flat, indicating an efficient and stable memory use during this specific screen and a tiny decline in memory use, the use of memory in general is:
+
+- Others: 33 MB
+- Code: 100,1 MB
+- Stack: 4,5 MB
+- Graphics: 50,1 MB
+- Native: 32,3 MB
+- Java: 29,4 MB
+- Total: 249,3 MB
+
+Meanwhile, the moment with most memory use presented this memory use:
+
+- Others: 34,3 MB
+- Code: 101,6 MB
+- Stack: 4,4 MB
+- Graphics: 59,9 MB
+- Native: 31 MB
+- Java: 33 MB
+- Total: 264,2 MB
+
+#### Overdrawing after optimization:
+
+<img src="https://github.com/user-attachments/assets/315264b0-08be-4529-9455-cf1821cd1b6b" width="500"/>
+
+This screen presents massive improvements in levels of overdrawing before the optimization, the background and bottom navigation bar had a steep decline being shown in blue, all the profile options are in green, the buttons of the bottom bar and the only red areas are some arrows located in each options button and the profile button selected.
 
 ---
 
