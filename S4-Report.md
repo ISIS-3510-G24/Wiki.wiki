@@ -779,6 +779,13 @@ ViewModels (`MyUserReviewsViewModel`, `ProfileViewModel`) receive `UniMarketRepo
 
  **UI:** consumes state and triggers events (profile picture update, QR validation, navigation).
 
+- **RecentViewed feature**  
+  The `ExploreScreen.kt` and `ExploreViewModel.kt` have a new function to register all recent viewed products at the top of the screen and when a product is opened the app it is shown in the rist square of that section as shown in the video, the caching strategy is also implemented here with the help of `ProductDao.kt` and `ProductEntity.kt`
+
+
+
+
+
 # 3. Micro-Optimization Strategies
 
 ### Flutter
