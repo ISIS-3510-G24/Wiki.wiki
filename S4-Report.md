@@ -1388,7 +1388,7 @@ This view presented 135 threads in total.
 
 #### Performance running bars before optimization:
 
-<img src="https://github.com/user-attachments/assets/7c175d6b-9df2-4974-bca0-d9787729d507" width="500"/>
+<img src="https://github.com/user-attachments/assets/f2a4058d-298c-4aa6-949a-9ec11b707578" width="1500"/>
 
 When the is rendering view is activated in this view, some bars are shown with a very high spikes in a specific time interval in the end, the red areas in the bars which indicate overload remain constant during the entry of this view except at some point where the read area had a massive increase as shown in the photo.
 
