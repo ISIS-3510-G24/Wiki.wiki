@@ -1783,7 +1783,28 @@ This is a Type 3 question because it focuses on analyzing user behavior to ident
 
 **Kotlin**
 
-KOTLIN EC STRATEGY
+- **On-demand sync when opening “My Reviews”**  
+  In `MyUserReviewsViewModel.init` we call  
+  ```kotlin
+  viewModelScope.launch {
+    repo.syncRemoteReviewsFor(me)
+  }
+
+to fetch all reviews for the current user from Firestore and insert them into Room.
+
+- **Deferred (“offline”) review submission**  
+When the user posts a review via
+  ```kotlin
+  repo.postUserReview(...)
+
+we:
+
+1. Insert a new `UserReviewEntity(status="PENDING")` into Room.
+
+2. Enqueue a `PendingOpEntity` in the local table.
+
+3. A WorkManager job watches network availability, takes `PendingOpEntity` entries and publishes them to Firestore, then updates the corresponding local row to `status="SENT"`.
+
 
 
 # 6. Local Storage Strategies
@@ -1798,7 +1819,43 @@ A local storage strategy uses SharedPreferences to store and retrieve the detail
 
 **Kotlin**
 
-KOTLIN LOCAL STORAGE STRATEGY
+- **Room as source of truth**  
+* Entity:
+ ```kotlin
+  @Entity(tableName="user_reviews")
+  data class UserReviewEntity(
+    @PrimaryKey(autoGenerate=true) val localId: Long = 0,
+    val orderId: String,
+    val targetUserId: String,
+    val reviewerUserId: String,
+    val rating: Int,
+    val comment: String,
+    val createdAt: Long,
+    val status: String // "PENDING" or "SENT"
+  )
+```
+
+* DAO methods:
+
+```kotlin
+fun observeForUser(uid: String): Flow<List<UserReviewEntity>>
+fun observeLatestReviewsFor(uid: String, limit: Int = 10): Flow<List<UserReviewEntity>>
+fun averageRatingFor(uid: String): Flow<Double?>
+fun countReviewsFor(uid: String): Flow<Int>
+suspend fun clearSentReviewsFor(uid: String)
+suspend fun insertAll(reviews: List<UserReviewEntity>)
+```
+
+* Maintenance of local table
+
+Before inserting fetched reviews we call
+
+```kotlin
+userReviewDao.clearSentReviewsFor(userId)
+userReviewDao.insertAll(fetchedEntities)
+```
+
+to avoid duplicates and keep only the latest.
 
 ---
 
@@ -1837,7 +1894,30 @@ class UniversityBuildingController {
 
 **Kotlin**
 
-KOTLIN MULTI-THREADING STRATEGY
+* Kotlin Coroutines + `viewModelScope`
+
+Repository methods use `withContext(ioDispatcher)` for Room/Firestore I/O.
+
+Flows are converted to StateFlow in the ViewModel with:
+
+```kotlin
+.stateIn(viewModelScope,
+         SharingStarted.WhileSubscribed(5_000),
+         emptyList())
+```
+
+Rating stats combine two flows and launch in viewModelScope:
+
+```kotlin
+repo.observeUserRatingStats(uid)
+    .onEach { … }
+    .launchIn(viewModelScope)
+```
+
+* WorkManager
+
+Handles background retries of pending operations (uploads, review posts) in response to connectivity changes.
+
 
 ---
 
@@ -1951,7 +2031,26 @@ child: find.image.isNotEmpty
 
 **Kotlin**
 
-KOTLIN CACHING STRATEGY
+1. **Room-backed cache of all reviews**
+
+Every review (sent or pending) lives in a local table.
+
+2. **UI only displays a limited subset**
+“My Reviews” screen collects from:
+
+```kotlin
+repo.observeLatestReviewsFor(me, limit = 10)
+```
+
+so the list never grows beyond 10 items in the UI.
+
+3. **Global stats over entire local dataset**
+
+`averageRatingFor()` and `countReviewsFor()` compute over all rows with `status = "SENT"`, regardless of the 10-item limit.
+
+4. **Pending vs Sent separation**
+
+Only rows marked `status = "SENT"` appear in UI lists and feed into caching/stats; `PENDING` rows wait until confirmed.
 
 ---
 
