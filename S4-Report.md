@@ -1584,9 +1584,11 @@ To continuously optimize user experience and feature prioritization, we need to 
 
 ## Sprint 3
 
-## Business Question Type 2 (BQ2)
 
-### How can we help sellers avoid losing potential buyers due to unanswered messages?
+### Flutter
+---
+
+**Type 2 BQ: How can we help sellers avoid losing potential buyers due to unanswered messages?**
 
 When sellers don’t respond to buyer messages promptly, it can lead to missed opportunities and abandoned transactions. Especially in a marketplace where responsiveness can directly impact sales, it’s essential to support sellers in maintaining timely communication.
 
@@ -1611,6 +1613,132 @@ When sellers don’t respond to buyer messages promptly, it can lead to missed o
 
 - **Impact:**  
   Increases seller responsiveness, builds buyer trust, and directly supports more successful transactions.
+
+--- 
+
+**Type 3 BQ – Reviewing the wishlist feature's relevance:**
+> What percentage of products that were liked/wishlisted were actually purchased by the same customer?
+
+**Implementation Approach:**
+- Whenever a user completes a purchase, the device uses an isolated process to run a query on the database to check if the purchased product had been wishlisted by the purchasing user before the purchase. If it was, it adds 1 to a counter called `purchase_wishlist` on the remote database. If it had not been wishlisted before, it adds 1 to the counter `purchased_unwwishlisted`.
+- Exported to BigQuery for pattern analysis.
+- On the analytics dashboard a comparison (Pie chart) can be used to compare how many users have benefitted from the wishlist feature.
+![image](https://github.com/user-attachments/assets/1d877ea9-b60b-4a9d-af43-0d3e7687c793)
+
+**Difference from Sprint 2 BQs:**
+- Sprint 2's type 3 business questions did not use the analytics pipeline.
+- Sprint 3's business question uses the analytics pipeline to its fullest to be able to show graphs on the analytics dashboard, which allow the app's data analysts to check the feature's relevance.
+
+---
+
+**Type 2 BQ – Identifying peak hours for user activity:**
+
+> Which are the times when users purchase orders with the most frequency?
+
+**Implementation Approach:**
+
+- Data was gathered from the `orders` collection in the database, where each document contains timestamps of order purchasing.
+- These records represent orders placed by all users. A calculation was performed to identify the hour with the highest number of orders by counting orders for each hour of the day and then selecting the maximum.
+- During these peak hours, a pop-up is shown to active users, encouraging them to complete orders before stock runs out due to high traffic. 
+
+This approach identifies the peak times directly by determining the hour with the most orders, improving the chances of engaging users at the right moment.
+
+<img src="https://github.com/user-attachments/assets/0c1a6c24-5559-411e-8294-fde98f304290" width="270"/>
+
+Specifically, to enhance the user experience, a reminder pop-up is displayed during the estimated peak hour to encourage users to finalize their orders before products sell out. To analyze the peak hours more concretely, order data is exported to BigQuery. In BigQuery, the timestamp is processed to separate the hour from the date. Then, the system counts how many orders are completed for each hour of the day. By analyzing this distribution, the hours with the highest number of completed orders are identified. 
+
+On the analytics dashboard, a time series chart is used to visualize the number of completed orders per hour, helping identify peak activity periods throughout the day:
+
+<img width="645" alt="Captura de pantalla 2025-04-26 a la(s) 2 55 05 a  m" src="https://github.com/user-attachments/assets/0ff3621e-3903-4050-a85e-2e62b97dd2b1" />
+/>
+
+
+**Context:**
+- This is a Type 2 business question because identifying peak user activity times (in this case peak times related to complete orders) helps the platform optimize the user experience.
+- For example, if most users are active in the evening completing orders , sending reminders at that time can increase engagement and conversions.
+
+**Difference from Sprint 2 BQs:**
+
+- In Sprint 2, Type 2 business questions did not involve any process to extract and observe specific insights like the hour from the order timestamps.
+
+- For this question, however, a process was applied to extract the hour from each order's timestamp and count how many orders were created at each hour. This data-driven approach was crucial for identifying peak hours and is used to optimize user engagement by targeting reminders during those peak times.
+
+---
+
+**Type 1 BQ – Measuring search performance:**
+
+> **What is the response time for search queries and how can we ensure consistent performance during peak usage?**
+
+
+**Implementation Approach:**
+
+- The AI-powered product search was implemented using **Algolia’s Search API**, which indexes all products in real-time.
+- To monitor its performance, we accessed Algolia’s analytics dashboard and collected data on **search response times** from **March 26th to April 25th, 2025**.
+- The metrics tracked include:
+  - **Average response time** across all queries
+  - **90th percentile**, showing the time below which 90% of responses fall
+  - **99th percentile**, indicating the worst-case performance for nearly all users
+- This allowed us to detect if performance degraded during high traffic.
+
+<img width="1033" alt="Captura de pantalla 2025-04-25 a la(s) 9 00 59 p m" src="https://github.com/user-attachments/assets/c82bac80-f1f4-4606-a4ed-df638a458bd9" />
+
+
+---
+
+**Context:**
+
+- This is a **Type 1 Business Question** because it helps evaluate the **system performance** of a critical functionality: the search engine.
+- By answering this, we ensure that **technical performance meets user expectations**, especially during times of high activity, like before class deadlines or student exam periods.
+- In the image below, the system demonstrates excellent response times:
+  - **1ms average** and **max of 2ms** even during peak days like **April 4–5**.
+  - This confirms that the AI search remains stable under load, ensuring uninterrupted discovery for users seeking academic or creative products.
+
+**Difference from Type 2 Business Questions in Sprint 2:**
+
+- During Sprint 2, **search functionality was not implemented**, so no performance analysis was possible.
+
+
+
+### Kotlin
+
+---
+
+**Type 2 BQ – Improving User Experience:**
+> What products should be recommended to users based on their wishlist and detail view interactions?
+
+**Implementation Approach:**
+- Firebase Analytics custom events:
+  - `add_to_wishlist`
+  - `view_product_detail`
+- Exported to BigQuery for pattern analysis.
+- SQL query to identify user interest by frequency and tags/majors.
+- Recommendations shown in “Explore → Recommended for you”
+- New: Push notification sent when a matching product is published.
+
+**Difference from Sprint 2 BQs:**
+- Sprint 2 focused on performance and login success (Type 1).
+- Sprint 3 BQ focuses on improving engagement based on user behavior.
+
+
+
+**Type 2 BQ – Improving User Experience:**
+> Which are the reasons why a product listed on Find by one user might increase the chances of another user offering it?
+
+**Implementation Approach:**
+- Firebase Analytics custom events:
+  - `new_find`
+  - `labels`
+  - `majors`
+- Exported to BigQuery for pattern analysis.
+- SQL query to identify which attributes influx on increase the probabilies of a find being offered by someone else.
+- Filters shown in “FindAndOffer → From your mayor” to focus on each student's career and improve the search experience
+- New: Push notification sent when a matching product is published.
+
+**Difference from Sprint 2 BQs:**
+- Sprint 2 Find and Offer didn't had labels to identify filters
+- Sprint 3 BQ focuses on identifying product characteristics like the labels and majors that improve engagement between users.
+
+---
 
 ## Sprint 4
 
