@@ -1264,7 +1264,7 @@ In the following images, the performance analysis of the OrdersScreen widget ren
 
 Performance analysis conducted with **Flutter DevTools** confirms that the applied micro-optimizations contributed to a more efficient widget tree. Reducing unnecessary rebuilds especially in `Text`, `CupertinoSegmentedControl`, and `FutureBuilder`—led to a more responsive and smoother user experience, particularly when interacting with the orders screen and navigating to order detail views.
 
-
+---
 
 ## Kotlin
 
@@ -1272,13 +1272,17 @@ Performance analysis conducted with **Flutter DevTools** confirms that the appli
 
 Here, we will show the four main screens of Kotlin app and its performance
 
+---
+
 ### Orders Screen
 
 #### Performance before optimization:
 
 <img src="https://github.com/user-attachments/assets/4ffcec95-fdb9-4e57-89f2-1b794852fb4a" width="1500"/>
 
-Here is the result of the performance of Orders Screen with some interactions like refreshing the view, entering into OrderDetail en exploring the sections between "History", "Buying" and "Selling". The GPU use is located approximately at 75% according to the dashed line shown in the photo, many small spikes appeared in the running like a "mountain range" in some sections and a specific time interval has a high spike and this view presented 141 threads in total.
+Here is the result of the performance of Orders Screen with some interactions like refreshing the view, entering into OrderDetail en exploring the sections between "History", "Buying" and "Selling". The GPU use is located approximately at 75% according to the dashed line shown in the photo, many small spikes appeared in the running like a "mountain range" in some sections and a specific time interval has a high spike.
+
+This view presented 141 threads in total.
 
 #### Performance running bars before optimization:
 
@@ -1319,7 +1323,166 @@ Meanwhile, the moment with most memory use presented this memory use:
 
 This screen presents alarming levels of overdrawing before the optimization, showing red areas everywhere from the explore banner in the top, the order list and the botton navigation bar.
 
+---
 
+### Find And Offer Screen
+
+#### Performance before optimization:
+
+<img src="https://github.com/user-attachments/assets/4c439635-1a1c-4f57-ae83-afb930569886" width="1500"/>
+
+Here is the result of the performance of Find And Offer Screen with some interactions like refreshing the view, entering into sections like "Find detail", the "Offer detail" and entering to "New find" located at the top of the screen. The GPU use is located approximately at 90% according to the dashed line shown in the photo, many small spikes at the beginning in some sections.
+
+This view presented 156 threads in total.
+
+#### Performance running bars before optimization:
+
+<img src="https://github.com/user-attachments/assets/7c175d6b-9df2-4974-bca0-d9787729d507" width="500"/>
+
+When the is rendering view is activated in this view, a bar is shown with a very high spike in a very specific moment, the red areas in the bars which indicate overload remain constant during the entry of this view except at some point where the read area had a massive increase as shown in the photo.
+
+
+#### Memory Use before optimization:
+
+<img src="https://github.com/user-attachments/assets/4696ac71-7997-40d6-8526-bf41c3581e66" width="1500"/>
+
+The total use of memory remains stable with an approximate of 203,8 MB, as shown in thegraph of four colors.
+
+The graph is generally flat without steep spikes with drops or lifts with only small spikes at some points, indicating an efficient and stable memory use during this specific screen, the use of memory in general is:
+
+- Others: 28,5 MB
+- Code: 35,4 MB
+- Stack: 4,7 MB
+- Graphics: 74,8 MB
+- Native: 36,6 MB
+- Java: 23,7 MB
+- Total: 203,8 MB
+
+Meanwhile, the moment with most memory use presented this memory use:
+
+- Others: 28,7 MB
+- Code: 35,3 MB
+- Stack: 4,7 MB
+- Graphics: 73,6 MB
+- Native: 61,3 MB
+- Java: 28,5 MB
+- Total: 269,8 MB
+
+#### Overdrawing before optimization:
+
+<img src="https://github.com/user-attachments/assets/5ac093fc-e19a-40b6-b0df-e55212f07b59" width="500"/>
+
+This screen presents alarming levels of overdrawing before the optimization, showing red areas everywhere from the "New find" button, reaload button and search button in the top, the "All", "From your major" and "Selling out" sections in the find lists and the botton navigation bar.
+
+---
+
+### Explore Screen
+
+#### Performance before optimization:
+
+<img src="https://github.com/user-attachments/assets/e133b810-77a8-4ba3-810b-13e5a8f50349" width="1500"/>
+
+Here is the result of the performance of Explore Screen with some interactions like entering into the en exploring sections like scrolling and entering into "Product detail" and entering to "Publish new products" located at the bottom right of the screen. The GPU use is located approximately at 80% according to the dashed line shown in the photo and not steep spikes were presented, only small spikes next to each other in the middle of the running
+
+This view presented 135 threads in total.
+
+#### Performance running bars before optimization:
+
+<img src="https://github.com/user-attachments/assets/7c175d6b-9df2-4974-bca0-d9787729d507" width="500"/>
+
+When the is rendering view is activated in this view, some bars are shown with a very high spikes in a specific time interval in the end, the red areas in the bars which indicate overload remain constant during the entry of this view except at some point where the read area had a massive increase as shown in the photo.
+
+
+#### Memory Use before optimization:
+
+<img src="https://github.com/user-attachments/assets/efe59d90-976a-40eb-83c6-4786f855359b" width="1500"/>
+
+The total use of memory remains stable with an approximate of 214,3 MB, as shown in thegraph of four colors.
+
+The graph is generally flat at the end without steep spikes with drops or lifts with only small spikes at some points and at the beginning, indicating an efficient and stable memory use during this specific screen, the use of memory in general is:
+
+- Others: 26,6 MB
+- Code: 41,9 MB
+- Stack: 5,1 MB
+- Graphics: 74,5 MB
+- Native: 36,6 MB
+- Java: 23,7 MB
+- Total: 214,3 MB
+
+Meanwhile, the moment with most memory use presented this memory use:
+
+- Others: 29,6 MB
+- Code: 41,6 MB
+- Stack: 5,1 MB
+- Graphics: 74,6 MB
+- Native: 38,3 MB
+- Java: 31,7 MB
+- Total: 221,1 MB
+
+#### Overdrawing before optimization:
+
+<img src="https://github.com/user-attachments/assets/6a70dede-1052-4a44-800b-10b84f9a85bf" width="500"/>
+
+This screen presents alarming levels of overdrawing before the optimization, showing red areas everywhere from the publish product button, the products and the heart botton which adds the product on the wishlist in the top right sections in the explore.
+
+---
+
+### Profile Screen
+
+#### Performance before optimization:
+
+<img src="https://github.com/user-attachments/assets/f19adf87-328a-4190-81df-5441171e2756" width="1500"/>
+
+Here is the result of the performance of Profile Screen with some interactions like entering into the en exploring sections like entering into the "Wishlist", "Edit Profile", "Validate delivery" and "Receive and validate" menus The GPU use is located approximately at 90% according to the dashed line shown in the photo and not steep spikes were presented, only small spikes next to each other in the middle of the running
+
+This view presented 163 threads in total.
+
+#### Performance running bars before optimization:
+
+<img src="https://github.com/user-attachments/assets/25e09a4b-c973-4749-ab30-5a03ae467e85" width="500"/>
+
+When the is rendering view is activated in this view, some bars are shown with very high spikes in some moments, the red areas in the bars which indicate overload remain constant during the entry of this view as shown in the photo.
+
+
+#### Memory Use before optimization:
+
+<img src="https://github.com/user-attachments/assets/9f3e6c7d-4096-4dd1-bea1-c326269e7a0c" width="1500"/>
+
+The total use of memory remains stable with an approximate of 259,3 MB, as shown in thegraph of four colors.
+
+The graph is almost flat at the end without steep spikes with drops or lifts with only small spikes and then the running is flat, indicating an efficient and stable memory use during this specific screen, the use of memory in general is:
+
+- Others: 40,3 MB
+- Code: 117,1 MB
+- Stack: 4,6 MB
+- Graphics: 64,1 MB
+- Native: 25,4 MB
+- Java: 21,7 MB
+- Total: 259,3 MB
+
+Meanwhile, the moment with most memory use presented this memory use:
+
+- Others: 40,1 MB
+- Code: 117,6 MB
+- Stack: 4,7 MB
+- Graphics: 64,1 MB
+- Native: 38,3 MB
+- Java: 23,2 MB
+- Total: 276,5 MB
+
+#### Overdrawing before optimization:
+
+<img src="https://github.com/user-attachments/assets/f117b6ae-4a69-4f5a-bde2-414b70985ffa" width="500"/>
+
+This screen presents alarming levels of overdrawing before the optimization, showing red areas everywhere from the profile picture of the user, all the explore menu and the bottom navigation bar.
+
+---
+
+## 3.2: Detailed profiler, memory and overdrawing information of the screens after micro-optimizations
+
+Here, we will show the four main screens of Kotlin app and its performance
+
+---
 
 
 # 4. Implemented BQs
@@ -1407,10 +1570,13 @@ KOTLIN EC STRATEGY
 
 A local storage strategy uses SharedPreferences to store and retrieve the details of the last selected offer. When a user selects an offer, its details are serialized into a JSON object using jsonEncode. This JSON object includes all relevant fields of the offer, such as its id, price, description, image, userName, timestamp, status, and userId. The serialized JSON is then saved in SharedPreferences under the key "selected_offer". This ensures that the data persists across app sessions and can be accessed later, even when the device is offline. When the user attempts to view an offer while offline, the app retrieves the JSON string from SharedPreferences using the same key. The JSON string is deserialized using jsonDecode to reconstruct the offer details into an OfferModel object. If no data is available in SharedPreferences, the app gracefully handles the situation by displaying an error message to the user, indicating that the details cannot be loaded offline. This strategy ensures minimal storage overhead by only saving the most recently selected offer, while also providing offline access to critical data.
 
+---
+
 **Kotlin**
 
 KOTLIN LOCAL STORAGE STRATEGY
 
+---
 
 # 7. Multi-Threading Strategies
 
@@ -1443,11 +1609,13 @@ class UniversityBuildingController {
 
 ```
 
+---
+
 **Kotlin**
 
 KOTLIN MULTI-THREADING STRATEGY
 
-
+---
 
 # 8. Caching Strategies
 
@@ -1555,9 +1723,13 @@ child: find.image.isNotEmpty
 
 ```
 
+---
+
 **Kotlin**
 
 KOTLIN CACHING STRATEGY
+
+---
 
 # 9. Sprint 4 Conclusion and Ethics Video
 
