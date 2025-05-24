@@ -736,16 +736,19 @@ to display only the ten most recent reviews in the list.
 
 
 - **Deferred review posting**
+
 New reviews are inserted locally with `status = "PENDING"` and enqueued as `PendingOpEntity`. A `WorkManager` task watches network connectivity and sends them to Firestore, then updates `status` to `"SENT"`.
 
 <img src="https://github.com/user-attachments/assets/ca723edf-1916-4716-b9f9-833494e19092" width="500"/>
 
 - **Average rating & total count**
+
 Two DAO queries (`AVG(rating)` and `COUNT(*)`) are combined into a `Flow<RatingStats>` so the profile screen shows the user’s overall star average and review count.
 
 <img src="https://github.com/user-attachments/assets/a12f0fcd-5e78-4e92-93d9-e7a68fa2f14b" width="500"/>
 
 - **Room as single source of truth**
+
 Defined `UserReviewEntity` and DAOs (`observeForUser`, `observeLatestReviewsFor`, `averageRatingFor`, `countReviewsFor`, `clearSentReviewsFor`, etc.) to manage all review data locally.
 
 - **Jetpack Compose UI**
@@ -761,9 +764,11 @@ Defined `UserReviewEntity` and DAOs (`observeForUser`, `observeLatestReviewsFor`
  ViewModels convert `Flow` inputs to `StateFlow` with `stateIn(viewModelScope, …)` for UI observation.
 
 - **WorkManager for pending ops**
+
 A custom `SyncWorker` retries pending review uploads automatically when the network becomes available.
 
 - **Hilt dependency injection**
+
 ViewModels (`MyUserReviewsViewModel`, `ProfileViewModel`) receive `UniMarketRepository`, `FirebaseAuth`, Firestore and Storage instances via constructor injection.
 
 - **Clean architecture layers**
