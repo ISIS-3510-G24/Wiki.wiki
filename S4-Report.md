@@ -782,8 +782,7 @@ ViewModels (`MyUserReviewsViewModel`, `ProfileViewModel`) receive `UniMarketRepo
 - **RecentViewed feature**  
   The `ExploreScreen.kt` and `ExploreViewModel.kt` have a new function to register all recent viewed products at the top of the screen and when a product is opened the app it is shown in the rist square of that section as shown in the video, the caching strategy is also implemented here with the help of `ProductDao.kt` and `ProductEntity.kt`
 
-
-
+https://github.com/user-attachments/assets/19e351c4-0206-40fc-b51a-a83ebec3bf84
 
 
 # 3. Micro-Optimization Strategies
@@ -2054,6 +2053,13 @@ This analysis supports high-level product decisions such as:
 - **Performance Benchmarking:** What is the healthy baseline conversion rate for this feature, and which anomalies (e.g. >100% or 0%) signal tracking issues or unusual user behavior?
 
 By framing the “view → wishlist” flow as a strategic metric, you can pinpoint high-leverage improvements, allocate development resources effectively, and ultimately drive stronger engagement and retention across the app.  
+
+
+### BQ Type 4: How to determine which orders will have more probabilites to be purchased as soon as possible?
+
+Context:
+
+This is a Type 4 question because it focuses on future behavior specifically which have been registered or pending orders will convert into completed purchases most quickly. By analyzing historical order data and identifying leading indicators and labels depending on the major, the type of each product, the price and so on. If a products is used in more than one mayor the probability of an order being purchased as soon as possible increas. Understanding the characteristics of each product can significantly improve the probabilities of being purchased and optimize the marketing between the buyers and sellers.
 
 
 
