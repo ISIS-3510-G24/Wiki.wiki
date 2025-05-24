@@ -719,7 +719,13 @@ This feature enhances the app's reliability and usability by providing offline a
 
 ### Kotlin
 
+
+PONER ESTATEGIAS KOTLIN AQUÍ
+
+
 # 3. Micro-Optimization Strategies
+
+### Flutter
 
 ## 3.1 Optimizing SQLite Initialization with Database Transactions
 
@@ -1260,6 +1266,62 @@ Performance analysis conducted with **Flutter DevTools** confirms that the appli
 
 
 
+## Kotlin
+
+## 3.1: Detailed profiler, memory and overdrawing information of the screens before micro-optimizations
+
+Here, we will show the four main screens of Kotlin app and its performance
+
+### Orders Screen
+
+#### Performance before optimization:
+
+<img src="https://github.com/user-attachments/assets/4ffcec95-fdb9-4e57-89f2-1b794852fb4a" width="1500"/>
+
+Here is the result of the performance of Orders Screen with some interactions like refreshing the view, entering into OrderDetail en exploring the sections between "History", "Buying" and "Selling". The GPU use is located approximately at 75% according to the dashed line shown in the photo, many small spikes appeared in the running like a "mountain range" in some sections and a specific time interval has a high spike and this view presented 141 threads in total.
+
+#### Performance running bars before optimization:
+
+<img src="https://github.com/user-attachments/assets/4f854532-3393-41d0-a365-97211191b1f7" width="500"/>
+
+When the is rendering view is activated in this view, some bars are shown with a very high spikes in some specific moments, the red areas in the bars which indicate overload remain constant during the entry of this view.
+
+
+#### Memory Use before optimization:
+
+<img src="https://github.com/user-attachments/assets/69484b88-5a2c-48ba-a9eb-7114cb601719" width="1500"/>
+
+The total use of memory remains stable with an approximate of 269,8 MB, as shown in thegraph of four colors.
+
+The graph is generally flat without steep spikes with drops or lifts, indicating an efficient and stable memory use during this specific screen, the use of memory in general is:
+
+- Others: 38,6 MB
+- Code: 123,5 MB
+- Stack: 5,5 MB
+- Graphics: 52,7 MB
+- Native: 26,7 MB
+- Java: 22,8 MB
+- Total: 269,8 MB
+
+Meanwhile, the moment with most memory use presented this memory use:
+
+- Others: 38,4 MB
+- Code: 123,5 MB
+- Stack: 5,6 MB
+- Graphics: 51,4 MB
+- Native: 44,2 MB
+- Java: 28,5 MB
+- Total: 269,8 MB
+
+#### Overdrawing before optimization:
+
+<img src="https://github.com/user-attachments/assets/058ba996-c002-44b7-9e0f-4c957315f681" width="500"/>
+
+This screen presents alarming levels of overdrawing before the optimization, showing red areas everywhere from the explore banner in the top, the order list and the botton navigation bar.
+
+
+
+
 # 4. Implemented BQs
 
 ## Sprint 2
@@ -1332,6 +1394,11 @@ This is a Type 3 question because it focuses on analyzing user behavior to ident
 
 1. The eventual connectivity strategy leverages a ConnectivityService to monitor the device's internet connection in real-time. This service emits updates through a Stream whenever the connectivity status changes. The _setupConnectivityListener method listens to this stream and updates the _isConnected and _isCheckingConnectivity variables accordingly. When the device goes offline, the app displays a yellow banner at the top of the screen, informing the user that some features may not work. When the device reconnects to the internet, the banner disappears, and the app resumes normal functionality. This dynamic feedback ensures that users are always aware of their connectivity status. Additionally, the app adapts its behavior based on the connectivity state. If the device is online, the app, for example,  fetches offer details from the server and saves them in SharedPreferences. If the device is offline, the app retrieves the last saved offer details from SharedPreferences. This seamless integration of connectivity monitoring and local storage ensures that users can continue to interact with the app without interruptions, regardless of their network status.
 
+**Kotlin**
+
+KOTLIN EC STRATEGY
+
+
 # 6. Local Storage Strategies
 
 **Flutter**
@@ -1339,6 +1406,10 @@ This is a Type 3 question because it focuses on analyzing user behavior to ident
 1. **Shared Preferences**
 
 A local storage strategy uses SharedPreferences to store and retrieve the details of the last selected offer. When a user selects an offer, its details are serialized into a JSON object using jsonEncode. This JSON object includes all relevant fields of the offer, such as its id, price, description, image, userName, timestamp, status, and userId. The serialized JSON is then saved in SharedPreferences under the key "selected_offer". This ensures that the data persists across app sessions and can be accessed later, even when the device is offline. When the user attempts to view an offer while offline, the app retrieves the JSON string from SharedPreferences using the same key. The JSON string is deserialized using jsonDecode to reconstruct the offer details into an OfferModel object. If no data is available in SharedPreferences, the app gracefully handles the situation by displaying an error message to the user, indicating that the details cannot be loaded offline. This strategy ensures minimal storage overhead by only saving the most recently selected offer, while also providing offline access to critical data.
+
+**Kotlin**
+
+KOTLIN LOCAL STORAGE STRATEGY
 
 
 # 7. Multi-Threading Strategies
@@ -1371,6 +1442,12 @@ class UniversityBuildingController {
 }
 
 ```
+
+**Kotlin**
+
+KOTLIN MULTI-THREADING STRATEGY
+
+
 
 # 8. Caching Strategies
 
@@ -1477,6 +1554,10 @@ child: find.image.isNotEmpty
       ),
 
 ```
+
+**Kotlin**
+
+KOTLIN CACHING STRATEGY
 
 # 9. Sprint 4 Conclusion and Ethics Video
 
