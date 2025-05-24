@@ -1489,6 +1489,99 @@ Here, we will show the four main screens of Kotlin app and its performance
 
 ## Sprint 2
 
+### Flutter
+
+### **BQ1: What is the average response time for login and how does it fluctuate during peak hours?**  
+
+#### **Type:** 1
+#### **Tool:** Firebase Performance  
+
+#### **Rationale:**  
+To ensure a **smooth and efficient search experience**, we will track the **average login time** of users across all sessions. By **monitoring fluctuations during peak hours**, we can identify **bottlenecks** that could degrade the user experience and take informed decisions to make our service better.  
+
+**Implementation:**  
+- We integrated **Firebase Performance Monitoring** to **track response times** for user login times.  
+- Performance data will be segmented by **time of day** to analyze trends during high-traffic periods.  
+- If significant slowdowns are detected, optimizations such as **caching, indexing, or backend scaling** will be prioritized.  
+
+---
+
+### **BQ2: What is the average crash rate per 100 sessions, and does it vary by OS version?**  
+
+#### **Type:** 1
+#### **Tool:** Firebase Crashlytics  
+
+#### **Rationale:**  
+Ensuring app stability across different devices and OS versions is critical for **user retention**. By analyzing **crash rates per 1,000 sessions**, we can identify device- or OS-specific patterns and prioritize **bug fixes** where they matter most.  
+
+**Implementation:**  
+- **Firebase Crashlytics** will track crash occurrences and segment them by **device type** and **OS version**.  
+- We will investigate high-crash areas and **fix bugs** that disproportionately affect certain user groups.  
+- The goal is to reduce the crash rate and improve the app’s overall **stability and reliability**.  
+
+---
+
+### **BQ3: When do users browse or purchase products most frequently?**  
+
+#### **Type:** 2
+#### **Tool:** Firebase In-App Messaging  
+
+#### **Rationale:**  
+Understanding peak **browsing and purchasing hours** allows UniMarket to optimize **notifications, promotions, and engagement strategies**. If users are most active during specific time windows, we can **adjust marketing efforts** to **increase conversions** and **boost engagement**.  
+
+**Implementation:**  
+- **Firebase Analytics** will log user activity related to **product views and purchases**.  
+- **Firebase In-App Messaging** will be used to send notifications or promotions **during peak hours** to increase engagement.  
+- If trends indicate **higher evening activity**, we may schedule promotions accordingly to **maximize impact**.  
+
+---
+
+### **BQ4: Which product categories have fewer active listings, sales and search filter usage?**
+
+#### **Type:** 3
+#### **Tool:** Firestore Database
+
+#### **Rationale:**  
+This question helps us as developers find effectvely which niches are created from our userbase, as the amount of products created, purchased or searched gives us an indication on which labels are the least used, and could be reconsidered to be changed to labels that work alongside what the users want.
+  
+
+**Implementation:**  
+- **Firestore Database** will update the specific documents that store the amount of times any user has uploaded a product with a specific label, any time a user has purchased a product with a specific label, or used the filters to search by label.
+- **The data will be segmented** by user actions, being product creation, purchasing or search
+- The analysis will be used by the developers to check which labels have the most usage and which ones the least, and this information will be useful to make the decisions regarding which labels are worth leaving and which ones are not used by the current userbase.
+
+### Kotlin
+
+### **BQ1: What is the impact of our time-based re-engagement notifications on user retention?**
+
+#### **Type:** 4  
+#### **Tool:** Firebase Analytics  
+
+#### **Rationale:**  
+This question evaluates the effectiveness of our re-engagement notifications on a message displayed at specific intervals of time which reminds users to check the app the following day. By tracking how many users view and interact with this notification, we can assess whether it successfully drives its purpose and increases overall retention, without being intrusive with their privacy. The insights gained will help refine the notification timing and content to ensure optimal impact on user engagement.
+
+**Implementation:**  
+- **Firebase Analytics** will track events related to the display and interaction with the re-engagement notification.  
+- **Data will be segmented** by user demographics, device type and the time of interaction to reveal trends in re-engagement.  
+- The analysis will guide adjustments to our notification strategy and ensuring that timely reminders effectively boost user retention and overall app usage.
+
+---
+
+### **BQ2: Which majors generate the most sales revenue and orders in UniMarket?**
+
+#### **Type:** 3  
+#### **Tool:** BigQuery, Looker Studio 
+
+#### **Rationale:**  
+To continuously optimize user experience and feature prioritization, we need to clearly identify which majors offer the products that generate the highest sales. Understanding these insights allows us to better target promotional efforts, streamline product categorization, and enhance features or content that resonate most with user preferences.
+
+**Implementation:**  
+- Created a scheduled query in BigQuery that runs daily to calculate and store total sales revenue and number of orders segmented by major.
+- Exported Firestore collections (orders, Product, and majors) to BigQuery to facilitate relational querying.
+- Automated daily execution of the query, inserting results into the sales_by_major table.
+- Integrated this table with Looker Studio to provide interactive visualizations, facilitating easy tracking and analysis of product popularity across majors.
+
+
 ## Sprint 3
 
 ## Business Question Type 2 (BQ2)
