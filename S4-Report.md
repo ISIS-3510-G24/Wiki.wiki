@@ -1826,6 +1826,24 @@ This is a Type 3 question because it focuses on analyzing user behavior to ident
 
 <img width="734" alt="Captura de pantalla 2025-05-23 a la(s) 6 21 10 p  m" src="https://github.com/user-attachments/assets/e18c26fc-b020-4d9d-8ab9-fa4fe5faf398" />
 
+**Kotlin**
+### **BQ Type 3: Which product detail screens drive the highest wishlist conversion, and how does view frequency correlate with save rates?**
+
+<img width="734" alt="conversion_pct over time" src="https://github.com/user-attachments/assets/3a4df5d6-3ac0-4dec-ad07-4a287c8a15e0" />
+
+**Context:**  
+
+This is a Type 3 question because it delivers strategic insights into how one key feature—the product detail page—performs in driving user actions. By examining daily conversion rates alongside view counts, the team uncovers which product-detail layouts or content resonate most, and where improvements are needed.
+
+This analysis supports high-level product decisions such as:
+
+- **Feature Prioritization:** Should we invest in redesigning the detail page or enhancing the “add to wishlist” call-to-action to boost saves?  
+- **User Experience Optimization:** What elements (images, descriptions, button placement) are causing view spikes with low save rates, and how can we remove friction?  
+- **Product Strategy:** Which catalog updates, promotions, or campaigns align with conversion peaks, and how can we replicate those conditions?  
+- **Performance Benchmarking:** What is the healthy baseline conversion rate for this feature, and which anomalies (e.g. >100% or 0%) signal tracking issues or unusual user behavior?
+
+By framing the “view → wishlist” flow as a strategic metric, you can pinpoint high-leverage improvements, allocate development resources effectively, and ultimately drive stronger engagement and retention across the app.  
+
 
 
 # 5. EC Strategies
