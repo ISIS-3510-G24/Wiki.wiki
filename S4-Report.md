@@ -1556,7 +1556,7 @@ Here is the result of the performance of Orders Screen with some interactions li
 
 This view presented 120 threads in total after the micro-optimization 21 less threads.
 
-#### Performance running bars before optimization:
+#### Performance running bars after optimization:
 
 <img src="https://github.com/user-attachments/assets/6cc10987-580e-4455-ade2-1ec5a6fda8e5" width="500"/>
 
