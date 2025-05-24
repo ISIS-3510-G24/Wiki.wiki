@@ -1691,7 +1691,7 @@ Meanwhile, the moment with most memory use presented this memory use:
 - Java: 31,7 MB
 - Total: 221,1 MB
 
-#### Overdrawing before optimization:
+#### Overdrawing after optimization:
 
 <img src="https://github.com/user-attachments/assets/807b2e6f-1eeb-4b3e-abe7-e490dcd7e45f" width="500"/>
 
